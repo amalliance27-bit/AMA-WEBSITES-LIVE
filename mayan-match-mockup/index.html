@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Mayan Match Mockup — AMA International</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #1c1c1c;
+        font-family: "Open Sans", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, a { min-height: 2.25rem; }
+      a { color: #6d28a8; }
+
+      /* ---------- top nav, same shape as the reference ---------- */
+      .topnav {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 20px 10px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 26px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 21px;
+        letter-spacing: .04em;
+        text-decoration: none;
+        background: linear-gradient(90deg, #f5a623, #f26722 30%, #e93d82 55%, #8e44ad 80%, #5b5bd6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        white-space: nowrap;
+      }
+      .topnav nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+      .topnav nav a {
+        color: #111;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 0;
+      }
+      .topnav nav a::after { content: "▾"; font-size: 10px; margin-left: 5px; }
+      .topnav nav a:hover { color: #6d28a8; }
+
+      /* ---------- pink / blue banner ---------- */
+      .banner {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        padding: 30px 16px 34px;
+        margin-top: 26px;
+        background:
+          radial-gradient(ellipse 55% 130% at 12% 0%, rgba(255,183,224,.95), rgba(255,183,224,0) 70%),
+          radial-gradient(ellipse 45% 120% at 88% 0%, rgba(255,183,224,.9), rgba(255,183,224,0) 70%),
+          linear-gradient(100deg, #7ec8f7 0%, #4aa8e8 35%, #9a8cf2 62%, #f2a7d8 100%);
+      }
+      .banner svg.peaks {
+        position: absolute; inset: auto 0 0 0; width: 100%; height: 78%;
+        opacity: .55; pointer-events: none;
+      }
+      .banner h1 {
+        position: relative;
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(30px, 5.4vw, 44px);
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(60,40,120,.35);
+      }
+
+      /* ---------- layout: main column + sidebar, like the reference ---------- */
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 30px 20px 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 20px 56px;
+      }
+      @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+      h2.page-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(28px, 4.6vw, 36px);
+        margin: 0 0 10px;
+      }
+      .intro { margin: 0 0 22px; max-width: 34em; font-size: 17.5px; }
+
+      /* ---------- cream game panel ---------- */
+      .panel {
+        background: #fff8e6;
+        padding: 38px 24px 34px;
+        text-align: center;
+      }
+      .pair {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: clamp(10px, 3.5vw, 34px);
+      }
+      .side { width: min(200px, 38vw); }
+      .tile {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        display: block;
+      }
+      .tile svg { width: 100%; height: 100%; display: block; }
+      .heart {
+        align-self: center;
+        margin-top: -34px;
+        flex: 0 0 auto;
+      }
+      .side h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 24px;
+        margin: 14px 0 0;
+      }
+      .side select {
+        margin-top: 14px;
+        width: 100%;
+        min-height: 48px;
+        font: inherit;
+        font-size: 16px;
+        padding: 8px 26px 8px 10px;
+        color: #222;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+        border: 1px solid #d8d8d8;
+        border-radius: 3px;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+      }
+      .btn-purple {
+        margin-top: 30px;
+        min-height: 52px;
+        padding: 12px 30px;
+        font: inherit;
+        font-size: 17.5px;
+        font-weight: 600;
+        color: #fff;
+        background: #6d28a8;
+        border: 0;
+        border-radius: 2px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(80,30,140,.35);
+      }
+      .btn-purple:hover { background: #5d2191; }
+      .btn-purple:active { transform: translateY(1px); }
+
+      .verdict {
+        max-width: 36em;
+        margin: 30px auto 0;
+        font-size: 20px;
+        line-height: 1.65;
+        text-align: center;
+        /* owner's protection: the reading cannot be selected or long-pressed */
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .verdict.not-collected { color: #444; }
+      .source-line {
+        margin: 18px auto 0;
+        font-size: 14.5px;
+        color: #555;
+        text-align: center;
+      }
+      .source-line a { padding: 4px 0; display: inline-block; }
+      .copy-note {
+        display: none;
+        margin: 16px auto 0;
+        max-width: 34em;
+        padding: 10px 14px;
+        background: #2b2135;
+        color: #fff;
+        font-size: 15px;
+        border-radius: 4px;
+      }
+      .copy-note.show { display: block; }
+      .progress {
+        margin: 16px 0 0;
+        text-align: center;
+        font-size: 15px;
+        color: #555;
+      }
+      .progress strong { color: #6d28a8; }
+
+      /* ---------- sidebar ---------- */
+      aside .tip { margin-top: clamp(0px, 18vw, 210px); text-align: center; }
+      @media (max-width: 860px) { aside .tip { margin-top: 6px; } }
+      aside .tip p { margin: 0; font-size: 15.5px; }
+      aside .tip .tip-label { font-weight: 700; color: #111; }
+      aside .tip a {
+        color: #e0483e;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 15px;
+        line-height: 1.7;
+        display: inline-block;
+        padding: 4px 0;
+      }
+      aside .tip a:hover { text-decoration: underline; }
+
+      /* ---------- yellow button rows, like "More Games" ---------- */
+      .more { max-width: 1180px; margin: 0 auto; padding: 44px 20px 6px; text-align: center; }
+      .more h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(26px, 4.4vw, 34px);
+        margin: 0 0 22px;
+      }
+      .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .chips a {
+        background: #ffd34d;
+        color: #111;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        padding: 11px 16px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.18);
+      }
+      .chips a:hover { background: #ffc81f; }
+
+      /* ---------- the 20 signs ---------- */
+      .signs { max-width: 1180px; margin: 0 auto; padding: 40px 20px 6px; }
+      .signs h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(26px, 4.4vw, 34px);
+        margin: 0 0 8px;
+        text-align: center;
+      }
+      .signs .sub { text-align: center; color: #444; margin: 0 auto 24px; max-width: 38em; }
+      .sign-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 14px;
+      }
+      .sign-card { text-align: center; }
+      .sign-card .tile { border-radius: 2px; overflow: hidden; }
+      .sign-card p { margin: 7px 0 0; font-weight: 600; font-size: 15.5px; }
+      .sign-card p .num { color: #888; font-weight: 400; }
+
+      /* ---------- footer / protection ---------- */
+      footer {
+        margin-top: 54px;
+        border-top: 1px solid #e5e0f0;
+        background: #faf8ff;
+      }
+      .footer-in {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 20px 40px;
+        text-align: center;
+      }
+      .copyright { font-weight: 800; font-size: 17px; margin: 0 0 10px; }
+      .terms { margin: 0 auto; max-width: 46em; font-size: 15px; color: #333; }
+      .footer-source { margin: 14px auto 0; max-width: 46em; font-size: 14px; color: #666; }
+
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn-purple:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topnav">
+      <a class="brand" href="#game">AMA INTERNATIONAL</a>
+      <nav aria-label="Page sections">
+        <a href="#game">Games</a>
+        <a href="#signs">Mayan Signs</a>
+        <a href="#more">More Games</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </header>
+
+    <section class="banner" aria-hidden="false">
+      <svg class="peaks" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 160 L90 70 L150 118 L240 30 L330 110 L420 55 L520 130 L610 40 L700 105 L800 25 L900 115 L990 60 L1080 125 L1150 75 L1200 110 L1200 160 Z" fill="#2e7fc4"/>
+        <path d="M0 160 L140 95 L260 140 L390 70 L520 145 L660 80 L790 140 L920 75 L1050 140 L1200 90 L1200 160 Z" fill="#7a5fd0" opacity=".65"/>
+      </svg>
+      <h1>Compatibility Games</h1>
+    </section>
+
+    <div class="wrap">
+      <main id="game">
+        <h2 class="page-title">Mayan Compatibility</h2>
+        <p class="intro">A new way — yet old and wise — to see your love potential. Pick two Mayan signs and see how well they match up.</p>
+
+        <div class="panel">
+          <!-- picker -->
+          <div id="picker">
+            <div class="pair">
+              <div class="side">
+                <span class="tile" id="tile1" role="img" aria-label="Your sign"></span>
+                <select id="sign1" aria-label="Your Mayan sign"></select>
+              </div>
+              <svg class="heart" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
+                <path d="M22 36 C6 24 2 15 2 9.5 C2 4 6 1 11 1 C16 1 20 4 22 8 C24 4 28 1 33 1 C38 1 42 4 42 9.5 C42 15 38 24 22 36 Z" fill="none" stroke="#111" stroke-width="2.4"/>
+              </svg>
+              <div class="side">
+                <span class="tile" id="tile2" role="img" aria-label="Partner sign"></span>
+                <select id="sign2" aria-label="Partner Mayan sign"></select>
+              </div>
+            </div>
+            <button class="btn-purple" id="getBtn" type="button">Get Your Mayan Compatibility</button>
+          </div>
+
+          <!-- result -->
+          <div id="result" hidden>
+            <div class="pair">
+              <div class="side">
+                <span class="tile" id="rtile1" role="img"></span>
+                <h3 id="rname1"></h3>
+              </div>
+              <svg class="heart" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
+                <path d="M22 36 C6 24 2 15 2 9.5 C2 4 6 1 11 1 C16 1 20 4 22 8 C24 4 28 1 33 1 C38 1 42 4 42 9.5 C42 15 38 24 22 36 Z" fill="none" stroke="#111" stroke-width="2.4"/>
+              </svg>
+              <div class="side">
+                <span class="tile" id="rtile2" role="img"></span>
+                <h3 id="rname2"></h3>
+              </div>
+            </div>
+            <p class="verdict" id="verdict" aria-live="polite"></p>
+            <p class="copy-note" id="copyNote" role="status">© AMA International / Master Paul — the readings on this page may not be copied.</p>
+            <p class="source-line" id="sourceLine"></p>
+            <button class="btn-purple" id="againBtn" type="button">Try Another Match</button>
+          </div>
+        </div>
+        <p class="progress"><strong>2 of 400</strong> combinations collected so far — Eagle + Reed and Crocodile + Crocodile. The rest are still to be gathered.</p>
+      </main>
+
+      <aside>
+        <div class="tip">
+          <p><span class="tip-label">TODAY'S TIP:</span>
+            <a href="#game" id="presetLink">Eagle + Reed — Mama and Master Paul's match. Read it here</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="more" id="more">
+      <h2>More Games</h2>
+      <div class="chips">
+        <a href="#game">♡ Mayan Match</a>
+        <a href="#signs">☀ The 20 Signs</a>
+        <a href="#game" data-preset="0,0">♡ Crocodile + Crocodile</a>
+        <a href="#game" data-preset="14,12">♡ Eagle + Reed</a>
+        <a href="#terms">§ Terms</a>
+      </div>
+    </section>
+
+    <section class="signs" id="signs">
+      <h2>The 20 Mayan Signs</h2>
+      <p class="sub">Twenty signs, two people — that makes 400 combinations. Every pair gets its own reading, combination first, then the reading with the combination.</p>
+      <div class="sign-grid" id="signGrid"></div>
+    </section>
+
+    <footer id="terms">
+      <div class="footer-in">
+        <p class="copyright">© 2026 AMA International / Master Paul. All rights reserved.</p>
+        <p class="terms"><strong>Terms:</strong> The readings and the design of this page are the property of AMA International / Master Paul. They may not be copied, reproduced, scraped, or republished, in whole or in part, without written permission.</p>
+        <p class="footer-source">Sample readings shown in this mockup are quoted with their source: <a href="https://www.horoscope.com/us/games/compatibility/game-mayan-compatibility.aspx" target="_blank" rel="noopener">Horoscope.com — Mayan Compatibility game</a>.</p>
+      </div>
+    </footer>
+
+    <script>
+      var SIGNS = ["Crocodile","Wind","House","Lizard","Serpent","Death","Deer","Rabbit","Water","Dog",
+                   "Monkey","Grass","Reed","Jaguar","Eagle","Vulture","Earth","Knife","Storm","Flower"];
+      var COLORS = ["#e30613","#f28c13","#7a4a21","#3f9e4d","#0e7c86","#3b3b98","#c98a2d","#e9b949",
+                    "#1d7fd1","#8a5a2b","#d6336c","#5da23a","#b8860b","#5b3a8e","#274690","#6e6259",
+                    "#a0522d","#546e7a","#455a9e","#e75480"];
+
+      /* Only the two verified readings are real. Every other pair says so plainly. */
+      var READINGS = {
+        "14,12": "Perfectionism and tolerance mix strangely in your relationship. You're patient enough with each other, but third parties can drive you nuts. This equals more dates and projects together, less hanging in big groups. You're both kind of nerds in your respective fields, so your life is generally wired the right way.",
+        "0,0": "Two #1s together? This could be interesting! You're an awesome team with your shared lust for life, but you can chomp at each other's nerves with your dominating, stubborn personalities. Neither one backs down when you think you're right. Channel your passions into helpful, loving endeavors. Make this thing work!"
+      };
+      var SOURCE_HTML = 'Source: <a href="https://www.horoscope.com/us/games/compatibility/game-mayan-compatibility.aspx" target="_blank" rel="noopener">Horoscope.com — Mayan Compatibility game</a>';
+
+      /* Own-drawn glyph tile in the reference's style: saturated square, black motif. */
+      function tileSVG(i) {
+        var c = COLORS[i], motif = "";
+        var variant = i % 4, k, x, y;
+        if (variant === 0) {           /* sun arc + dotted ring + wavy lines */
+          motif += '<path d="M55 62 A45 45 0 0 1 145 62 Z" fill="#111"/>';
+          for (k = 0; k < 9; k++) {
+            var a = Math.PI * (k / 8);
+            motif += '<circle cx="' + (100 - 58 * Math.cos(a)).toFixed(1) + '" cy="' + (62 - 58 * Math.sin(a)).toFixed(1) + '" r="4.5" fill="#111"/>';
+          }
+          for (k = 0; k < 5; k++) {
+            x = 55 + k * 22;
+            motif += '<path d="M' + x + ' 196 C ' + (x - 9) + ' 168, ' + (x + 9) + ' 148, ' + x + ' 122" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>';
+          }
+        } else if (variant === 1) {    /* concentric rings + dot row */
+          motif += '<circle cx="100" cy="86" r="52" fill="none" stroke="#111" stroke-width="9"/>' +
+                   '<circle cx="100" cy="86" r="32" fill="none" stroke="#111" stroke-width="7"/>' +
+                   '<circle cx="100" cy="86" r="13" fill="#111"/>';
+          for (k = 0; k < 5; k++) motif += '<circle cx="' + (52 + k * 24) + '" cy="172" r="6" fill="#111"/>';
+        } else if (variant === 2) {    /* stepped pyramid */
+          motif += '<path d="M28 178 L28 150 L52 150 L52 124 L76 124 L76 96 L92 96 L92 66 L108 66 L108 96 L124 96 L124 124 L148 124 L148 150 L172 150 L172 178 Z" fill="#111"/>' +
+                   '<circle cx="100" cy="42" r="15" fill="#111"/>';
+        } else {                       /* waves + moon */
+          motif += '<path d="M128 34 A34 34 0 1 0 128 102 A27 27 0 1 1 128 34 Z" fill="#111"/>';
+          for (k = 0; k < 3; k++) {
+            y = 132 + k * 26;
+            motif += '<path d="M22 ' + y + ' Q 48 ' + (y - 16) + ' 74 ' + y + ' T 126 ' + y + ' T 178 ' + y + '" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>';
+          }
+        }
+        return '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="' + c + '"/>' + motif + '</svg>';
+      }
+
+      var sel1 = document.getElementById("sign1"),
+          sel2 = document.getElementById("sign2");
+      SIGNS.forEach(function (name, i) {
+        sel1.add(new Option(name, i));
+        sel2.add(new Option(name, i));
+      });
+
+      function paintTiles() {
+        document.getElementById("tile1").innerHTML = tileSVG(+sel1.value);
+        document.getElementById("tile1").setAttribute("aria-label", SIGNS[sel1.value]);
+        document.getElementById("tile2").innerHTML = tileSVG(+sel2.value);
+        document.getElementById("tile2").setAttribute("aria-label", SIGNS[sel2.value]);
+      }
+      sel1.addEventListener("change", paintTiles);
+      sel2.addEventListener("change", paintTiles);
+      paintTiles();
+
+      var picker = document.getElementById("picker"),
+          result = document.getElementById("result"),
+          verdict = document.getElementById("verdict"),
+          sourceLine = document.getElementById("sourceLine"),
+          copyNote = document.getElementById("copyNote");
+
+      function showResult(a, b) {
+        document.getElementById("rtile1").innerHTML = tileSVG(a);
+        document.getElementById("rtile1").setAttribute("aria-label", SIGNS[a]);
+        document.getElementById("rtile2").innerHTML = tileSVG(b);
+        document.getElementById("rtile2").setAttribute("aria-label", SIGNS[b]);
+        document.getElementById("rname1").textContent = SIGNS[a];
+        document.getElementById("rname2").textContent = SIGNS[b];
+        var text = READINGS[a + "," + b];
+        copyNote.classList.remove("show");
+        if (text) {
+          verdict.textContent = text;
+          verdict.classList.remove("not-collected");
+          sourceLine.innerHTML = SOURCE_HTML;
+        } else {
+          verdict.textContent = "The " + SIGNS[a] + " + " + SIGNS[b] + " reading is not collected yet. " +
+            "Only Eagle + Reed and Crocodile + Crocodile are in this mockup so far — the other combinations are still to be gathered.";
+          verdict.classList.add("not-collected");
+          sourceLine.innerHTML = "";
+        }
+        picker.hidden = true;
+        result.hidden = false;
+        document.getElementById("game").scrollIntoView({ block: "start" });
+      }
+
+      document.getElementById("getBtn").addEventListener("click", function () {
+        showResult(+sel1.value, +sel2.value);
+      });
+      document.getElementById("againBtn").addEventListener("click", function () {
+        result.hidden = true;
+        picker.hidden = false;
+        paintTiles();
+      });
+
+      function preset(a, b) {
+        sel1.value = a; sel2.value = b;
+        paintTiles();
+        showResult(a, b);
+      }
+      document.getElementById("presetLink").addEventListener("click", function (e) {
+        e.preventDefault(); preset(14, 12);
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var p = el.getAttribute("data-preset").split(",");
+          preset(+p[0], +p[1]);
+        });
+      });
+
+      /* owner's protection on the verdict: no right-click menu, no copy */
+      verdict.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        copyNote.classList.add("show");
+      });
+      verdict.addEventListener("copy", function (e) {
+        e.preventDefault();
+        copyNote.classList.add("show");
+      });
+
+      /* the 20 signs grid */
+      var grid = document.getElementById("signGrid");
+      SIGNS.forEach(function (name, i) {
+        var card = document.createElement("div");
+        card.className = "sign-card";
+        card.innerHTML = '<span class="tile" role="img" aria-label="' + name + '">' + tileSVG(i) + '</span>' +
+                         '<p><span class="num">' + (i + 1) + '.</span> ' + name + '</p>';
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

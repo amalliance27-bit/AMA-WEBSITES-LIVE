@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AMA
+Facial Exercise — Health is Wealth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f1e5;
+        --bg-soft: #efe7d3;
+        --ink: #141b3a;
+        --muted: #5a6076;
+        --card: #fffdf6;
+        --line: #ddd1b6;
+        --gold: #9c7208;
+        --gold-strong: #b8860b;
+        --gold-bright: #ffc53d;
+        --navy: #0b1533;
+        --cream: #f5f0e1;
+        --stage: #070d24;
+        --shadow: 0 10px 30px rgba(20, 27, 58, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #060a1d;
+          --bg-soft: #0a1230;
+          --ink: #f3eedd;
+          --muted: #a6adc6;
+          --card: #0e183c;
+          --line: #27325f;
+          --gold: #ffc53d;
+          --gold-strong: #ffc53d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      h1, h2, h3, .display { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; line-height: 1.15; margin: 0; }
+      p { margin: 0 0 1em; }
+      a { color: var(--gold-strong); }
+      button { font-family: inherit; cursor: pointer; }
+      button, .btn, .nav a, .chip-btn { min-height: 44px; }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- site head ---------- */
+      .site-head {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-head-in {
+        max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
+      .brand .brand-mark { flex: none; width: 42px; height: 42px; object-fit: contain; display: block; }
+      .brand .brand-name { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.15rem; letter-spacing: 0.01em; line-height: 1.1; }
+      .brand .brand-line { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.01em; line-height: 1.15; }
+      .brand .brand-sub { display: block; font-family: "Nunito", sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+      .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+      .nav a {
+        display: inline-flex; align-items: center; padding: 6px 13px;
+        border: 1px solid var(--line); border-radius: 999px;
+        color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.9rem;
+        background: var(--card);
+      }
+      .nav a[aria-current="page"] { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
+      @media (prefers-color-scheme: dark) {
+        .nav a[aria-current="page"] { background: var(--gold-bright); color: #231a00; border-color: var(--gold-bright); }
+      }
+
+      main { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+      .view[hidden] { display: none; }
+
+      /* ---------- header video split ---------- */
+      .head-split {
+        display: grid; gap: 26px; align-items: center;
+        padding: 30px 0 8px;
+      }
+      @media (min-width: 860px) {
+        .head-split { grid-template-columns: minmax(0, 340px) 1fr; gap: 40px; padding-top: 40px; }
+      }
+      .stage {
+        background: var(--stage);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid #26305c;
+      }
+      .stage video { display: block; width: 100%; height: auto; max-height: 600px; background: var(--stage); }
+      @media (min-width: 860px) { .stage video { max-height: 560px; } }
+      .stage-soon {
+        aspect-ratio: 9 / 14; max-height: 560px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; text-align: center; padding: 28px 22px; color: var(--cream);
+        background: radial-gradient(120% 60% at 50% 0%, #1a2450 0%, var(--stage) 62%);
+      }
+      .stage-soon .soon-title { font-family: "Fredoka", sans-serif; font-size: 1.7rem; font-weight: 600; }
+      .stage-soon .soon-dur { color: var(--gold-bright); font-weight: 800; letter-spacing: 0.08em; }
+      .stage-soon .soon-note {
+        border: 1px solid var(--gold-bright); color: var(--gold-bright);
+        border-radius: 999px; padding: 7px 16px; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .stage-soon p { color: #a6adc6; max-width: 30ch; margin: 0; font-size: 0.95rem; }
+      .stage-soon .soon-img { width: min(190px, 62%); height: auto; border-radius: 14px; display: block; }
+      .title-line { display: block; }
+      /* ---------- facial muscles feature ---------- */
+      .muscles { display: grid; gap: 22px; align-items: center; }
+      @media (min-width: 760px) { .muscles { grid-template-columns: minmax(0, 380px) 1fr; gap: 36px; } }
+      .muscles-fig { margin: 0; background: var(--stage); border: 1px solid #26305c; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+      .muscles-fig img { display: block; width: 100%; height: auto; }
+      .muscle-list { list-style: none; margin: 0 0 1em; padding: 0; display: grid; gap: 8px 22px; }
+      @media (min-width: 560px) { .muscle-list { grid-template-columns: 1fr 1fr; } }
+      .muscle-list li { font-weight: 700; border-top: 1px dashed var(--line); padding-top: 8px; }
+      .muscle-list li span { display: block; font-weight: 600; color: var(--muted); font-size: 0.92rem; }
+      .show-card .glyph-img { width: 64px; height: 80px; object-fit: cover; border-radius: 10px; display: block; }
+      .sec-card .glyph img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+      .kicker { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+      .lede { font-size: 1.13rem; color: var(--muted); max-width: 56ch; }
+      .lede strong { color: var(--ink); }
+      h1.page-title { font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 12px; }
+      h2.sec-title { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 10px; }
+      .dur-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--navy); color: var(--gold-bright);
+        border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 0.95rem;
+      }
+      @media (prefers-color-scheme: dark) { .dur-chip { background: var(--card); border: 1px solid var(--line); } }
+
+      /* ---------- sections & cards ---------- */
+      .band { padding: 34px 0 6px; }
+      .grid-2 { display: grid; gap: 18px; }
+      @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+      .panel {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .panel h3 { font-size: 1.25rem; margin-bottom: 8px; }
+      .panel p:last-child { margin-bottom: 0; }
+      .plain-list { margin: 0; padding-left: 1.2em; }
+      .plain-list li { margin-bottom: 0.45em; }
+      .rhythm { display: grid; gap: 12px; }
+      @media (min-width: 760px) { .rhythm { grid-template-columns: repeat(4, 1fr); } }
+      .rhythm .step {
+        background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--gold-bright);
+        border-radius: 14px; padding: 16px;
+      }
+      .rhythm .step b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.05rem; margin-bottom: 4px; }
+      .rhythm .step span { color: var(--muted); font-size: 0.95rem; }
+
+      /* ---------- auto-scroll showcase ---------- */
+      .showcase {
+        overflow-x: auto; overflow-y: hidden; padding: 14px 0 6px;
+        scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      }
+      .showcase::-webkit-scrollbar { display: none; }
+      .showcase-track { display: flex; gap: 16px; width: max-content; }
+      @media (prefers-reduced-motion: reduce) {
+        .showcase { overflow-x: visible; }
+        .showcase-track { flex-wrap: wrap; width: auto; }
+        html { scroll-behavior: auto; }
+      }
+      .show-card {
+        width: 240px; flex: none; text-decoration: none; color: var(--cream);
+        background: linear-gradient(160deg, #131f4d, #070d24);
+        border: 1px solid #2b3866; border-radius: 20px; padding: 22px 20px;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .show-card .sc-name { font-family: "Fredoka", sans-serif; font-size: 1.3rem; font-weight: 600; }
+      .show-card .sc-meta { color: #a6adc6; font-size: 0.92rem; }
+      .show-card .sc-dur { color: var(--gold-bright); font-weight: 800; margin-top: auto; }
+      .show-card .sc-state { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8fd0a8; }
+      .show-card .sc-state.soon { color: #a6adc6; }
+
+      /* ---------- section list ---------- */
+      .sec-list { display: grid; gap: 14px; }
+      @media (min-width: 760px) { .sec-list { grid-template-columns: 1fr 1fr; } }
+      .sec-card {
+        display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: var(--ink);
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .sec-card .glyph { flex: none; width: 54px; height: 54px; border-radius: 14px; background: var(--navy); display: grid; place-items: center; }
+      @media (prefers-color-scheme: dark) { .sec-card .glyph { background: #1a2450; } }
+      .sec-card h3 { font-size: 1.2rem; margin-bottom: 2px; }
+      .sec-card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 6px; }
+      .sec-card .go { font-weight: 800; color: var(--gold-strong); font-size: 0.92rem; }
+      .sec-card .dur { margin-left: auto; flex: none; font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--gold-strong); font-size: 1.05rem; }
+
+      /* ---------- exercise cards ---------- */
+      .moves { display: grid; gap: 14px; }
+      @media (min-width: 760px) { .moves { grid-template-columns: 1fr 1fr; } }
+      .move {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .move .m-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+      .move .m-num {
+        flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--navy); color: var(--gold-bright);
+        display: grid; place-items: center; font-family: "Fredoka", sans-serif; font-weight: 600;
+        align-self: center;
+      }
+      @media (prefers-color-scheme: dark) { .move .m-num { background: #1a2450; } }
+      .move h3 { font-size: 1.15rem; }
+      .move p { color: var(--muted); margin-bottom: 10px; }
+      .move .benefit { color: var(--ink); font-size: 0.95rem; border-top: 1px dashed var(--line); padding-top: 10px; margin: 0; }
+      .move .m-img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 12px; }
+      .move .benefit b { color: var(--gold-strong); }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+      .badge { border-radius: 999px; padding: 5px 13px; font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; min-height: 32px; }
+      .badge.hold { background: var(--navy); color: var(--cream); }
+      .badge.rep { background: var(--gold-bright); color: #231a00; }
+      .badge.free { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+
+      /* ---------- practice timer ---------- */
+      .timer-panel {
+        background: linear-gradient(170deg, #101b45, #070d24);
+        color: var(--cream); border-radius: 24px; padding: 26px 20px 30px;
+        text-align: center; box-shadow: var(--shadow); border: 1px solid #2b3866;
+      }
+      .timer-panel .t-phase { color: var(--gold-bright); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; min-height: 1.2em; }
+      .timer-panel .t-move { font-family: "Fredoka", sans-serif; font-size: 1.6rem; font-weight: 600; margin: 6px 0 2px; }
+      .timer-panel .t-round { color: #a6adc6; font-weight: 700; min-height: 1.4em; }
+      .ring-wrap { position: relative; width: 240px; height: 240px; margin: 14px auto 6px; }
+      .ring-wrap svg { transform: rotate(-90deg); display: block; }
+      .ring-bg { stroke: #2b3866; }
+      .ring-fg { stroke: var(--gold-bright); transition: stroke-dashoffset 0.25s linear; }
+      .ring-num {
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      .ring-num .big { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 4.6rem; line-height: 1; }
+      .ring-num .small { color: #a6adc6; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 6px; }
+      .timer-panel .t-text { max-width: 52ch; margin: 10px auto 0; color: #d9d4c3; min-height: 3.2em; }
+      .t-progress { height: 6px; background: #2b3866; border-radius: 99px; overflow: hidden; max-width: 520px; margin: 18px auto 0; }
+      .t-progress i { display: block; height: 100%; width: 0%; background: var(--gold-bright); border-radius: 99px; transition: width 0.3s linear; }
+      .t-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 1rem;
+        border: 1px solid transparent; text-decoration: none;
+      }
+      .btn-gold { background: var(--gold-bright); color: #231a00; }
+      .btn-ghost { background: transparent; color: var(--cream); border-color: #46538a; }
+      .btn-navy { background: var(--navy); color: var(--gold-bright); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+      .timer-panel .btn-ghost { color: var(--cream); }
+
+      /* ---------- return countdown ---------- */
+      .return-bar {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 8px 6px 18px; margin-top: 18px; box-shadow: var(--shadow);
+        font-size: 0.92rem; font-weight: 700;
+      }
+      .return-bar .rb-track { flex: 1 1 120px; height: 6px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; }
+      .return-bar .rb-track i { display: block; height: 100%; background: var(--gold-bright); width: 100%; }
+      .return-bar .rb-time { font-family: "Fredoka", sans-serif; color: var(--gold-strong); min-width: 3.2em; }
+      .chip-btn {
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+        border-radius: 999px; padding: 6px 16px; font-weight: 800; display: inline-flex; align-items: center;
+      }
+
+      .script-box {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 22px; box-shadow: var(--shadow);
+      }
+      .script-box summary { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.1rem; padding: 14px 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+      .script-box p { color: var(--muted); }
+      .caption-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+      .caption-box h3 { font-size: 1.05rem; margin: 18px 0 4px; color: var(--gold-strong); }
+      .caption-box h3:first-child { margin-top: 0; }
+      .caption-box p { color: var(--muted); }
+      .caption-box p:last-child { margin-bottom: 0; }
+      .fineprint { color: var(--muted); font-size: 0.92rem; }
+      footer.site-foot {
+        border-top: 1px solid var(--line); margin-top: 30px;
+        padding: 26px 16px 40px; text-align: center; color: var(--muted); font-size: 0.92rem;
+      }
+      footer.site-foot .f-brand { font-family: "Fredoka", sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.3; }
+      footer.site-foot .f-brand .title-line { font-size: 0.95rem; }
+
+      /* ---------- exercise page brand header ---------- */
+      .page-brand { text-align: center; padding: 26px 0 2px; }
+      .page-brand .pb-lantern { width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 6px; }
+      .page-brand .pb-ama { display: block; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 2rem; line-height: 1.1; color: #c1272d; letter-spacing: 0.04em; }
+      .page-brand .pb-alliance { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; letter-spacing: 0.12em; margin-top: 2px; }
+      .page-brand .pb-alliance .w-green { color: #177245; }
+      .page-brand .pb-alliance .w-yellow { color: #b8860b; }
+      @media (prefers-color-scheme: dark) {
+        .page-brand .pb-ama { color: #ff7a6e; }
+        .page-brand .pb-alliance .w-green { color: #4ade80; }
+        .page-brand .pb-alliance .w-yellow { color: #ffc53d; }
+      }
+
+      /* ---------- tap feedback: every tap visibly responds ---------- */
+      a:active, button:active { filter: brightness(0.9); }
+      .show-card, .sec-card, .move-link { transition: transform 0.08s ease; }
+      .nav a:active, .show-card:active, .sec-card:active, .move-link:active, .btn:active, .chip-btn:active { transform: scale(0.97); }
+
+      /* ---------- front page move links ---------- */
+      .move-links { display: grid; gap: 12px; }
+      @media (min-width: 560px) { .move-links { grid-template-columns: 1fr 1fr; } }
+      .move-link {
+        display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink);
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px 16px; box-shadow: var(--shadow); min-height: 44px;
+      }
+      .move-link img { width: 54px; height: 48px; object-fit: cover; border-radius: 10px; flex: none; }
+      .move-link .ml-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; display: block; }
+      .move-link .ml-go { font-weight: 800; color: var(--gold-strong); font-size: 0.88rem; }
+      .move-link .ml-num { margin-left: auto; flex: none; font-family: "Fredoka", sans-serif; color: var(--muted); }
+
+      /* ---------- move page & video helpers ---------- */
+      .move-hero { display: grid; gap: 22px; }
+      @media (min-width: 860px) { .move-hero { grid-template-columns: minmax(0, 380px) 1fr; align-items: start; } }
+      .move-still { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--stage); }
+      .move-still img { display: block; width: 100%; height: auto; }
+      .watch-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .video-note { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+      .video-fallback {
+        display: none; margin-top: 12px; background: var(--card); border: 1px solid var(--gold-bright);
+        border-radius: 14px; padding: 14px 16px; font-size: 0.95rem;
+      }
+      .video-fallback.show { display: block; }
+    </style>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="site-head-in">
+        <a class="brand" href="#/" aria-label="AMA — Facial Exercise — front page">
+          <img class="brand-mark" src="assets/ama-lantern.png" alt="" width="1254" height="1254" />
+          <span><span class="brand-name">AMA</span><span class="brand-line">Facial Exercise</span><span class="brand-sub">Health is Wealth</span></span>
+        </a>
+        <nav class="nav" id="top-nav" aria-label="Sections"></nav>
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer class="site-foot">
+      <p class="f-brand">AMA<span class="title-line">Facial Exercise</span></p>
+      <p>Ask Morpheus Alliance<br />Health is Wealth<br />A gentle wellness routine — not medical advice. Work gently, and never push through jaw pain.</p>
+    </footer>
+    <script>
+      "use strict";
+      /* =============== DATA — the original AMA Facial Exercise ===============
+         Counts are 5 and 10 throughout (Ceiling Chew 20), per the original
+         notes. tell/clock seconds come from the timing sheet: the voice tells,
+         then the little clock ticks while you do it. */
+      var GLYPHS = {
+        muscles: '<img class="glyph-img" src="assets/facial-muscles-diagram.png" alt="" width="720" height="900" />',
+        lips: '<svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#ffc53d" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 24c6-9 12-11 18-4 6-7 12-5 18 4-6 10-12 12-18 6-6 6-12 4-18-6z"/><path d="M8 24h32"/></svg>',
+        cheeks: '<svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#ffc53d" stroke-width="3" aria-hidden="true"><circle cx="15" cy="26" r="8"/><circle cx="33" cy="26" r="8"/><path d="M20 12c2.5-2 5.5-2 8 0" stroke-linecap="round"/></svg>',
+        eyes: '<svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#ffc53d" stroke-width="3" aria-hidden="true"><path d="M4 24c7-10 13-14 20-14s13 4 20 14c-7 10-13 14-20 14S11 34 4 24z"/><circle cx="24" cy="24" r="6"/></svg>',
+        forehead: '<svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#ffc53d" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 18c5-6 11-8 16-8s11 2 16 8"/><path d="M12 28c4-4 8-5 12-5s8 1 12 5"/><path d="M17 37c2.5-1.6 4.8-2.2 7-2.2s4.5.6 7 2.2"/></svg>',
+        neck: '<svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#ffc53d" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M16 6v14c0 8 3 12 8 16 5-4 8-8 8-16V6"/><path d="M12 42h24"/></svg>'
+      };
+
+      var SECTIONS = [
+        {
+          id: "sequence-1", no: "Sequence One", name: "Sequence 1: The 7 Moves",
+          short: "The 7 Moves", glyph: "muscles", duration: 353, durationLabel: "5:53",
+          movesCount: 7, video: "assets/sequence-1-the-7-moves.mp4", poster: "assets/poster-sequence-1.jpg", srt: "assets/sequence-1-the-7-moves.srt",
+          blurb: "Warm up, rub, release — seven gentle moves that wake the face up and let the tension go.",
+          intro: "Sit comfortably, back straight, eyes closed. Begin by following your breath — cool air in through the nostrils, warm air out. These first moves wake the face up and let the tension go.",
+          introTell: { secs: 43, text: "AMA — Ask Morpheus Alliance — is a virtual place where seekers of the truth connect. This is the facial exercise system used by founder and bodybuilder Master Paul, a man who suffered from TMJ after the removal of all four of his wisdom teeth. Work gently, always." },
+          outro: "End of exercise phase one. Your face should feel warm and awake.",
+          caption: [
+            ["Intro — AMA and the story",
+             "AMA, Ask Morpheus Alliance, is a virtual place where seekers of the truth connect. This is a facial exercise system used by founder and body builder Master Paul, a man who suffered from TMJ from removal of all four wisdom teeth.",
+             "Temporomandibular joint disorders, or TMD, involve pain and dysfunction in the jaw joint and muscles controlling jaw movement. Symptoms include jaw tenderness, clicking and popping sounds, headaches, and locking. Causes include stress, teeth grinding, arthritis, or injury. Treatments are usually conservative, such as soft foods, heat and ice packs, and jaw exercises."],
+            ["Move one, Palming",
+             "Move one, Palming. Find a comfortable seated position, either on the floor on a cushion or in a chair. Sit with your back straight. Begin with your eyes closed. Focus on your breath as it moves in and out of your nostrils. Cool air in, warm air out. Rub your palms together very fast until they feel warm. Then cup them over your closed eyes. Repeat."],
+            ["Move two, The Great Rub",
+             "Move two, The Great Rub. Place the index and middle fingers of both hands in the middle of your forehead. Rub your forehead by making small circles with your fingers. Move your fingers across your brow and to your temples, pausing there to give them a gentle massage. This is an area where we hold stress and tension that can often lead to headaches. Then move down from your temples to the hinge of your jaw, pausing to massage your jaw muscles. From there, move across your cheeks and up along the side of your nose to your forehead. Repeat."],
+            ["Move three, Eye socket massage",
+             "Move three, Eye socket massage. Take your index and middle fingers of each hand and place them on either side of your nose just below the bridge. Rub your fingers up to the bridge of your nose and along your eyebrows. You will feel a notch in your eye socket where the bone begins to turn downward. Rub the notch gently for a moment. Then follow the line of the socket rim down beneath the eye and back up along the side of your nose. Repeat three to five times."],
+            ["Move four, Clenched smile",
+             "Move four, Clenched smile. Grit your teeth and open your lips as wide as they will go. Feel your lips, cheeks, chin and neck stretch to their limit. Hold, and release. Repeat."],
+            ["Move five, Scrunches",
+             "Move five, Scrunches. Scrunch your face real tight. Purse your lips, draw your cheeks in toward your nose, pull your eyebrows down and bring the flesh of your chin up toward your mouth. Hold, and release. Repeat."],
+            ["Move six, The Lion",
+             "Move six, The Lion. Take a deep breath. All at once, exhale forcefully, open your mouth wide, stick your tongue out as far as it will go, say \"Ahhh,\" and open your eyes wide and look up. Repeat three times."],
+            ["Move seven, Cheek Pinch",
+             "Move seven, Cheek Pinch. Pinch your cheeks, by grabbing bits of flesh and giving them a squeeze."],
+            ["Outro",
+             "End of exercise phase one."]
+          ],
+          shareText: [
+            "AMA Facial Exercise — Sequence 1: The 7 Moves. Follow along with the sound off — every word spoken in the video is written out below.",
+            "AMA, Ask Morpheus Alliance, is a virtual place where seekers of the truth connect. This is a facial exercise system used by founder and body builder Master Paul, a man who suffered from TMJ from removal of all four wisdom teeth. Temporomandibular joint disorders, or TMD, involve pain and dysfunction in the jaw joint and muscles controlling jaw movement. Symptoms include jaw tenderness, clicking and popping sounds, headaches, and locking. Causes include stress, teeth grinding, arthritis, or injury. Treatments are usually conservative, such as soft foods, heat and ice packs, and jaw exercises. Move one, Palming. Find a comfortable seated position, either on the floor on a cushion or in a chair. Sit with your back straight. Begin with your eyes closed. Focus on your breath as it moves in and out of your nostrils. Cool air in, warm air out. Rub your palms together very fast until they feel warm. Then cup them over your closed eyes. Repeat. Move two, The Great Rub. Place the index and middle fingers of both hands in the middle of your forehead. Rub your forehead by making small circles with your fingers. Move your fingers across your brow and to your temples, pausing there to give them a gentle massage. This is an area where we hold stress and tension that can often lead to headaches. Then move down from your temples to the hinge of your jaw, pausing to massage your jaw muscles. From there, move across your cheeks and up along the side of your nose to your forehead. Repeat. Move three, Eye socket massage. Take your index and middle fingers of each hand and place them on either side of your nose just below the bridge. Rub your fingers up to the bridge of your nose and along your eyebrows. You will feel a notch in your eye socket where the bone begins to turn downward. Rub the notch gently for a moment. Then follow the line of the socket rim down beneath the eye and back up along the side of your nose. Repeat three to five times. Move four, Clenched smile. Grit your teeth and open your lips as wide as they will go. Feel your lips, cheeks, chin and neck stretch to their limit. Hold, and release. Repeat. Move five, Scrunches. Scrunch your face real tight. Purse your lips, draw your cheeks in toward your nose, pull your eyebrows down and bring the flesh of your chin up toward your mouth. Hold, and release. Repeat. Move six, The Lion. Take a deep breath. All at once, exhale forcefully, open your mouth wide, stick your tongue out as far as it will go, say \"Ahhh,\" and open your eyes wide and look up. Repeat three times. Move seven, Cheek Pinch. Pinch your cheeks, by grabbing bits of flesh and giving them a squeeze. End of exercise phase one."
+          ],
+          moves: [
+            { name: "Palming", slug: "palming", start: 43, img: "assets/dummy-face-palming.png", tell: 24, clock: 30, rounds: 2, roundLen: 15,
+              say: "Find a comfortable seated position, on a cushion on the floor or in a chair, back straight, eyes closed. Focus on your breath — cool air in, warm air out. Rub your palms together very fast until they feel warm, then cup them over your closed eyes. Repeat.",
+              card: "Rub your palms together very fast until they feel warm. Then cup them over your closed eyes. Rest there, then repeat.",
+              badges: [["free", "Warm palms · cup · repeat"]],
+              benefit: "Soothes the optic nerve, the eyes and the area around the eyes." },
+            { name: "The Great Rub", slug: "the-great-rub", start: 99, img: "assets/dummy-face-great-rub.png", tell: 33, clock: 40, rounds: 2, roundLen: 20,
+              say: "Place the index and middle fingers of both hands in the middle of your forehead and rub in small circles. Move across your brow to your temples and pause to massage them. Continue down to the hinge of your jaw and massage the jaw muscles. Then move across your cheeks and up along the side of your nose to your forehead. Repeat.",
+              card: "Index and middle fingers in the middle of your forehead, rub in small circles. Move across your brow to your temples and pause to massage them — an area where we hold stress. Continue down to the hinge of your jaw, across your cheeks, and up along the side of your nose. Repeat.",
+              badges: [["free", "Small circles · full circuit · repeat"]],
+              benefit: "Releases stress and tension, particularly in the temples and jaw." },
+            { name: "Eye Socket Massage", slug: "eye-socket-massage", start: 174, img: "assets/dummy-face-eye-socket.png", tell: 28, clock: 50, rounds: 4, roundLen: 12.5,
+              say: "Place the index and middle fingers of each hand on either side of your nose, just below the bridge. Rub up to the bridge and along your eyebrows. You will feel a notch in the eye socket where the bone turns downward — rub it gently. Then follow the socket rim down beneath the eye and back up along the side of your nose. Repeat three to five times.",
+              card: "Fingers on either side of your nose, just below the bridge. Rub up to the bridge and along your eyebrows. Find the notch in the socket and rub it gently, then follow the rim down beneath the eye and back up along the side of your nose.",
+              badges: [["rep", "Repeat 3–5"]],
+              benefit: "Relaxes the eyes and surrounding areas; relieves stress and tension." },
+            { name: "Clenched Smile", slug: "clenched-smile", start: 254, img: "assets/dummy-face-clenched.png", tell: 13, clock: 12, rounds: 2, roundLen: 6,
+              say: "Grit your teeth and open your lips as wide as they will go. Feel your lips, cheeks, chin and neck stretch to their limit. Hold, and release. Repeat.",
+              card: "Grit your teeth and open your lips as wide as they will go. Feel your lips, cheeks, chin and neck stretch to their limit. Hold — and release. Repeat.",
+              badges: [["free", "Hold · release · repeat"]],
+              benefit: "Increases circulation and relaxes the face muscles, relieving stress and tension." },
+            { name: "Scrunches", slug: "scrunches", start: 281, img: "assets/dummy-face-scrunches.png", tell: 14, clock: 10, rounds: 2, roundLen: 5,
+              say: "Scrunch your face real tight. Purse your lips, draw your cheeks in toward your nose, pull your eyebrows down and bring the flesh of your chin up toward your mouth. Hold, and release. Repeat.",
+              card: "Scrunch your face real tight. Purse your lips, draw your cheeks in toward your nose, pull your eyebrows down and bring the flesh of your chin up toward your mouth. Hold — and release. Repeat.",
+              badges: [["free", "Hold · release · repeat"]],
+              benefit: "The counter-stretch to the Clenched Smile; increases circulation and relaxes the face muscles." },
+            { name: "The Lion", slug: "the-lion", start: 307, img: "assets/dummy-face-lion.png", tell: 15, clock: 15, rounds: 3, roundLen: 5,
+              say: "Take a deep breath. All at once: exhale forcefully, open your mouth wide, stick your tongue out as far as it will go, say “Aghhhhhhh,” open your eyes wide and look up. Repeat three times.",
+              card: "Take a deep breath. All at once: exhale forcefully, open your mouth wide, stick your tongue out as far as it will go, say “Aghhhhhhh,” open your eyes wide and look up.",
+              badges: [["rep", "Repeat 3"]],
+              benefit: "Relieves tension in the throat and face, stimulates the eyes and improves circulation." },
+            { name: "Cheek Pinch", slug: "cheek-pinch", start: 339, img: "assets/dummy-face-cheek-pinch.png", tell: 6, clock: 5, rounds: 1, roundLen: 5,
+              say: "Pinch your cheeks — grab small bits of flesh between your fingers and give them a gentle squeeze, working across both cheeks.",
+              card: "Pinch your cheeks — grab small bits of flesh between your fingers and give them a gentle squeeze, working across both cheeks.",
+              badges: [["free", "Gentle squeezes · both cheeks"]],
+              benefit: "Improves circulation." }
+          ],
+          script: [
+            "Move one, Palming. Find a comfortable seated position, either on the floor on a cushion or in a chair. Sit with your back straight. Begin with your eyes closed. Focus on your breath as it moves in and out of your nostrils. Cool air in, warm air out. Rub your palms together very fast until they feel warm. Then cup them over your closed eyes. Repeat.",
+            "Move two, The Great Rub. Place the index and middle fingers of both hands in the middle of your forehead. Rub your forehead by making small circles with your fingers. Move your fingers across your brow and to your temples, pausing there to give them a gentle massage. This is an area where we hold stress and tension that can often lead to headaches. Then move down from your temples to the hinge of your jaw, pausing to massage your jaw muscles. From there, move across your cheeks and up along the side of your nose to your forehead. Repeat.",
+            "Move three, Eye socket massage. Take your index and middle fingers of each hand and place them on either side of your nose just below the bridge. Rub your fingers up to the bridge of your nose and along your eyebrows. You will feel a notch in your eye socket where the bone begins to turn downward. Rub the notch gently for a moment. Then follow the line of the socket rim down beneath the eye and back up along the side of your nose. Repeat three to five times.",
+            "Move four, Clenched smile. Grit your teeth and open your lips as wide as they will go. Feel your lips, cheeks, chin and neck stretch to their limit. Hold, and release. Repeat.",
+            "Move five, Scrunches. Scrunch your face real tight. Purse your lips, draw your cheeks in toward your nose, pull your eyebrows down and bring the flesh of your chin up toward your mouth. Hold, and release. Repeat.",
+            "Move six, The Lion. Take a deep breath. All at once, exhale forcefully, open your mouth wide, stick your tongue out as far as it will go, say “Ahhh,” and open your eyes wide and look up. Repeat three times.",
+            "Move seven, Cheek Pinch. Pinch your cheeks, by grabbing bits of flesh and giving them a squeeze.",
+            "End of exercise phase one."
+          ]
+        },
+        {
+          id: "lips", no: "Sequence Two · Region 1", name: "Lips",
+          short: "Lips", glyph: "lips", duration: 362, durationLabel: "6:02",
+          movesCount: 5, video: null,
+          blurb: "Five exercises for the lips, all done sitting upright, facing forward.",
+          intro: "All five are done sitting upright, facing forward. Counts are holds of 5 or 10, repeated 5 or 10 times — follow the badges: the dark badge is the hold, the gold badge is the repeat.",
+          introTell: { secs: 20, text: "Sequence Two. The mission: prevent slack facial muscles, and achieve a smooth, wrinkle-free skin. Do these facial exercises daily. At first, minor spots or blemishes may appear — that is normal. The skin is waking up, and producing its natural oils again." },
+          outro: "That is the lips. Next, the cheeks.",
+          moves: [
+            { name: "Purse and Lift", tell: 12, clock: 25, rounds: 5, roundLen: 5,
+              say: "Sit upright facing forward and purse your lips together. Lift your pursed lips towards your nose and keep there for five counts. Relax and repeat five times.",
+              card: "Purse your lips together and lift your pursed lips toward your nose. Hold, relax.",
+              badges: [["hold", "Hold 5 counts"], ["rep", "Repeat 5"]] },
+            { name: "Corner Pucker", tell: 17, clock: 25, rounds: 5, roundLen: 5,
+              say: "Pucker your lips slightly, and when in this puckered position, try with your mouth muscles to bring the corners of your mouth together as close as possible. Keep lips in this position for five counts. Relax and repeat five times.",
+              card: "Pucker your lips slightly, then use your mouth muscles to bring the corners of your mouth together as close as possible. Hold, relax.",
+              badges: [["hold", "Hold 5 counts"], ["rep", "Repeat 5"]] },
+            { name: "Smile to Kiss", tell: 20, clock: 100, rounds: 10, roundLen: 10,
+              say: "Lips closed and teeth together. Smile as broadly as possible, without opening your lips. Keep there for five counts, and when relaxing, start puckering your lips in a pointed kiss. Keep there for five counts and relax. Repeat ten times.",
+              card: "Lips closed, teeth together. Smile as broadly as possible without opening your lips and hold. As you relax, pucker into a pointed kiss and hold. That is one round.",
+              badges: [["hold", "Hold 5 + 5 counts"], ["rep", "Repeat 10"]] },
+            { name: "Lip Curl", tell: 16, clock: 50, rounds: 5, roundLen: 10,
+              say: "Move your lips into a puckered kiss, and while relaxing the kiss, keep your lips closed and curl your lips into your mouth across your teeth. Hold this position for a count of ten and repeat five times.",
+              card: "Move your lips into a puckered kiss. As you relax the kiss, keep your lips closed and curl them into your mouth, across your teeth. Hold.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] },
+            { name: "Top Lip to Nose", tell: 16, clock: 50, rounds: 5, roundLen: 10,
+              say: "Sit relaxed with your lips hardly open and pucker your lips outwards. While your lips are in the outward position, move your puckered top lip towards your nose. Hold in this position for ten counts and repeat five times.",
+              card: "Sit relaxed, lips hardly open, and pucker your lips outward. While they are in that outward position, move your puckered top lip toward your nose. Hold.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] }
+          ],
+          script: [
+            "Sequence Two. The mission: prevent slack facial muscles, and achieve a smooth, wrinkle-free skin. Do these facial exercises daily. At first, minor spots or blemishes may appear. That is normal. The skin is waking up, and producing its natural oils again.",
+            "Exercise one. Sit upright facing forward and purse your lips together. Lift your pursed lips towards your nose and keep there for five counts. Relax and repeat five times.",
+            "Exercise two. Pucker your lips slightly, and when in this puckered position, try with your mouth muscles to bring the corners of your mouth together as close as possible. Keep lips in this position for five counts. Relax and repeat five times.",
+            "Exercise three. Sit upright facing forward and keep your lips closed and teeth together. Smile as broadly as possible, without opening your lips. Keep there for five counts, and when relaxing, start puckering your lips in a pointed kiss. Keep there for five counts and relax. Repeat ten times.",
+            "Exercise four. Move your lips into a puckered kiss, and while relaxing the kiss, keep your lips closed and curl your lips into your mouth across your teeth. Hold this position for a count of ten and repeat five times.",
+            "Exercise five. Sit relaxed with your lips hardly open and pucker your lips outwards. While your lips are in the outward position, move your puckered top lip towards your nose. Hold in this position for ten counts and repeat five times.",
+            "That is the lips. Next, the cheeks."
+          ]
+        },
+        {
+          id: "cheeks", no: "Sequence Two · Region 2", name: "Cheeks",
+          short: "Cheeks", glyph: "cheeks", duration: 611, durationLabel: "10:11",
+          movesCount: 5, video: null,
+          blurb: "Five exercises for the cheeks — the longest section of the routine. Bring a mirror.",
+          intro: "Our cheeks are forever ignored — and hanging skin around the cheeks can be the most aging look of all. Use a mirror for exercises 3 and 4, and feel with your fingers that the cheek muscles are doing the work.",
+          introTell: { secs: 1, text: "Cheeks. Five exercises." },
+          outro: "That is the cheeks. Next, the eyes.",
+          moves: [
+            { name: "Cheek Pout", tell: 18, clock: 100, rounds: 10, roundLen: 10,
+              say: "Sit upright facing forward with lips closed but relaxed. Pucker and pout your lips using the muscles in your cheeks. Feel with your fingers that you are using your cheek muscles. Keep puckered for a count of ten. Relax and repeat ten times.",
+              card: "Lips closed but relaxed. Pucker and pout your lips using the muscles in your cheeks. Hold, relax.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 10"]] },
+            { name: "Cheek Suck", tell: 13, clock: 100, rounds: 10, roundLen: 10,
+              say: "Have a relaxed smile with your lips closed, and then suck in your cheeks towards and on to your teeth. Hold this for ten counts. Relax and repeat ten times.",
+              card: "With a relaxed smile and lips closed, suck your cheeks in toward and onto your teeth. Hold, relax.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 10"]] },
+            { name: "Cheek Lift to Nose", tell: 22, clock: 50, rounds: 5, roundLen: 10,
+              say: "Look in a mirror while doing this exercise. Pout your top lip, turning the corners of your lips upwards, and move your cheek muscles towards your eyes. You should at this stage try to get your top lip touching your nose. Keep in this position for ten counts. Relax and repeat five times.",
+              card: "In the mirror: pout your top lip, turning the corners of your lips upward, and move your cheek muscles toward your eyes — try to get your top lip touching your nose. Hold, relax.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] },
+            { name: "Wide Smile, Wrinkled Nose", tell: 24, clock: 50, rounds: 10, roundLen: 5,
+              say: "Look in a mirror while doing this exercise. Smile as widely as possible, while keeping your lips closed and your mouth corners turned up. Try to make your mouth corners touch your ears. Next wrinkle your nose and see your cheek muscles move upwards, and feel these muscles work. Keep for five counts. Relax and repeat ten times.",
+              card: "In the mirror: smile as widely as possible with lips closed and mouth corners turned up — try to make your corners touch your ears. Then wrinkle your nose and feel the cheek muscles move upward and work. Hold, relax.",
+              badges: [["hold", "Hold 5 counts"], ["rep", "Repeat 10"]] },
+            { name: "Air Walk", tell: 22, clock: 200, rounds: 5, roundLen: 40,
+              say: "Keep your teeth and lips closed and blow air under your top lip and keep it there for ten counts. Then move it to your left cheek, hold for ten. To your lower lip, hold for ten. And then to your right cheek, while holding it for a count of ten. Repeat five times.",
+              card: "Teeth and lips closed. Blow air under your top lip and hold. Then move it to your left cheek, your lower lip, and your right cheek, holding at each stop.",
+              badges: [["hold", "Hold 10 at each stop"], ["rep", "Repeat 5"]] }
+          ],
+          script: [
+            "Cheeks. Five exercises.",
+            "Exercise one. Sit upright facing forward with lips closed but relaxed. Pucker and pout your lips using the muscles in your cheeks. Feel with your fingers that you are using your cheek muscles. Keep puckered for a count of ten. Relax and repeat ten times.",
+            "Exercise two. Have a relaxed smile with your lips closed, and then suck in your cheeks towards and on to your teeth. Hold this for ten counts. Relax and repeat ten times.",
+            "Exercise three. Look in a mirror while doing this exercise. Pout your top lip, turning the corners of your lips upwards, and move your cheek muscles towards your eyes. You should at this stage try to get your top lip touching your nose. Keep in this position for ten counts. Relax and repeat five times.",
+            "Exercise four. Look in a mirror while doing this exercise. Smile as widely as possible, while keeping your lips closed and your mouth corners turned up. Try to make your mouth corners touch your ears. Next wrinkle your nose and see your cheek muscles move upwards, and feel these muscles work. Keep for five counts. Relax and repeat ten times.",
+            "Exercise five. Keep your teeth and lips closed and blow air under your top lip and keep it there for ten counts. Then move it to your left cheek, hold for ten. To your lower lip, hold for ten. And then to your right cheek, while holding it for a count of ten. Repeat five times.",
+            "That is the cheeks. Next, the eyes."
+          ]
+        },
+        {
+          id: "eyes", no: "Sequence Two · Region 3", name: "Eyes",
+          short: "Eyes", glyph: "eyes", duration: 188, durationLabel: "3:08",
+          movesCount: 5, video: null,
+          blurb: "Five gentle exercises for the eye muscles. Keep every touch light.",
+          intro: "The skin around the eyes is the thinnest and most fragile on the body, and the eyes are where people look when they talk to you. These exercises gently tone the eye muscles and can help droopy eyelids in particular. Keep every touch light.",
+          introTell: { secs: 1, text: "Eyes. Five exercises." },
+          outro: "That is the eyes. Next, the forehead. Rest them a moment.",
+          moves: [
+            { name: "Temple Blinks", tell: 13, clock: 10, rounds: 5, roundLen: 2,
+              say: "Gently tone the muscles of the eyes by pressing two fingers on each side of your head, at the temples, while opening and closing your eyes rapidly. Repeat five times.",
+              card: "Press two fingers on each side of your head, at the temples, while opening and closing your eyes rapidly.",
+              badges: [["rep", "Repeat 5"]] },
+            { name: "Closed-Eye Look", tell: 14, clock: 20, rounds: 10, roundLen: 2,
+              say: "Sit upright with your eyes closed and relaxed. While keeping your eyes closed the whole time, first look down and then look up as far as possible. Repeat the facial exercise ten times.",
+              card: "Sit upright, eyes closed and relaxed. Keeping your eyes closed the whole time, look down, then look up as far as possible.",
+              badges: [["rep", "Repeat 10"]] },
+            { name: "Brow Lift, Lid Stretch", tell: 16, clock: 25, rounds: 5, roundLen: 5,
+              say: "Sit upright with your eyes closed and relaxed. Keep your eyes closed while lifting your eyebrows and stretching your eyelids down as far as possible. Keep in this position for five counts. Relax and repeat five times.",
+              card: "Eyes closed and relaxed. Lift your eyebrows while stretching your eyelids down as far as possible. Hold, relax.",
+              badges: [["hold", "Hold 5 counts"], ["rep", "Repeat 5"]] },
+            { name: "Half Close, Open Wide", tell: 16, clock: 10, rounds: 5, roundLen: 2,
+              say: "Sit upright with your eyes relaxed and open. Lift your eyebrows while closing your top eyelids until about halfway closed, then open your eyelids wide until the white of your eye shows over your iris. Repeat five times.",
+              card: "Eyes relaxed and open. Lift your eyebrows while closing your top eyelids until about halfway closed. Then open your eyelids wide, until the white of your eye shows over the iris.",
+              badges: [["free", "Slowly · a few times"]] },
+            { name: "Four-Point Gaze", tell: 12, clock: 40, rounds: 2, roundLen: 20,
+              say: "Sit upright looking straight ahead with your eyes open. Look up then down, while keeping your head still. Repeat ten times. Then look left and right. Repeat ten times.",
+              card: "Looking straight ahead, eyes open, head still. Look up, then down. Then look left, then right.",
+              badges: [["rep", "Repeat 10 each way"]] }
+          ],
+          script: [
+            "Eyes. Five exercises.",
+            "Exercise one. Gently tone the muscles of the eyes by pressing two fingers on each side of your head, at the temples, while opening and closing your eyes rapidly. Repeat five times.",
+            "Exercise two. Sit upright with your eyes closed and relaxed. While keeping your eyes closed the whole time, first look down and then look up as far as possible. Repeat the facial exercise ten times.",
+            "Exercise three. Sit upright with your eyes closed and relaxed. Keep your eyes closed while lifting your eyebrows and stretching your eyelids down as far as possible. Keep in this position for five counts. Relax and repeat five times.",
+            "Exercise four. Sit upright with your eyes relaxed and open. Lift your eyebrows while closing your top eyelids until about halfway closed, then open your eyelids wide until the white of your eye shows over your iris. Repeat five times.",
+            "Exercise five. Sit upright looking straight ahead with your eyes open. Look up then down, while keeping your head still. Repeat ten times. Then look left and right. Repeat ten times.",
+            "That is the eyes. Next, the forehead."
+          ]
+        },
+        {
+          id: "forehead", no: "Sequence Two · Region 4", name: "Forehead",
+          short: "Forehead", glyph: "forehead", duration: 134, durationLabel: "2:14",
+          movesCount: 3, video: null,
+          blurb: "Three exercises that work the full range of the forehead: frown, lift, and press.",
+          intro: "The forehead — especially between the eyebrows — lines easily. These three exercises work the full range: frown, lift, and press.",
+          introTell: { secs: 1, text: "Forehead. Three exercises." },
+          outro: "That is the forehead. Next, the neck and throat.",
+          moves: [
+            { name: "Frown to Lift", tell: 17, clock: 10, rounds: 5, roundLen: 2,
+              say: "Frown as much as possible and try to bring your eyebrows over your eyes while pulling the eyebrows toward one another. Then lift your eyebrows as far as possible while opening your eyes as far as possible. Repeat five times.",
+              card: "Frown as much as possible, bringing your eyebrows over your eyes and pulling them toward one another. Then lift your eyebrows as far as possible while opening your eyes as wide as possible.",
+              badges: [["rep", "Repeat 10"]] },
+            { name: "Bed-Edge Brow Lift", tell: 13, clock: 20, rounds: 10, roundLen: 2,
+              say: "Lie on your bed facing the ceiling, your head hanging over the edge. Lift your eyebrows as high as possible, with your eyes opening very wide. Relax and repeat ten times.",
+              card: "Lie on your bed facing the ceiling, your head hanging over the edge. Lift your eyebrows as high as possible, with your eyes opening very wide. Relax.",
+              badges: [["rep", "Repeat 5"]] },
+            { name: "Brow Press and Flare", tell: 15, clock: 50, rounds: 5, roundLen: 10,
+              say: "Sit upright facing forward and while bringing your eyebrows down over your eyes, wrinkle your nose as far up as possible while flaring your nostrils. Keep for a count of ten. Relax and repeat five times.",
+              card: "Sit upright, facing forward. Bring your eyebrows down over your eyes, wrinkle your nose up as far as possible while flaring your nostrils. Hold, relax.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] }
+          ],
+          script: [
+            "Forehead. Three exercises.",
+            "Exercise one. Frown as much as possible and try to bring your eyebrows over your eyes while pulling the eyebrows toward one another. Then lift your eyebrows as far as possible while opening your eyes as far as possible. Repeat five times.",
+            "Exercise two. Lie on your bed facing the ceiling, your head hanging over the edge. Lift your eyebrows as high as possible, with your eyes opening very wide. Relax and repeat ten times.",
+            "Exercise three. Sit upright facing forward and while bringing your eyebrows down over your eyes, wrinkle your nose as far up as possible while flaring your nostrils. Keep for a count of ten. Relax and repeat five times.",
+            "That is the forehead. Next, the neck and throat."
+          ]
+        },
+        {
+          id: "neck-and-throat", no: "Sequence Two · Region 5", name: "Neck and Throat",
+          short: "Neck & Throat", glyph: "neck", duration: 347, durationLabel: "5:47",
+          movesCount: 6, video: null,
+          blurb: "Six exercises to finish — including the famous Ceiling Chew, twenty times.",
+          intro: "Most of these are done sitting upright with your head tilted back, looking at the ceiling, lips closed and relaxed. You will feel the muscles working in your neck and throat — and, as the original notes promise, you will be amazed at the results.",
+          introTell: { secs: 2, text: "Neck and throat. Six exercises." },
+          outro: "That is the neck and throat. That is Sequence Two complete. After doing them, you will feel all the muscles you have used.",
+          afterNote: "A word for jaw sufferers: this system comes from a man who lived with TMJ. Keep the jaw moves small and gentle, and stop if your jaw clicks painfully or locks.",
+          moves: [
+            { name: "The Ceiling Chew", tell: 20, clock: 20, rounds: 20, roundLen: 1,
+              say: "A great exercise is to sit upright, tilt your head back looking at the ceiling while keeping your lips closed, and then start a chewing movement. You will feel the muscles working in your neck and throat area, and will be truly amazed at the results. Repeat twenty times.",
+              card: "Head back, looking at the ceiling, lips closed. Start a chewing movement and feel the neck and throat muscles work.",
+              badges: [["rep", "Repeat 20"]] },
+            { name: "Kiss the Ceiling", tell: 24, clock: 50, rounds: 5, roundLen: 10,
+              say: "Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Start puckering your lips together in a kiss and stretch the kiss, as if you were trying to kiss the ceiling. Keep your lips puckered for ten counts. Then relax, bring your head back to its normal position, and repeat five times.",
+              card: "Head back. Pucker your lips into a kiss and stretch the kiss, as if trying to kiss the ceiling. Hold, then relax and bring your head back to its normal position.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] },
+            { name: "Tongue to Chin", tell: 25, clock: 10, rounds: 1, roundLen: 10,
+              say: "Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Open your lips and stick your tongue out as if you were trying to touch your chin with the tip of your tongue. Keep your tongue out in this position for ten counts, and then return your tongue and head to its normal position.",
+              card: "Head back. Open your lips and stick your tongue out, as if trying to touch your chin with its tip. Hold, then return your tongue and head to their normal positions.",
+              badges: [["hold", "Hold 10 counts"]] },
+            { name: "Lower Lip Over", tell: 18, clock: 25, rounds: 5, roundLen: 5,
+              say: "Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Next move your lower lip over your top lip as far as possible and keep it there for a count of five. Relax and repeat five times.",
+              card: "Head back. Move your lower lip over your top lip as far as possible. Hold, relax.",
+              badges: [["hold", "Hold 5 counts"], ["rep", "Repeat 5"]] },
+            { name: "Bed-Edge Lift", tell: 16, clock: 50, rounds: 5, roundLen: 10,
+              say: "Lie on your bed, with your head hanging down over the edge. Slowly bring your head up towards your torso and keep it there for ten counts. Relax and lower your head towards the floor again. Repeat five times.",
+              card: "Lie on your bed with your head hanging down over the edge. Slowly bring your head up toward your torso and hold. Relax and lower your head again.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] },
+            { name: "Jaw Forward", tell: 16, clock: 50, rounds: 5, roundLen: 10,
+              say: "Sit upright and face forward and while keeping your lips together, separate your teeth by dropping your jaw and then push your jaw forward. Keep for a count of ten. Bring back to starting position and repeat five times.",
+              card: "Sit upright, facing forward, lips together. Separate your teeth by dropping your jaw, then push your jaw forward. Hold, then return to the start.",
+              badges: [["hold", "Hold 10 counts"], ["rep", "Repeat 5"]] }
+          ],
+          script: [
+            "Neck and throat. Six exercises.",
+            "Exercise one. A great exercise is to sit upright, tilt your head back looking at the ceiling while keeping your lips closed, and then start a chewing movement. You will feel the muscles working in your neck and throat area, and will be truly amazed at the results. Repeat twenty times.",
+            "Exercise two. Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Start puckering your lips together in a kiss and stretch the kiss, as if you were trying to kiss the ceiling. Keep your lips puckered for ten counts. Then relax, bring your head back to its normal position, and repeat five times.",
+            "Exercise three. Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Open your lips and stick your tongue out as if you were trying to touch your chin with the tip of your tongue. Keep your tongue out in this position for ten counts, and then return your tongue and head to its normal position.",
+            "Exercise four. Sit upright, tilt your head back looking at the ceiling, while keeping your lips closed and relaxed. Next move your lower lip over your top lip as far as possible and keep it there for a count of five. Relax and repeat five times.",
+            "Exercise five. Lie on your bed, with your head hanging down over the edge. Slowly bring your head up towards your torso and keep it there for ten counts. Relax and lower your head towards the floor again. Repeat five times.",
+            "Exercise six. Sit upright and face forward and while keeping your lips together, separate your teeth by dropping your jaw and then push your jaw forward. Keep for a count of ten. Bring back to starting position and repeat five times.",
+            "That is the neck and throat. That is Sequence Two complete. Do these facial exercises daily. After doing them, you will feel all the muscles you have used."
+          ]
+        }
+      ];
+
+
+      var SEQ1 = SECTIONS[0];
+      var app = document.getElementById("app");
+      var topNav = document.getElementById("top-nav");
+
+      function fmt(secs) {
+        secs = Math.max(0, Math.ceil(secs));
+        return Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+      }
+      function byId(id) { return SECTIONS.filter(function (s) { return s.id === id; })[0]; }
+
+      /* ---------------- navigation ---------------- */
+      function buildNav(current) {
+        var html = '<a href="#/"' + (current === "home" ? ' aria-current="page"' : "") + ">Front Page</a>";
+        SECTIONS.forEach(function (s) {
+          html += '<a href="#/' + s.id + '"' + (current === s.id ? ' aria-current="page"' : "") + ">" + s.short + "</a>";
+        });
+        topNav.innerHTML = html;
+      }
+
+      /* ---------------- shared exercise-page template ----------------
+         One structure for every exercise page: brand header (lantern,
+         AMA in red on its own line, ASK MORPHEUS ALLIANCE in green and
+         yellow, centered), the video, the still, the words, the clock. */
+      function pageBrandHtml() {
+        return '<div class="page-brand">' +
+          '<img class="pb-lantern" src="assets/ama-lantern.png" alt="" width="1254" height="1254" />' +
+          '<span class="pb-ama">AMA</span>' +
+          '<span class="pb-alliance"><span class="w-green">ASK MORPHEUS</span> <span class="w-yellow">ALLIANCE</span></span>' +
+          "</div>";
+      }
+      function videoHtml(sec, startAt) {
+        var src = sec.video + (startAt ? "#t=" + startAt : "");
+        var note = (startAt ? "The full Sequence 1 video, starting at this move (" + fmt(startAt) + "). " : "") +
+          'If the player stays black, <a href="' + sec.video + '">open the video directly</a> — it plays in your phone\u2019s own player.';
+        return '<div class="stage"><video id="sec-video" controls playsinline preload="metadata" poster="' + sec.poster + '" src="' + src + '" aria-label="' + sec.name + ' — video"></video></div>' +
+          '<p class="video-note">' + note + "</p>" +
+          '<div class="video-fallback" id="video-fallback">The video did not load inside this page. <a href="' + sec.video + '"><strong>Tap here to open the video</strong></a> — it will play in your phone\u2019s own video player.</div>';
+      }
+      function timerPanelHtml(sec) {
+        return '<div class="timer-panel" id="timer-panel">' +
+          '<p class="t-phase" id="t-phase">Ready when you are</p>' +
+          '<p class="t-move" id="t-move">' + sec.name + "</p>" +
+          '<p class="t-round" id="t-round">The voice tells you each move — then the clock ticks while you do it.</p>' +
+          '<div class="ring-wrap">' +
+            '<svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">' +
+              '<circle class="ring-bg" cx="120" cy="120" r="104" fill="none" stroke-width="14"/>' +
+              '<circle class="ring-fg" id="t-ring" cx="120" cy="120" r="104" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="0"/>' +
+            "</svg>" +
+            '<div class="ring-num"><span class="big" id="t-big">0</span><span class="small" id="t-small">seconds</span></div>' +
+          "</div>" +
+          '<p class="t-text" id="t-text">' + sec.intro + "</p>" +
+          '<div class="t-progress"><i id="t-bar"></i></div>' +
+          '<div class="t-controls">' +
+            '<button class="btn btn-gold" id="t-toggle" type="button">Start the clock</button>' +
+            '<button class="btn btn-ghost" id="t-skip" type="button">Skip →</button>' +
+            '<button class="btn btn-ghost" id="t-restart" type="button">Restart</button>' +
+          "</div>" +
+        "</div>";
+      }
+      /* If the inline player cannot load the video on this phone, say so
+         and point at the direct link instead of leaving a black box. */
+      function wireVideoFallback() {
+        var v = document.getElementById("sec-video");
+        if (!v) return;
+        var fb = document.getElementById("video-fallback");
+        var show = function () { if (fb) fb.classList.add("show"); };
+        v.addEventListener("error", show);
+        setTimeout(function () {
+          if (document.body.contains(v) && (v.error || v.networkState === 3)) show();
+        }, 9000);
+      }
+
+      /* ---------------- home (front page) ---------------- */
+      function showCard(s, hidden) {
+        return '<a class="show-card" href="#/' + s.id + '"' + (hidden ? ' aria-hidden="true" tabindex="-1"' : "") + ">" +
+          GLYPHS[s.glyph] +
+          '<span class="sc-name">' + s.name + "</span>" +
+          '<span class="sc-meta">' + s.movesCount + " moves · " + s.no + "</span>" +
+          '<span class="sc-dur">' + s.durationLabel + "</span>" +
+          (s.video ? '<span class="sc-state">Video ready — watch now</span>' : '<span class="sc-state soon">Video coming soon</span>') +
+          "</a>";
+      }
+      function secCard(s) {
+        return '<a class="sec-card" href="#/' + s.id + '">' +
+          '<span class="glyph">' + GLYPHS[s.glyph] + "</span>" +
+          "<span><h3>" + s.name + "</h3><p>" + s.blurb + '</p><span class="go">Open the page →</span></span>' +
+          '<span class="dur">' + s.durationLabel + "</span></a>";
+      }
+      function renderHome() {
+        var cards = SECTIONS.map(function (s) { return showCard(s, false); }).join("");
+        var cardsCopy = SECTIONS.map(function (s) { return showCard(s, true); }).join("");
+        app.innerHTML =
+          '<section class="view">' +
+          '<div class="head-split">' +
+            videoHtml(SEQ1, 0) +
+            "<div>" +
+              '<p class="kicker">AMA<span class="title-line">Ask Morpheus Alliance · Health is Wealth</span></p>' +
+              '<h1 class="page-title">AMA<span class="title-line">Facial Exercise</span></h1>' +
+              '<p class="lede"><strong>Prevent slack facial muscles and achieve smooth, wrinkle-free skin.</strong> Two sequences: a seven-move warm-up and release, then 24 toning exercises for the lips, cheeks, eyes, forehead, neck and throat — every move told by voice, then timed by a little ticking clock.</p>' +
+              '<p><span class="dur-chip">Whole routine · 33:15</span></p>' +
+              '<p class="watch-row"><a class="btn btn-navy" href="' + SEQ1.video + '">Watch Sequence 1 — The 7 Moves</a></p>' +
+              '<p class="fineprint">Start with the video above — Sequence 1, The 7 Moves. Then open any section below: each one is its own page, and each page lasts exactly as long as its section takes.</p>' +
+            "</div>" +
+          "</div>" +
+
+          '<div class="band"><div class="muscles">' +
+            '<figure class="muscles-fig"><img src="assets/facial-muscles-diagram.png" alt="Anatomical diagram of the face in gold line art on midnight navy, with six muscles labelled: Frontalis, Orbicularis Oculi, Zygomaticus, Orbicularis Oris, Masseter and Platysma" width="720" height="900" /></figure>' +
+            "<div>" +
+              '<h2 class="sec-title">The muscles these moves train</h2>' +
+              "<p>Every move in the routine works the muscles named on the diagram — the cushion your skin rests on. Tone them, and the skin they support looks firmer and smoother.</p>" +
+              '<ul class="muscle-list">' +
+                "<li>Frontalis<span>the forehead — the brow lifts and frowns</span></li>" +
+                "<li>Orbicularis Oculi<span>around the eyes — the socket massage and blinks</span></li>" +
+                "<li>Zygomaticus<span>the cheek muscles — the smiles and cheek lifts</span></li>" +
+                "<li>Orbicularis Oris<span>around the mouth — the purses, puckers and kisses</span></li>" +
+                "<li>Masseter<span>the jaw — worked gently, always</span></li>" +
+                "<li>Platysma<span>the neck and throat — the ceiling work</span></li>" +
+              "</ul>" +
+              "<p style='margin:0'>Keep this map in mind as you practice: feel each muscle do its share of the work.</p>" +
+            "</div>" +
+          "</div></div>" +
+
+          '<div class="band"><h2 class="sec-title">The sections</h2>' +
+            '<div class="showcase" aria-label="All sections, auto-scrolling"><div class="showcase-track">' + cards + cardsCopy + "</div></div>" +
+          "</div>" +
+
+          '<div class="band"><div class="grid-2">' +
+            '<div class="panel"><h3>The mission: firm muscles, smooth skin</h3>' +
+            "<p>The lines, folds and bags we call wrinkles are most often the supportive muscles of the face going soft — losing firmness, and no longer supporting the skin. These exercises tone those muscles again, for a facelift look without surgery.</p>" +
+            "<p><strong>The cushion:</strong> your facial muscles connect to both skin and bone, and together they form the cushion on which your skin rests. If that cushion is flat, worn out or uneven, the skin cannot look its best. Exercise rebuilds the cushion — and the increased blood flow brings nutrition to the skin and carries toxins away.</p></div>" +
+            '<div class="panel"><h3>Master Paul and TMJ</h3>' +
+            "<p>This is the facial exercise system used by Master Paul, founder of AMA and a bodybuilder, who suffered from TMJ after the removal of all four of his wisdom teeth.</p>" +
+            "<p>TMJ disorders involve pain and dysfunction in the jaw joint and the muscles that move the jaw — tenderness, clicking or popping, headaches, and locking. Care is usually conservative: soft foods, heat or ice, and jaw exercises. Work gently, and never push through jaw pain.</p></div>" +
+          "</div></div>" +
+
+          '<div class="band"><div class="grid-2">' +
+            '<div class="panel"><h3>Before you begin</h3><ul class="plain-list">' +
+            "<li>Find a comfortable seat — on a cushion on the floor, or in a chair — with your back straight.</li>" +
+            "<li>Wash your hands; several moves touch the face.</li>" +
+            "<li>A mirror helps for the cheek work in Sequence 2.</li>" +
+            "<li>Two moves are done lying on a bed, head hanging over the edge.</li>" +
+            "<li>Facial exercises do not create wrinkles — they tone the muscles under the skin.</li>" +
+            "</ul></div>" +
+            '<div class="panel"><h3>Good to know</h3>' +
+            "<p>Minor spots or blemishes at the start are normal. The skin is being stimulated to produce its natural oils again, and the spots usually appear only at the beginning, until the skin is functioning efficiently once more.</p>" +
+            "<p>On each exercise card, the dark badge is the hold (counts) and the gold badge is the repeat. Like body exercise, it only works if it is done regularly.</p></div>" +
+          "</div></div>" +
+
+          '<div class="band"><h2 class="sec-title">The rhythm of the system</h2><div class="rhythm">' +
+            '<div class="step"><b>Weeks 1 to 3</b><span>Do the exercises every day, to bring the muscles up to speed.</span></div>' +
+            '<div class="step"><b>After week 3</b><span>Reduce to three times a week.</span></div>' +
+            '<div class="step"><b>Maximum 9 weeks</b><span>One full course of the system.</span></div>' +
+            '<div class="step"><b>Then rest</b><span>Take a full month break before starting again.</span></div>' +
+          "</div></div>" +
+
+          '<div class="band"><h2 class="sec-title">Every section, its own page</h2>' +
+            '<div class="sec-list">' + SECTIONS.map(secCard).join("") + "</div></div>" +
+
+          '<div class="band"><h2 class="sec-title">Sequence 1 — every move, its own page</h2>' +
+            '<div class="move-links">' + SEQ1.moves.map(function (m, i) {
+              return '<a class="move-link" href="#/sequence-1/' + m.slug + '"><img src="' + m.img + '" alt="" width="720" height="640" loading="lazy" /><span><span class="ml-name">' + m.name + '</span><span class="ml-go">Open the move page →</span></span><span class="ml-num">' + (i + 1) + " / 7</span></a>";
+            }).join("") + "</div></div>" +
+
+          '<div class="band"><div class="panel" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">' +
+            "<div><h3>The printed guide</h3><p style='margin:0'>The AMA guide: every move, in order — with the daily tracker page to print and tick as you finish.</p></div>" +
+            '<a class="btn btn-navy" href="assets/ama-facial-exercise-guide.pdf" download>Download the guide (PDF)</a>' +
+          "</div></div>" +
+          "</section>";
+        wireHome();
+      }
+
+      /* Front page showcase: slowly auto-scrolls through all the sections.
+         It lives in a real scrollable strip, so a tap or a swipe takes over
+         at any moment; the drift pauses while you are using it. */
+      var showcaseRaf = null;
+      function stopShowcase() {
+        if (showcaseRaf) cancelAnimationFrame(showcaseRaf);
+        showcaseRaf = null;
+      }
+      function wireHome() {
+        wireVideoFallback();
+        var el = app.querySelector(".showcase");
+        if (!el) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var track = el.querySelector(".showcase-track");
+        var pauseUntil = 0;
+        ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+          el.addEventListener(ev, function () { pauseUntil = Date.now() + 3000; }, { passive: true });
+        });
+        el.addEventListener("mouseenter", function () { pauseUntil = Date.now() + 2000; });
+        el.addEventListener("focusin", function () { pauseUntil = Date.now() + 5000; });
+        var step = function () {
+          if (!document.body.contains(el)) { showcaseRaf = null; return; }
+          if (Date.now() > pauseUntil) {
+            el.scrollLeft += 0.6;
+            var half = track.scrollWidth / 2;
+            if (half > 0 && el.scrollLeft >= half) el.scrollLeft -= half;
+          }
+          showcaseRaf = requestAnimationFrame(step);
+        };
+        showcaseRaf = requestAnimationFrame(step);
+      }
+
+      /* ---------------- section page ---------------- */
+      function badgeHtml(badges) {
+        return '<div class="badges">' + badges.map(function (b) {
+          return '<span class="badge ' + b[0] + '">' + b[1] + "</span>";
+        }).join("") + "</div>";
+      }
+      function moveCard(m, i, sec) {
+        return '<article class="move"><div class="m-head"><span class="m-num">' + (i + 1) + "</span><h3>" + m.name + "</h3></div>" +
+          (m.img ? '<img class="m-img" src="' + m.img + '" alt="Gold line drawing of a face showing the ' + m.name + ' move, on midnight navy" width="720" height="640" loading="lazy" />' : "") +
+          "<p>" + m.card + "</p>" + badgeHtml(m.badges) +
+          (m.benefit ? '<p class="benefit"><b>Benefit:</b> ' + m.benefit + "</p>" : "") +
+          (sec && m.slug ? '<p style="margin:12px 0 0"><a href="#/' + sec.id + "/" + m.slug + '" style="font-weight:800">Open this move\u2019s own page →</a></p>' : "") +
+          "</article>";
+      }
+      function renderSection(sec) {
+        var stage = sec.video
+          ? videoHtml(sec, 0)
+          : '<div class="stage"><div class="stage-soon">' + GLYPHS[sec.glyph] +
+            '<img class="soon-img" src="assets/facial-muscles-diagram.png" alt="Anatomical diagram of the facial muscles, labelled in gold line art on midnight navy" width="720" height="900" />' +
+            '<span class="soon-title">' + sec.name + '</span>' +
+            '<span class="soon-dur">' + sec.durationLabel + " · " + sec.movesCount + ' moves</span>' +
+            '<span class="soon-note">Video coming soon</span>' +
+            "<p>The video for this section is being made. Until it lands, practice right here with the guided clock below — same voice-first steps, same ticking clock.</p>" +
+            "</div></div>";
+        var idx = SECTIONS.indexOf(sec);
+        var prev = SECTIONS[idx - 1], next = SECTIONS[idx + 1];
+        var navBtns =
+          (prev ? '<a class="btn btn-outline" href="#/' + prev.id + '">← ' + prev.short + "</a>" : '<a class="btn btn-outline" href="#/">← Front page</a>') +
+          (next ? '<a class="btn btn-navy" href="#/' + next.id + '">' + next.short + " →</a>" : '<a class="btn btn-navy" href="#/">Finish — back to the front page</a>');
+        app.innerHTML =
+          '<section class="view">' +
+          pageBrandHtml() +
+          '<div class="return-bar" id="return-bar">' +
+            '<span>This page lasts <strong>' + sec.durationLabel + '</strong>, then returns to the front page.</span>' +
+            '<span class="rb-track"><i id="rb-fill"></i></span>' +
+            '<span class="rb-time" id="rb-time">' + sec.durationLabel + "</span>" +
+            '<button class="chip-btn" id="rb-stay" type="button">Stay on this page</button>' +
+            '<a class="chip-btn" href="#/" style="text-decoration:none">Front page</a>' +
+          "</div>" +
+          '<div class="head-split">' + stage +
+            "<div>" +
+              '<p class="kicker">' + sec.no + "</p>" +
+              '<h1 class="page-title">' + sec.name + "</h1>" +
+              '<p class="lede">' + sec.intro + "</p>" +
+              '<p><span class="dur-chip">' + sec.movesCount + " moves · " + sec.durationLabel + "</span></p>" +
+            "</div>" +
+          "</div>" +
+
+          (sec.caption ? '<div class="band"><h2 class="sec-title">Spoken words — follow with the sound off</h2>' +
+            '<div class="caption-box">' +
+              sec.caption.map(function (b) {
+                return "<h3>" + b[0] + "</h3>" + b.slice(1).map(function (p) { return "<p>" + p + "</p>"; }).join("");
+              }).join("") +
+              (sec.srt ? '<p><a href="' + sec.srt + '" download>Download the subtitle file (.srt) — 51 cues, timed to the voice</a></p>' : "") +
+            "</div>" +
+            '<div class="script-box" style="margin-top:14px"><details><summary>Share text — for posting the video</summary>' +
+              sec.shareText.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
+            "</details></div></div>" : "") +
+
+          '<div class="band"><h2 class="sec-title">Practice with the clock</h2>' +
+            timerPanelHtml(sec) + "</div>" +
+
+          '<div class="band"><h2 class="sec-title">The moves</h2><div class="moves">' +
+            sec.moves.map(function (m, i) { return moveCard(m, i, sec); }).join("") + "</div>" +
+            (sec.afterNote ? '<div class="panel" style="margin-top:14px"><p style="margin:0"><strong>A word for jaw sufferers:</strong> ' + sec.afterNote.replace(/^A word for jaw sufferers: /, "") + "</p></div>" : "") +
+          "</div>" +
+
+          '<div class="band"><div class="script-box"><details><summary>What the voice says — the full script</summary>' +
+            sec.script.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
+          "</details></div></div>" +
+
+          '<div class="band" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">' + navBtns + "</div>" +
+          "</section>";
+        wireSection(sec);
+      }
+
+      /* ---------------- one move, its own page ----------------
+         The same template as every exercise page: brand header, the
+         video at the top (starting at this move), the still, the title,
+         the spoken instruction, the benefit, the counts, the guided
+         practice clock, and the caption. */
+      function renderMovePage(sec, move, idx) {
+        var cap = sec.caption ? sec.caption[idx + 1] : null;
+        var prev = sec.moves[idx - 1], next = sec.moves[idx + 1];
+        var navBtns =
+          (prev ? '<a class="btn btn-outline" href="#/' + sec.id + "/" + prev.slug + '">← ' + prev.name + "</a>" : '<a class="btn btn-outline" href="#/' + sec.id + '">← ' + sec.name + "</a>") +
+          (next ? '<a class="btn btn-navy" href="#/' + sec.id + "/" + next.slug + '">' + next.name + " →</a>" : '<a class="btn btn-navy" href="#/' + sec.id + '">Back to ' + sec.name + "</a>");
+        var pseudo = {
+          name: move.name, intro: move.say,
+          outro: "That is " + move.name + " — move " + (idx + 1) + " of " + sec.moves.length + " done.",
+          introTell: null, moves: [move]
+        };
+        app.innerHTML =
+          '<section class="view">' +
+          pageBrandHtml() +
+          '<p style="margin:16px 0 0"><a href="#/' + sec.id + '" style="font-weight:800">← Back to ' + sec.name + "</a></p>" +
+          '<div class="band" style="padding-top:16px">' + videoHtml(sec, move.start) + "</div>" +
+          '<div class="band"><div class="move-hero">' +
+            '<figure class="move-still"><img src="' + move.img + '" alt="Gold line drawing of a face showing the ' + move.name + ' move, on midnight navy" width="720" height="640" /></figure>' +
+            "<div>" +
+              '<p class="kicker">' + sec.no + " · Move " + (idx + 1) + " of " + sec.moves.length + "</p>" +
+              '<h1 class="page-title">' + move.name + "</h1>" +
+              '<p class="lede">' + move.say + "</p>" +
+              badgeHtml(move.badges) +
+              (move.benefit ? '<p style="margin-top:14px"><strong>Benefit:</strong> ' + move.benefit + "</p>" : "") +
+            "</div>" +
+          "</div></div>" +
+          '<div class="band"><h2 class="sec-title">Practice with the clock</h2>' + timerPanelHtml(pseudo) + "</div>" +
+          (cap ? '<div class="band"><h2 class="sec-title">Caption — the spoken words</h2><div class="caption-box"><h3>' + cap[0] + "</h3>" +
+            cap.slice(1).map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div></div>" : "") +
+          '<div class="band" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">' + navBtns + "</div>" +
+          "</section>";
+        wireTimer(pseudo);
+        wireVideoFallback();
+      }
+
+      /* ---------------- sound: the little clock ---------------- */
+      var audioCtx = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      }
+      function blip(freq, dur, vol, when) {
+        if (!audioCtx) return;
+        var t = audioCtx.currentTime + (when || 0);
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      function tickSound() { blip(1900, 0.05, 0.18, 0); }
+      function chimeSound() { blip(880, 0.35, 0.15, 0); blip(1318, 0.5, 0.15, 0.12); }
+
+      /* ---------------- practice timer ---------------- */
+      var timer = null; // active timer state
+      function buildPhases(sec) {
+        var phases = [];
+        var intro = sec.introTell;
+        var foldIntro = intro && intro.secs < 5;
+        if (intro && !foldIntro) {
+          phases.push({ kind: "tell", title: sec.name, label: "Welcome", secs: intro.secs, text: intro.text, move: null });
+        }
+        sec.moves.forEach(function (m, i) {
+          var tellSecs = m.tell, say = m.say;
+          if (i === 0 && foldIntro) { tellSecs += intro.secs; say = intro.text + " " + say; }
+          phases.push({ kind: "tell", title: m.name, label: "Listen · Move " + (i + 1) + " of " + sec.moves.length, secs: tellSecs, text: say, move: m });
+          phases.push({ kind: "clock", title: m.name, label: "Now do it", secs: m.clock, text: m.card, move: m });
+          if (i < sec.moves.length - 1) {
+            phases.push({ kind: "next", title: sec.moves[i + 1].name, label: "Next", secs: 2, text: "Next: move " + (i + 2) + " — " + sec.moves[i + 1].name + ".", move: null });
+          }
+        });
+        return phases;
+      }
+      function stopTimer() {
+        if (timer && timer.iv) clearInterval(timer.iv);
+        timer = null;
+      }
+      function startTimer(sec) {
+        stopTimer();
+        var phases = buildPhases(sec);
+        var total = phases.reduce(function (a, p) { return a + p.secs; }, 0);
+        timer = {
+          sec: sec, phases: phases, total: total, idx: -1,
+          running: false, phaseEnd: 0, remaining: 0, lastShown: -1, iv: null
+        };
+        nextPhase();
+        timer.iv = setInterval(tickTimer, 100);
+      }
+      function nextPhase() {
+        if (!timer) return;
+        timer.idx++;
+        var p = timer.phases[timer.idx];
+        if (!p) { finishTimer(); return; }
+        timer.remaining = p.secs;
+        timer.phaseEnd = Date.now() + p.secs * 1000;
+        timer.lastShown = -1;
+        if (!timer.running) { timer.phaseEnd = Date.now() + p.secs * 1000; }
+        paintTimer();
+      }
+      function finishTimer() {
+        if (!timer) return;
+        var sec = timer.sec;
+        if (timer.iv) clearInterval(timer.iv);
+        timer.running = false; timer.done = true;
+        chimeSound();
+        setText("t-phase", "Section complete");
+        setText("t-move", sec.name + " — done");
+        setText("t-round", "Well done.");
+        setText("t-big", "0");
+        setText("t-small", "seconds");
+        setText("t-text", sec.outro);
+        var ring = document.getElementById("t-ring");
+        if (ring) ring.style.strokeDashoffset = "653.45";
+        var bar = document.getElementById("t-bar");
+        if (bar) bar.style.width = "100%";
+        var tog = document.getElementById("t-toggle");
+        if (tog) tog.textContent = "Start again";
+      }
+      function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+      function paintTimer() {
+        if (!timer) return;
+        var p = timer.phases[timer.idx];
+        if (!p) return;
+        var remain = Math.max(0, timer.running ? (timer.phaseEnd - Date.now()) / 1000 : timer.remaining);
+        var shown = Math.ceil(remain);
+        setText("t-phase", p.label + (timer.running ? "" : " · paused"));
+        setText("t-move", p.title);
+        var round = "";
+        if (p.kind === "clock" && p.move) {
+          if (p.move.rounds > 1) {
+            var r = Math.min(p.move.rounds, Math.floor((p.secs - remain) / p.move.roundLen) + 1);
+            round = "Round " + r + " of " + p.move.rounds;
+          } else { round = "One round — keep going"; }
+        } else if (p.kind === "tell" && p.move) {
+          round = p.move.badges.map(function (b) { return b[1]; }).join(" · ");
+        } else if (p.kind === "next") { round = "Get ready"; }
+        setText("t-round", round);
+        setText("t-big", String(shown));
+        setText("t-small", p.kind === "clock" ? "seconds left" : "seconds");
+        setText("t-text", p.text);
+        var ring = document.getElementById("t-ring");
+        if (ring) ring.style.strokeDashoffset = String(653.45 * (1 - (p.secs ? remain / p.secs : 0)));
+        var elapsed = timer.phases.slice(0, timer.idx).reduce(function (a, x) { return a + x.secs; }, 0) + (p.secs - remain);
+        var bar = document.getElementById("t-bar");
+        if (bar) bar.style.width = (timer.total ? (elapsed / timer.total) * 100 : 0) + "%";
+        if (p.kind === "clock" && timer.running && shown !== timer.lastShown && shown <= p.secs) tickSound();
+        timer.lastShown = shown;
+      }
+      function tickTimer() {
+        if (!timer || !timer.running) return;
+        if (Date.now() >= timer.phaseEnd) {
+          var p = timer.phases[timer.idx];
+          if (p && p.kind === "clock") chimeSound();
+          nextPhase();
+          return;
+        }
+        paintTimer();
+      }
+      function wireTimer(sec) {
+        var tog = document.getElementById("t-toggle");
+        var skip = document.getElementById("t-skip");
+        var rst = document.getElementById("t-restart");
+        if (tog) tog.addEventListener("click", function () {
+          ensureAudio();
+          if (!timer || timer.done) { startTimer(sec); timer.running = true; timer.phaseEnd = Date.now() + timer.remaining * 1000; tog.textContent = "Pause"; paintTimer(); return; }
+          timer.running = !timer.running;
+          if (timer.running) { timer.phaseEnd = Date.now() + timer.remaining * 1000; tog.textContent = "Pause"; }
+          else { timer.remaining = Math.max(0, (timer.phaseEnd - Date.now()) / 1000); tog.textContent = "Resume"; }
+          paintTimer();
+        });
+        if (skip) skip.addEventListener("click", function () {
+          ensureAudio();
+          if (!timer || timer.done) { startTimer(sec); return; }
+          nextPhase();
+          if (timer && !timer.done) { timer.phaseEnd = Date.now() + timer.remaining * 1000; paintTimer(); }
+        });
+        if (rst) rst.addEventListener("click", function () {
+          ensureAudio();
+          var wasRunning = timer && timer.running;
+          startTimer(sec);
+          if (timer) {
+            timer.running = !!wasRunning;
+            timer.phaseEnd = Date.now() + timer.remaining * 1000;
+            var t2 = document.getElementById("t-toggle");
+            if (t2) t2.textContent = timer.running ? "Pause" : "Start the clock";
+            paintTimer();
+          }
+        });
+        startTimer(sec); // prepares phase 1, paused
+      }
+
+      /* ---------------- timed page return ---------------- */
+      var ret = null;
+      function stopReturn() { if (ret && ret.iv) clearInterval(ret.iv); ret = null; }
+      function startReturn(sec) {
+        stopReturn();
+        ret = { remaining: sec.duration, deadline: Date.now() + sec.duration * 1000, cancelled: false, iv: null };
+        var stay = document.getElementById("rb-stay");
+        if (stay) stay.addEventListener("click", function () {
+          ret.cancelled = true;
+          var bar = document.getElementById("return-bar");
+          if (bar) bar.innerHTML = "<span>Staying on this page as long as you like.</span>" +
+            '<a class="chip-btn" href="#/" style="text-decoration:none;margin-left:auto">Front page</a>';
+          stopReturn();
+        });
+        ret.iv = setInterval(function () {
+          if (!ret || ret.cancelled) return;
+          var blocked = document.hidden || (timer && timer.running) || videoPlaying;
+          if (blocked) { ret.deadline = Date.now() + ret.remaining * 1000; return; }
+          ret.remaining = (ret.deadline - Date.now()) / 1000;
+          var fill = document.getElementById("rb-fill");
+          var time = document.getElementById("rb-time");
+          if (fill) fill.style.width = Math.max(0, (ret.remaining / sec.duration) * 100) + "%";
+          if (time) time.textContent = fmt(ret.remaining);
+          if (ret.remaining <= 0) { stopReturn(); stopTimer(); go("#/"); }
+        }, 250);
+      }
+      var videoPlaying = false;
+      function wireSection(sec) {
+        wireTimer(sec);
+        wireVideoFallback();
+        startReturn(sec);
+        var v = document.getElementById("sec-video");
+        videoPlaying = false;
+        if (v) {
+          v.addEventListener("play", function () { videoPlaying = true; });
+          v.addEventListener("pause", function () { videoPlaying = false; });
+          v.addEventListener("ended", function () { videoPlaying = false; });
+        }
+      }
+
+      /* ---------------- router ----------------
+         A tap renders the new page directly (see the click handler
+         below): on a phone the address fragment can be managed by the
+         app shell around the page, so navigation never waits on the
+         hash changing. The hash is still updated, best effort, so
+         pages deep-link and the back button works where allowed.
+         A fragment that is not one of ours (the shell's own) is
+         ignored — it must never bounce the reader back home. */
+      var currentKey = null;
+      function teardown() {
+        stopTimer(); stopReturn(); stopShowcase(); videoPlaying = false;
+        var vids = app.querySelectorAll("video");
+        vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+      }
+      function renderRoute(hash) {
+        var key = (hash || "#/").replace(/^#\/?/, "");
+        teardown();
+        var parts = key.split("/");
+        var sec = parts[0] ? byId(parts[0]) : null;
+        if (sec && parts[1]) {
+          var mv = null, mi = -1;
+          sec.moves.forEach(function (m, i) { if (m.slug === parts[1]) { mv = m; mi = i; } });
+          if (mv) {
+            buildNav(sec.id); renderMovePage(sec, mv, mi);
+            currentKey = key; window.scrollTo(0, 0);
+            return;
+          }
+        }
+        if (sec) { buildNav(sec.id); renderSection(sec); }
+        else { buildNav("home"); renderHome(); }
+        currentKey = key;
+        window.scrollTo(0, 0);
+      }
+      function go(hash) {
+        renderRoute(hash);
+        try { history.pushState(null, "", hash); }
+        catch (e) { try { location.hash = hash; } catch (e2) {} }
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var a = t && t.closest ? t.closest('a[href^="#/"]') : null;
+        if (!a) return;
+        e.preventDefault();
+        go(a.getAttribute("href"));
+      });
+      window.addEventListener("hashchange", function () {
+        var hash = location.hash || "";
+        if (hash.indexOf("#/") !== 0) return;
+        if (hash.replace(/^#\/?/, "") === currentKey) return;
+        renderRoute(hash);
+      });
+      renderRoute(location.hash && location.hash.indexOf("#/") === 0 ? location.hash : "#/");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AMA Community Sketch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f4efe3;
+        --paper-2: #ece4d0;
+        --ink: #1b2436;
+        --ink-soft: #4a5468;
+        --navy: #101c33;
+        --navy-2: #16263f;
+        --gold: #a97e1c;
+        --gold-bright: #c9962a;
+        --gold-pale: #e9d9ae;
+        --teal: #1f6f6b;
+        --rust: #a44a2a;
+        --line: #d8cdb2;
+        --card: #fbf8f0;
+        --shadow: 0 18px 40px rgba(16, 28, 51, 0.16);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0b1220;
+          --paper-2: #0e1728;
+          --ink: #ece5d3;
+          --ink-soft: #a9b2c4;
+          --navy: #0e1930;
+          --navy-2: #14243f;
+          --gold: #d9ab3c;
+          --gold-bright: #e8bc52;
+          --gold-pale: #3a301f;
+          --teal: #4db8b1;
+          --rust: #d98a63;
+          --line: #2b3a57;
+          --card: #111d33;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 17px;
+      }
+      h1, h2, h3, .display { font-family: "Marcellus", Georgia, serif; font-weight: 400; line-height: 1.15; }
+      img { max-width: 100%; display: block; }
+      button { font: inherit; cursor: pointer; min-height: 2.75rem; }
+      a { color: var(--teal); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--navy); color: #f2ead6; }
+      .hero-img { width: 100%; height: min(52vh, 460px); object-fit: cover; object-position: center 38%; }
+      .hero-body { padding: 40px 0 48px; }
+      .hero-rule { width: 64px; height: 3px; background: var(--gold-bright); border: 0; margin: 0 0 20px; }
+      .hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); margin: 0 0 14px; letter-spacing: 0.01em; }
+      .hero h1 em { font-style: normal; color: var(--gold-bright); }
+      .hero .lede { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #d9d2bd; max-width: 44em; margin: 0 0 26px; }
+      .hero .lede strong { color: #fff; font-weight: 600; }
+      .pillars { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; padding: 0; list-style: none; }
+      .pillars li {
+        border: 1px solid rgba(217, 171, 60, 0.55); color: var(--gold-pale);
+        background: rgba(217, 171, 60, 0.08);
+        padding: 8px 16px; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
+      }
+      .pillars li.ai { background: var(--gold-bright); color: #221a05; border-color: var(--gold-bright); }
+      .rockefeller {
+        border-left: 3px solid var(--gold-bright);
+        padding: 4px 0 4px 18px; max-width: 40em; color: #e7dfc9; font-size: 1.02rem;
+      }
+      .rockefeller .who { display: block; margin-top: 6px; font-size: 0.88rem; color: #b7ad8f; font-style: italic; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0; }
+      section.band { background: var(--paper-2); }
+      .sec-head { max-width: 46em; margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 10px; }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
+      .gold-rule { border: 0; border-top: 2px solid var(--gold); width: 56px; margin: 0 0 18px; }
+
+      /* ---------- Mock app ---------- */
+      .mock {
+        background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .mock-bar {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--navy); color: #e9e2cd; padding: 10px 16px;
+      }
+      .mock-bar .dot { width: 11px; height: 11px; border-radius: 50%; background: #44597c; flex: none; }
+      .mock-bar .dot.g { background: var(--gold-bright); }
+      .mock-bar .addr {
+        margin-left: 10px; font-size: 0.85rem; background: rgba(255,255,255,0.08);
+        padding: 4px 14px; border-radius: 999px; color: #cfd6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .mock-appbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 18px 0;
+      }
+      .mock-brand { display: flex; align-items: center; gap: 10px; font-family: "Marcellus", serif; font-size: 1.15rem; }
+      .lotus-badge {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: var(--navy); color: var(--gold-bright);
+        display: grid; place-items: center;
+      }
+      .mock-appbar .me { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+      .tabs { display: flex; gap: 4px; padding: 12px 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .tabs button {
+        border: 0; background: transparent; color: var(--ink-soft); font-weight: 600;
+        padding: 10px 16px; border-radius: 10px 10px 0 0; min-height: 2.75rem;
+      }
+      .tabs button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--gold-bright); background: rgba(201, 150, 42, 0.07); }
+      .tabs button .aidot { color: var(--gold-bright); }
+      .panel { padding: 20px 18px 24px; display: none; }
+      .panel.active { display: block; }
+
+      .avatar {
+        width: 44px; height: 44px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.95rem;
+      }
+      .av-navy { background: #22355a; } .av-gold { background: #b98a1f; } .av-teal { background: #1f6f6b; } .av-rust { background: #a44a2a; }
+      .avatar.moon { background: var(--navy); color: var(--gold-bright); }
+
+      .composer {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 18px;
+        background: var(--paper);
+      }
+      .composer .fake-input { color: var(--ink-soft); font-size: 0.98rem; padding-top: 9px; }
+      .composer .ask-luna-chip {
+        margin-left: auto; flex: none; border: 1px solid var(--gold); color: var(--gold);
+        background: transparent; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.88rem; min-height: 2.4rem;
+      }
+
+      .post { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; background: var(--paper); }
+      .post-head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+      .post-head .name { font-weight: 700; }
+      .post-head .meta { font-size: 0.85rem; color: var(--ink-soft); }
+      .badge {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 2px 8px; border-radius: 999px; vertical-align: 2px; margin-left: 6px;
+      }
+      .badge.pin { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--gold); }
+      .badge.ai { background: var(--navy); color: var(--gold-bright); }
+      .post p { margin: 6px 0 10px; }
+      .post-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .post-actions button {
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; min-height: 2.4rem;
+      }
+      .post-actions button.liked { color: var(--rust); border-color: var(--rust); }
+      .luna-reply {
+        margin-top: 12px; border: 1px solid rgba(201, 150, 42, 0.55); border-radius: 12px;
+        background: rgba(201, 150, 42, 0.07); padding: 12px 14px;
+      }
+      .luna-reply .post-head { margin-bottom: 4px; }
+      .luna-reply p { margin: 2px 0 0; font-size: 0.97rem; }
+
+      .room-row {
+        display: flex; gap: 14px; align-items: flex-start;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; background: var(--paper);
+      }
+      .room-ic {
+        width: 48px; height: 48px; border-radius: 12px; flex: none; display: grid; place-items: center;
+        background: var(--navy); color: var(--gold-bright);
+      }
+      .room-row h3 { margin: 0 0 2px; font-size: 1.12rem; }
+      .room-row p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .room-row .join {
+        margin-left: auto; flex: none; border: 1px solid var(--gold); color: var(--gold);
+        background: transparent; border-radius: 999px; padding: 6px 16px; font-weight: 700; min-height: 2.5rem;
+      }
+      .room-row .join.joined { background: var(--gold-bright); color: #221a05; border-color: var(--gold-bright); }
+      .room-tag { font-size: 0.8rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.05em; }
+
+      .profile-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); margin-bottom: 16px; }
+      .profile-banner { height: 74px; background: var(--navy); position: relative; }
+      .profile-banner::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--gold-bright); }
+      .profile-main { padding: 0 18px 18px; }
+      .profile-main .avatar { width: 76px; height: 76px; font-size: 1.5rem; margin-top: -34px; border: 3px solid var(--paper); position: relative; }
+      .profile-main h3 { margin: 10px 0 0; font-size: 1.45rem; }
+      .profile-main .role { color: var(--gold); font-weight: 700; font-size: 0.92rem; }
+      .profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 16px 0 4px; }
+      .profile-fields div { border-top: 1px solid var(--line); padding-top: 8px; }
+      .profile-fields dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 700; }
+      .profile-fields dd { margin: 2px 0 0; font-weight: 600; }
+
+      /* Bulletin board */
+      .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
+      .note {
+        background: #fdf6da; color: #3a3418; border: 1px solid #e3d189; border-radius: 4px 14px 14px 14px;
+        padding: 14px 16px; box-shadow: 0 6px 14px rgba(16, 28, 51, 0.10); position: relative;
+      }
+      @media (prefers-color-scheme: dark) { .note { background: #2e2a16; color: #ece2bd; border-color: #57501f; } }
+      .note::before {
+        content: ""; position: absolute; top: -7px; left: 50%; margin-left: -7px;
+        width: 14px; height: 14px; border-radius: 50%; background: var(--gold-bright);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .note .for { font-weight: 700; font-size: 0.9rem; }
+      .note .for span { color: var(--gold); }
+      .note p { margin: 6px 0 8px; font-size: 0.97rem; }
+      .note .from-line { font-size: 0.83rem; opacity: 0.75; }
+      .note .delivered { font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+      .voice-note {
+        display: flex; align-items: center; gap: 12px; border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px 8px 8px; margin-bottom: 10px; background: var(--paper);
+      }
+      .voice-note .play {
+        width: 42px; height: 42px; border-radius: 50%; border: 0; flex: none; min-height: 42px;
+        background: var(--navy); color: var(--gold-bright); display: grid; place-items: center;
+      }
+      .voice-note .vn-meta { font-size: 0.88rem; color: var(--ink-soft); }
+      .voice-note .vn-meta strong { color: var(--ink); }
+      .voice-note .wave { flex: 1; height: 22px; min-width: 40px; }
+      .pin-form { border: 1px dashed var(--gold); border-radius: var(--radius); padding: 16px; background: rgba(201, 150, 42, 0.05); }
+      .pin-form h3 { margin: 0 0 4px; font-size: 1.15rem; }
+      .pin-form p { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+      .pin-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pin-form input {
+        font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--paper); color: var(--ink); min-height: 2.75rem;
+      }
+      .pin-form input.to { flex: 0 1 180px; } .pin-form input.what { flex: 1 1 220px; }
+      .pin-form button {
+        background: var(--gold-bright); color: #221a05; border: 0; border-radius: 10px;
+        padding: 10px 20px; font-weight: 700;
+      }
+
+      /* Ask Luna chat */
+      .chat { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+      .chat-log { padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: 430px; overflow-y: auto; }
+      .msg { max-width: 85%; padding: 11px 15px; border-radius: 16px; font-size: 0.98rem; }
+      .msg.them { background: rgba(201, 150, 42, 0.10); border: 1px solid rgba(201, 150, 42, 0.4); border-bottom-left-radius: 4px; align-self: flex-start; }
+      .msg.me { background: var(--navy); color: #f0e9d6; border-bottom-right-radius: 4px; align-self: flex-end; }
+      .msg .from { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: var(--gold); }
+      .msg.me .from { color: var(--gold-bright); }
+      .suggest { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+      .suggest button {
+        border: 1px solid var(--gold); color: var(--gold); background: transparent;
+        border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; font-weight: 600; min-height: 2.4rem;
+      }
+      .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--card); }
+      .chat-form input {
+        flex: 1; font: inherit; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--paper); color: var(--ink); min-height: 2.75rem; min-width: 0;
+      }
+      .chat-form button[type="submit"] {
+        background: var(--gold-bright); color: #221a05; border: 0; border-radius: 999px;
+        padding: 10px 20px; font-weight: 700;
+      }
+      .demo-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; }
+
+      /* ---------- Four parts ---------- */
+      .part { display: grid; grid-template-columns: 84px 1fr; gap: 8px 22px; padding: 26px 0; border-top: 1px solid var(--line); }
+      .part:last-child { border-bottom: 1px solid var(--line); }
+      .part .num { font-family: "Marcellus", serif; font-size: 2rem; color: var(--gold); line-height: 1; padding-top: 4px; }
+      .part h3 { margin: 0 0 6px; font-size: 1.35rem; }
+      .part p { margin: 0; color: var(--ink-soft); max-width: 46em; }
+      .part p strong { color: var(--ink); }
+      @media (max-width: 560px) { .part { grid-template-columns: 52px 1fr; } .part .num { font-size: 1.5rem; } }
+
+      /* ---------- Comparison ---------- */
+      .vs { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+      .vs-row { display: grid; grid-template-columns: 150px 1fr 1fr; }
+      .vs-row + .vs-row { border-top: 1px solid var(--line); }
+      .vs-row > div { padding: 14px 16px; }
+      .vs-row .lbl { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+      .vs-row .theirs { color: var(--ink-soft); }
+      .vs-row .ours { font-weight: 600; background: rgba(201, 150, 42, 0.07); }
+      .vs-head > div { font-family: "Marcellus", serif; font-size: 1.1rem; background: var(--navy); color: #e9e2cd; }
+      .vs-head .ours-h { background: var(--navy); color: var(--gold-bright); }
+      @media (max-width: 640px) {
+        .vs-row { grid-template-columns: 1fr 1fr; }
+        .vs-row .lbl { grid-column: 1 / -1; padding-bottom: 0; }
+        .vs-head .lbl { display: none; }
+      }
+
+      /* ---------- Path ---------- */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+      .step { border-top: 3px solid var(--gold); padding: 16px 4px 0; }
+      .step .phase { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gold); }
+      .step h3 { margin: 6px 0 6px; font-size: 1.25rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+      .step.now { border-top-color: var(--teal); }
+      .step.now .phase { color: var(--teal); }
+
+      /* ---------- Decisions ---------- */
+      .decisions { background: var(--navy); color: #ece5d3; }
+      .decisions h2 { color: #fff; }
+      .decisions .sec-head p { color: #b9c2d4; }
+      .decisions .gold-rule { border-top-color: var(--gold-bright); }
+      .d-list { list-style: none; margin: 0 0 28px; padding: 0; counter-reset: d; max-width: 52em; }
+      .d-list li {
+        counter-increment: d; display: flex; gap: 16px; align-items: flex-start;
+        padding: 15px 0; border-top: 1px solid #2b3a57;
+      }
+      .d-list li::before {
+        content: counter(d); flex: none; width: 34px; height: 34px; border-radius: 50%;
+        border: 1px solid var(--gold-bright); color: var(--gold-bright);
+        display: grid; place-items: center; font-family: "Marcellus", serif; margin-top: 2px;
+      }
+      .d-list .q { font-weight: 600; color: #fff; display: block; }
+      .d-list .opts { color: #b9c2d4; font-size: 0.95rem; }
+      .copy-btn {
+        background: var(--gold-bright); color: #221a05; border: 0; border-radius: 999px;
+        padding: 12px 26px; font-weight: 700; font-size: 1rem;
+      }
+      .copy-btn:active { transform: translateY(1px); }
+      .copy-status { margin-left: 14px; color: var(--gold-bright); font-weight: 600; font-size: 0.95rem; }
+
+      footer { padding: 34px 0 44px; text-align: center; color: var(--ink-soft); }
+      footer .motto { font-family: "Marcellus", serif; font-size: 1.15rem; color: var(--ink); margin: 0 0 4px; }
+      footer p { margin: 0; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <img class="hero-img" src="assets/hero.webp" alt="Illustration of the AMA community gathered around a round table beneath a glowing golden lotus lantern" />
+      <div class="wrap hero-body">
+        <hr class="hero-rule" />
+        <h1>A home of our own — <em>the AMA Community</em></h1>
+        <p class="lede">
+          Facebook started small: one campus, real people, simple profiles. This is the sketch of the same
+          idea, started the AMA way — <strong>member profiles, one shared feed, rooms for every part of
+          the work, and a bulletin board where everybody can talk</strong> — with one thing Facebook never
+          had: <strong>Luna, living inside it</strong>,
+          answering questions and talking with members right in the feed and the rooms.
+        </p>
+        <ul class="pillars">
+          <li>Member Profiles</li>
+          <li>The Feed</li>
+          <li>The Rooms</li>
+          <li>The Bulletin Board</li>
+          <li class="ai">✦ Ask Luna — AI in the community</li>
+        </ul>
+        <blockquote class="rockefeller">
+          “You know the Rockefeller system, right? We use what we see and then we make it better.
+          You want Facebook — but you want it also interactive, like you can talk to AI around the community.”
+          <span class="who">— Master Paul, on how this sketch was made</span>
+        </blockquote>
+      </div>
+    </header>
+
+    <!-- ================= THE SKETCH / MOCK ================= -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <hr class="gold-rule" />
+          <h2>Inside the sketch</h2>
+          <p>This is a working drawing of the community, not the finished building. Tap through the five
+          views — the feed, the rooms, the bulletin board, a member profile, and a conversation with
+          Luna — and picture our people inside it.</p>
+        </div>
+
+        <div class="mock" role="region" aria-label="Sketch of the AMA Community app">
+          <div class="mock-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot g"></span>
+            <span class="addr">ama.community — sketch</span>
+          </div>
+          <div class="mock-appbar">
+            <div class="mock-brand">
+              <span class="lotus-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-1.6-7-4.3-7.6-8.4C7.3 13.4 9.8 15 12 15s4.7-1.6 7.6-2.4C19 16.7 16.5 19.4 12 21Z"/><path d="M12 15c-1.5-2.2-1.5-5.4 0-9 1.5 3.6 1.5 6.8 0 9Z"/><path d="M5.5 19.5c2.8.8 5.6.8 6.5.4 1 .4 3.7.4 6.5-.4"/></svg>
+              </span>
+              AMA Community
+            </div>
+            <div class="me"><span class="avatar av-gold" style="width:34px;height:34px;font-size:.8rem;">MP</span> Master Paul</div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Community views">
+            <button role="tab" aria-selected="true" data-tab="feed" id="tab-feed">The Feed</button>
+            <button role="tab" aria-selected="false" data-tab="rooms" id="tab-rooms">Rooms</button>
+            <button role="tab" aria-selected="false" data-tab="board" id="tab-board">Bulletin Board</button>
+            <button role="tab" aria-selected="false" data-tab="profile" id="tab-profile">Profile</button>
+            <button role="tab" aria-selected="false" data-tab="luna" id="tab-luna"><span class="aidot">✦</span> Ask Luna</button>
+          </div>
+
+          <!-- FEED PANEL -->
+          <div class="panel active" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed">
+            <div class="composer">
+              <span class="avatar av-gold">MP</span>
+              <span class="fake-input">Share something with the Alliance, Master Paul…</span>
+              <button class="ask-luna-chip" data-goto-luna type="button">✦ Ask Luna first</button>
+            </div>
+
+            <article class="post">
+              <div class="post-head">
+                <span class="avatar av-navy">MP</span>
+                <div>
+                  <span class="name">Master Paul</span><span class="badge pin">Pinned teaching</span>
+                  <div class="meta">Founder · The Main Hall · This morning</div>
+                </div>
+              </div>
+              <p>Welcome to our own house. No noise, no strangers selling you things — just our people,
+              our numbers, and the work. Post what you learn. Ask what you don't know. All for one, one for all.</p>
+              <div class="post-actions">
+                <button type="button" class="like-btn" aria-pressed="false">♥ <span class="like-count">24</span></button>
+                <button type="button" data-goto-luna>Ask Luna about this</button>
+              </div>
+              <div class="luna-reply">
+                <div class="post-head">
+                  <span class="avatar moon" style="width:34px;height:34px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1Z"/></svg>
+                  </span>
+                  <div>
+                    <span class="name">Luna</span><span class="badge ai">AI Guide</span>
+                    <div class="meta">Added context for members</div>
+                  </div>
+                </div>
+                <p>For anyone new: teachings from Master Paul are pinned to the top of the feed each week,
+                and every past teaching is kept in The Library room. Ask me “where is the teaching on…?”
+                and I will walk you straight to it.</p>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-head">
+                <span class="avatar av-teal">RG</span>
+                <div>
+                  <span class="name">Rolin</span>
+                  <div class="meta">Finance Fridays · Yesterday</div>
+                </div>
+              </div>
+              <p>Question for the room: when Master Paul says “watch your taxes before your profits,”
+              where do I start if I've never filed as a business before?</p>
+              <div class="post-actions">
+                <button type="button" class="like-btn" aria-pressed="false">♥ <span class="like-count">9</span></button>
+                <button type="button" data-goto-luna>Ask Luna about this</button>
+              </div>
+              <div class="luna-reply">
+                <div class="post-head">
+                  <span class="avatar moon" style="width:34px;height:34px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1Z"/></svg>
+                  </span>
+                  <div>
+                    <span class="name">Luna</span><span class="badge ai">AI Guide</span>
+                    <div class="meta">Answered in the room</div>
+                  </div>
+                </div>
+                <p>Start with the Taxes section Rolin built for Finance Fridays — it's pinned in this room.
+                The first step there is simply separating your business money from your personal money.
+                And Rolin — I let him know you're asking, so a human answer is coming too.</p>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-head">
+                <span class="avatar av-rust">JJ</span>
+                <div>
+                  <span class="name">Jeannie · JJB Stylish</span>
+                  <div class="meta">The Main Hall · Tuesday</div>
+                </div>
+              </div>
+              <p>First sale through the new shop today. Thank you to everyone in Finance Fridays who
+              helped me sort out my payments — Cash App, Square and cards all live now. Florida is open for business.</p>
+              <div class="post-actions">
+                <button type="button" class="like-btn" aria-pressed="false">♥ <span class="like-count">31</span></button>
+                <button type="button" data-goto-luna>Ask Luna about this</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- ROOMS PANEL -->
+          <div class="panel" id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms">
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span>
+              <div>
+                <span class="room-tag">Everyone</span>
+                <h3>The Main Hall</h3>
+                <p>The front room of the house. Announcements, welcomes, and the daily greeting live here. Luna opens the hall each morning with the day's realm.</p>
+              </div>
+              <button type="button" class="join joined" aria-pressed="true">Joined</button>
+            </div>
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <div>
+                <span class="room-tag">Mondays</span>
+                <h3>Mental Mondays</h3>
+                <p>Mind, rest and reset for the week ahead. Luna posts the Monday reflection and answers questions in the thread all day.</p>
+              </div>
+              <button type="button" class="join" aria-pressed="false">Join</button>
+            </div>
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5.5 10V5M15 19v-8m5 8V7"/></svg></span>
+              <div>
+                <span class="room-tag">Fridays</span>
+                <h3>Finance Fridays</h3>
+                <p>Money, markets and taxes — the Friday program, with Rolin's taxes section pinned. Ask Luna to explain any term in plain words, right in the thread.</p>
+              </div>
+              <button type="button" class="join" aria-pressed="false">Join</button>
+            </div>
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5 0-8-3.2-8-8 0-5 4-9 12-10-1 8-3 13-4 18Zm0 0c0-4 1-8 4-11"/></svg></span>
+              <div>
+                <span class="room-tag">Saturdays</span>
+                <h3>Superfood Saturdays</h3>
+                <p>Food that heals — recipes, market finds and what to eat for your body. Luna keeps the community's recipe shelf in here.</p>
+              </div>
+              <button type="button" class="join" aria-pressed="false">Join</button>
+            </div>
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.4" r="0.6" fill="currentColor"/></svg></span>
+              <div>
+                <span class="room-tag">Any time</span>
+                <h3>Ask Morpheus — Questions</h3>
+                <p>The question room. Post a question and Luna answers first from the teachings; if it needs Master Paul himself, she carries it to him and brings his word back.</p>
+              </div>
+              <button type="button" class="join" aria-pressed="false">Join</button>
+            </div>
+            <div class="room-row">
+              <span class="room-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5A2.5 2.5 0 0 0 4 20.5"/></svg></span>
+              <div>
+                <span class="room-tag">Archive</span>
+                <h3>The Library</h3>
+                <p>Every teaching, kept in order. Nothing scrolls away and gets lost — ask Luna “find me the teaching on…” and she fetches it.</p>
+              </div>
+              <button type="button" class="join" aria-pressed="false">Join</button>
+            </div>
+          </div>
+
+          <!-- BULLETIN BOARD PANEL -->
+          <div class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+            <p style="margin:0 0 16px;color:var(--ink-soft);">The board by the front door of the house.
+            Not a post for everybody — <strong style="color:var(--ink);">a message left for one person, by name</strong>,
+            where they'll find it. Pin a written note, or leave a voice note, walkie-talkie style:
+            press, talk, done. Luna carries every note to its person and confirms when it lands.</p>
+
+            <div class="board-grid" id="boardGrid">
+              <div class="note">
+                <div class="for">For <span>Rolin</span></div>
+                <p>Your taxes section is pinned in Finance Fridays — three new members asked about it today. Good work.</p>
+                <div class="from-line">— Master Paul · this morning</div>
+                <div class="delivered">✓ Delivered by Luna</div>
+              </div>
+              <div class="note">
+                <div class="for">For <span>Jeannie</span></div>
+                <p>Congratulations on the first sale! The Finance Fridays room is celebrating you.</p>
+                <div class="from-line">— Luna, on behalf of the room · Tuesday</div>
+                <div class="delivered">✓ Delivered by Luna</div>
+              </div>
+              <div class="note">
+                <div class="for">For <span>Master Paul</span></div>
+                <p>A new member asked about Life Path 8 in the question room. I answered from the teaching and told them your word is the final word.</p>
+                <div class="from-line">— Luna · yesterday</div>
+                <div class="delivered">✓ Delivered by Luna</div>
+              </div>
+            </div>
+
+            <div class="voice-note">
+              <button type="button" class="play" aria-label="Play voice note from Master Paul to everyone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+              </button>
+              <div class="vn-meta"><strong>Master Paul → Everyone</strong><br />Voice note · 0:42 · “Family, Friday's teaching is up…”</div>
+              <svg class="wave" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11h6M12 6v10M20 11h4M28 4v14M36 11h5M45 7v8M53 11h4M61 3v16M69 11h5M78 6v10M86 11h4M94 8v6M102 11h5M111 5v12" stroke="#a97e1c" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </div>
+            <div class="voice-note">
+              <button type="button" class="play" aria-label="Play voice note from Luna to a new member">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+              </button>
+              <div class="vn-meta"><strong>Luna → New member</strong><br />Voice note · 0:18 · “Welcome to the house — here's your first room…”</div>
+              <svg class="wave" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11h5M11 7v8M19 11h4M27 5v12M35 11h5M44 8v6M52 11h4M60 4v14M68 11h5M77 7v8M85 11h4M93 6v10M101 11h5M110 8v6" stroke="#a97e1c" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </div>
+
+            <form class="pin-form" id="pinForm">
+              <h3>Leave a message on the board</h3>
+              <p>Try the sketch: write a note for someone, and Luna pins it to the board.</p>
+              <div class="row">
+                <input class="to" id="pinTo" type="text" placeholder="For whom?" aria-label="Who is the note for" />
+                <input class="what" id="pinWhat" type="text" placeholder="Your message…" aria-label="Your message" />
+                <button type="submit">Pin it</button>
+              </div>
+            </form>
+            <p class="demo-note">In the real build, the person named gets the note the moment they arrive —
+            and if it's a voice note, Luna can read the written ones aloud and transcribe the spoken ones,
+            so nobody misses a word.</p>
+          </div>
+
+          <!-- PROFILE PANEL -->
+          <div class="panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
+            <div class="profile-card">
+              <div class="profile-banner"></div>
+              <div class="profile-main">
+                <span class="avatar av-navy">MP</span>
+                <h3>Master Paul</h3>
+                <div class="role">Founder · Astronumerologist &amp; Astro-Hypnotherapist</div>
+                <p style="color:var(--ink-soft);margin:10px 0 0;">“We will leave a mark. And it's AMA.” Dean of the house —
+                every member's profile carries their numbers, so the community knows who you are and what you carry.</p>
+                <dl class="profile-fields">
+                  <div><dt>Life Path</dt><dd>8 — the Manifestor</dd></div>
+                  <div><dt>Home</dt><dd>Richmond, BC</dd></div>
+                  <div><dt>Rooms</dt><dd>All rooms</dd></div>
+                  <div><dt>Member</dt><dd>Founder</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="profile-card">
+              <div class="profile-banner"></div>
+              <div class="profile-main">
+                <span class="avatar moon" style="border:3px solid var(--paper);">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1Z"/></svg>
+                </span>
+                <h3>Luna the Moon Light <span class="badge ai">AI Guide</span></h3>
+                <div class="role">Ambassador of Peace · AMA's liaison in the community</div>
+                <p style="color:var(--ink-soft);margin:10px 0 0;">Luna has a profile like every member — because she is one.
+                She greets newcomers, answers from the teachings, keeps the Library, and sits in every room.
+                She never speaks over a human: she answers when asked, and carries the rest to Master Paul.</p>
+                <dl class="profile-fields">
+                  <div><dt>Mayan Signature</dt><dd>10 Planetary Caban</dd></div>
+                  <div><dt>Present in</dt><dd>Feed · All rooms · Messages</dd></div>
+                  <div><dt>Answers</dt><dd>When called by name</dd></div>
+                  <div><dt>Member</dt><dd>From day one</dd></div>
+                </dl>
+              </div>
+            </div>
+            <p class="demo-note">Every profile follows this pattern: a face, a name the community knows you by,
+            your numbers, your rooms, and what you're working on — so a new member is never a stranger for long.</p>
+          </div>
+
+          <!-- ASK LUNA PANEL -->
+          <div class="panel" id="panel-luna" role="tabpanel" aria-labelledby="tab-luna">
+            <div class="chat">
+              <div class="chat-log" id="chatLog" aria-live="polite">
+                <div class="msg them"><span class="from">✦ Luna · AI Guide</span>
+                  Welcome to the AMA Community, Master Paul. I'm Luna — I live here with the members.
+                  Ask me anything about the house: the rooms, the teachings, your numbers, or how all of this would work.</div>
+              </div>
+              <div class="suggest" id="suggestRow">
+                <button type="button" data-q="What is this community?">What is this community?</button>
+                <button type="button" data-q="How is this better than Facebook?">How is this better than Facebook?</button>
+                <button type="button" data-q="What can you do here, Luna?">What can you do here, Luna?</button>
+                <button type="button" data-q="Who can join?">Who can join?</button>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" type="text" autocomplete="off" placeholder="Ask Luna something…" aria-label="Ask Luna something" />
+                <button type="submit">Ask</button>
+              </form>
+            </div>
+            <p class="demo-note">A sketch demo — Luna's answers here are written samples of how she would
+            speak in the community. In the real build she answers live, from the teachings, in every room.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOUR PARTS ================= -->
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <hr class="gold-rule" />
+          <h2>The five parts of the house</h2>
+          <p>Facebook gave the world three parts — profiles, a feed, and groups. The Rockefeller system
+          says: take what works, then make it better. Ours adds two parts Facebook never built:
+          a bulletin board where everybody can talk, and Luna living inside it all.</p>
+        </div>
+
+        <div class="part">
+          <div class="num">01</div>
+          <div>
+            <h3>Profiles — people, not accounts</h3>
+            <p>Every member has a real profile: their name, their face, their rooms — and <strong>their numbers</strong>.
+            Life path, realm, Mayan signature. On Facebook you're a target for ads; here your profile tells the
+            community who you are and what you carry, so people meet the person, not a username.</p>
+          </div>
+        </div>
+        <div class="part">
+          <div class="num">02</div>
+          <div>
+            <h3>The Feed — one river, in order</h3>
+            <p>One shared feed for the whole Alliance: teachings, wins, questions, the daily greeting.
+            <strong>Chronological — no algorithm deciding what you're allowed to see.</strong> Master Paul's
+            teaching is pinned at the top each week, and Luna adds context under posts so nothing is
+            misunderstood or lost.</p>
+          </div>
+        </div>
+        <div class="part">
+          <div class="num">03</div>
+          <div>
+            <h3>Rooms — a place for every part of the work</h3>
+            <p>Facebook has groups; we have rooms, and each one runs on the AMA week: the Main Hall,
+            Mental Mondays, Finance Fridays, Superfood Saturdays, the Ask Morpheus question room, and
+            the Library where every teaching is kept. <strong>Small rooms, known faces, no strangers wandering in.</strong></p>
+          </div>
+        </div>
+        <div class="part">
+          <div class="num">04</div>
+          <div>
+            <h3>The Bulletin Board — everybody can talk</h3>
+            <p>“There's a bulletin board. You leave a message for the other person.” Not everything is a
+            post for the whole feed — sometimes you just need to leave word for one member. Pin a note
+            <strong>for them, by name</strong>, or leave a <strong>voice note, walkie-talkie style</strong>: press, talk, done.
+            Luna carries each note to its person, confirms when it lands, reads written notes aloud and
+            transcribes spoken ones — so a message left at midnight is waiting, understood, at breakfast.</p>
+          </div>
+        </div>
+        <div class="part">
+          <div class="num">05</div>
+          <div>
+            <h3>Luna — the part Facebook never had</h3>
+            <p>An AI who <strong>lives in the community</strong>, not a chatbot bolted onto the side. Luna has her own
+            profile, sits in every room, answers questions from the teachings the moment they're asked,
+            explains the day's realm each morning, welcomes every new member by name, and fetches anything
+            from the Library. When a question needs a human — or needs Master Paul — she doesn't guess:
+            <strong>she carries it to him and brings his word back.</strong> Members don't just post here. They can talk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACEBOOK, MADE BETTER ================= -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <hr class="gold-rule" />
+          <h2>Facebook, made better</h2>
+          <p>Zuckerberg started with a campus directory and an engineer's eye for what people need.
+          We start with the same simple bones — and fix everything that went wrong as it grew.</p>
+        </div>
+        <div class="vs" role="table" aria-label="Facebook compared with the AMA Community">
+          <div class="vs-row vs-head" role="row">
+            <div class="lbl" role="columnheader"></div>
+            <div role="columnheader">Facebook</div>
+            <div class="ours-h" role="columnheader">AMA Community</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Who it's for</div>
+            <div class="theirs">Everyone on Earth — and the advertisers who pay to reach them.</div>
+            <div class="ours">Our people. The Alliance first, opened wider only on Master Paul's word.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">The feed</div>
+            <div class="theirs">An algorithm ranks outrage and ads above your own friends.</div>
+            <div class="ours">In time order. The teaching is pinned; everything else flows under it.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Leaving word</div>
+            <div class="theirs">A separate Messenger app, threads buried under a hundred chats.</div>
+            <div class="ours">The Bulletin Board: pin a note or a voice message for any member by name — Luna delivers it and confirms it landed.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Getting help</div>
+            <div class="theirs">Search, scroll, and hope somebody answers your post.</div>
+            <div class="ours">Ask Luna — she answers in the thread, from the teachings, right away.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Your profile</div>
+            <div class="theirs">A dossier for targeting: your clicks, your habits, your attention, sold.</div>
+            <div class="ours">Your name, your numbers, your rooms. Nothing sold, nothing tracked for ads.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Old posts</div>
+            <div class="theirs">Buried in a week, gone in a month.</div>
+            <div class="ours">Teachings live in the Library, in order — ask Luna and she fetches them.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="lbl">Size</div>
+            <div class="theirs">Billions of strangers. Bigger was always the point.</div>
+            <div class="ours">Small on purpose. A house, not a stadium — “let's not get too cocky.”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE PATH ================= -->
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <hr class="gold-rule" />
+          <h2>The path from sketch to doors open</h2>
+          <p>The same way Facebook began — small, with people we know — but in our order, and only
+          as fast as Master Paul says.</p>
+        </div>
+        <div class="steps">
+          <div class="step now">
+            <div class="phase">Step 1 · You are here</div>
+            <h3>The Sketch</h3>
+            <p>This page. The profiles, the feed, the rooms, the bulletin board and Luna's place in
+            them, drawn out for Master Paul's word before a single thing is built.</p>
+          </div>
+          <div class="step">
+            <div class="phase">Step 2 · On his word</div>
+            <h3>The First Circle</h3>
+            <p>Build the real house and invite the people already closest to AMA — the Lantern and
+            AMA AI Project Muse members — to live in it first and say what works.</p>
+          </div>
+          <div class="step">
+            <div class="phase">Step 3 · When it's ready</div>
+            <h3>Open the Doors</h3>
+            <p>Grow by invitation, member by member, the way a community should — Luna greeting each
+            newcomer, the Library growing, the rooms filling with our people.</p>
+          </div>
+        </div>
+        <p style="color:var(--ink-soft);max-width:46em;margin-top:26px;">
+          Honest note on what a build takes: real sign-ins and member accounts, a place for the
+          community to live online, Luna connected so she can answer live, and a human hand on
+          moderation. None of that exists yet — this is the drawing, brought for approval first,
+          exactly as asked.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= DECISIONS ================= -->
+    <section class="decisions">
+      <div class="wrap">
+        <div class="sec-head">
+          <hr class="gold-rule" />
+          <h2>Your word, Master Paul</h2>
+          <p>Five decisions shape the whole build. Nothing gets built until these are answered —
+          copy the list, mark your answers in chat, and the sketch becomes a plan.</p>
+        </div>
+        <ol class="d-list" id="decisionList">
+          <li>
+            <div>
+              <span class="q">Who gets in?</span>
+              <span class="opts">Invite-only from the start — or open to anyone who finds the door?</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="q">What names do members wear?</span>
+              <span class="opts">Real names, AMA names, or both — real name on the account, AMA name on the profile?</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="q">Where does Luna speak?</span>
+              <span class="opts">In every room, answering as questions come — or only when a member calls her name?</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="q">Who holds the keys?</span>
+              <span class="opts">Who moderates the house and approves new members — Master Paul alone, or a small council?</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="q">How big is the first circle?</span>
+              <span class="opts">The full AMA family at once — or a pilot of five, the way Facebook started with one campus?</span>
+            </div>
+          </li>
+        </ol>
+        <button class="copy-btn" id="copyBtn" type="button">Copy the decision list</button>
+        <span class="copy-status" id="copyStatus" role="status"></span>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p class="motto">All for one, one for all.</p>
+        <p>Ask Morpheus Alliance · Watch. Learn. Apply. Evolve.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Tabs ---------- */
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs [role='tab']"));
+        function showTab(name) {
+          tabs.forEach(function (t) {
+            var on = t.getAttribute("data-tab") === name;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            var panel = document.getElementById("panel-" + t.getAttribute("data-tab"));
+            if (panel) panel.classList.toggle("active", on);
+          });
+          if (name === "luna") {
+            var input = document.getElementById("chatInput");
+            if (input) input.focus({ preventScroll: true });
+          }
+        }
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () { showTab(t.getAttribute("data-tab")); });
+        });
+        document.querySelectorAll("[data-goto-luna]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            showTab("luna");
+            document.querySelector(".mock").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        /* ---------- Likes ---------- */
+        document.querySelectorAll(".like-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var count = btn.querySelector(".like-count");
+            var n = parseInt(count.textContent, 10) || 0;
+            var liked = btn.classList.toggle("liked");
+            btn.setAttribute("aria-pressed", liked ? "true" : "false");
+            count.textContent = liked ? n + 1 : n - 1;
+          });
+        });
+
+        /* ---------- Room joins ---------- */
+        document.querySelectorAll(".join").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var joined = btn.classList.toggle("joined");
+            btn.setAttribute("aria-pressed", joined ? "true" : "false");
+            btn.textContent = joined ? "Joined" : "Join";
+          });
+        });
+
+        /* ---------- Bulletin board (sketch demo) ---------- */
+        var pinForm = document.getElementById("pinForm");
+        pinForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var to = document.getElementById("pinTo").value.trim();
+          var what = document.getElementById("pinWhat").value.trim();
+          if (!to || !what) return;
+          var note = document.createElement("div");
+          note.className = "note";
+          var forLine = document.createElement("div");
+          forLine.className = "for";
+          forLine.appendChild(document.createTextNode("For "));
+          var span = document.createElement("span");
+          span.textContent = to;
+          forLine.appendChild(span);
+          var body = document.createElement("p");
+          body.textContent = what;
+          var from = document.createElement("div");
+          from.className = "from-line";
+          from.textContent = "— Master Paul · just now";
+          var del = document.createElement("div");
+          del.className = "delivered";
+          del.textContent = "✓ Luna is carrying it to " + to;
+          note.appendChild(forLine); note.appendChild(body); note.appendChild(from); note.appendChild(del);
+          document.getElementById("boardGrid").appendChild(note);
+          pinForm.reset();
+        });
+        document.querySelectorAll(".voice-note .play").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var playing = btn.getAttribute("data-playing") === "true";
+            btn.setAttribute("data-playing", playing ? "false" : "true");
+            btn.innerHTML = playing
+              ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>'
+              : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+            btn.setAttribute("aria-label", playing ? btn.getAttribute("aria-label").replace("Pause", "Play") : btn.getAttribute("aria-label").replace("Play", "Pause"));
+          });
+        });
+
+        /* ---------- Ask Luna (sketch demo) ---------- */
+        var log = document.getElementById("chatLog");
+        var form = document.getElementById("chatForm");
+        var input = document.getElementById("chatInput");
+
+        function addMsg(cls, from, text) {
+          var d = document.createElement("div");
+          d.className = "msg " + cls;
+          var f = document.createElement("span");
+          f.className = "from";
+          f.textContent = from;
+          d.appendChild(f);
+          d.appendChild(document.createTextNode(text));
+          log.appendChild(d);
+          log.scrollTop = log.scrollHeight;
+        }
+
+        function lunaAnswer(q) {
+          var s = q.toLowerCase();
+          if (s.indexOf("facebook") !== -1 || s.indexOf("better") !== -1 || s.indexOf("different") !== -1) {
+            return "Three things. One: no ads and no algorithm — the feed runs in time order, with Master Paul's teaching pinned on top. Two: your profile carries your numbers, so people meet who you truly are. And three: me. Facebook gives you a crowd; this house gives you a guide who answers. Take what works, make it better — that's the system.";
+          }
+          if (s.indexOf("join") !== -1 || s.indexOf("member") !== -1 || s.indexOf("invite") !== -1) {
+            return "That's Master Paul's word to give, and it's decision number one on his list. The sketch leans invite-only: the first circle would be the people already closest to AMA — the Lantern and the AMA AI Project Muse family — and the doors open wider only when he says so.";
+          }
+          if (s.indexOf("what can you do") !== -1 || s.indexOf("your job") !== -1 || s.indexOf("do here") !== -1) {
+            return "In this house I greet every new member by name, open the Main Hall each morning with the day's realm, answer questions from the teachings right inside the feed and the rooms, keep the Library in order, and fetch any teaching you ask for. And when a question needs Master Paul himself, I carry it to him — I don't guess in his place.";
+          }
+          if (s.indexOf("bulletin") !== -1 || s.indexOf("board") !== -1 || s.indexOf("walkie") !== -1 || s.indexOf("voice note") !== -1 || s.indexOf("leave a message") !== -1) {
+            return "The Bulletin Board hangs by the front door. You leave a message for the other person — by name: a pinned note, or a voice note, walkie-talkie style. I carry every note to its person and confirm when it lands, and I can read written notes aloud or transcribe spoken ones, so everybody can talk and nobody's message gets lost.";
+          }
+          if (s.indexOf("room") !== -1) {
+            return "Six rooms to start: the Main Hall for everyone, Mental Mondays, Finance Fridays with Rolin's taxes section, Superfood Saturdays, the Ask Morpheus question room, and the Library where every teaching is kept. Each room has its day and its purpose — small rooms, known faces.";
+          }
+          if (s.indexOf("profile") !== -1 || s.indexOf("number") !== -1 || s.indexOf("life path") !== -1) {
+            return "A profile here is a person, not an account: your name, your face, your rooms — and your numbers. Life path, realm, Mayan signature. Master Paul's own profile carries his Life Path 8, the Manifestor. It's how the community knows what each member carries.";
+          }
+          if (s.indexOf("real") !== -1 || s.indexOf("built") !== -1 || s.indexOf("when") !== -1) {
+            return "Honest answer: not yet. This page is the sketch — the drawing brought to Master Paul for his word before anything is built. Once he answers the five decisions at the bottom of this page, the sketch becomes a build plan, starting with a small first circle.";
+          }
+          if (s.indexOf("hello") !== -1 || s.indexOf("hi") === 0 || s.indexOf("hey") !== -1) {
+            return "Hello, and welcome to the house. Ask me about the rooms, the profiles, the feed — or how any of this would work when it's built. I'm here in every corner of the community.";
+          }
+          return "Good question. In the finished community I'd answer that from the teachings and the Library — and if it needed Master Paul's own word, I'd carry it to him rather than guess. For this sketch, try asking me what this community is, how it beats Facebook, or what I do here.";
+        }
+
+        function ask(text) {
+          var q = (text || "").trim();
+          if (!q) return;
+          addMsg("me", "You", q);
+          window.setTimeout(function () { addMsg("them", "✦ Luna · AI Guide", lunaAnswer(q)); }, 350);
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          ask(input.value);
+          input.value = "";
+          input.focus();
+        });
+        document.querySelectorAll("#suggestRow button").forEach(function (b) {
+          b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
+        });
+
+        /* ---------- Copy decision list ---------- */
+        var copyBtn = document.getElementById("copyBtn");
+        var copyStatus = document.getElementById("copyStatus");
+        var decisionText = [
+          "AMA COMMUNITY — decisions for Master Paul",
+          "",
+          "1. Who gets in? Invite-only from the start — or open to anyone who finds the door?",
+          "2. What names do members wear? Real names, AMA names, or both?",
+          "3. Where does Luna speak? In every room as questions come — or only when called by name?",
+          "4. Who holds the keys? Master Paul alone moderates, or a small council?",
+          "5. How big is the first circle? The full AMA family at once — or a pilot of five?"
+        ].join("\n");
+        copyBtn.addEventListener("click", function () {
+          function done() { copyStatus.textContent = "Copied — paste it into chat with your answers."; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(decisionText).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = decisionText;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { copyStatus.textContent = "Copy didn't work here — the five questions are listed just above."; }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

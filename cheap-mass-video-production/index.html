@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cheap Mass Video Production — The $0 Plan</title>
+<style>
+  :root{
+    --bg:#fbfbf8; --surface:#ffffff; --surface2:#f1f2ec; --ink:#191d1a; --muted:#5c665e;
+    --line:#dde0d4; --teal:#0f6b5c; --teal-soft:#e3efe9; --amber:#9a5b00; --amber-soft:#fbf0d8;
+    --red:#9b2c2c; --red-soft:#fbe9e7; --good:#0f6b5c; --radius:14px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121513; --surface:#1b1f1c; --surface2:#232824; --ink:#eceee9; --muted:#a7b0a6;
+      --line:#333a34; --teal:#4ec9ae; --teal-soft:#1d2f2a; --amber:#f0b35c; --amber-soft:#332a18;
+      --red:#ff9a8a; --red-soft:#382221; --good:#4ec9ae; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--teal);text-underline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+  /* header */
+  header{padding:36px 0 8px}
+  h1{font-family:var(--serif);font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+  .lede{font-size:1.13rem;color:var(--muted);max-width:46rem;margin:0 0 18px}
+  .lede strong{color:var(--ink)}
+  .verdict{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);padding:20px 22px;margin:18px 0 8px}
+  .verdict h2{font-family:var(--serif);margin:0 0 8px;font-size:1.35rem}
+  .verdict p{margin:0 0 8px}.verdict p:last-child{margin-bottom:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .stat.no b{color:var(--red)}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+  nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600}
+  nav.toc a:hover{border-color:var(--teal);color:var(--teal)}
+  section{margin-top:44px}
+  section>h2{font-family:var(--serif);font-size:1.7rem;margin:0 0 6px;line-height:1.2}
+  section>.intro{color:var(--muted);max-width:44rem;margin:0 0 18px}
+  h3{font-family:var(--serif);font-size:1.2rem;margin:26px 0 8px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.12rem}
+  .card p{margin:0 0 8px;font-size:.96rem}.card p:last-child{margin-bottom:0}
+  .price{font-family:var(--serif);font-size:1.45rem;font-weight:700}
+  .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin-bottom:8px}
+  .tag.warn{background:var(--amber-soft);color:var(--amber)}
+  .tag.bad{background:var(--red-soft);color:var(--red)}
+  /* routine */
+  ol.routine{list-style:none;margin:0;padding:0;counter-reset:step}
+  ol.routine li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 16px 64px;position:relative;margin-bottom:10px}
+  ol.routine li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--serif)}
+  @media (prefers-color-scheme: dark){ol.routine li::before{color:#0d1512}}
+  ol.routine b{display:block;margin-bottom:2px}
+  ol.routine p{margin:0;color:var(--muted);font-size:.96rem}
+  /* chart */
+  .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .chartbox svg{width:100%;height:auto;display:block}
+  .note{font-size:.9rem;color:var(--muted)}
+  /* calculator */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .calc label{font-weight:700;display:block;margin-bottom:6px}
+  .calc input[type="range"]{width:100%;accent-color:var(--teal)}
+  .calc .val{font-family:var(--serif);font-size:1.3rem}
+  .calc-out{margin-top:16px;padding:16px;border-radius:10px;background:var(--surface2)}
+  .calc-out.ok{background:var(--teal-soft)} .calc-out.no{background:var(--red-soft)}
+  .calc-out p{margin:0 0 6px}.calc-out p:last-child{margin:0}
+  /* tables */
+  .tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface2);font-size:.82rem;letter-spacing:.03em;text-transform:uppercase}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .src{font-size:.8rem;color:var(--muted)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;font-size:.92rem}
+  .filters button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.filters button[aria-pressed="true"]{color:#0d1512}}
+  .mobile-cards{display:none}
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+  .mcard h4{margin:0 0 6px;font-family:var(--serif);font-size:1.08rem}
+  .mcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.93rem}
+  .mcard dt{color:var(--muted)} .mcard dd{margin:0}
+  ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin-bottom:6px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout{background:var(--amber-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .callout.red{background:var(--red-soft)}
+  .callout p{margin:0 0 6px}.callout p:last-child{margin:0}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px}
+  footer h2{font-family:var(--serif);font-size:1.25rem}
+  footer li{margin-bottom:4px;font-size:.92rem;overflow-wrap:anywhere}
+  @media (max-width:760px){
+    .stats,.cards,.twocol,.calc-grid{grid-template-columns:1fr}
+    .tablewrap.ranked{display:none}
+    .mobile-cards{display:block}
+    header{padding-top:26px}
+    /* wide reference tables reflow into stacked rows — no sideways scrolling */
+    .tablewrap:not(.ranked) table,.tablewrap:not(.ranked) tbody,.tablewrap:not(.ranked) tr,.tablewrap:not(.ranked) td{display:block;width:auto}
+    .tablewrap:not(.ranked) thead{display:none}
+    .tablewrap:not(.ranked) tr{border-bottom:2px solid var(--line);padding:8px 0}
+    .tablewrap:not(.ranked) td{border-bottom:none;padding:4px 14px}
+    .tablewrap:not(.ranked) td.num{text-align:left}
+    .tablewrap:not(.ranked) td:first-child{font-size:1rem;padding-top:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Make Luna&rsquo;s videos every day — without buying more credits</h1>
+  <p class="lede">You said it plainly: no more buying. This page is the research answer — every free tier checked in December 2026, what each one <strong>actually</strong> produces per day, and the one daily routine that reliably makes <strong>2 finished videos a day for $0 in new spend</strong> from what you already own.</p>
+  <div class="verdict">
+    <h2>The bottom line</h2>
+    <p><strong>There is no free tier that alone feeds 2–3 videos a day.</strong> Only two free tiers refill daily in any useful amount: <strong>Google Flow (50 credits/day)</strong> and <strong>PixVerse (30/day)</strong>, plus a tiny Wan check-in (6/day). Everything else is a one-time trial, zero monthly credits, no free plan at all, or discontinued.</p>
+    <p><strong>Three 30-second videos a day is not achievable free.</strong> That needs about 2,700 seconds of finished video a month; all free tiers combined yield about 1,800 seconds of <em>raw</em> takes in month 1 — before retakes. The only free way to reach 3 a day is each family member using their <em>own</em> personal Google / PixVerse account, because the daily allowances are per account.</p>
+    <p class="note">Verified live Dec 5, 2026, plus Dec 1–4, 2026 index checks of providers&rsquo; own pages. &ldquo;Verified live&rdquo; means read on the provider&rsquo;s own page on Dec 5, 2026; &ldquo;Index&rdquo; means a dated secondary check of that page. Dreamina was excluded from this research entirely and appears nowhere in the plan.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>$0</b><span>new spend in the daily plan below — it runs on free tiers + what you already own</span></div>
+    <div class="stat"><b>2 / day</b><span>finished videos at 10–16 seconds each — achievable on free tiers alone</span></div>
+    <div class="stat no"><b>Not free</b><span>3 videos a day at 20–30 seconds — the free supply runs out before retakes</span></div>
+  </div>
+  <nav class="toc" aria-label="On this page">
+    <a href="#owned">What you already own</a><a href="#plan">The $0 daily plan</a><a href="#math">The monthly math</a><a href="#ranked">Ranked tools</a><a href="#free">Free tiers in detail</a><a href="#flow">Flow &amp; your 328 credits</a><a href="#paid">Cheapest paid plans</a><a href="#pc">The mini PC</a><a href="#stretch">Stretch every credit</a><a href="#open">Open questions</a>
+  </nav>
+</header>
+
+<section id="owned">
+  <h2>What you already own — do not re-buy</h2>
+  <p class="intro">The plan is built on these three things. Nothing below asks you to buy any of them again.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag">Already paid</span>
+      <h3>Kling Standard</h3>
+      <p class="price">$6.50/mo <span style="font-size:.9rem;font-weight:400">first 3 months, then $8.80/mo</span></p>
+      <p>660 credits/month. One 10-second Kling 4.0 take costs <strong>150 credits at 1080p</strong> (100 credits at 720p) — about 4 takes a month at 1080p. Kling 4.0 does a full <strong>30 seconds in one take</strong> (3–30s), with native audio + lip-sync and strong consistency: Omni Reference takes up to 15 references and 10 keyframes.</p>
+      <p class="src">Its job in the plan: <strong>hero takes, not daily volume</strong> — at 660 credits that is about two 30s takes at 720p a month, or four 10s takes at 1080p. Note: Kling&rsquo;s web app <em>does</em> charge for failed generations (per aivario, Oct 2026) — test risky prompts elsewhere first.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Already paid</span>
+      <h3>Google Flow — ~328 credits</h3>
+      <p class="price">328 credits <span style="font-size:.9rem;font-weight:400">in hand, Veo-based, 8s per take</span></p>
+      <p>Best use after Dec 5: <strong>32 Veo 3.1 Lite clips × 8s = 256 seconds</strong> of reserve footage. Spend them only on Lite — the same credits buy just 3 clips on the retired Quality model.</p>
+      <p class="src">⚠️ Check the expiry in the account: if these are monthly plan credits they expire at the end of the billing cycle and never roll over. See <a href="#flow">Flow section</a>.</p>
+    </div>
+    <div class="card">
+      <span class="tag warn">Arrives Dec 18, 2026</span>
+      <h3>Mini PC — Intel N150</h3>
+      <p class="price">32 GB RAM · 1 TB · no GPU</p>
+      <p>It <strong>cannot generate video</strong> — every open video model needs a graphics card it doesn&rsquo;t have. Its real job is the free editing bay: stitching takes, adding voices and music, upscaling, storing and uploading. Full verdict in <a href="#pc">The mini PC</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>The $0 daily plan — 2 videos a day</h2>
+  <p class="intro">One account per tool, all free. Do this every day — including non-posting days, because the daily credits expire and cannot be banked. Bank the <em>files</em> instead.</p>
+  <ol class="routine">
+    <li><b>Google Flow is the backbone — every morning</b><p>Spend the 50 daily credits on <strong>5 × Veo 3.1 Lite 8-second takes</strong> (10 credits each). Always choose 8s — Lite charges a flat 10 credits whether the clip is 4, 6 or 8 seconds. Use the same character ingredients and the same real-place first-frame photo every time. That is 40 seconds of raw video a day.</p></li>
+    <li><b>Assemble 2 videos a day from Flow alone</b><p>Each finished video = <strong>2 × 8s takes stitched = 16 seconds</strong>, costing 20 credits. Two videos = 40 credits, leaving 10 credits for one retake or a 360p Omni test. A 10s video = 1 Lite take + a 2-second editor stretch; a 24s video = 3 takes.</p></li>
+    <li><b>PixVerse — one short take a day</b><p>1 × 5s take at 360p (25 of the 30 daily credits) for B-roll, an intro, or the third video&rsquo;s opening shot. Daily credits expire at 00:00 UTC and cannot be banked. Watermarked, non-commercial on the free plan — use as B-roll or drafts, not the hero video.</p></li>
+    <li><b>Wan — one tiny take a day</b><p>1 × 3s take at 480p from the 6-credit daily check-in — transitions and B-roll. Watermarked on free.</p></li>
+    <li><b>Kling Standard — save it for heroes</b><p>Do <strong>not</strong> spend the 660 credits daily. Bank them for hero takes — and count honestly: 660 credits fund <strong>about two 30s takes at 720p a month</strong> (300 credits each = 600), <strong>or four 10s takes at 1080p</strong> (150 credits each = 600). So a hero roughly every other week at 30s, or one a week at 10s — not a 30s hero every week.</p></li>
+    <li><b>The 328 Flow credits — retake reserve only</b><p>Keep them as a reserve = <strong>32 extra Lite takes (256s)</strong> for retakes and backlog. Lite only, never Quality.</p></li>
+    <li><b>Edit free on the mini PC (from Dec 18)</b><p>Stitch in CapCut desktop (free) or DaVinci Resolve Free, add family-recorded voiceover + free music/SFX, upscale in CapCut, export 9:16 at 720p.</p></li>
+  </ol>
+  <div class="callout">
+    <p><strong>Want 3 a day, still free? The multiplier is people, not money.</strong> Each family member&rsquo;s <em>own</em> Google account gets its own 50 Flow credits/day, and each own PixVerse account its own 30/day. Two accounts = 10 Lite takes/day = 80s/day, which covers 3 × ~20s videos with retake headroom. Use only real personal accounts — do not create throwaway accounts to farm credits; that breaches most tools&rsquo; terms.</p>
+  </div>
+</section>
+
+<section id="math">
+  <h2>The monthly math — why 2 a day works and 3 doesn&rsquo;t</h2>
+  <p class="intro">Month 1, one account per tool. Free raw supply is about 30 minutes of takes; what you can finish depends on how many takes survive.</p>
+  <div class="chartbox">
+    <svg viewBox="0 0 720 252" role="img" aria-label="Bar chart: free raw supply 1832 seconds per month, versus demand of 960 seconds for two 16-second videos a day and 1800 seconds for three 20-second videos a day">
+      <line x1="150" y1="20" x2="150" y2="210" stroke="var(--line)" stroke-width="1"/>
+      <line x1="150" y1="210" x2="690" y2="210" stroke="var(--line)" stroke-width="1"/>
+      <g font-size="11" fill="var(--muted)"><text x="150" y="232">0s</text><text x="420" y="232" text-anchor="middle">1,000s</text><text x="660" y="232" text-anchor="middle">2,000s</text></g>
+      <g font-size="12" fill="var(--muted)"><line x1="420" y1="20" x2="420" y2="210" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="690" y1="20" x2="690" y2="210" stroke="var(--line)" stroke-dasharray="3 4"/></g>
+      <!-- supply: 1832 -> x width = 1832/2000*540 = 494.6 -->
+      <text x="142" y="62" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">Free supply (raw)</text>
+      <rect x="150" y="46" width="495" height="30" rx="5" fill="var(--teal)"/>
+      <text x="653" y="66" font-size="13" font-weight="700" fill="var(--ink)">1,832s</text>
+      <!-- demand 2/day: 960 -> 259.2 -->
+      <text x="142" y="122" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">2 videos/day</text>
+      <rect x="150" y="106" width="259" height="30" rx="5" fill="var(--amber)"/>
+      <text x="417" y="126" font-size="13" font-weight="700" fill="var(--ink)">960s finished</text>
+      <!-- demand 3/day: 1800 -> 486 -->
+      <text x="142" y="182" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">3 videos/day</text>
+      <rect x="150" y="166" width="486" height="30" rx="5" fill="var(--red)"/>
+      <text x="560" y="186" font-size="13" font-weight="700" fill="#fff">1,800s finished</text>
+    </svg>
+    <p class="note">Supply counts raw takes before retakes. At a realistic ~50% usable-take rate across all sources, finished output is roughly half the raw supply — the daily Flow routine below is tighter than that average because each day&rsquo;s 5th take is a built-in retake.</p>
+    <p class="note" style="margin-top:10px"><strong>Where the 1,832s comes from:</strong> Flow daily credits 1,200s + PixVerse ~150s + Wan 90s + Vidu ~80s + Hailuo one-time 36s + Runway one-time 20s + Flow stockpile 256s = 1,832s (~30 min; the research rounds this to ~1,830s). Demand: 2 × 16s/day = 960s/month finished; 3 × 20s/day = 1,800s/month finished. The research&rsquo;s verdict, with a realistic ~50% usable-take rate: <strong>2 videos/day at 10–16s is achievable; 3/day at 20–30s is not</strong> on free tiers alone.</p>
+    <p class="note"><strong>Read those two figures together, honestly:</strong> 1,832s of raw takes at a flat 50% usable rate is ~916s finished — just under the 960s that 2 × 16s/day needs. The daily routine is not a flat 50% operation, which is how the research squares it: prompts are drafted cheap at 360p and only winners are rendered (method 3), each Flow day carries a built-in spare retake take, the 328-credit reserve adds 32 more Lite takes for bad days, and editor stretching plus B-roll reuse (methods 5 and 7) let one good take fill more screen time than its raw seconds. That is also why the target is 10–16s videos — at 20s+ per video the gap can no longer be closed.</p>
+  </div>
+
+  <h3>Try your own target</h3>
+  <div class="calc">
+    <div class="calc-grid">
+      <div>
+        <label for="cVideos">Videos per day: <span class="val" id="vVideos">2</span></label>
+        <input type="range" id="cVideos" min="1" max="4" step="1" value="2" />
+      </div>
+      <div>
+        <label for="cLen">Seconds per video: <span class="val" id="vLen">16</span>s</label>
+        <input type="range" id="cLen" min="8" max="30" step="1" value="16" />
+      </div>
+    </div>
+    <div class="calc-out ok" id="calcOut" aria-live="polite"></div>
+    <p class="note" style="margin-top:10px">Counts takes the way the plan does: one 8s Lite take per 8 seconds of video (a video up to 10s = 1 take plus a short editor stretch), 5 Lite takes a day from Flow&rsquo;s free 50 credits. The plan&rsquo;s own day — 2 × 16s — uses 4 takes and keeps the 5th as the retake.</p>
+  </div>
+</section>
+<section id="ranked">
+  <h2>Ranked tools — for this exact job</h2>
+  <p class="intro">Ranked for: free-first, 9:16 vertical, one consistent 3D girl, real-photo anchors, sound built in. All tools below accept a real photo as an image / first-frame anchor and offer 9:16. Consistency stars are the research&rsquo;s ranking for this use case.</p>
+  <div class="filters" role="group" aria-label="Filter ranked tools">
+    <button type="button" data-filter="all" aria-pressed="true">All tools</button>
+    <button type="button" data-filter="daily" aria-pressed="false">Refills daily</button>
+    <button type="button" data-filter="once" aria-pressed="false">One-time only</button>
+    <button type="button" data-filter="none" aria-pressed="false">No real free tier</button>
+  </div>
+  <div class="tablewrap ranked">
+    <table id="rankTable">
+      <thead><tr><th>#</th><th>Tool</th><th>Free tier</th><th class="num">Cost / 10s clip</th><th>30s in one take?</th><th>Consistency</th><th>Sound</th></tr></thead>
+      <tbody>
+        <tr data-cat="daily"><td>1</td><td><strong>Google Flow</strong></td><td>5 × 8s/day · 150/mo (50 cr/day)</td><td class="num">10 cr (Lite 8s) / 30 cr (Omni 720p 10s)</td><td>No — 8s Lite / 10s Omni free, 15s paid</td><td>★★★★ ingredients + saved characters</td><td>Native</td></tr>
+        <tr data-cat="daily"><td>2</td><td><strong>PixVerse</strong></td><td>1 × 5s/day · ~32/mo (30 cr/day)</td><td class="num">~90 cr @720p / 35 cr @540p</td><td>No — max 15s</td><td>★★★ multi-ref 1–7</td><td>Native</td></tr>
+        <tr data-cat="daily"><td>3</td><td><strong>Wan</strong></td><td>1 × 3s/day · 30/mo (6 cr/day)</td><td class="num">~5–10 cr (Pro scale)</td><td><strong>Yes, 30s</strong></td><td>★★★★ multi-ref</td><td>Native</td></tr>
+        <tr data-cat="daily"><td>4</td><td><strong>Vidu</strong></td><td>~0–1/day · ~10/mo (unquantified login credits)</td><td class="num">20 cr @540p paid</td><td>Up to 16s (Q3)</td><td>★★★★ reference-to-video</td><td>Native</td></tr>
+        <tr data-cat="once"><td>5</td><td><strong>Hailuo</strong></td><td>0/day · 6 clips once (150 cr)</td><td class="num">50 cr @768p</td><td>Up to 15s (H3)</td><td>★★★★ 12 refs</td><td>Native (H3)</td></tr>
+        <tr data-cat="none"><td>6</td><td><strong>Kling</strong> (already paid)</td><td>0/day · 0–2/mo free</td><td class="num">100 cr @720p / 150 cr @1080p</td><td><strong>Yes, 30s</strong></td><td>★★★★ 15 refs</td><td>Native</td></tr>
+        <tr data-cat="once"><td>7</td><td><strong>Runway</strong></td><td>0/day · 2 clips once (125 cr)</td><td class="num">50 cr Turbo / 120 cr Gen-4.5</td><td>No — max 10s</td><td>★★★ references</td><td>Separate audio tools</td></tr>
+        <tr data-cat="daily"><td>8</td><td><strong>Adobe Firefly</strong></td><td>Daily generations, amount unpublished</td><td class="num">~200 cr / 10s equiv.</td><td>No — 5s videos</td><td>★★ none</td><td>Separate audio</td></tr>
+        <tr data-cat="daily"><td>9</td><td><strong>Pippit</strong> (CapCut/ByteDance)</td><td>Daily credits, amount unpublished</td><td class="num">Unpublished (Seedance inside)</td><td>Yes (Seedance 30s)</td><td>★★★ (Seedance refs)</td><td>Native</td></tr>
+        <tr data-cat="daily"><td>10</td><td><strong>Higgsfield</strong></td><td>0–10 cr/day (disputed)</td><td class="num">Varies by engine</td><td>Up to 30s</td><td>★★★★★ Soul ID (best)</td><td>By engine</td></tr>
+        <tr data-cat="none"><td>11</td><td><strong>Pika</strong></td><td><strong>0/day · 0/mo</strong></td><td class="num">40 cr (own 2.5) / 244 cr (Seedance)</td><td>Up to 30s (multi-shot)</td><td>★★★ ingredients</td><td>Separate apps</td></tr>
+        <tr data-cat="none"><td>12</td><td><strong>Seedance</strong> (direct)</td><td>0/day · 0 clips (5 cr once)</td><td class="num">61 cr @720p</td><td><strong>Yes, 30s</strong></td><td>★★★ refs</td><td>Native</td></tr>
+        <tr data-cat="none"><td>13</td><td><strong>Luma</strong></td><td><strong>No free plan</strong></td><td class="num">200 cr @720p</td><td>No — max 10s</td><td>★★ limited</td><td><strong>No</strong> (Ray3.2)</td></tr>
+        <tr data-cat="none"><td>—</td><td><strong>Sora</strong></td><td colspan="5">Discontinued — web/app ended Apr 26, 2026, API Sep 24, 2026. 0 clips.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mobile-cards" id="rankCards"></div>
+  <p class="note" style="margin-top:12px"><strong>Character-consistency ranking (research):</strong> Higgsfield Soul ID &gt; Flow Omni characters/ingredients &gt; Kling 4.0 Omni Reference (15 refs) &gt; Hailuo H3 Omni Reference (12 refs) &gt; Vidu reference-to-video &gt; Wan 3.0 multi-reference &gt; PixVerse V6 multi-ref (1–7) &gt; Seedance refs &gt; Pika / Runway / Luma.</p>
+  <div class="callout">
+    <p><strong>Practical warning — a child character is the hardest case for moderation.</strong> Keep her clearly stylised / cartoon-3D (not photorealistic), reuse the <em>same</em> approved reference sheet, and expect occasional refusals — especially on tools that block real faces in inputs (CapCut is documented to block inputs containing real faces). Flow itself requires users to be 18+.</p>
+  </div>
+</section>
+
+<section id="free">
+  <h2>Free tiers in detail — what each one really gives you</h2>
+  <p class="intro">December 2026. &ldquo;Finished video/month&rdquo; is what the free credits actually turn into, at the cheapest usable settings.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Free tier</th><th class="num">Per day</th><th class="num">Per month (30d)</th><th>Finished video / mo</th><th>Watermark / commercial</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Google Flow</strong></td><td>$0, 50 cr/day, no card</td><td class="num">50 cr</td><td class="num">1,500 cr</td><td><strong>150 × 8s Lite clips = 1,200s</strong> (or 50 × 10s Omni 720p = 500s; or 150 × 10s Omni 360p = 1,500s)</td><td>Invisible SynthID only; no visible watermark stated</td><td class="src">Verified live, Google Flow Help, Dec 5 2026 — <a href="https://support.google.com/flow/answer/16526234?hl=en">support.google.com/flow</a></td></tr>
+        <tr><td><strong>PixVerse</strong> (Basic)</td><td>$0, 60 once + 30/day</td><td class="num">30 cr</td><td class="num">960 cr (60+900)</td><td><strong>~32 × 5s 360p clips ≈ 150s</strong> (daily credits expire nightly, cannot be banked)</td><td>Watermark; non-commercial</td><td class="src">Index, checked Dec 3–4 2026 — <a href="https://honeyvid.ai/learn/pixverse-ai-free/">honeyvid.ai</a>; <a href="https://app.pixverse.ai/subscribe">app.pixverse.ai/subscribe</a> (verified live, confirms daily expiry at 00:00 UTC)</td></tr>
+        <tr><td><strong>Wan</strong> (wan.video)</td><td>$0, daily check-in 6 cr</td><td class="num">6 cr</td><td class="num">180 cr</td><td><strong>30 × 3s 480p clips = 90s</strong></td><td>Watermark</td><td class="src">Index, verified Dec 1 2026 — <a href="https://aitrendtool.com/tools/wan">aitrendtool.com</a>; <a href="https://bunnypick.com/tools/wan-ai">bunnypick.com</a>. Pricing page failed to load Dec 5 — index only</td></tr>
+        <tr><td><strong>Vidu</strong></td><td>$0, trial + daily login credits, amount <strong>unpublished</strong></td><td class="num">?</td><td class="num">~80 cr on older guides; tested account got 20 cr + 2 trial clips</td><td><strong>~10 × 8s clips ≈ 80s/mo</strong> (older 80-cr figure) — treat as unquantified</td><td>Watermark; no commercial use</td><td class="src">Index — <a href="https://bunnypick.com/tools/vidu">bunnypick.com</a> (test Nov 23 2026); <a href="https://costbench.com/software/ai-video-generators/vidu/">costbench.com</a> (checked Dec 4). Official pricing page loaded Dec 5 but rendered no figures</td></tr>
+        <tr><td><strong>Hailuo / MiniMax</strong></td><td>$0, <strong>0 monthly credits</strong>; one-time 150 cr welcome pack, expires 3 days after grant</td><td class="num">0</td><td class="num">150 cr once</td><td><strong>6 × 6s 768p clips = 36s, once only</strong></td><td>Watermark; commercial only on paid</td><td class="src">Index, Nov 3–26 2026 — <a href="https://aliteq.com/is-hailuo-ai-free">aliteq.com</a>; <a href="https://honeyvid.ai/learn/hailuo-ai-free/">honeyvid.ai</a>. Old &ldquo;100 free credits/day&rdquo; offer has ended</td></tr>
+        <tr><td><strong>Runway</strong></td><td>$0, 125 one-time credits, never expire, never renew</td><td class="num">0</td><td class="num">125 cr once</td><td><strong>2 × 10s Gen-4 Turbo clips = 20s, once only</strong> (Gen-4.5 needs a paid plan)</td><td>Watermark (free exports)</td><td class="src">Verified live, Dec 5 2026 — <a href="https://runwayml.com/pricing">runwayml.com/pricing</a></td></tr>
+        <tr><td><strong>Kling</strong> (Basic)</td><td>$0</td><td class="num">0 (disputed)</td><td class="num">0–66 cr</td><td><strong>0–2 × 5s clips/mo</strong></td><td>Watermark; 720p; no commercial use</td><td class="src">Index, disputed — official plan page lists no monthly credits</td></tr>
+        <tr><td><strong>Adobe Firefly</strong></td><td>$0, free daily generations</td><td class="num">?</td><td class="num">?</td><td><strong>Unquantified</strong> (amount not published)</td><td>—</td><td class="src">Index, checked Dec 4 2026 — <a href="https://aiplantracker.com/tools/adobe-firefly/">aiplantracker.com</a></td></tr>
+        <tr><td><strong>Pippit</strong> (CapCut/ByteDance)</td><td>$0, free daily credits</td><td class="num">?</td><td class="num">?</td><td><strong>Unquantified</strong> (amount not published); Seedance 2.5 inside</td><td>—</td><td class="src">Index, Nov 29 2026 — <a href="https://www.saastrials.com/guides/seedance-free">saastrials.com</a></td></tr>
+        <tr><td><strong>Higgsfield</strong></td><td>$0</td><td class="num">10 cr/day in older sources; <strong>Dec 2026 source says 0 credits</strong></td><td class="num">0–300 cr</td><td><strong>Unquantified / disputed</strong></td><td>Watermark</td><td class="src">Index, conflict — see Open questions</td></tr>
+        <tr><td><strong>Pika</strong></td><td>$0, <strong>0 monthly credits</strong>, packs only</td><td class="num">0</td><td class="num">0</td><td><strong>0 clips</strong></td><td>No watermark, but no commercial licence on Free</td><td class="src">Verified live, Dec 5 2026 — <a href="https://pika.art/pricing">pika.art/pricing</a></td></tr>
+        <tr><td><strong>Luma Dream Machine</strong></td><td><strong>No free plan</strong> (only &ldquo;free trial credits&rdquo;, amount unpublished)</td><td class="num">0</td><td class="num">0</td><td><strong>0 clips</strong></td><td>—</td><td class="src">Verified live (no free plan on page), Dec 5 2026 — <a href="https://lumalabs.ai/pricing">lumalabs.ai/pricing</a>; index Dec 2 — <a href="https://onvid.ai/faq/is-luma-dream-machine-free">onvid.ai</a></td></tr>
+        <tr><td><strong>Seedance</strong> (SeedVideo AI)</td><td>$0, <strong>5 credits once</strong></td><td class="num">0</td><td class="num">5 cr once</td><td><strong>0 Seedance 2.5 clips</strong> (smallest 2.5 clip = 12 cr); 1 × 4s Seedance 2.0 Mini</td><td>—</td><td class="src">Verified live (FAQ) Dec 5 — <a href="https://www.seeddance.io/pricing">seeddance.io/pricing</a>; index Dec 2 — <a href="https://www.seeddance.io/blog/seedance-2-5-price">seeddance.io/blog</a></td></tr>
+        <tr><td><strong>Sora (OpenAI)</strong></td><td><strong>Discontinued</strong></td><td class="num">—</td><td class="num">—</td><td><strong>0</strong></td><td>—</td><td class="src">Index — <a href="https://aliteq.com/is-sora-2-free">aliteq.com</a>; OpenAI Help: web/app ended Apr 26, 2026, API Sep 24, 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Per-tool detail — cost, length, consistency, sound</h3>
+  <p class="intro">Cost per 10s 9:16 clip is at the cheapest resolution that still looks acceptable for social (720p unless stated). All accept a real photo anchor and offer 9:16.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Cost per 10s 9:16 clip</th><th>30s in one take?</th><th>Character / face consistency</th><th>Sound</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Flow — Veo 3.1 Lite</strong></td><td><strong>10 cr flat</strong> (any 4/6/8s clip; 5 on Ultra). No true 10s — use 8s. 10s-equivalent ≈ 12.5 cr</td><td>No (max 8s)</td><td><strong>Strong.</strong> Ingredients/references + saved Characters (@name) with voice; Omni 1.2 is Google&rsquo;s consistency pick</td><td><strong>Yes, native</strong> (Veo sound; Omni native audio + voice consistency)</td></tr>
+        <tr><td><strong>Flow — Omni Flash 1.2</strong></td><td><strong>30 cr</strong> (720p, 3 cr/s); <strong>10 cr</strong> at 360p (1 cr/s)</td><td>No (max 10s free, 15s paid)</td><td><strong>Strongest in Flow</strong> — closer reference adherence, multi-turn editing</td><td><strong>Yes, native</strong> + custom voices</td></tr>
+        <tr><td><strong>Kling 4.0</strong> (owned)</td><td><strong>100 cr @720p</strong> (10 cr/s); <strong>150 cr @1080p</strong> (15 cr/s)</td><td><strong>Yes, 3–30s</strong></td><td><strong>Strong.</strong> Omni Reference: up to 15 refs, up to 10 keyframes</td><td><strong>Yes, native audio + lip-sync</strong></td></tr>
+        <tr><td><strong>Wan 3.0</strong></td><td>~5–10 cr (Pro: 300 cr = &ldquo;up to 60 videos&rdquo;; per-second API $0.10 @720p = $1.00/10s) — web-app per-clip cost not published</td><td><strong>Yes, up to 30s</strong></td><td><strong>Strong.</strong> Reference-to-video, up to 10 image / 5 video / 5 audio refs; Wan 2.6 uses up to 150 reference frames</td><td><strong>Yes, native</strong> dialogue/BGM/SFX</td></tr>
+        <tr><td><strong>Seedance 2.5</strong></td><td><strong>61 cr @720p</strong> (6.1 cr/s); 31 cr @480p; 180 cr @1080p</td><td><strong>Yes, 4–30s</strong></td><td>Strong — up to 30 images / 10 video / 10 audio refs; refs free</td><td><strong>Yes, native synced audio</strong></td></tr>
+        <tr><td><strong>Hailuo 2.3 / MiniMax H3</strong></td><td><strong>50 cr @768p</strong> (2.3, 10s); H3 ≈ $0.59/10s @768p paid</td><td>H3: <strong>yes, up to 15s</strong> (2.3: 6s free, 10s paid)</td><td><strong>Strong.</strong> H3 Omni Reference, up to 12 refs</td><td><strong>Yes, native stereo sound</strong> (H3)</td></tr>
+        <tr><td><strong>PixVerse V6</strong></td><td><strong>~90 cr @720p</strong> (9 cr/s API rate; web-app price shown on button, may differ); 35 cr @540p; 25 cr for 5s @360p</td><td>No (<strong>max 15s</strong>)</td><td>Good — multi-reference fusion, 1–7 named subject/background refs (@name)</td><td><strong>Yes, native audio</strong> (optional audio switch)</td></tr>
+        <tr><td><strong>Vidu Q3 / Q4</strong></td><td>Q4 540p: <strong>20 cr paid / 40 cr free</strong> (2 / 4 cr/s). Q3 Pro 1080p far pricier (24 cr/s)</td><td>Q3: <strong>up to 16s</strong>; Q4 shorter</td><td><strong>Strong, esp. multi-character.</strong> Reference-to-video, 10 refs/mo free, 300 paid</td><td><strong>Yes, native synced audio</strong> (Q3)</td></tr>
+        <tr><td><strong>Runway Gen-4 Turbo / 4.5</strong></td><td>Turbo <strong>50 cr</strong> (5 cr/s, image required); Gen-4.5 <strong>120 cr</strong> (12 cr/s)</td><td>No (<strong>max 10s</strong>)</td><td>Good — References v2 (Gen-4.5); Turbo needs an input image</td><td>Separate music/voice/SFX generation, not native synced in-clip audio</td></tr>
+        <tr><td><strong>Pika 2.5 / H3 Flex</strong></td><td>Pika 2.5 <strong>40 cr @720p</strong> (20 cr/5s); H3 Flex <strong>20 cr @768p</strong> (10 cr/5s)</td><td>Pika multi-shot <strong>up to 30s</strong> (own model)</td><td>Moderate — Ingredients 2.0; no Soul-ID-style trained character</td><td>Music/speech/SFX via separate apps in the platform</td></tr>
+        <tr><td><strong>Seedance 2.5 via Pika</strong></td><td><strong>244 cr @720p</strong> (122 cr/5s) — 4× the direct price</td><td>Yes, 30s</td><td>As Seedance above</td><td>Yes, native</td></tr>
+        <tr><td><strong>Kling 4.0 via Pika</strong></td><td><strong>236 cr @1080p</strong> (118 cr/5s)</td><td>Yes, 30s</td><td>As Kling above</td><td>Yes, native</td></tr>
+        <tr><td><strong>Luma Ray3.2</strong></td><td><strong>200 cr @720p</strong> (100 cr/5s); 800 cr @1080p</td><td>No (<strong>max 10s</strong>, 5s at 1080p HDR)</td><td>Limited (no trained-character system on own model)</td><td><strong>No</strong> — Ray3.2 has no generated audio</td></tr>
+        <tr><td><strong>Adobe Firefly</strong></td><td>~100 cr per 5s (2,000 cr = 20 × 5s videos on Standard) → ~200 cr/10s equiv.</td><td>No (5s videos)</td><td>Weak — no character-lock system</td><td>Video + separate audio tools</td></tr>
+        <tr><td><strong>Higgsfield</strong> (aggregator)</td><td>Varies by engine; Kling clip ~6 cr in older pricing (unreliable Dec 2026)</td><td>Up to 30s (Motion Control / Seedance)</td><td><strong>Best-in-class: Soul ID</strong> — train a character from 20–80 photos, holds face across shots</td><td>Depends on engine</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>Google Flow — what changed Dec 5, and how far 328 credits go</h2>
+  <p class="intro">Verified live on Google&rsquo;s own Help pages, Dec 5, 2026.</p>
+  <div class="twocol">
+    <div class="card">
+      <span class="tag warn">Retired Dec 5, 2026</span>
+      <h3>Fast, Quality &amp; Omni 1.1 are gone</h3>
+      <p>On <strong>December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 are retired from Flow</strong>. Google&rsquo;s wording: &ldquo;Until then, you can continue to generate with these models, but we recommend switching to Omni Flash 1.2 or Veo 3.1 Lite for future projects.&rdquo; Dec 5 is the retirement day — if they still show, that window closes today. Veo Extend was already retired Nov 5, 2026 (extending now needs a paid plan + Omni Flash 1.2).</p>
+      <p>After Dec 5, Flow has <strong>exactly two video models: Veo 3.1 Lite and Omni Flash 1.2</strong>. Both are open to free accounts; paid plans only raise the length ceiling (15s), enable extension/upscaling, and (Ultra) halve Lite&rsquo;s price.</p>
+    </div>
+    <div class="card">
+      <span class="tag">What Lite costs now</span>
+      <h3>10 credits flat — always take 8 seconds</h3>
+      <p><strong>Veo 3.1 Lite: flat 10 credits per clip</strong> (5 on Ultra) for 4, 6 or 8 seconds at 720p — always choose 8s. <strong>Omni Flash 1.2:</strong> 1 cr/s at 360p, 3 cr/s at 720p (seconds 1–10); 2/6 cr/s for seconds 11–15 (paid only).</p>
+      <p>Free daily allowance stays <strong>50 credits/day</strong>. Unused daily credits never roll over; monthly plan credits never roll over either. Non-subscribers may be blocked from video generation ~2–5pm UTC at peak hours.</p>
+      <p class="src">Sources: <a href="https://support.google.com/flow/answer/16526234?hl=en">Flow Help — credits</a> · <a href="https://support.google.com/flow/answer/16352836?hl=en">Flow Help — models &amp; features</a> (both verified live Dec 5, 2026)</p>
+    </div>
+  </div>
+  <h3>What your ~328 credits buy after Dec 5</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Use</th><th class="num">Clips</th><th class="num">Total footage</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Veo 3.1 Lite, 8s</strong></td><td class="num">32 clips</td><td class="num">256s (4 min 16s)</td><td><strong>Best use</strong></td></tr>
+        <tr><td>Omni 720p, 10s</td><td class="num">10 clips</td><td class="num">100s (300 credits spent), 28 credits left over</td><td>Good if you need Omni quality</td></tr>
+        <tr><td>Omni 360p, 10s</td><td class="num">32 clips</td><td class="num">320s</td><td>Draft quality — free accounts cannot upscale</td></tr>
+        <tr><td>Omni 720p, 8s</td><td class="num">13 clips</td><td class="num">104s</td><td>Poor value vs Lite</td></tr>
+        <tr><td><em>Before Dec 5 only:</em> Fast / Quality</td><td class="num">16 / 3 clips</td><td class="num">—</td><td>Spending the stockpile on Quality would have been the worst use — <strong>do not spend them on Quality/Fast in their final hours; Lite gives 10× more clips than Quality per credit</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:14px">
+    <p><strong>Caveats on the 328:</strong> (a) if they are <em>monthly plan</em> credits, they expire at the end of the billing cycle and do not roll over — check the expiry in the account and spend Lite clips before then; (b) if they are purchased AI credits, Google says they &ldquo;may expire after a certain period, as set out when you acquire them&rdquo;; (c) their type and expiry date are unknown from the research — check the balance/expiry in the Flow account before planning around them.</p>
+  </div>
+</section>
+
+<section id="paid">
+  <h2>Cheapest paid plans — for comparison only</h2>
+  <p class="intro">You said no more buying, so this table is <strong>not a recommendation</strong> — it is here so you can see what volume would cost if you ever chose to spend, and why Kling is the expensive way to buy volume. Prices are December 2026, monthly billing.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Plan</th><th class="num">$/mo</th><th class="num">Credits/mo</th><th>10s clips/mo (cheapest usable model)</th><th class="num">$ per 10s clip</th></tr></thead>
+      <tbody>
+        <tr><td>Google AI Plus (for Flow)</td><td class="num">$4.99</td><td class="num">+200 Flow cr (+50/day free)</td><td>20 Lite 8s clips (or 6 × 10s Omni 720p)</td><td class="num">$0.25 (Lite)</td></tr>
+        <tr><td>Wan Pro</td><td class="num">$6.50</td><td class="num">300</td><td>&ldquo;Up to 60 videos&rdquo; (vendor claim)</td><td class="num">~$0.11–0.22 (if 5–10 cr/video)</td></tr>
+        <tr><td>Kling Standard</td><td class="num">$6.50 promo, then $8.80</td><td class="num">660</td><td>6 × 10s 720p 4.0 (100 cr) / 4 × 10s 1080p (150 cr)</td><td class="num">$1.33 @720p / $2.00 @1080p</td></tr>
+        <tr><td>Adobe Firefly Standard</td><td class="num">$9.99</td><td class="num">2,000 generative cr</td><td>~20 × 5s videos (≈10 × 10s equiv.)</td><td class="num">~$1.00/10s equiv.</td></tr>
+        <tr><td>Vidu Standard</td><td class="num">$10 ($8.25/yr)</td><td class="num">800</td><td><strong>40 × 10s @540p Q4</strong> (20 cr)</td><td class="num"><strong>$0.25</strong></td></tr>
+        <tr><td>PixVerse Standard</td><td class="num">$10 ($8/yr)</td><td class="num">1,200 + 60/day (= ~3,000/mo)</td><td>~33 × 10s @720p V6 (90 cr)</td><td class="num">~$0.30</td></tr>
+        <tr><td>Pika Starter</td><td class="num">$10 ($8/yr)</td><td class="num">600</td><td>15 × 10s Pika 2.5 @720p (40 cr)</td><td class="num">$0.67</td></tr>
+        <tr><td>Hailuo Standard</td><td class="num">$10.50 ($8.40/yr)</td><td class="num">1,000</td><td>20 × 10s @768p 2.3 (50 cr)</td><td class="num">$0.53</td></tr>
+        <tr><td>Runway Standard</td><td class="num">$15 ($12/yr)</td><td class="num">625</td><td>12 × 10s Turbo (50 cr) / 5 × 10s Gen-4.5 (120 cr)</td><td class="num">$1.20 / $2.88</td></tr>
+        <tr><td>Seedance Lite (SeedVideo AI)</td><td class="num">$14.90 ($13/yr)</td><td class="num">100</td><td><strong>1 × 10s 720p 2.5</strong> (61 cr, 10% off = 55 cr) — worst value here</td><td class="num">~$7–15</td></tr>
+        <tr><td>Google AI Pro (for Flow)</td><td class="num">$19.99</td><td class="num">+1,000 Flow cr (+50/day)</td><td>100 Lite clips / 33 × 10s Omni 720p</td><td class="num">$0.20 (Lite) / $0.60 (Omni)</td></tr>
+        <tr><td>Luma Plus</td><td class="num">$30 ($25/yr)</td><td class="num">10,000</td><td>50 × 10s Ray3.2 @720p (200 cr)</td><td class="num">$0.60 — but no audio, max 10s</td></tr>
+        <tr><td>Vidu Premium / Ultimate</td><td class="num">$43 / $115</td><td class="num">3,500 / 10,000</td><td>175 / 500 × 10s @540p Q4</td><td class="num">$0.25</td></tr>
+        <tr><td>Hailuo Pro</td><td class="num">$38</td><td class="num">4,500</td><td>90 × 10s @768p</td><td class="num">$0.42</td></tr>
+        <tr><td>Runway Pro / Max</td><td class="num">$35 / $95</td><td class="num">2,250 / 9,500</td><td>45 / 190 × 10s Turbo</td><td class="num">$0.78 / $0.50</td></tr>
+        <tr><td>Pika Creator / Fancy</td><td class="num">$35 / $95</td><td class="num">2,600 / 8,550</td><td>65 / 213 × 10s Pika 2.5</td><td class="num">$0.54 / $0.45</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:10px"><strong>If you ever did spend, the cheapest next steps in the research are:</strong> Google AI Plus $4.99/mo (+200 Flow cr = 20 more Lite clips), Wan Pro $6.50/mo (300 cr, &ldquo;up to 60 videos&rdquo;, 30s + audio), or Vidu Standard $10/mo (800 cr = 40 × 10s at 540p). Kling Standard at $6.50→$8.80 is the most expensive per 10s clip of the cheap plans ($1.33–$2.00) — its value is the 30s take and consistency, not volume.</p>
+  <ul class="tight">
+    <li><strong>Wan Pro price conflict:</strong> aitrendtool (Dec 1, 2026) lists $6.50/mo billed monthly; bunnypick (Nov 25) lists $10/mo list / $5 yearly — treat as $6.50–$10.</li>
+    <li><strong>Pika Starter credits were cut</strong> 900 → 600 on Nov 6, 2026 (aiplantracker, Dec 4).</li>
+    <li><strong>Seedance credit counts conflict</strong> between seeddance.io (Lite 100 / Pro 200 / Premium 1,300) and seedancenow.com (Lite 300 / Pro 600 / Premium 3,500) at the same prices — different listings; the Dec 2 seeddance.io figures are used above.</li>
+    <li><strong>Google AI plan prices</strong> ($4.99 / $19.99 / $99.99) are from corroborated secondary sources; Google&rsquo;s own One page did not render plan prices on Dec 5.</li>
+    <li><strong>Pika Creator price:</strong> the plan card rendered $43/mo but the compare table and FAQ on the same official page say $35/mo — $35 used above.</li>
+  </ul>
+</section>
+
+<section id="pc">
+  <h2>The mini PC — plain answer: it cannot make the videos</h2>
+  <p class="intro">Intel N150: 4 Gracemont efficiency cores (4 threads, up to 3.6 GHz, 6 W), PassMark ~5,344, Geekbench 6 multi ~2,849, 24-EU integrated graphics (~0.4 TFLOPS), single-channel RAM, no NPU. Every open video model needs a GPU.</p>
+  <div class="callout red">
+    <p><strong>Verdict: local generation is not feasible for mass production — plainly.</strong> Even the smallest model would take <strong>many hours per 5-second 480p clip</strong> on 4 efficiency cores, with a high chance of running out of memory or crashing. For 2–3 videos a day it is a non-starter. Most open models also have <strong>no native audio</strong>, and Wan 3.0 has <strong>no open weights at all</strong>.</p>
+  </div>
+  <div class="tablewrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>Model</th><th>Minimum hardware (vendor / hands-on sources)</th><th>On the N150?</th></tr></thead>
+      <tbody>
+        <tr><td>Wan 2.1 T2V-1.3B (smallest usable)</td><td><strong>8.19 GB VRAM</strong> (RTX 3060 class); &ldquo;CPU only · 32 GB RAM: Not recommended… use a GPU route or a rented 16 GB GPU&rdquo;</td><td><strong>No</strong></td></tr>
+        <tr><td>Wan 2.2 TI2V-5B / 14B</td><td>5B: consumer RTX 4090, 5s 720p in &lt;9 min; 14B: 22–26 GB VRAM (FP8)</td><td><strong>No</strong></td></tr>
+        <tr><td>HunyuanVideo 13B</td><td><strong>45–60 GB VRAM</strong> peak (Tencent repo)</td><td><strong>No</strong></td></tr>
+        <tr><td>Mochi 1 (10B)</td><td><strong>~60 GB VRAM</strong>, at least one H100 recommended</td><td><strong>No</strong></td></tr>
+        <tr><td>LTX-Video 2.x</td><td>24 GB VRAM min (int8, RTX 3090); ~72s per 720p/5s clip <em>on that GPU</em></td><td><strong>No</strong></td></tr>
+        <tr><td>CogVideoX-5B</td><td>12 GB VRAM</td><td><strong>No</strong></td></tr>
+        <tr><td>FramePack 13B</td><td>6 GB VRAM minimum — still a GPU floor</td><td><strong>No</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>What the mini PC <em>is</em> for — the free editing bay</h3>
+    <p>DaVinci Resolve Free and CapCut desktop for stitching/grading, FFmpeg for joining takes, Audacity for voice/SFX, and file storage/uploading — all run fine on an N150. Video2X (free/open-source Real-ESRGAN + RIFE upscaling/interpolation) can run on its Intel iGPU via Vulkan but will be slow. Topaz Video AI at $299/yr is paid, not free — skip it.</p>
+  </div>
+</section>
+
+<section id="stretch">
+  <h2>Stretch every credit — 11 legitimate methods</h2>
+  <ol class="routine">
+    <li><b>Stitch short takes — the core method</b><p>Generate 8s (Flow Lite) or 10s takes and join 2–3 in CapCut (free) or DaVinci Resolve Free. Keep continuity with the <em>same</em> character references, the <em>same</em> first-frame photo, and first+last frames: end frame of take 1 = start frame of take 2. Extend modes cost the same per second as a new take — manual stitching is free.</p></li>
+    <li><b>Always take the flat-rate maximum</b><p>Flow Lite costs 10 cr whether the clip is 4, 6 or 8s — always generate 8s. Omni is per-second, so set the exact length needed, no longer.</p></li>
+    <li><b>Draft cheap, render the winner once</b><p>Test prompts at 360p (Omni 1 cr/s vs 3 cr/s at 720p; PixVerse 5 cr/s at 360p vs 9 at 720p vs 18 at 1080p; Wan 480p). Only re-render the approved prompt at full resolution. Never test at 1080p.</p></li>
+    <li><b>One-take 30s models only for hero shots</b><p>Kling 4.0, Wan 3.0 and Seedance 2.5 do 30s in one pass — this saves <em>continuity</em> and failed-take waste, not credits per second. Reserve Kling Standard for hero shots — at 660 credits/month that is about two 30s takes at 720p a month.</p></li>
+    <li><b>Stretch footage without new credits</b><p>Loop/ping-pong a good take, slow it down (CapCut free slow-mo; RIFE interpolation via free Video2X), add a slow Ken Burns zoom/pan over a still or short clip, and reuse B-roll across videos with a different voiceover/music bed. A 5s take can credibly fill 10–15s of screen time.</p></li>
+    <li><b>Reuse the character, don&rsquo;t regenerate her</b><p>Build one character sheet once (3–5 angles + outfit + the real-place photo composited as a first frame, e.g. with Nano Banana free inside Flow) and reuse the identical references in every tool. Regenerating the character per clip is the biggest hidden credit sink and the main cause of face drift.</p></li>
+    <li><b>Add sound outside the video model</b><p>Record dialogue/music/SFX in the free editor (family voices on a phone + CapCut&rsquo;s free audio) instead of paying the native-audio premium on Kling/Seedance/Hailuo. Native audio is a convenience, not a requirement for Shorts/Reels.</p></li>
+    <li><b>Never let daily credits lapse</b><p>Flow&rsquo;s 50 and PixVerse&rsquo;s 30 expire at the end of the day (00:00 UTC for PixVerse); Wan&rsquo;s 6 expire the next day. Generate takes daily even on non-posting days and bank the <em>files</em>.</p></li>
+    <li><b>Pick tools that refund failures</b><p>Hailuo and Seedance do not charge for failed generations; Kling&rsquo;s web app <em>does</em> charge for failed generations (per aivario, Oct 2026) — test risky prompts on Flow/PixVerse first.</p></li>
+    <li><b>Upscale free, not paid</b><p>Flow paid plans upscale ≤10s clips to 1080p for 0 credits; CapCut free has one-tap upscaling; Video2X is free/open-source. Do not buy Topaz ($299/yr) or pay per-second upscale rates (Luma charges 10 cr/s to upscale to 1080p).</p></li>
+    <li><b>Don&rsquo;t pay to remove watermarks on test clips</b><p>Post the clean Flow / Kling-paid clips as the hero videos and accept watermarked PixVerse/Wan/Vidu clips as B-roll, or keep them as drafts. (Do not crop watermarks out — that breaches most tools&rsquo; terms.)</p></li>
+  </ol>
+</section>
+
+<section id="open">
+  <h2>Open questions — what could not be verified</h2>
+  <p class="intro">Stated plainly, so nothing here is mistaken for a promise.</p>
+  <ul class="tight">
+    <li><strong>Wan pricing page</strong> (create.wan.video/pricing) failed to load on Dec 5 — Wan prices/credit counts are index-only (Dec 1 checks), and Pro&rsquo;s price is disputed ($6.50 vs $10 list). The Wan free check-in amount (6 cr) comes from a hands-on test, not the pricing page.</li>
+    <li><strong>Vidu pricing page</strong> rendered no figures on Dec 5; free-tier size is disputed (80 cr/mo in older guides vs 20 cr + 2 trials in a Nov 23 hands-on test vs &ldquo;login credits, amount unpublished&rdquo; on the current page).</li>
+    <li><strong>Kling Basic free credits</strong> are disputed (66 cr/mo in some Nov guides; official page lists no monthly credits; the &ldquo;66&rdquo; is also what $1 buys). Treat as 0–66/mo.</li>
+    <li><strong>Seedance credit counts</strong> conflict between seeddance.io (Lite 100 / Pro 200 / Premium 1,300 cr) and seedancenow.com (300 / 600 / 3,500 cr) at identical prices.</li>
+    <li><strong>Higgsfield free tier</strong> conflicts (10 cr/day in older sources vs 0 credits in a Dec 1, 2026 source); current paid prices ($15/200 cr Starter) also changed twice in Q4 2026.</li>
+    <li><strong>PixVerse web-app per-clip cost</strong> is shown only on the generate button and may differ from the published API per-second rates used above.</li>
+    <li><strong>Google AI plan prices</strong> ($4.99/$19.99/$99.99) could not be read on Google&rsquo;s own One page on Dec 5 (page did not render prices); they are corroborated across multiple Nov 2026 sources.</li>
+    <li><strong>The 328 Flow credits:</strong> their type (daily vs monthly vs purchased AI credits) and expiry date are unknown — if they are monthly plan credits they expire at cycle end and do not roll over. Check the balance/expiry in the Flow account before planning around them.</li>
+    <li><strong>Hailuo official pricing page</strong> loaded Dec 5 but yielded no pricing text; Hailuo figures are from Nov 3–26, 2026 checks of that page.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources</h2>
+  <ul>
+    <li>Google Flow Help — credits (verified live Dec 5, 2026): <a href="https://support.google.com/flow/answer/16526234?hl=en">https://support.google.com/flow/answer/16526234?hl=en</a></li>
+    <li>Google Flow Help — models &amp; features (verified live Dec 5, 2026): <a href="https://support.google.com/flow/answer/16352836?hl=en">https://support.google.com/flow/answer/16352836?hl=en</a></li>
+    <li>Runway pricing (verified live Dec 5, 2026): <a href="https://runwayml.com/pricing">https://runwayml.com/pricing</a></li>
+    <li>Luma pricing (verified live Dec 5, 2026; no free plan listed): <a href="https://lumalabs.ai/pricing">https://lumalabs.ai/pricing</a></li>
+    <li>Pika pricing (verified live Dec 5, 2026): <a href="https://pika.art/pricing">https://pika.art/pricing</a></li>
+    <li>PixVerse subscribe (verified live Dec 5, 2026; daily-credit expiry): <a href="https://app.pixverse.ai/subscribe">https://app.pixverse.ai/subscribe</a></li>
+    <li>Seedance / SeedVideo AI pricing (verified live Dec 5, 2026; FAQ only): <a href="https://www.seeddance.io/pricing">https://www.seeddance.io/pricing</a></li>
+    <li>Hailuo pricing (loaded Dec 5, no pricing text extracted): <a href="https://hailuoai.video/pricing">https://hailuoai.video/pricing</a></li>
+    <li>Vidu pricing (loaded Dec 5, no figures rendered): <a href="https://vidu.com/pricing">https://vidu.com/pricing</a></li>
+    <li>Wan pricing — FAILED to load Dec 5 (index only): <a href="https://create.wan.video/pricing">https://create.wan.video/pricing</a></li>
+    <li>PixVerse free-plan check, Dec 3, 2026: <a href="https://honeyvid.ai/learn/pixverse-ai-free/">https://honeyvid.ai/learn/pixverse-ai-free/</a></li>
+    <li>Hailuo free-plan check, Nov 3, 2026: <a href="https://aliteq.com/is-hailuo-ai-free">https://aliteq.com/is-hailuo-ai-free</a> · Hailuo costs, Nov 26, 2026: <a href="https://honeyvid.ai/learn/hailuo-ai-free/">https://honeyvid.ai/learn/hailuo-ai-free/</a></li>
+    <li>Wan pricing, verified Dec 1, 2026: <a href="https://aitrendtool.com/tools/wan">https://aitrendtool.com/tools/wan</a> · Wan free test, Nov 25, 2026: <a href="https://bunnypick.com/tools/wan-ai">https://bunnypick.com/tools/wan-ai</a></li>
+    <li>Kling pricing, Dec 4, 2026: <a href="https://faceloom.com/blog/kling-ai-pricing-explained">https://faceloom.com/blog/kling-ai-pricing-explained</a></li>
+    <li>Vidu pricing, checked Dec 4, 2026: <a href="https://costbench.com/software/ai-video-generators/vidu/">https://costbench.com/software/ai-video-generators/vidu/</a> · Vidu hands-on free test, Nov 23, 2026: <a href="https://bunnypick.com/tools/vidu">https://bunnypick.com/tools/vidu</a></li>
+    <li>Seedance 2.5 costs, verified Dec 2, 2026: <a href="https://www.seeddance.io/blog/seedance-2-5-price">https://www.seeddance.io/blog/seedance-2-5-price</a></li>
+    <li>Sora discontinuation: <a href="https://aliteq.com/is-sora-2-free">https://aliteq.com/is-sora-2-free</a></li>
+    <li>Luma free-plan check, Dec 2, 2026: <a href="https://onvid.ai/faq/is-luma-dream-machine-free">https://onvid.ai/faq/is-luma-dream-machine-free</a></li>
+    <li>Adobe Firefly pricing, checked Dec 4, 2026: <a href="https://aiplantracker.com/tools/adobe-firefly/">https://aiplantracker.com/tools/adobe-firefly/</a></li>
+    <li>Flow Dec 5 retirement guide: <a href="https://editlogic.io/veo-3-1-retires-december-5-what-to-use-instead/">https://editlogic.io/veo-3-1-retires-december-5-what-to-use-instead/</a></li>
+    <li>Local-model hardware &amp; Intel N150 specs: <a href="https://www.notebookcheck.net/Intel-Processor-N150-Processor-Benchmarks-and-Specs.951351.0.html">notebookcheck.net — Intel N150</a> · <a href="https://www.cpubenchmark.net/cpu.php?cpu=Intel+N150&id=6304">cpubenchmark.net — Intel N150</a></li>
+  </ul>
+  <p class="note">All prices and credit figures are December 2026, from the research completed Dec 5, 2026. Where sources disagreed, the disagreement is shown on this page rather than hidden.</p>
+</footer>
+</div>
+<script>
+(function(){
+  // Ranked table -> mobile cards (built from the same rows, single source of truth)
+  var table = document.getElementById('rankTable');
+  var cardsHost = document.getElementById('rankCards');
+  if(table && cardsHost){
+    var rows = table.querySelectorAll('tbody tr');
+    rows.forEach(function(r){
+      var cells = r.querySelectorAll('td');
+      var card = document.createElement('div'); card.className='mcard'; card.setAttribute('data-cat', r.getAttribute('data-cat')||'all');
+      if(cells.length>=7){
+        card.innerHTML = '<h4>#'+cells[0].textContent+' — '+cells[1].textContent+'</h4><dl>'
+          +'<dt>Free tier</dt><dd>'+cells[2].innerHTML+'</dd>'
+          +'<dt>Cost / 10s</dt><dd>'+cells[3].innerHTML+'</dd>'
+          +'<dt>30s take?</dt><dd>'+cells[4].innerHTML+'</dd>'
+          +'<dt>Consistency</dt><dd>'+cells[5].innerHTML+'</dd>'
+          +'<dt>Sound</dt><dd>'+cells[6].innerHTML+'</dd></dl>';
+      } else {
+        card.innerHTML = '<h4>'+cells[1].textContent+'</h4><p>'+ (cells[2]?cells[2].textContent:'') +'</p>';
+      }
+      cardsHost.appendChild(card);
+    });
+  }
+  // Filters
+  var btns = document.querySelectorAll('.filters button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-filter');
+      document.querySelectorAll('#rankTable tbody tr, #rankCards .mcard').forEach(function(el){
+        el.style.display = (f==='all' || el.getAttribute('data-cat')===f) ? '' : 'none';
+      });
+    });
+  });
+  // Calculator — take-based, matching the daily plan in the research:
+  // each video is built from 8s Lite takes (a video up to 10s = 1 take + a short editor stretch);
+  // Flow gives 5 takes/day, and the plan's 2 x 16s day uses 4, leaving the 5th as the retake.
+  var cv = document.getElementById('cVideos'), cl = document.getElementById('cLen');
+  var vv = document.getElementById('vVideos'), vl = document.getElementById('vLen'), out = document.getElementById('calcOut');
+  function takesFor(len){ return len <= 10 ? 1 : Math.ceil(len/8); }
+  function calc(){
+    var v = parseInt(cv.value,10), len = parseInt(cl.value,10);
+    vv.textContent = v; vl.textContent = len;
+    var per = takesFor(len), needed = v*per, finishedMo = v*len*30;
+    var flowTakes = 5; // 50 Flow credits/day / 10 cr per Lite take
+    out.className = 'calc-out ' + (needed <= flowTakes+2 ? 'ok' : 'no');
+    var html = '<p><strong>'+v+' video'+(v>1?'s':'')+'/day × '+len+'s = '+finishedMo.toLocaleString()+'s finished per month.</strong> Built from 8s Lite takes, that is '+per+' take'+(per>1?'s':'')+' per video — <strong>'+needed+' takes a day</strong>. Flow&rsquo;s free 50 credits give you 5 takes a day.</p>';
+    if(needed <= flowTakes){ html += '<p>✅ Fits inside the Flow backbone alone, with '+(flowTakes-needed)+' spare take'+(flowTakes-needed===1?'':'s')+' a day for retakes. This is inside the $0 plan.</p>'; }
+    else if(needed <= flowTakes+2){ html += '<p>⚠️ Only with help: the extra takes must come from PixVerse + Wan B-roll and, in month 1, the 328-credit reserve and one-time trials. Tight, and it will not repeat every month — the steady $0 routine is 2 videos/day at up to 16s (4 takes, 1 spare).</p>'; }
+    else { html += '<p>❌ Not achievable free on one set of accounts. Shorten the videos or drop the count — or use a second family member&rsquo;s own Flow account, which adds another 5 takes a day.</p>'; }
+    out.innerHTML = html;
+  }
+  if(cv && cl){ cv.addEventListener('input', calc); cl.addEventListener('input', calc); calc(); }
+})();
+</script>
+</body>
+</html>

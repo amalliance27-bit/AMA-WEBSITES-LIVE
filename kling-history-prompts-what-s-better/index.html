@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Kling — History, Prompts &amp; What's Better</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbf9; --surface:#ffffff; --surface2:#f2efe9; --ink:#171512; --muted:#6b6560; --line:#e6e0d6;
+  --accent:#b45309; --accent2:#0f766e; --accent-soft:#fef3c7; --good:#15803d; --warn-bg:#fffbeb; --warn-line:#f59e0b;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --surface:#1c1a17; --surface2:#26221e; --ink:#f3efe8; --muted:#a8a09a; --line:#38322c; --accent:#f59e0b; --accent2:#2dd4bf; --accent-soft:#292018; --warn-bg:#221c0f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;font-size:16.5px}
+a{color:var(--accent2);text-decoration-color:color-mix(in srgb,var(--accent2) 40%,transparent)}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:.1em 0 .25em}
+h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 .4em}
+h3{font-size:1.35rem;margin:0 0 .35em}
+p{margin:.6em 0}
+small,.src{font-size:.82rem;color:var(--muted)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:36px 0 8px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lede{font-size:1.18rem;color:var(--muted);max-width:720px;line-height:1.55}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.pill{font-size:.82rem;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.pill strong{color:var(--accent)}
+.verdict-hero{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 22px 18px;margin:22px 0 28px}
+.verdict-hero h3{color:inherit;font-size:1.5rem}
+.verdict-hero p{opacity:.92}
+.verdict-hero a{color:#fcd34d}
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+nav.toc .wrap{display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--accent)}
+section{padding:34px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-family:"DM Sans",sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+.stat{font-family:"DM Serif Display",serif;font-size:2rem;line-height:1}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+/* timeline */
+.tl{position:relative;margin:18px 0 0;padding-left:22px;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding:0 0 20px 10px}
+.tl-item::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-date{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--accent);font-weight:600}
+.tl-item h3{margin:.15em 0}
+.tl-item p{color:var(--muted);font-size:.96rem;margin:.3em 0}
+.tl-item.current{background:var(--accent-soft);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px 14px;margin-left:-6px}
+/* prompt */
+.formula{background:var(--surface2);border-radius:12px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
+.example{background:#111827;color:#f9fafb;border-radius:14px;padding:20px}
+@media(prefers-color-scheme:dark){.example{background:#0b0f14;border:1px solid var(--line)}}
+.example blockquote{margin:0;font-size:1.05rem;line-height:1.65;font-style:italic}
+.example .weak{opacity:.65;font-style:normal;font-size:.95rem;margin-top:14px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.copybtn{margin-top:14px;background:#f59e0b;color:#111827;border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:40px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:12px 12px 12px 52px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{font-family:"JetBrains Mono",monospace;font-size:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tablewrap{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+@media(max-width:760px){
+  .tablewrap{border:0;background:transparent}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 4px}
+  td{border:0;padding:7px 12px}
+  td::before{content:attr(data-l);display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:16px 18px}
+.goodbox{background:color-mix(in srgb,var(--accent2) 10%,var(--surface));border:1px solid var(--accent2);border-radius:12px;padding:16px 18px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.35}
+@media(max-width:560px){.tag{white-space:normal}}
+summary::-webkit-details-marker{display:none}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 52px}}
+.bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.bar.teal i{background:var(--accent2)}
+.toggle{display:flex;gap:8px;margin:12px 0}
+.toggle button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:38px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 0 44px}
+footer li{margin:5px 0;font-size:.88rem;word-break:break-word}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Researched 6 December 2026 · Late-2026 snapshot</div>
+<h1>Kling, explained —<br><em>and what beats it</em></h1>
+<p class="lede">Who makes Kling, how it grew from silent 5-second clips to 30-second films with sound, how people actually prompt it to keep one person's face steady — and an honest answer to “is there anything better?”</p>
+<div class="meta">
+<span class="pill">Maker: <strong>Kuaishou Technology, Beijing</strong></span>
+<span class="pill">Launched: <strong>June 2024</strong></span>
+<span class="pill">Flagship today: <strong>Kling 4.0</strong></span>
+<span class="pill">Native clip: <strong>up to 30 seconds</strong></span>
+</div>
+<div class="verdict-hero">
+<div class="kicker" style="color:#fcd34d">The short answer</div>
+<h3>Seedance 2.5 is best for one real face held for 30 seconds. Kling 4.0 is the best all-in-one studio. Hailuo H3 is the best cheap start.</h3>
+<p>That verdict is narrow. Seedance 2.5 (ByteDance) wins on reference capacity — 50 assets in one pass vs Kling's 15 — and realistic people. Kling 4.0 wins on keyframes, editing and price at 1080p, and is the practical pick if you want one subscription that does everything. Full reasoning is in <a href="#verdict">§3 — Verdict</a> below. Prices are per <em>attempt</em> — a failed generation still spends credits — from Oct–Nov 2026 trackers; verify on each tool's own pricing page before subscribing.</p>
+</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+<a href="#history">1 · History</a><a href="#prompting">2 · Prompting &amp; consistency</a><a href="#rivals">3 · What's better</a><a href="#verdict">Verdict</a><a href="#open">Open questions</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- HISTORY -->
+<section id="history">
+<div class="kicker">Part one</div>
+<h2>A little history</h2>
+<p><strong>Kling AI is made by Kuaishou Technology</strong> — a Chinese short-video company headquartered in Haidian District, Beijing, founded in 2011 by Su Hua and Cheng Yixiao, listed in Hong Kong (HKEX: 1024.HK). Kuaishou runs the world's second-largest short-video platform (Kwai / Snack Video outside China), competing mainly with ByteDance's Douyin/TikTok. Kling itself is built on a Diffusion Transformer (DiT) architecture with a proprietary 3D variational autoencoder (VAE) for spatiotemporal compression. <span class="src">Sources: <a href="http://aiwiki.ai/wiki/kling">aiwiki.ai/wiki/kling</a>; <a href="https://www.scriptbyai.com/kling-ai-timeline/">scriptbyai.com — Kling timeline</a> (updated 17 Nov 2026).</span></p>
+
+<div class="grid3" style="margin:16px 0">
+<div class="card"><div class="stat">$100m</div><p><strong>Annualised revenue run-rate by March 2025</strong> — 10 months after launch, rising to $240m by Dec 2025.</p></div>
+<div class="card"><div class="stat">60m+</div><p><strong>Creators claimed at the 3.0 launch</strong> (Feb 2026), with 600m+ videos produced and 30,000+ enterprise clients.</p></div>
+<div class="card"><div class="stat">RMB 650m+</div><p><strong>Q1 2026 Kling revenue</strong> reported by Kuaishou, up more than 300% year-on-year. <span class="src">Source for all three: aiwiki.ai/wiki/kling.</span></p></div>
+</div>
+
+<h3 style="margin-top:22px">Version timeline</h3>
+<div class="tl">
+<div class="tl-item"><div class="tl-date">6 JUN 2024 — 1.0</div><h3>First release</h3><p>Testing in China via the KuaiYing app 6 Jun, formal unveiling 10 Jun, global beta 25 Jul at klingai.com. Text-to-video and image-to-video; claimed up to 2 minutes at 1080p/30 fps. Global beta launched with 66 free daily credits.</p></div>
+<div class="tl-item"><div class="tl-date">19 SEP 2024 — 1.5</div><h3>Motion Brush &amp; camera controls</h3><p>Draw movement paths for up to 6 elements; Static Brush pins areas still. 1080p in Professional mode, camera movement controls, up to 4 videos at once. End-frame arrived late Dec 2024.</p></div>
+<div class="tl-item"><div class="tl-date">19 DEC 2024 — 1.6</div><h3>Better image-to-video</h3><p>Kuaishou claimed a 195% improvement in image-to-video over 1.5, with better prompt adherence, human motion, facial expressions and lighting. Elements (1–4 reference images) added 23 Jan 2025; Extend in 5-second steps to 3 minutes arrived Mar 2025.</p></div>
+<div class="tl-item"><div class="tl-date">15 APR 2025 — 2.0 Master</div><h3>Multimodal Visual Language</h3><p>Combine text with image/video references; multimodal editing (add / remove / replace elements). Kolors 2.0 image model alongside. Kuaishou claimed a 182% win ratio vs Google Veo 2 in internal tests. 22m+ global users by then.</p></div>
+<div class="tl-item"><div class="tl-date">26 MAY 2025 — 2.1</div><h3>Three tiers</h3><p>Standard 720p (20 credits / 5 s), Professional 1080p (35 credits / 5 s), Master 1080p (best dynamics). Keyframing for start/end positions; improved character and camera control.</p></div>
+<div class="tl-item"><div class="tl-date">23 SEP 2025 — 2.5 Turbo</div><h3>Faster, cheaper, #1 blind-tested</h3><p>Multi-step prompt parsing, better high-action motion, ~30% cheaper than 2.1 (25 credits for 1080p 5 s). Reached <strong>#1 on the Artificial Analysis Video Arena for both text- and image-to-video in Oct 2025</strong>.</p></div>
+<div class="tl-item"><div class="tl-date">1 DEC 2025 — O1</div><h3>One unified engine</h3><p>Billed as the industry's first unified multimodal video model: generation, editing, inpainting, style transfer and shot extension in one engine, with “director-like memory” for multiple subjects and natural-language edits. 3–10 s clips.</p></div>
+<div class="tl-item"><div class="tl-date">3 DEC 2025 — 2.6</div><h3>First Kling with sound</h3><p><strong>Native audio in one pass</strong> — dialogue, narration, singing/rap, sound effects and ambience, with lip-sync and multi-character dialogue (Chinese + English at launch). Up to 10 s. Motion Control followed 17 Dec; Voice Control 16 Dec.</p></div>
+<div class="tl-item"><div class="tl-date">5 FEB 2026 — 3.0</div><h3>Multi-shot storytelling</h3><p>Native audio in 5+ languages with per-character speaker control; up to 15 s; intelligent multi-shot / storyboard mode (duration, shot size, angle and camera per shot); reference video as an Element (“digital twin”, including voice); 2K/4K stills. Native 4K video followed 23 Apr 2026.</p></div>
+<div class="tl-item current"><div class="tl-date">15 OCT 2026 — 4.0 · FULL AVAILABILITY TODAY'S FLAGSHIP</div><h3>30 seconds, 10 keyframes, 15 references</h3><p>Announced 30 Sep 2026, generally available 15 Oct, API 28 Oct. <strong>Native 30 s generation; up to 10 keyframe images; Omni Reference up to 15 assets</strong> (10 images, 5 videos totalling ≤30 s, 7 subjects incl. voice); stereo audio, improved lip-sync, 10 languages/accents, prompts up to 8,000 tokens, targeted editing, 21:9 format. 10-bit HDR and extension to 2 min were listed as “coming soon” at launch — not confirmed shipped by 6 Dec 2026. Flash variant: 3–20 s, 720p, cheaper, no keyframes.</p><p class="src">Source: <a href="https://kling.ai/blog/kling40-kling-visual-realism-creative-control-introducing-storytelling">Kling official blog, 28 Sep 2026</a>.</p></div>
+<div class="tl-item"><div class="tl-date">17 NOV 2026 — IMAGE 4.0</div><h3>8K stills</h3><p>Native 8K images; up to 2,000 characters of text in one image; up to 10 related images from one prompt, keeping subject and style across angles.</p></div>
+</div>
+<p class="src">Timeline sources: aiwiki.ai/wiki/kling; scriptbyai.com/kling-ai-timeline; Kling 3.0 launch PR (5 Feb 2026). Note: studio, early-access and API dates differ — e.g. 3.0 announced 5 Feb, API 25 Feb; 4.0 announced 30 Sep, available 15 Oct, API 28 Oct. Kling's homepage was checked live on 6 Dec 2026: it leads with Kling 4.0 and Image 4.0.</p>
+
+<div class="warn"><strong>Where Kling stands on blind quality today:</strong> it has slipped from its 2025 peak. On the Artificial Analysis AA-Video-T2V v2.1 board (text-to-video <em>with audio</em>, captured 27 Nov 2026), Kling 4.0 sits <strong>#11 at 1,144 Elo</strong> — behind Wan 3.0 (#1, 1,175), MiniMax H3 (#3, 1,164), Seedance 2.5 (#5, 1,154) and Gemini Omni 1.2 Flash (#6, 1,152), and ahead of Veo 3.1 (#30, 964). Caveat: Kling 4.0 only joined that board in late November, so its score rests on fewer votes (3,895) than the leaders (~9,000). <span class="src">Source: <a href="https://scienceofapps.com/blog/ai-video-generator/">scienceofapps.com — AA-Video-T2V v2.1</a>.</span></div>
+</section>
+
+<!-- PROMPTING -->
+<section id="prompting">
+<div class="kicker">Part two</div>
+<h2>How people actually prompt it well</h2>
+<p>The pattern across Kling's own guides and creator guides is the same: <strong>one subject, doing one thing, in one place, with one camera move — described in concrete visual words, with an ending for the motion.</strong></p>
+
+<h3>Kling's own formula</h3>
+<div class="formula">Text-to-video: Subject + Subject Movement + Scene + (Camera Language + Lighting + Atmosphere)<br>Kling 4.0: &nbsp;&nbsp;&nbsp;&nbsp;Subject + Action + Setting + Camera + Lighting + Pacing + Sound</div>
+<p>For 4.0, Kling asks for <strong>one opening sentence</strong> naming the element, scene, action and emotion, then only the details that change the result. Keep most prompts <strong>50–100 words</strong> — Kling's advanced material says results tend to get worse past ~150 words. The 8,000-token limit is a ceiling, not a target. Replace abstract words (“premium”, “cinematic feel”) with the actual lighting, materials and composition. <span class="src">Sources: <a href="https://professionalstoolkit.com/articles/kling-ai-prompt-guide">Professionals Toolkit, 9 Nov 2026</a> (summarising Kling's Nov 2026 guides); <a href="https://www.veed.io/learn/kling-ai-prompting-guide">VEED</a>; <a href="https://www.dreamdrive.ai/learn/kling/kling-prompting-guide/">DreamDrive</a>.</span></p>
+
+<div class="example">
+<div class="kicker" style="color:#fbbf24">Worked example — assembled from the guides' patterns</div>
+<blockquote>“A 38-year-old woman with shoulder-length auburn hair in an emerald coat walks purposefully along a wet pavement toward the camera, glances at her phone, then slows to a stop under a streetlight. Tree-lined street at golden hour, fallen leaves, soft mist. Slow tracking shot from the side at chest height, warm low sun with soft shadows, documentary realism, quiet and calm.”</blockquote>
+<p style="margin-top:12px;opacity:.9">Why it works: a specific subject (age, hair, clothing, colour), <strong>one</strong> main action with a beginning, middle and <strong>endpoint</strong> (“then slows to a stop”), only 3–4 scene elements, one camera move, named light and mood.</p>
+<div class="weak"><strong>Weak version:</strong> “a woman walking, cinematic” — no action detail, no camera, no endpoint, so the model invents all three.</div>
+<button class="copybtn" data-copy="A 38-year-old woman with shoulder-length auburn hair in an emerald coat walks purposefully along a wet pavement toward the camera, glances at her phone, then slows to a stop under a streetlight. Tree-lined street at golden hour, fallen leaves, soft mist. Slow tracking shot from the side at chest height, warm low sun with soft shadows, documentary realism, quiet and calm.">Copy this prompt</button> <span class="src" data-copied style="color:#fcd34d"></span>
+</div>
+
+<h3 style="margin-top:24px">Six rules that recur in every guide</h3>
+<div class="grid2">
+<div class="card"><h3>1 · One main action per clip</h3><p>Chaining five actions into 5–10 seconds produces mush. For a 30 s Kling 4.0 clip, write a timeline instead — “Shot 1 (0–8 s)… Shot 2…” — or split it into 5 s shots.</p></div>
+<div class="card"><h3>2 · Give motion an endpoint</h3><p>Open-ended motion (“walking”, “dancing”) is the commonest cause of hangs and loops. Add “then settles back into place / slows to a stop / holds the pose”.</p></div>
+<div class="card"><h3>3 · Physical verbs + secondary motion</h3><p>“Pressing and folding dough with both hands” beats “kneading”. Add hair lifting in a breeze, steam rising, fabric swaying — small secondary motion sells realism.</p></div>
+<div class="card"><h3>4 · Limit ideas to 2–4</h3><p>A crowd + car chase + rain + drone shot + speech in one prompt guarantees something is dropped. Per model: 2.5 Turbo Pro wants 3–4 elements max; 2.6 handles 5–7; O1 handles the most.</p></div>
+<div class="card"><h3>5 · Change one thing per iteration</h3><p>Kling's own advice when a prompt underperforms is to simplify to one motion. Change one variable per re-roll so you know what helped.</p></div>
+<div class="card"><h3>6 · Watch the filter</h3><p>Innocent words can trip Kling's content filter. If a generation fails or hangs at 99%, simplify the wording rather than re-rolling identically.</p></div>
+</div>
+
+<h3 style="margin-top:24px">Text-to-video vs image-to-video — the prompt job is different</h3>
+<div class="grid2">
+<div class="card"><span class="tag">Text-to-video</span><h3 style="margin-top:8px">Write the whole scene</h3><p>Subject, action, environment, camera, light, mood — the model has nothing else to go on. Best for B-roll, plates, complex motion and exploration. Pitfall: the model invents the face, so expect drift.</p></div>
+<div class="card"><span class="tag">Image-to-video</span><h3 style="margin-top:8px">Write motion only</h3><p>The image already supplies subject, scene, palette and composition. <strong>Never re-describe what's in the picture</strong> — it wastes prompt budget and can fight the image. Best whenever a character or composition must match across shots, and for animating a real photo. Images that already imply motion (mid-pose, wind, water, light) animate more convincingly; flaws in the still (blurry hands/face) are intensified in motion. On 4.0: name one exact physical motion, state the camera behaviour explicitly, and only add camera movement after a static-camera version works.</p></div>
+</div>
+
+<h3 style="margin-top:24px">Camera language Kling understands</h3>
+<p>Kling's guidance for 3.0/4.0 is blunt: <strong>one main camera move per shot</strong> — stacking moves gives unstable results. The app offers six basic movements (horizontal, vertical, zoom, pan, tilt, roll) plus four preset “Master Shots” (paid). Motion Brush (since 1.5) draws trajectories for up to 6 elements; Static Brush pins areas still. For multi-shot work, specify the move <em>per shot</em>, not globally.</p>
+<div class="chips">
+<span class="chip">static camera, locked off — safest for faces</span><span class="chip">slow push-in / dolly-in toward her face</span><span class="chip">slow pull back to reveal…</span><span class="chip">tracking shot following from the side</span><span class="chip">low-angle tracking shot</span><span class="chip">slow pan left across the room</span><span class="chip">tilt up from shoes to face</span><span class="chip">crane shot rising above the street</span><span class="chip">aerial shot tracking from above</span><span class="chip">slow orbit around…</span><span class="chip">subtle handheld shake — sparingly</span><span class="chip">shot on 35mm anamorphic, f/2.8, shallow depth of field — style cue</span>
+</div>
+
+<h3 style="margin-top:22px">Negative prompts — the advice flipped with 4.0</h3>
+<div class="grid2">
+<div class="card"><h3>Older models (1.6–2.6)</h3><p>Use the negative field for visual faults. A dependable default repeated across guides:</p><div class="formula">blur, distortion, deformed hands, extra limbs, text, watermark, flicker, low quality</div><p>It works for artefacts, not concepts — don't put ideas (“no crowd”) there; describe the scene without them instead.</p></div>
+<div class="card" style="border-color:var(--warn-line)"><h3>Kling 4.0 — new rule ⚠</h3><p>Kling's official 4.0 guide says negative prompts can <em>increase</em> errors. Describe what you want positively instead. Only two negatives are routinely needed, because 4.0 generates audio and on-screen text by default:</p><div class="formula">no subtitles · no background music<br>e.g. “SFX only, no music, no score, no song, no soundtrack”</div><p>One exception: when asking for animation, explicitly exclude photorealism, or the looks may mix.</p></div>
+</div>
+<p><strong>Creativity / Relevance slider (older models):</strong> toward Relevance = follows your words more literally but stiffer; toward Creativity = more natural motion, less on-brief. Start in the middle. Newer versions may hide or remove this control.</p>
+
+<h3 style="margin-top:26px">Keeping the same person's face — the part that matters most</h3>
+<div class="warn"><strong>The core fact:</strong> Kling does not remember a character between generations. Every new clip re-interprets the prompt and references. A text description alone is never enough — consistency has to be engineered into the inputs. In 2026 that means <strong>reference binding, not wording</strong>.</div>
+<div class="grid3" style="margin:14px 0">
+<div class="card"><h3>Elements</h3><p>A reusable character asset built from up to 4 multi-angle images or a 3–8 s video, plus (3.0+) a voice. Save once, reuse in every generation. <strong>Build this first</strong> for any recurring person.</p></div>
+<div class="card"><h3>Omni Reference (4.0)</h3><p>Up to <strong>15 assets in one generation</strong>: 10 images, 5 videos (≤30 s combined), 7 elements, 3 voice profiles — tagged <code>@Image1</code>, <code>@Video1</code>, <code>@Element1</code> in upload order. The default entry point in 4.0.</p></div>
+<div class="card"><h3>Keyframes (4.0)</h3><p>Up to <strong>10 keyframe images</strong> along the timeline defining poses, expressions and beats. Use when visuals must lock at specific moments. <strong>Cannot be combined with Omni Reference in one task</strong>; Flash has neither.</p></div>
+</div>
+
+<p><strong>The workflow creators report actually works:</strong></p>
+<ol class="steps">
+<li><strong>Build a reference pack before any video.</strong> Front + ¾ + profile — same person, same outfit, same lighting and age, sharp, evenly lit, face clearly visible, neutral expression, plain background. Keep the originals as the source of truth; never swap the pack mid-project.</li>
+<li><strong>Make the first image the sharpest frontal shot.</strong> Order matters — the first image is treated as the frontal view. A ¾ view in that slot gives you a slightly turned face in every clip.</li>
+<li><strong>Create a reusable Element</strong> from the pack (2–4 images per element in 3.0; up to 3 elements bound per generation) and/or upload the pack as Omni References.</li>
+<li><strong>Assign a role to every reference, using its @ tag.</strong> If you don't state roles, the model guesses — and guesses are where drift starts. Template below.</li>
+<li><strong>Once references are attached, stop describing the person.</strong> A production test on Kling 3.0 Omni (Dev.to / RefVid, Nov 2026) ran the same three scenes twice: detailed prompt-only descriptions produced three different people; the same prompts with four reference photos and <em>no appearance words</em> kept the same face. When words and photos disagree, the model blends them — and the blend <em>is</em> the drift. Don't write “don't change the face” either: creators report negation makes jitter worse.</li>
+<li><strong>For real photos, approve the still first, then animate it.</strong> Generate the still from your reference, approve it, then use it as the first frame and prompt for motion only. Use a clear, front-facing, evenly lit photo filling a good part of the frame — no sunglasses, heavy shadow or beauty filter, hands out of frame.</li>
+<li><strong>Chain clips with frames; don't generate long.</strong> Generate shot A (5 s) → export its <strong>last frame</strong> → use it as the <strong>first frame</strong> of shot B (and set a last frame for B too). The prompt describes only the transition. The two stills must agree (same place, time, lens) or you get a morph, not a shot.</li>
+<li><strong>Keep each beat short and slow.</strong> 5 s shots, one action + one camera move each, lower motion strength where available, and bind <em>every</em> important character — secondary characters drift first because identity attention splits.</li>
+<li><strong>Motion Control caveat:</strong> it binds one facial element only, only when the character's orientation matches the driving video, and it uses the face only — not hair or clothes. Match orientation and supply matching reference views, or it will fail.</li>
+</ol>
+
+<div class="example">
+<div class="kicker" style="color:#fbbf24">Copy-paste template — assign a role to every reference</div>
+<blockquote style="font-style:normal;font-size:.98rem">“@Image1: Defines the main character's identity. Preserve the exact facial features, hairstyle, skin tone, body proportions, and clothing. @Image2: Defines the environment, lighting, and scene composition. Do not copy the person from this image. Create a cinematic video showing the character from @Image1 walking slowly through the environment from @Image2. Keep the character's identity consistent throughout. Natural walking movement, realistic body proportions, stable facial appearance, smooth camera tracking, consistent clothing.”</blockquote>
+<button class="copybtn" data-copy="@Image1: Defines the main character's identity. Preserve the exact facial features, hairstyle, skin tone, body proportions, and clothing. @Image2: Defines the environment, lighting, and scene composition. Do not copy the person from this image. Create a cinematic video showing the character from @Image1 walking slowly through the environment from @Image2. Keep the character's identity consistent throughout. Natural walking movement, realistic body proportions, stable facial appearance, smooth camera tracking, consistent clothing.">Copy this template</button> <span class="src" data-copied style="color:#fcd34d"></span>
+</div>
+
+<h3 style="margin-top:26px">Why a face drifts younger — “baby-like” — and the fixes</h3>
+<div class="warn"><strong>Honest caveat first:</strong> there is <strong>no Kling-specific official documentation of a “baby-face bug”</strong>, and this should not be read as a proven Kling defect. What <em>is</em> documented is the general mechanism: a model infers apparent age from many signals together — facial volume, skin texture, under-eye detail, hair, makeup, expression, lighting and styling. Heavy beauty smoothing and soft, flattering light push a face younger, and mixing references that differ in retouching or apparent age shifts the age even when age was never mentioned. The fixes below are creator practice — they improve the odds; they do not guarantee an exact age. <span class="src">Mechanism source: <a href="https://www.rasgo.ai/blog/keep-ai-character-same-age">rasgo.ai — keep an AI character the same age</a>.</span></div>
+<div class="grid2" style="margin-top:12px">
+<div class="card"><h3>1 · Lock one age-anchor photo</h3><p>The image where the person looks exactly the right age: sharp front or ¾ portrait, relaxed expression, balanced light, <strong>visible natural skin detail, no heavy filter or selfie smoothing</strong>. Use only photos from the same shoot/age in the pack — never mix in a retouched or younger photo.</p></div>
+<div class="card"><h3>2 · Age as a range + visible traits</h3><p>Not just a number. E.g. <em>“apparent age 29 to 31, natural adult facial proportions, stable cheek and jaw volume, subtle under-eye texture, realistic unretouched skin, no change to hairline or facial structure.”</em> A bare “35-year-old” is interpreted inconsistently across scenes.</p></div>
+<div class="card"><h3>3 · Remove youth-coded words</h3><p>Avoid “young”, “youthful”, “baby”, “smooth / flawless / glowing skin”, “beautiful young woman”, and beauty-lighting language like “soft dreamy light”. Use adult cues instead: “defined jawline”, “mature features”, “natural skin texture”, “subtle lines around the eyes” where age-appropriate.</p></div>
+<div class="card"><h3>4 · Animate the real photo; freeze everything else</h3><p>Anchor with image-to-video from the real adult photo rather than asking the model to invent an adult from words — invention is where beautifying drift happens. Keep the face large in frame, camera static for age-critical shots, and the same outfit, hairstyle, lighting and pack in every shot. If the face still reads young, regenerate the <em>still</em> until the age is right, then animate that still — don't try to fix age inside the video prompt.</p></div>
+</div>
+<p class="src">Other drift causes (general): a single reference, long/fast clips, conflicting references, re-describing the character every shot, and changing character + environment + lighting + camera + action all at once. Fix by changing one variable at a time. For a deliberate age change across a clip, use first/last frames (younger photo → older photo) with an “interpolate smoothly… keep the same person's identity” prompt, then flip the end frame into the next start frame.</p>
+
+<h3 style="margin-top:24px">Recommended settings for realistic, cinematic results</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Setting</th><th>Recommendation</th><th>Why / caveat</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting"><strong>Model</strong></td><td data-l="Recommendation">Kling 4.0 for finals; 3.0/2.6 if 4.0 isn't on your plan; 2.5 Turbo for fast, cheap drafts</td><td data-l="Why">Newer versions follow text more closely and hold identity better; only 4.0 has 10 keyframes + 15 references in one pass</td></tr>
+<tr><td data-l="Setting"><strong>Mode</strong></td><td data-l="Recommendation"><strong>Standard for testing, Professional for finals</strong></td><td data-l="Why">Standard is faster/cheaper, lower detail; Professional is richer, smoother, 1080p, more credits, paid plan required</td></tr>
+<tr><td data-l="Setting"><strong>Duration</strong></td><td data-l="Recommendation"><strong>5 s per shot</strong> while iterating; 10 s for a two-beat shot; 15 s (3.0) / 30 s (4.0) only as a written multi-shot timeline, or chained 5 s shots</td><td data-l="Why">Longer single takes drift more</td></tr>
+<tr><td data-l="Setting"><strong>Aspect ratio</strong></td><td data-l="Recommendation"><strong>16:9</strong> cinematic · 9:16 Reels/TikTok/Shorts · 1:1 square · 21:9 on 4.0 for anamorphic feel</td><td data-l="Why">Set it in settings before generating, <em>not</em> in the prompt. In Keyframes mode the ratio follows the first keyframe</td></tr>
+<tr><td data-l="Setting"><strong>Resolution</strong></td><td data-l="Recommendation">720p drafts · <strong>1080p finals</strong> · 4K only where the workflow needs it</td><td data-l="Why">On 3.0, 720p is 6 credits/s silent vs 8 at 1080p; 4K costs ~3–4× 1080p on older tiers; 4.0 HDR 4K was “coming soon” at launch</td></tr>
+<tr><td data-l="Setting"><strong>Creativity / Relevance</strong></td><td data-l="Recommendation">Start in the middle; toward Relevance for product/brand shots; toward Creativity if motion looks rigid</td><td data-l="Why">Older models only; may be absent in 4.0</td></tr>
+<tr><td data-l="Setting"><strong>Audio</strong></td><td data-l="Recommendation">Native audio ON for dialogue/ambience (2.6+); add “SFX only, no music…” if you don't want a score; quote dialogue in the target language</td><td data-l="Why">Audio adds ~50% to credit cost on 3.0 (8 → 12 credits/s at 1080p) — budget for it</td></tr>
+<tr><td data-l="Setting"><strong>Camera</strong></td><td data-l="Recommendation">One move per shot; slow push-in, tracking or static for realism; lock the camera first on image-to-video</td><td data-l="Why">Stacked moves = unstable results</td></tr>
+</tbody></table></div>
+<p class="src">Kling pricing for context (Oct 2026 trackers — Kling's own membership page is script-gated, so treat these as consensus, not official): free Basic 66 credits/day, watermarked, 720p, no commercial use · Standard $6.99 first month then $8.80/mo (660 credits) · Pro $25.99 then $32.56/mo (3,000) · Premier from $80.96/mo (8,000) · top tier up to $544.99/mo (57,000) — the top tier's name/price is disputed between trackers. Credits expire after 31 days. Kling 4.0 is reported at ~10 credits/s (720p) / ~15 (1080p), so a 30 s 1080p clip ≈ 450 credits ≈ $6.00 on Standard / ~$3.65 on Pro annual, per attempt. Verify at kling.ai/app/membership.</p>
+</section>
+
+<!-- RIVALS -->
+<section id="rivals">
+<div class="kicker">Part three</div>
+<h2>What is better than Kling?</h2>
+<p>Short version: <strong>different tools beat Kling at different jobs, and two newer Chinese flagships now beat it at its own.</strong> The market converged in 2026 — Wan 3.0 (Aug), Seedance 2.5 (Jul) and Kling 4.0 (Oct) all generate up to 30 seconds in one pass with native audio and multi-reference character locking. Kling's remaining edges are its 10-keyframe system (rivals mostly offer first/last frame only) and its breadth in one app: generation + editing + Motion Control + Avatar + virtual try-on.</p>
+
+<h3>Blind leaderboard — Artificial Analysis, with audio (27 Nov 2026)</h3>
+<div class="toggle" role="group" aria-label="Chart view">
+<button id="btnElo" aria-pressed="true">Quality (Elo)</button>
+<button id="btnCost" aria-pressed="false">Cost — 10 s at 1080p</button>
+</div>
+<div id="chartElo">
+<div class="bar-row"><span>Wan 3.0 · #1</span><div class="bar teal"><i style="width:100%"></i></div><strong>1,175</strong></div>
+<div class="bar-row"><span>MiniMax H3 · #3</span><div class="bar teal"><i style="width:99.1%"></i></div><strong>1,164</strong></div>
+<div class="bar-row"><span>Seedance 2.5 · #5</span><div class="bar teal"><i style="width:98.2%"></i></div><strong>1,154</strong></div>
+<div class="bar-row"><span>Gemini Omni 1.2 · #6</span><div class="bar teal"><i style="width:98.0%"></i></div><strong>1,152</strong></div>
+<div class="bar-row"><span>Kling 4.0 · #11</span><div class="bar"><i style="width:97.4%"></i></div><strong>1,144</strong></div>
+<div class="bar-row"><span>Veo 3.1 · #30</span><div class="bar"><i style="width:82.0%"></i></div><strong>964</strong></div>
+<p class="src">Elo scale is relative (Kling 3.0 Pro 1080p is the fixed 1,000-point anchor at #27). Bar lengths are proportional to Elo. Kling 4.0's rank rests on fewer votes — see caveat in §1. Source: scienceofapps.com.</p>
+</div>
+<div id="chartCost" hidden>
+<div class="bar-row"><span>Seedance 2.5 API</span><div class="bar"><i style="width:100%"></i></div><strong>$5.69</strong></div>
+<div class="bar-row"><span>Veo 3.1 API Quality</span><div class="bar"><i style="width:70.3%"></i></div><strong>$4.00</strong></div>
+<div class="bar-row"><span>Luma Ray 3.2</span><div class="bar"><i style="width:63.3%"></i></div><strong>$3.60</strong></div>
+<div class="bar-row"><span>Runway Gen-4.5</span><div class="bar"><i style="width:50.6%"></i></div><strong>$2.88</strong></div>
+<div class="bar-row"><span>Wan 3.0 API</span><div class="bar teal"><i style="width:35.1%"></i></div><strong>$2.00</strong></div>
+<div class="bar-row"><span>Kling 4.0 (Std)</span><div class="bar teal"><i style="width:28.1%"></i></div><strong>~$1.60</strong></div>
+<div class="bar-row"><span>Hailuo H3 API (2K)</span><div class="bar teal"><i style="width:22.8%"></i></div><strong>$1.30</strong></div>
+<div class="bar-row"><span>Pika 2.5 (2×5 s)</span><div class="bar teal"><i style="width:20.0%"></i></div><strong>$1.14</strong></div>
+<p class="src">Cost per single <em>attempt</em> at the stated setting on the entry paid plan / API, assuming all credits are used. A finished clip typically needs 2–3 attempts — budget accordingly. Full pricing table below.</p>
+</div>
+
+<h3 style="margin-top:22px">At a glance</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Tool</th><th>Max clip</th><th>Audio</th><th>Best at</th><th>Weakest at</th><th>~Cost / attempt</th></tr></thead>
+<tbody>
+<tr><td data-l="Tool"><strong>Kling 4.0</strong> (Kuaishou)</td><td data-l="Max clip">30 s</td><td data-l="Audio">Yes, stereo</td><td data-l="Best at">Human motion, long takes, keyframe control, value</td><td data-l="Weakest at">Blind rank (#11); prompt polish vs Veo</td><td data-l="Cost">10 s 1080p audio ≈ $1.60 Std / ~$0.97 Pro annual</td></tr>
+<tr><td data-l="Tool"><strong>Seedance 2.5</strong> (ByteDance)</td><td data-l="Max clip">30 s</td><td data-l="Audio">Yes, 20-lang lip-sync</td><td data-l="Best at">Character consistency, realistic people, long takes</td><td data-l="Weakest at">Price at 1080p; app access friction outside China; slowest</td><td data-l="Cost">10 s 1080p $5.69 (API)</td></tr>
+<tr><td data-l="Tool"><strong>Wan 3.0</strong> (Alibaba)</td><td data-l="Max clip">30 s</td><td data-l="Audio">Yes</td><td data-l="Best at">#1 blind quality; cheapest flagship per second</td><td data-l="Weakest at">API-only, no consumer studio; hard cuts reported</td><td data-l="Cost">10 s 1080p $2.00 (API)</td></tr>
+<tr><td data-l="Tool"><strong>Veo 3.1 / Flow</strong> (Google)</td><td data-l="Max clip">8 s native, extend to 60 s</td><td data-l="Audio">Yes — most mature</td><td data-l="Best at">Photorealism, dialogue/audio, camera language</td><td data-l="Weakest at">8 s native clips; Quality cost/sec; AA rank #30</td><td data-l="Cost">8 s Quality $2.00 · Fast $0.40 (Flow, Pro)</td></tr>
+<tr><td data-l="Tool"><strong>Runway Gen-4.5</strong></td><td data-l="Max clip">10 s</td><td data-l="Audio">No (lip-sync tools)</td><td data-l="Best at">Editing &amp; control: Aleph 2.0, Act-Two, camera, keyframes</td><td data-l="Weakest at">Cost/sec; 720p ceiling; no native audio</td><td data-l="Cost">10 s ≈ $2.88 Std / $1.87 Pro</td></tr>
+<tr><td data-l="Tool"><strong>Luma Ray 3.2</strong></td><td data-l="Max clip">10 s</td><td data-l="Audio">No</td><td data-l="Best at">Smooth motion, lighting/grading, HDR/EXR, fast ideation</td><td data-l="Weakest at">1080p = 4× 720p credits; pricey entry ($30/mo)</td><td data-l="Cost">5 s 1080p $1.20 · 10 s $3.60 (Plus)</td></tr>
+<tr><td data-l="Tool"><strong>Hailuo H3</strong> (MiniMax)</td><td data-l="Max clip">4–15 s</td><td data-l="Audio">Yes, stereo</td><td data-l="Best at">Physics/action, Director camera brackets, price</td><td data-l="Weakest at">Smaller ecosystem; app pricing login-gated</td><td data-l="Cost">10 s 768p $0.80 / 2K $1.30 (API)</td></tr>
+<tr><td data-l="Tool"><strong>Pika 2.5</strong></td><td data-l="Max clip">5–10 s; Pikaframes 20–25 s</td><td data-l="Audio">Audio-driven (Pikaformance)</td><td data-l="Best at">Cheapest per second, playful effects, social clips, free tier</td><td data-l="Weakest at">Realism &amp; consistency below Kling/Veo</td><td data-l="Cost">5 s 1080p $0.57 · 720p $0.29 (Std)</td></tr>
+<tr><td data-l="Tool"><strong>Gemini Omni 1.2 Flash</strong> (Google)</td><td data-l="Max clip">3–15 s</td><td data-l="Audio">Yes</td><td data-l="Best at">Cheapest Google video (~$0.07/s at 720p); conversational editing; AA #6</td><td data-l="Weakest at">New (Nov 2026); shorter clips</td><td data-l="Cost">~$0.70–1.05 per 10 s at 720p</td></tr>
+<tr><td data-l="Tool"><strong>Sora 2</strong> (OpenAI)</td><td data-l="Max clip">—</td><td data-l="Audio">—</td><td data-l="Best at"><em>Was:</em> cinematic composition, prompt adherence</td><td data-l="Weakest at"><strong>Shut down — app/web closed 26 Apr 2026, API 24 Sep 2026</strong></td><td data-l="Cost">Historical only: 5 s 1080p ≈ $4 on Pro</td></tr>
+</tbody></table></div>
+<p class="src">Ratings are a synthesis of the cited reviews and leaderboards, not a hands-on test by this report.</p>
+
+<h3 style="margin-top:22px">Each rival, honestly</h3>
+
+<details open><summary>Seedance 2.5 — ByteDance <span class="tag">Beats Kling on consistency</span></summary>
+<p><strong>Better than Kling:</strong> the widest reference window of any flagship — <strong>up to 50 assets in one pass (30 images + 10 videos + 10 audio)</strong>, 3× Kling's image count — plus native 30 s, 20-language lip-sync and multi-shot director control. Multiple late-2026 guides rank it #1 for consistent characters, realistic people and image-to-video. <strong>Worse:</strong> price at 1080p ($0.569/s API — a 30 s clip is $17.07 before retries; resellers charge ~2×), consumer access via Dreamina/CapCut has regional and real-face restrictions, and it's the slowest. Flash variant (12 Nov 2026) is ~$0.152/s at 720p. Launched 31 Jul 2026.</p></details>
+
+<details><summary>Wan 3.0 — Alibaba <span class="tag">Beats Kling on quality per dollar</span></summary>
+<p><strong>Better:</strong> <strong>#1 on the Artificial Analysis board (1,175 Elo)</strong>, native 30 s with audio, accepts text/images/video/audio/documents, and the cheapest flagship per second: $0.05/s (480p) / $0.10/s (720p) / $0.20/s (1080p) — a 30 s 1080p clip is $6.00. <strong>Worse:</strong> API-only — no consumer studio — hard cuts reported by testers, and its reference count isn't published. GA Aug 2026.</p></details>
+
+<details><summary>Veo 3.1 / Flow — Google <span class="tag">Beats Kling on dialogue &amp; photorealism</span></summary>
+<p><strong>Better:</strong> photorealism and cinematic camera language; the most mature native audio (dialogue with lip-sync, ambience, music timed to action); <strong>Ingredients to Video</strong> (character/object/scene/style images) plus first/last frame and scene extension to 60 s; Flow is a real storyboarding studio. Arguably better than Kling for dialogue shots from a real photo. <strong>Worse:</strong> native clips are only <strong>8 s</strong> — a 30 s piece is 4 generations plus extensions, so holding one face for 30 s is harder in practice; Ingredients caps at 3 images vs Kling's 15; Quality is expensive per second; blind rank is surprisingly low (#30); some reviewers find its look “photorealistic rather than cinematic” and its safety filters stricter. Kling still edges it on full-body human motion in several head-to-heads. <strong>Cost:</strong> Flow on AI Pro ($19.99/mo, 1,000 credits) — 8 s Quality $2.00, Fast $0.40; 50 free Flow credits/day. API: Quality $0.40/s, Fast $0.10–0.12/s.</p></details>
+
+<details><summary>Runway Gen-4.5 <span class="tag">Beats Kling on editing</span></summary>
+<p><strong>Better:</strong> the filmmaker's toolkit — <strong>Aleph 2.0</strong> edits existing footage (relight, restyle, remove/add objects, propagate one edited frame up to 30 s at 1080p); <strong>Act-Two</strong> drives a character from your own filmed performance — arguably the best way to put a real person's <em>performance</em> into a character; References with @ tags hold face/outfit/props across shots from a single image; precise camera/keyframe/motion-brush control; and Runway now hosts Kling, Veo 3.1 and Seedance under one credit pool. <strong>Worse:</strong> generation is 2–10 s at 720p and pricier per second; no native audio; credits don't roll over on Standard/Pro. <strong>Cost:</strong> Standard $15/mo (625 credits), Pro $35 (2,250), Max $95 (9,500). Gen-4.5 at 12 credits/s → 10 s ≈ $2.88 Std / $1.87 Pro. Free: 125 one-time credits.</p></details>
+
+<details><summary>Hailuo H3 — MiniMax <span class="tag">Beats Kling on price &amp; physical motion</span></summary>
+<p><strong>Better:</strong> physics and action — MiniMax claims Hailuo 02 is the only model globally able to render full gymnastics, and reviewers found it unusually strong on handstands, backflips, pouring water and hand articulation. <strong>Director mode</strong> takes bracketed camera commands (<code>[Pan left]</code>, <code>[Push in]</code>, <code>[Tracking shot]</code> — stack up to 3), more explicit than Kling's prose. <strong>S2V-01 subject reference</strong> locks a face from one photo across angles. H3 (31 Jul 2026) adds stereo audio, first/last frame, up to 9 images + 3 videos + 3 audio, and motion transfer. <strong>Worse:</strong> 15 s max; smaller ecosystem; legacy 02/2.3 clips are silent, cap at 10 s with no extend; app pricing is login-gated. <strong>Cost:</strong> API H3 $0.08/s (768p) / $0.13/s (2K) with sound — 10 s = $0.80/$1.30; app ~$10/mo entry per Oct 2026 snapshots.</p></details>
+
+<details><summary>Luma Dream Machine — Ray 3.2 <span class="tag">Beats Kling on smoothness &amp; grading</span></summary>
+<p><strong>Better:</strong> smooth, filmic, camera-led motion with a 3D-reconstruction heritage; lighting realism and a grading pipeline (16-bit HDR, EXR export on higher plans); storyboard mode and Modify Video; fast ideation. Ray 3.14 is 4× faster and 3× cheaper per second than its predecessor. <strong>Worse:</strong> 10 s cap, no native audio, weaker character consistency (fewer reference controls), and credit math that punishes length and resolution. <strong>Cost:</strong> Plus $30/mo (10,000 credits) — 5 s 1080p $1.20, 10 s 1080p $3.60. No permanent free plan on the current pricing page.</p></details>
+
+<details><summary>Pika 2.5 <span class="tag">Beats Kling on price &amp; playfulness</span></summary>
+<p><strong>Better:</strong> cheapest per second of any consumer tool (~$0.057/s at 720p, roughly 4× cheaper than Runway Gen-4.5); Pikaffects (squash/melt/explode), Pikaframes (keyframed transitions, 20–25 s), Pikascenes (its Ingredients equivalent), Pikaformance (audio-driven performance, up to 30 s on paid plans); every plan includes no-watermark downloads and commercial use. <strong>Worse:</strong> realism, consistency and cinematic quality sit below Kling/Veo/Seedance; native clips are 5–10 s; it's a social-first tool, not a film tool. <strong>Cost:</strong> Standard $10/mo (700 credits) — 5 s 1080p ≈ $0.57, 720p ≈ $0.29. <strong>Free-tier conflict:</strong> Aug 2026 snapshots say 80 free credits/mo at 480p with no watermark; a 22 Nov 2026 snapshot says the free plan now has 0 monthly credits — verify on pika.art.</p></details>
+
+<details><summary>Sora 2 — OpenAI <span class="tag">Gone — do not plan around it</span></summary>
+<p>What it was: the cinematic benchmark — best prompt adherence, complex camera moves, multi-shot storyboarding (launched 30 Sep 2025). <strong>Status: discontinued.</strong> Announced 24 Mar 2026; app and website closed <strong>26 Apr 2026</strong>; Sora 2 / Pro API shut down <strong>24 Sep 2026</strong>, with no one-to-one replacement. Historical pricing only: Plus $20/mo (720p, 5 s), Pro $200/mo (1080p, up to 20 s); a 5 s 1080p clip cost ~$4 on Pro — roughly 4× Kling's equivalent.</p></details>
+
+<p class="src">Also in the field: Higgsfield, Vidu, Krea and Freepik are aggregator studios (Higgsfield runs Wan/Seedance/Kling; Krea hosts several models) — useful for reaching several models under one subscription, but none leads Kling on the criteria above as a standalone generator. Open-weight options (LTX-2.5, Wan 2.2 under Apache-2.0, MiniMax H3 weights — whose licence excludes the US/EU/UK/South Korea) matter for self-hosting.</p>
+
+<h3 style="margin-top:22px">Normalised pricing — per attempt</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Tool</th><th>Entry paid plan</th><th>10 s at 1080p</th><th>30 s (where native)</th></tr></thead>
+<tbody>
+<tr><td data-l="Tool"><strong>Kling 4.0</strong></td><td data-l="Plan">$8.80/mo (660 cr)</td><td data-l="10 s">~$1.60 with audio</td><td data-l="30 s">≈ $6.00 Std / ~$3.65 Pro annual</td></tr>
+<tr><td data-l="Tool"><strong>Veo 3.1 (Flow)</strong></td><td data-l="Plan">$19.99/mo (1,000 cr)</td><td data-l="10 s">~$2.50 Quality (pro-rata, before stitching)</td><td data-l="30 s">Not native — ~$8 Quality / ~$1.60 Fast for 4×8 s</td></tr>
+<tr><td data-l="Tool"><strong>Veo 3.1 (API)</strong></td><td data-l="Plan">Pay-as-you-go</td><td data-l="10 s">$4.00 Quality / $1.00–1.20 Fast</td><td data-l="30 s">$12.00 / $3.00–3.60</td></tr>
+<tr><td data-l="Tool"><strong>Runway Gen-4.5</strong></td><td data-l="Plan">$15/mo (625 cr)</td><td data-l="10 s">$2.88 Std / $1.87 Pro</td><td data-l="30 s">n/a (10 s max)</td></tr>
+<tr><td data-l="Tool"><strong>Luma Ray 3.2</strong></td><td data-l="Plan">$30/mo (10,000 cr)</td><td data-l="10 s">$3.60</td><td data-l="30 s">n/a (10 s max)</td></tr>
+<tr><td data-l="Tool"><strong>Pika 2.5</strong></td><td data-l="Plan">$10/mo (700 cr)</td><td data-l="10 s">$1.14 (2×5 s)</td><td data-l="30 s">n/a (Pikaframes 20–25 s ≈ $2.86)</td></tr>
+<tr><td data-l="Tool"><strong>Hailuo H3 (API)</strong></td><td data-l="Plan">~$10/mo app</td><td data-l="10 s">$1.30 at 2K / $0.80 at 768p</td><td data-l="30 s">n/a (15 s max: $1.95 at 2K)</td></tr>
+<tr><td data-l="Tool"><strong>Seedance 2.5 (API)</strong></td><td data-l="Plan">~$15/mo app</td><td data-l="10 s"><strong>$5.69</strong> (720p: $2.31)</td><td data-l="30 s"><strong>$17.07</strong> (720p: $6.93)</td></tr>
+<tr><td data-l="Tool"><strong>Wan 3.0 (API)</strong></td><td data-l="Plan">Pay-as-you-go</td><td data-l="10 s"><strong>$2.00</strong> (720p: $1.00)</td><td data-l="30 s"><strong>$6.00</strong> (720p: $3.00)</td></tr>
+<tr><td data-l="Tool"><strong>Gemini Omni 1.2 (API)</strong></td><td data-l="Plan">Pay-as-you-go</td><td data-l="10 s">~$0.70–1.05 at 720p</td><td data-l="30 s">n/a (15 s max)</td></tr>
+</tbody></table></div>
+<p class="src">“Attempt” = one generation at that setting; a finished clip typically needs 2–3 attempts. Subscription figures assume every monthly credit is used — the effective rate is worse if credits expire unused (Kling credits expire after 31 days). Sora omitted: discontinued.</p>
+</section>
+
+<!-- VERDICT -->
+<section id="verdict">
+<div class="kicker">The verdict</div>
+<h2>So — is there anything better?</h2>
+<div class="grid2">
+<div class="goodbox"><h3>Best overall for a real, consistent face: Seedance 2.5</h3><p>On the exact brief — a <em>real</em> person, the <em>same</em> face, held through a <em>30-second</em> clip — the deciding specs are reference capacity, native clip length and realistic-people quality. Seedance 2.5 leads all three: 50 reference assets vs Kling's 15 and Veo's 3; native 30 s with audio and 20-language lip-sync; top-5 blind placement (1,154 Elo) with multiple guides ranking it first for realistic people and image-to-video. Access it via Dreamina/CapCut or fal/BytePlus where available.</p></div>
+<div class="card" style="border-color:var(--accent)"><h3>Best single platform: Kling 4.0</h3><p>A very close second — and the practical best if you want <strong>one subscription you can buy globally today</strong> that does everything in one studio: generation, 10 keyframes, editing, Motion Control and stereo audio, at a lower 1080p price than Seedance (~$0.21/s API vs $0.57/s). The gap is small.</p></div>
+<div class="card"><h3>Best cheaper / free alternative: Hailuo H3</h3><p>The only rival that is simultaneously free to start (daily free credits), ~$10/mo at entry, cheap per second ($0.08/s at 768p API — cheaper than Kling's ~$0.10–0.12/s effective Standard rate), good at this brief (subject reference, Director camera brackets, best-in-class physical motion) and a real consumer app, not API-only. Its limits — 15 s max, smaller ecosystem — are acceptable at the price.</p></div>
+<div class="card"><h3>Best cheap pick if you're comfortable with an API: Wan 3.0</h3><p>$0.10/s at 720p / $0.20/s at 1080p, native 30 s, and <strong>#1 on the blind leaderboard</strong> — the best quality-per-dollar in the field. For strictly $0, Pika's free tier is the best no-cost way to test prompts (terms in flux — verify on pika.art), though its realism trails Hailuo.</p></div>
+</div>
+<div class="formula" style="margin-top:16px">One-line routing — dialogue-led 8 s shots → Veo 3.1 (Flow) · editing real footage / performance capture → Runway · long character-locked narrative in one app → Kling 4.0 · longest, most reference-heavy realistic take → Seedance 2.5 · cheapest top-quality long clip → Wan 3.0 · cheapest/free starter with subject reference → Hailuo H3</div>
+</section>
+
+<section id="open">
+<div class="kicker">Honesty box</div>
+<h2>Open questions — what could not be verified</h2>
+<div class="warn">
+<ul style="margin:6px 0;padding-left:20px">
+<li><strong>Kling's live plan prices and 4.0 credit rates</strong> are tracker consensus (Oct 2026), not official — Kling's membership page is script-gated and Kling publishes no per-second rate for 4.0. One tracker lists an “Ultra+” $544.99/mo tier others call “Ultra $180/mo”. Verify at kling.ai/app/membership before subscribing.</li>
+<li><strong>“Baby-like face” as a Kling-specific bug:</strong> no official documentation or controlled test was found. The age-drift mechanism is documented generally; the fixes in §2 are creator practice, not a guaranteed fix.</li>
+<li><strong>Pika's free tier</strong> is in conflict between Aug and Nov 2026 snapshots (80 credits/mo vs 0). Check pika.art/pricing.</li>
+<li><strong>Veo Ultra pricing</strong> varies across sources ($249.99 / $200 / a $100 tier). The $19.99 Pro tier is consistent.</li>
+<li><strong>Kling 4.0 “coming soon” features</strong> (10-bit HDR, extension to 2 min) had no confirmed ship date by 6 Dec 2026.</li>
+<li><strong>No hands-on generation test</strong> was run for this research — quality rankings are blind-leaderboard and reviewer syntheses, not an A/B test.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<h3>Sources</h3>
+<p class="src">Research snapshot dated 6 December 2026. Key sources — full list in the research report:</p>
+<ul>
+<li>History &amp; official: <a href="http://aiwiki.ai/wiki/kling">aiwiki.ai/wiki/kling</a> · <a href="https://www.scriptbyai.com/kling-ai-timeline/">scriptbyai.com/kling-ai-timeline</a> · <a href="https://kling.ai/blog/kling40-kling-visual-realism-creative-control-introducing-storytelling">kling.ai — Introducing Kling 4.0 (28 Sep 2026)</a> · <a href="https://kling.ai/">kling.ai homepage (checked live 6 Dec 2026)</a></li>
+<li>Prompting: <a href="https://professionalstoolkit.com/articles/kling-ai-prompt-guide">professionalstoolkit.com — Kling prompt guide (9 Nov 2026)</a> · <a href="https://www.veed.io/learn/kling-ai-prompting-guide">veed.io/learn/kling-ai-prompting-guide</a> · <a href="https://www.dreamdrive.ai/learn/kling/kling-prompting-guide/">dreamdrive.ai — Kling prompting guide</a> · <a href="https://www.thedigitaledgeai.com/2026/10/kling-ai-consistent-characters.html">thedigitaledgeai.com — Kling consistent characters</a> · <a href="http://dev.to/ref_vid/how-we-keep-one-characters-face-the-same-across-ai-video-shots-kling-reference-to-video-with-1koi">dev.to/ref_vid — Kling reference-to-video test</a> · <a href="https://www.rasgo.ai/blog/keep-ai-character-same-age">rasgo.ai — keep an AI character the same age</a></li>
+<li>Pricing &amp; comparisons: <a href="https://scienceofapps.com/blog/ai-video-generator/">scienceofapps.com — Artificial Analysis AA-Video-T2V v2.1 (27 Nov 2026)</a> · <a href="https://aitoolanalysis.com/kling-ai-pricing/">aitoolanalysis.com — Kling pricing (29 Oct 2026)</a> · <a href="https://www.kavel.ai/blog/best-ai-video-generators-consistent-characters-2026">kavel.ai — consistent-character ranking</a> · <a href="https://www.layer3labs.io/guides/is-sora-shutting-down">layer3labs.io — Sora shutdown timeline</a> · <a href="https://findandfeed.com/ai/best-ai-video-generators-late-2026">findandfeed.com — best AI video generators, late 2026</a></li>
+</ul>
+<p class="src">All prices USD, per attempt unless stated. This page is a fixed snapshot — nothing on it refreshes live.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    function done(){var s=b.parentElement.querySelector('[data-copied]'); if(s){s.textContent='Copied ✓'; setTimeout(function(){s.textContent=''},2200);}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}else{done();}
+  });
+});
+var be=document.getElementById('btnElo'),bc=document.getElementById('btnCost'),ce=document.getElementById('chartElo'),cc=document.getElementById('chartCost');
+function show(which){var elo=which==='elo'; ce.hidden=!elo; cc.hidden=elo; be.setAttribute('aria-pressed',elo); bc.setAttribute('aria-pressed',!elo);}
+be.addEventListener('click',function(){show('elo')});
+bc.addEventListener('click',function(){show('cost')});
+</script>
+</body>
+</html>

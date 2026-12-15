@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Bare &amp; Bloom — New Website Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFCF7; --bg2:#F3EDE3; --card:#FFFFFF; --ink:#1B2A20; --muted:#3F5045; --line:#E6DDCF;
+  --sage:#3F5F4C; --sage-dark:#2F4438; --sage-light:#EAF0E9; --clay:#9C5A2E; --clay-light:#FDF0E6; --gold:#8A6D2F; --gold-light:#FBF3DF;
+  --pink:#f2789f; --pink-dark:#93355c; --pink-soft:#FFF0F5; --pink-mid:#ffb3cd; --pink-ink:#93355c;
+  --radius:20px; --radius-sm:14px;
+  --shadow:0 10px 30px rgba(47,68,56,.08);
+}
+@media (prefers-color-scheme: dark){
+  .logo-mark{background:#2F4438}.btn-primary:hover{background:#33513F}
+  :root{ --bg:#121916; --bg2:#1A2420; --card:#1E2B25; --ink:#F4F8F4; --muted:#C9D8CC; --line:#3A5042; --sage:#9CC3A9; --clay:#E8B4C8; --sage-light:#22362B; --clay-light:#2E241E; --gold-light:#2A2418; --pink:#f2789f; --pink-dark:#ffb3cd; --pink-soft:#33202A; --pink-mid:#5A3245; --pink-ink:#ffb3cd; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:1.125rem;font-weight:500;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+
+/* Mockup bar */
+.mock-bar{background:var(--sage-dark);color:#DDE8DD;text-align:center;padding:10px 16px;font-size:.98rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;line-height:1.5;overflow-wrap:break-word}
+.mock-bar span{color:#E9C99A}
+.mock-bar b{color:#fff}
+@media(max-width:560px){.mock-bar{font-size:.82rem;letter-spacing:.03em;padding:8px 12px;line-height:1.45}}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;line-height:1}
+.logo-text{line-height:1}
+.logo-text strong{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.02em;display:block;white-space:nowrap}
+@media(min-width:640px){.logo-text strong{font-size:26px}}
+.logo-text small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:800;white-space:nowrap}
+@media(max-width:480px){.logo-mark{width:38px;height:38px;font-size:19px}.nav .btn{padding:10px 14px;font-size:1rem;white-space:nowrap}.nav{gap:10px;padding:12px 0}.nav>.btn,.nav>a.btn{margin-left:2px}.logo-text strong{font-size:19px}.logo-text small{font-size:.68rem;letter-spacing:.1em}}
+@media(max-width:360px){.nav{flex-wrap:wrap}.nav>.btn,.nav>a.btn{margin-left:auto}}
+html,body{overflow-x:clip}
+.nav-links{display:none;gap:4px;align-items:center;min-width:0}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-links a{padding:10px 10px;border-radius:999px;font-weight:700;font-size:1.02rem;white-space:nowrap}
+@media(min-width:1024px) and (max-width:1280px){.nav-links a{padding:9px 6px;font-size:.94rem}.nav{gap:10px}.nav .btn-sm{padding:10px 14px;font-size:.98rem}}
+.nav>.btn,.nav>a.btn{flex:0 0 auto;margin-left:10px}
+body{padding-bottom:76px}
+.nav-links a:hover{background:var(--sage-light)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:800;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn-primary{background:var(--sage-dark);color:#fff}
+.btn-primary:hover{background:var(--sage)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-sm{padding:10px 16px;min-height:44px;font-size:1.02rem}
+
+/* Hero */
+.hero{padding:28px 0 8px}
+@media(min-width:900px){.hero{padding:48px 0 20px}}
+.hero-grid{display:grid;gap:28px}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:48px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sage-light);color:var(--sage-dark);padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media(prefers-color-scheme:dark){.eyebrow{color:#CDE0D1}}
+.eyebrow i{width:7px;height:7px;background:var(--clay);border-radius:50%;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;line-height:.95;margin:0}
+h1{font-size:clamp(52px,9vw,84px);font-weight:600;letter-spacing:-.02em;margin-top:16px}
+h1 em{font-style:italic;color:var(--sage);font-weight:500}
+h1 .amp{color:var(--clay)}
+.hero p.lead{font-size:1.32rem;font-weight:600;color:var(--muted);max-width:560px;margin:18px 0 0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:999px;font-size:1rem;font-weight:800;display:inline-flex;gap:6px;align-items:center}
+.hero-img{position:relative}
+.hero-img img{border-radius:28px;aspect-ratio:4/3.4;object-fit:cover;box-shadow:var(--shadow);width:100%}
+@media(min-width:900px){.hero-img img{aspect-ratio:4/4.6}}
+.float-card{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.96);color:#223128;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+@media(min-width:640px){.float-card{right:auto;max-width:360px}}
+.float-num{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--sage-dark);color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700}
+.float-card strong{display:block;line-height:1.2}
+.float-card p{margin:2px 0 0;font-size:1rem;font-weight:600;color:#33463A;line-height:1.55}
+.script{font-family:"Homemade Apple",cursive;font-size:1.05rem;color:var(--clay)}
+
+/* Marquee values */
+.values{margin:28px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.values-inner{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite;padding:12px 0}
+.values-inner span{padding:0 22px;font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;color:var(--sage-dark)}
+@media(prefers-color-scheme:dark){.values-inner span{color:#CDE0D1}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.values-inner{animation:none;flex-wrap:wrap;white-space:normal}}
+
+/* Sections */
+section{padding:64px 0}
+@media(min-width:768px){section{padding:84px 0}}
+.section-head{max-width:720px;margin-bottom:28px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--clay)}
+.section-head h2{font-size:clamp(38px,5vw,54px);font-weight:600;margin-top:8px}
+.section-head h2 em{color:var(--sage);font-weight:500}
+.section-head p{color:var(--muted);font-size:1.18rem;font-weight:600;margin-top:12px}
+
+/* About */
+.about-grid{display:grid;gap:28px}
+@media(min-width:900px){.about-grid{grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}}
+.about-img{border-radius:24px;overflow:hidden;position:relative}
+.about-img img{aspect-ratio:4/4.8;object-fit:cover;width:100%}
+.about-badge{position:absolute;bottom:16px;left:16px;right:16px;background:var(--sage-dark);color:#fff;border-radius:16px;padding:16px}
+.about-badge strong{font-family:"Cormorant Garamond",serif;font-size:22px}
+.about-copy h3{font-size:32px;margin-bottom:10px}
+.about-copy p{color:var(--muted)}
+.checks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.checks li::before{content:"✿";color:var(--clay);font-size:18px;line-height:1.2}
+.quote{margin-top:20px;border-left:3px solid var(--clay);padding-left:16px;font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;line-height:1.3}
+
+/* Services */
+.services{display:grid;gap:16px}
+@media(min-width:768px){.services{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.services{grid-template-columns:1fr 1fr 1fr}}
+.service{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+.service-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.service h3{font-size:26px;line-height:1}
+.service .price{font-weight:800;color:var(--sage);white-space:nowrap;background:var(--sage-light);padding:6px 10px;border-radius:999px;font-size:1.02rem}
+.service p{color:var(--muted);font-size:1.08rem;flex:1}
+.service footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:1rem;font-weight:800;color:var(--muted)}
+.tag{font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--clay)}
+
+/* Experience strip */
+.experience{background:var(--sage-dark);color:#EAF0E9;border-radius:28px;padding:28px;overflow:hidden}
+@media(min-width:768px){.experience{padding:36px}}
+.experience-grid{display:grid;gap:24px}
+@media(min-width:900px){.experience-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.experience h2{color:#fff;font-size:42px}
+.experience p{color:#E4EFE5}
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{display:flex;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.step b{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#fff;color:var(--sage-dark);display:grid;place-items:center}
+.step strong{color:#fff;display:block}
+.step p{margin:0;font-size:1.05rem}
+.experience img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%;height:100%}
+
+/* SCHOOL */
+.school{background:#1E3329;color:#EAF0E9;margin:0;border-radius:0}
+@media(prefers-color-scheme:dark){.school{background:#0F1A14}}
+.school .kicker{color:#E9C99A}
+.school h2{color:#fff}
+.school h2 em{color:#C4DCC9}
+.school .section-head p{color:#DFEBE0}
+.school-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:999px;font-weight:800;font-size:1rem}
+/* Maggi welcome video — clean panel, no controls or overlays on the picture */
+.luna-wrap{max-width:820px;margin:0 auto 22px}
+.luna-panel{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px rgba(0,0,0,.28);cursor:pointer;background:#000;line-height:0}
+.luna-panel video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.luna-caption{color:#DFEBE0;font-size:1.05rem;font-weight:600;margin:12px 4px 0;text-align:center}
+.luna-caption strong{color:#fff}
+.school-grid{display:grid;gap:20px}
+@media(min-width:960px){.school-grid{grid-template-columns:1.05fr .95fr}}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:24px}
+@media(prefers-color-scheme:dark){.panel{background:#1E2B25;color:var(--ink)}}
+.panel h3{font-size:30px}
+.panel p{color:var(--muted)}
+label{font-weight:800;font-size:1.05rem;display:block;margin-bottom:6px}
+input[type="date"],input[type="text"],input[type="email"],select,textarea{width:100%;padding:12px 14px;font-size:1.05rem;font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc-result{margin-top:16px;background:var(--gold-light);border:1px solid #EAD9A8;border-radius:16px;padding:18px;display:none}
+.calc-result.show{display:block}
+.calc-result .big-num{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.9;color:var(--sage-dark)}
+@media(prefers-color-scheme:dark){.calc-result .big-num{color:#FFE9A8}}
+.calc-steps{font-size:1.02rem;font-weight:600;color:var(--muted);margin-top:8px;line-height:1.65;word-break:break-word}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(min-width:560px){.numbers{grid-template-columns:repeat(6,1fr)}}
+.num-btn{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font-weight:800;min-height:56px}
+.num-btn.active{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark)}
+.num-btn small{display:block;font-weight:800;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;opacity:.95}
+.num-detail{margin-top:14px;background:var(--sage-light);border-radius:14px;padding:16px}
+.num-detail strong{font-family:"Cormorant Garamond",serif;font-size:24px}
+
+/* Curriculum */
+.modules{display:grid;gap:14px;margin-top:22px}
+@media(min-width:768px){.modules{grid-template-columns:1fr 1fr}}
+.module{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+.module h3{color:#fff;font-size:26px}
+.module p{color:#E7F1E8;font-size:1.08rem}
+.module ul{margin:12px 0 0;padding-left:18px;color:#F0F6F0;font-size:1.05rem}
+.module-head{display:flex;justify-content:space-between;gap:12px}
+.module-num{font-family:"Cormorant Garamond",serif;font-size:36px;color:#E9C99A;line-height:1}
+.progress-wrap{margin-top:28px;background:rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.progress-bar{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;background:#E9C99A;width:0%;transition:width .4s}
+.lesson-list{display:grid;gap:8px;margin-top:14px}
+.lesson{display:flex;gap:12px;align-items:center;font-size:1.05rem;font-weight:600;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;border:1px solid transparent}
+@media(prefers-color-scheme:dark){.lesson{background:#24362D}}
+.lesson input{width:22px;height:22px;accent-color:var(--sage);flex:0 0 22px;min-height:22px}
+.lesson.done{opacity:.75}
+.lesson.done span{text-decoration:line-through}
+
+/* Redesign compare */
+.compare{display:grid;gap:16px}
+@media(min-width:820px){.compare{grid-template-columns:1fr auto 1fr;align-items:stretch}}
+.compare-card{border-radius:20px;padding:22px;border:1px solid var(--line)}
+.compare-card.old{background:var(--bg2);color:var(--muted)}
+.compare-card.new{background:var(--card);border-color:var(--sage);box-shadow:var(--shadow)}
+.compare-card h3{font-size:28px;color:var(--ink)}
+.compare-card.old h3{color:var(--ink)}
+.compare-card ul{padding-left:18px;margin:12px 0 0}
+.arrow{display:grid;place-items:center;font-size:32px;color:var(--clay);padding:8px}
+
+/* Testimonials */
+.testis{display:grid;gap:16px}
+@media(min-width:820px){.testis{grid-template-columns:1fr 1fr 1fr}}
+.testi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.testi p{font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.35}
+.testi footer{margin-top:14px;font-weight:800;font-size:1.02rem;color:var(--muted)}
+
+/* Booking */
+.booking{display:grid;gap:20px}
+@media(min-width:900px){.booking{grid-template-columns:.9fr 1.1fr}}
+.booking-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.form-grid{display:grid;gap:14px}
+@media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:800;font-size:1.12rem;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.faq p{color:var(--muted);margin:8px 0 0}
+footer.site{border-top:1px solid var(--line);padding:36px 0 48px;background:var(--bg2)}
+.footer-grid{display:grid;gap:24px}
+@media(min-width:820px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.small{font-size:1.02rem;color:var(--muted)}
+.toast{position:fixed;left:16px;right:16px;bottom:86px;background:var(--sage-dark);color:#fff;padding:14px 16px;border-radius:14px;font-weight:800;font-size:1.02rem;text-align:center;z-index:80;display:none;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.toast.show{display:block}
+@media(min-width:640px){.toast{left:auto;right:20px;width:380px}}
+
+/* Auto-scroll tour */
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:90;display:flex;align-items:center;gap:10px;background:var(--sage-dark);color:#fff;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.28);max-width:calc(100vw - 24px)}
+.tour-label{font-size:1rem;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tour-dot{width:8px;height:8px;border-radius:50%;background:#8BC49A;flex:0 0 8px}
+.tour.is-playing .tour-dot{background:#E9C99A;animation:tourPulse 1.6s ease-in-out infinite}
+@keyframes tourPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.tour.is-playing .tour-dot{animation:none}}
+.tour-btn{border:0;cursor:pointer;border-radius:999px;min-height:44px;padding:10px 18px;font-weight:800;background:#fff;color:var(--sage-dark);white-space:nowrap}
+.tour-btn:hover{background:var(--gold-light)}
+.tour-top{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;min-height:44px;width:44px;padding:0;cursor:pointer;font-size:18px;line-height:1}
+@media(max-width:480px){.tour-label .tour-hint{display:none}}
+
+/* ---- Pink bloom refresh: easy to read, warm & addictive ---- */
+h1 .amp{color:var(--pink)}
+.eyebrow i{background:var(--pink)}
+.kicker{color:var(--pink-dark)}
+.script{color:var(--pink-dark)}
+.btn-pink{background:var(--pink-dark);color:#fff}
+.btn-pink:hover{background:var(--pink)}
+.service .price{background:var(--pink-soft);color:var(--pink-ink)}
+.tag{color:var(--pink-dark)}
+.checks li::before{color:var(--pink)}
+.quote{border-left-color:var(--pink)}
+.pink-band{background:linear-gradient(180deg,var(--pink-soft),var(--bg));border-top:1px solid var(--pink-mid);border-bottom:1px solid var(--pink-mid)}
+.room-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+.room-nav a{border:1px solid var(--pink-mid);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.room-nav a:hover{background:var(--pink-soft)}
+.rooms{display:grid;gap:22px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.room-grid{display:grid}
+@media(min-width:900px){.room-grid{grid-template-columns:1fr 1fr}.room:nth-child(even) .room-media{order:2}}
+.room-media{line-height:0}
+.room-media img{width:100%;height:100%;min-height:280px;aspect-ratio:4/3;object-fit:cover}
+.room-body{padding:26px}
+@media(min-width:768px){.room-body{padding:32px}}
+.room-body h3{font-size:clamp(32px,4vw,42px);margin-top:6px}
+.room-body h3 em{color:var(--pink);font-weight:500}
+.room-body p{color:var(--muted);font-size:1.14rem}
+.room-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.room-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.room-list li{background:var(--pink-soft);border-radius:12px;padding:11px 14px;font-weight:600}
+.room-list li strong{color:var(--ink)}
+.insta-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:820px){.insta-grid{grid-template-columns:1fr 1fr 1fr}}
+.insta-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.insta-card img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.insta-card figcaption{padding:12px 14px;font-weight:700;font-size:1.02rem}
+.insta-card figcaption span{display:block;font-weight:600;color:var(--muted);font-size:.98rem}
+.maggi-note{background:var(--pink-soft);border:1px solid var(--pink-mid);border-radius:16px;padding:16px;margin-top:16px}
+.maggi-note strong{color:var(--pink-ink)}
+/* Maggi welcome panel */
+.maggi-wrap{max-width:820px;margin:0 auto 22px}
+.maggi-panel{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px rgba(0,0,0,.28);cursor:pointer;background:#000;line-height:0}
+.maggi-panel video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.maggi-caption{color:#DFEBE0;font-size:1.05rem;font-weight:600;margin:12px 4px 0;text-align:center}
+.maggi-caption strong{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="mock-bar">✦ <b>New Website Mockup</b> — Preview for Sabina &nbsp;•&nbsp; <span>Bare &amp; Bloom Healing, Edmonton</span> &nbsp;•&nbsp; Now with Pythagorean Numerology inside</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">B</span>
+      <span class="logo-text"><strong>Bare &amp; Bloom</strong><small>Healing • Edmonton</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About Sabina</a>
+      <a href="#rooms">The Rooms</a>
+      <a href="#gallery">Studio Gallery</a>
+      <a href="#school">Pythagorean Numerology</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#book" class="btn btn-pink btn-sm">Book a Session →</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Reiki • Crystals • Energy Healing</span>
+        <h1>Come as<br>you are.<br><em>Leave in</em> <span class="amp">bloom.</span></h1>
+        <p class="lead">Welcome to <strong>Bare &amp; Bloom Healing</strong> — Sabina's calm, plant-filled studio in Edmonton where Reiki, crystal healing, and gentle energy work help you rest, release, and return to yourself.</p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn btn-pink">Book with Sabina</a>
+          <a href="#rooms" class="btn btn-primary">Step Into the Rooms ↓</a>
+        </div>
+        <div class="maggi-note">
+          <strong>Maggi will welcome you ✿</strong> — Maggi, the receptionist at Ask Morpheus Alliance, is your host for the new Bare &amp; Bloom. Her welcome panel waits in the school section below — for now it holds the placeholder welcome until Maggi records her final, voice-synced intro.
+          <a href="#school" style="font-weight:800;text-decoration:underline">See the welcome panel ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span class="pill">📍 Edmonton, Alberta</span>
+          <span class="pill">✦ Reiki Practitioner</span>
+          <span class="pill">◐ In-person &amp; Distance</span>
+        </div>
+        <p class="script" style="margin-top:18px">— a softer place to land, right here in the city</p>
+      </div>
+      <div class="hero-img">
+        <img src="assets/hero-real.webp" alt="Illustrative photo of a Reiki healing session in warm candlelight, hands resting gently over a client's face">
+        <div class="float-card">
+          <div class="float-num">7</div>
+          <div>
+            <strong>Sabina is a Life Path 7</strong>
+            <p>The Seeker &amp; Teacher — now studying numerology and sharing it inside this new site. See her school below.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="values" aria-hidden="true">
+    <div class="values-inner">
+      <span>Rest is healing ✿</span><span>Energy flows where intention goes ✿</span><span>Bare, honest, whole ✿</span><span>Bloom in your own season ✿</span><span>Health is wealth ✿</span>
+      <span>Rest is healing ✿</span><span>Energy flows where intention goes ✿</span><span>Bare, honest, whole ✿</span><span>Bloom in your own season ✿</span><span>Health is wealth ✿</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-img">
+        <img src="assets/sabina-real.webp" alt="Sabina Dosanjh, Reiki practitioner and founder of Bare &amp; Bloom Healing in Edmonton — her own photo, from her current website">
+        <div class="about-badge">
+          <small style="letter-spacing:.12em;text-transform:uppercase;opacity:.95;font-weight:800;font-size:.92rem">Meet your practitioner</small>
+          <strong style="display:block">Sabina — Reiki Healer &amp; Student of Numbers</strong>
+          <span style="font-size:1.04rem;opacity:1;font-weight:600">Edmonton • Bare &amp; Bloom Healing • AMA Client &amp; Numerology Student</span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="kicker">About Sabina</span>
+        <h2 style="font-size:44px;margin-top:8px">A healer who <em>keeps learning</em> — so she can hold deeper space for you.</h2>
+        <p style="margin-top:14px">I am Sabina — a Reiki practitioner, and a Dog by birth. In the old Mayan calendar, the Dog is the guide who walks beside you through the dark and does not leave. That is what I do. I sit with you, I listen first, and I stay with you through the whole session — in person, or across any distance. I only offer what I have studied and verified myself. If Reiki is not right for you, I will tell you.</p>
+        <p>I have always been the one people come to when things are hard. I don't make a show of it — I stay. Reiki gave that staying a form: hands-on work, a quiet room, and a way to send the same care across space to someone far away. What I have learned, I share — that is why there is a school here, beside the rooms. I am also studying <strong>numerology</strong> with Master Paul. As a <strong>Life Path 7</strong>, it fits the way I already work: I check things carefully before I offer them.</p>
+        <ul class="checks">
+          <li><span><strong>Gentle, trauma-aware space</strong> — you set the pace, always. No pressure, no performance.</span></li>
+          <li><span><strong>Crystals &amp; botanicals in every session</strong> — amethyst, clear quartz, rose quartz, eucalyptus and lavender.</span></li>
+          <li><span><strong>A seeker's heart (Life Path 7)</strong> — Sabina studies, reflects, and brings what she learns back to the table.</span></li>
+        </ul>
+        <p class="quote">"I walk beside you through the dark — and I don't leave."</p>
+        <p style="margin-top:14px"><strong>My promise:</strong> You will always know what your session includes and what it costs before you book. One client at a time, with silence between. If I cannot help you, I will say so.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Healing Sessions</span>
+        <h2>Choose how you want <em>to be held</em> today</h2>
+        <p>All sessions include a short check-in, your healing on the table, and quiet integration time at the end. Mockup pricing for the new site — Sabina can adjust before launch.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="service-top"><div><span class="tag">Most Booked</span><h3>Signature Reiki Healing</h3></div><span class="price">from $95</span></div>
+          <p>Full-body Reiki to calm the nervous system, clear heavy energy, and restore flow. Hands hover or rest lightly — your comfort leads.</p>
+          <footer><span>60 min • In studio</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+        <article class="service">
+          <div class="service-top"><div><span class="tag">Deep Rest</span><h3>Reiki + Crystal Healing</h3></div><span class="price">from $125</span></div>
+          <p>Reiki layered with a crystal layout chosen for your intention — grounding, heart healing, clarity, or sleep. Includes a mini crystal to take home.</p>
+          <footer><span>90 min • In studio</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+        <article class="service">
+          <div class="service-top"><div><span class="tag">Balance</span><h3>Chakra Balancing</h3></div><span class="price">from $95</span></div>
+          <p>A focused session moving through the seven chakras with Reiki, sound, and stones — ideal when you feel scattered, stuck, or out of alignment.</p>
+          <footer><span>60 min • In studio</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+        <article class="service">
+          <div class="service-top"><div><span class="tag">From Anywhere</span><h3>Distance Reiki</h3></div><span class="price">from $75</span></div>
+          <p>Energy has no address. Rest at home while Sabina sends Reiki at your booked time, followed by a voice note with what came through.</p>
+          <footer><span>45 min • Remote</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+        <article class="service">
+          <div class="service-top"><div><span class="tag">New • Numbers</span><h3>Reiki + Life Path Reading</h3></div><span class="price">from $145</span></div>
+          <p>Sabina's new combined offering as she trains: a Reiki session plus a gentle introduction to your Life Path number and what season you're in.</p>
+          <footer><span>90 min • In studio</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+        <article class="service">
+          <div class="service-top"><div><span class="tag">For Two</span><h3>Bloom Together</h3></div><span class="price">from $170</span></div>
+          <p>Side-by-side Reiki for partners, friends, or mother &amp; daughter. A quiet, shared reset — tea and oracle cards to close.</p>
+          <footer><span>75 min • 2 people</span><a href="#book" style="color:var(--sage);font-weight:800">Book →</a></footer>
+        </article>
+      </div>
+
+      <div style="height:22px"></div>
+      <div class="experience">
+        <div class="experience-grid">
+          <div>
+            <span class="kicker" style="color:#E9C99A">What a session feels like</span>
+            <h2>Arrive bare.<br>Leave blooming.</h2>
+            <div class="steps">
+              <div class="step"><b>1</b><div><strong>Arrive &amp; exhale</strong><p>Tea, a short chat about how you're really doing, and the intention you want to carry.</p></div></div>
+              <div class="step"><b>2</b><div><strong>Rest &amp; receive</strong><p>Warm table, soft music, crystals placed, Reiki flowing. Many clients drift into deep rest.</p></div></div>
+              <div class="step"><b>3</b><div><strong>Integrate &amp; bloom</strong><p>Slow wake-up, water, and simple after-care — plus a note on what Sabina sensed, if you want it.</p></div></div>
+            </div>
+          </div>
+          <img src="assets/session-real.webp" alt="Illustrative photo of a quiet meditation moment, hands resting gently at the forehead">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE THREE ROOMS -->
+  <section id="rooms" class="pink-band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Step Inside • Three Rooms, Three Ways to Heal</span>
+        <h2>Every healing has <em style="color:var(--pink)">its own room</em></h2>
+        <p>Simple and unhurried — just like Sabina's studio. Choose the room that calls to you today. Each room is a complete session with its own rhythm, and every one ends with quiet time to land before you leave.</p>
+      </div>
+      <nav class="room-nav" aria-label="Rooms">
+        <a href="#room-reset">Room 1 — The Reset ✿</a>
+        <a href="#room-distance">Room 2 — Healing Across Space ✿</a>
+        <a href="#room-signature">Room 3 — The Signature ✿</a>
+      </nav>
+      <div class="rooms">
+        <article class="room" id="room-reset">
+          <div class="room-grid">
+            <div class="room-media"><img src="assets/hero-real.webp" alt="Illustrative photo of hands-on Reiki in warm candlelight, for Room 1, The Reset"></div>
+            <div class="room-body">
+              <span class="tag">Room 1 • Hands-On Reiki • In Studio</span>
+              <h3>The <em>Reset</em></h3>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--pink-dark);margin:8px 0 10px;line-height:1.25">You don't walk through it alone.</p>
+              <p><strong style="color:var(--ink)">The classic Bare &amp; Bloom session.</strong> You rest fully clothed on a warm table while Sabina works hands-on and just above the body, moving slowly from head to toe. This is the room for a wired nervous system, a heavy week, or a body that simply needs to be held in quiet. For people in the middle of their own storm, the reset is the rain washing the road clear — and Sabina stays with you through the whole session.</p>
+              <div class="room-meta"><span class="pill">60 minutes</span><span class="pill">from $95</span><span class="pill">Edmonton studio</span></div>
+              <ul class="room-list">
+                <li><strong>Best for:</strong> stress, poor sleep, feeling scattered or overwhelmed</li>
+                <li><strong>In the room:</strong> warm blankets, soft music, crystals placed for your intention</li>
+                <li><strong>You leave with:</strong> a calmer body, a clearer head, and simple after-care notes</li>
+              </ul>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                <button class="btn btn-pink" type="button" onclick="bookRoom('Room 1 — The Reset: Hands-On Reiki — 60 min')">Book The Reset →</button>
+                <a href="#faq" class="btn btn-outline">How Reiki works</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room" id="room-distance">
+          <div class="room-grid">
+            <div class="room-media"><img src="assets/session-real.webp" alt="Illustrative photo of a quiet meditation moment, for Room 2, Healing Across Space"></div>
+            <div class="room-body">
+              <span class="tag">Room 2 • Distance Reiki • From Anywhere</span>
+              <h3>Healing <em>Across Space</em></h3>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--pink-dark);margin:8px 0 10px;line-height:1.25">Distance changes nothing. Loyalty doesn't need a room.</p>
+              <p><strong style="color:var(--ink)">Yes — Sabina does distance Reiki.</strong> Energy has no address. At your booked time you rest somewhere undisturbed at home while Sabina sends Reiki from her studio, holding your intention for the full session. Your energy is mapped to a healing crystal, and the energy is sent into that crystal — that is how the care reaches you, wherever you are. Afterwards she sends you a voice note with what came through.</p>
+              <div class="room-meta"><span class="pill">45 minutes</span><span class="pill">from $75</span><span class="pill">Worldwide • Edmonton time</span></div>
+              <ul class="room-list">
+                <li><strong>Best for:</strong> travel weeks, tender days at home, support between studio visits</li>
+                <li><strong>Before:</strong> send Sabina your intention and a recent photo if you wish — only with your permission</li>
+                <li><strong>After:</strong> a personal voice-note summary and one small practice for the week</li>
+              </ul>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                <button class="btn btn-pink" type="button" onclick="bookRoom('Room 2 — Healing Across Space: Distance Reiki — 45 min')">Book Distance Reiki →</button>
+                <a href="#book" class="btn btn-outline">What to prepare</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room" id="room-signature">
+          <div class="room-grid">
+            <div class="room-media"><img src="assets/sabina-real.webp" alt="Sabina Dosanjh, founder of Bare and Bloom Healing — her own portrait from her website, used for Room 3, The Signature"></div>
+            <div class="room-body">
+              <span class="tag">Room 3 • Aura + Tarot • Sabina's Signature</span>
+              <h3>The <em>Signature</em></h3>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--pink-dark);margin:8px 0 10px;line-height:1.25">I see what you can't see yourself — and I say it plainly.</p>
+              <p><strong style="color:var(--ink)">Sabina's full ceremony.</strong> An aura cleanse and Reiki session woven together with a gentle tarot and oracle pull. We clear the field first, let the cards name the theme, then let Reiki do the deep work — insight and healing in one sitting. Tarot is offered only if you want it; Reiki stays at the centre.</p>
+              <div class="room-meta"><span class="pill">90 minutes</span><span class="pill">from $145</span><span class="pill">In studio</span></div>
+              <ul class="room-list">
+                <li><strong>Best for:</strong> birthdays, new seasons, crossroads, and Life Path 7 deep-dives</li>
+                <li><strong>In the room:</strong> aura sweep, crystal layout, tarot + oracle reading, full Reiki</li>
+                <li><strong>You leave with:</strong> a photo of your card spread and a mini crystal to take home</li>
+              </ul>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                <button class="btn btn-pink" type="button" onclick="bookRoom('Room 3 — The Signature: Aura + Tarot + Reiki — 90 min')">Book The Signature →</button>
+                <a href="#school" class="btn btn-outline">Add your Life Path ↓</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p style="text-align:center;font-weight:700;color:var(--muted);margin-top:22px">Not sure which room? Start with <a href="#room-reset" style="color:var(--pink-dark);text-decoration:underline">Room 1, The Reset</a> — most first visits begin there.</p>
+    </div>
+  </section>
+
+  <!-- STUDIO GALLERY -->
+  <section id="gallery" style="padding-top:56px">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">From the Studio</span>
+        <h2>Meet Sabina, <em style="color:var(--pink)">in bloom</em></h2>
+        <p>Sabina's real portrait — pulled from her own Bare &amp; Bloom site — plus the mood of the studio. You can also find her on Instagram as <strong>@bareandbloomhealing</strong>.</p>
+      </div>
+      <div class="insta-grid">
+        <figure class="insta-card" style="margin:0"><img src="assets/sabina-real.webp" alt="Sabina Dosanjh, Reiki practitioner and founder of Bare and Bloom Healing — her real portrait from her own website"><figcaption>Meet Sabina <span>Reiki healer &amp; founder, Bare &amp; Bloom</span></figcaption></figure>
+        <figure class="insta-card" style="margin:0"><img src="assets/hero-real.webp" alt="Illustrative candlelit hands-on Reiki session"><figcaption>The table, by candlelight <span>Illustrative mood photo — Room 1, The Reset</span></figcaption></figure>
+        <figure class="insta-card" style="margin:0"><img src="assets/session-real.webp" alt="Illustrative meditation and breath moment"><figcaption>Arrive &amp; exhale <span>Illustrative mood photo — the quiet before healing</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMEROLOGY SCHOOL -->
+  <section id="school" class="school">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+        <span class="school-badge">✦ NEW IN THIS REDESIGN</span>
+        <span class="school-badge">🔒 Sabina's Private Study Room</span>
+        <span class="school-badge">AMA • Guided by Master Paul</span>
+      </div>
+      <div class="section-head" style="max-width:820px">
+        <span class="kicker">Inside Bare &amp; Bloom • Neo School of Pythagorean Numerology</span>
+        <h2>The Neo School of <em>Pythagorean Numerology</em></h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.4vw,32px);font-style:italic;color:#E9C99A;margin-top:10px;line-height:1.2">As easy as ABC — 1, 2, 3</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,28px);font-style:italic;color:#fff;margin-top:8px;line-height:1.25">"I walk beside you through the dark — and I don't leave." <span style="font-size:.72em;font-style:normal;opacity:.85">— Sabina's promise, and the spirit of this school: what she has learned, she shares.</span></p>
+        <p>Welcome to the Neo School of Pythagorean Numerology — her website, and her classroom — in one place. As easy as ABC — 1, 2, 3. Sabina doesn't have to go elsewhere to study. She opens her own site, enters her school, and picks up right where she left off. Built for a Life Path 7: deep, quiet, research-led, and at her own pace.</p>
+      </div>
+
+      <!-- Maggi welcome video -->
+      <div class="maggi-wrap" id="maggiWelcome">
+        <div class="maggi-panel" id="maggiPanel" role="button" tabindex="0" aria-pressed="false" aria-label="Maggi's welcome video, playing silently. Activate to hear her, activate again to mute.">
+          <video id="maggiVideo" autoplay muted loop playsinline preload="auto" poster="assets/maggi-poster.webp" aria-label="Maggi, receptionist at Ask Morpheus Alliance, welcomes Sabina to Bare and Bloom and the Neo School of Pythagorean Numerology">
+            <source src="assets/maggi-welcome.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="maggi-caption"><strong>Maggi's welcome panel — Maggi, the receptionist at Ask Morpheus Alliance, is your host here.</strong> This is the welcome she will give you: “Hi Sabina, welcome! I'm Maggi, from Ask Morpheus Alliance. This is your new home for healing and for numbers — as easy as ABC, 1, 2, 3. Start with your birthday, find your Life Path, then follow the lessons one step at a time.” The panel plays silently on a clean window with nothing over the picture — <strong>tap it to hear the welcome, tap again to mute;</strong> it keeps playing and never restarts when you tap. <span style="opacity:.9">Placeholder video in this panel — Maggi records the final intro with her voice in sync before launch.</span></p>
+      </div>
+
+      <!-- Life Path 7 spotlight -->
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;display:grid;gap:20px" id="lp7">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:start">
+          <div style="width:84px;height:84px;flex:0 0 84px;border-radius:50%;background:#E9C99A;color:#2F4438;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700">7</div>
+          <div style="flex:1;min-width:260px">
+            <h3 style="color:#fff;font-size:32px">Life Path 7 — The Seeker, The Thinker, The Teacher</h3>
+            <p style="color:#C8D6C9;margin:8px 0 0">Sabina's own number. Sevens are here to <strong style="color:#fff">seek truth beneath the surface</strong> — to study, to question, to go inward, and then to teach what they find. <strong style="color:#fff">A 7 scans.</strong> Quietly, the way you would scan for viruses, a seven checks what is underneath — in a room, in a body, in a set of numbers — and notices what doesn't belong before she says a word. Sevens need solitude to recharge, nature to reset, and work that has meaning, not just noise.</p>
+          </div>
+        </div>
+        <div style="display:grid;gap:12px;grid-template-columns:1fr" id="sevenGrid">
+          <div style="background:rgba(255,255,255,.07);border-radius:14px;padding:16px"><strong style="color:#fff">Strengths</strong><p style="color:#EAF3EB;margin:6px 0 0;font-size:1.06rem">Intuitive • Analytical • Spiritual • Wise • Research-loving • Calm under pressure • Scans first — notices what doesn't belong</p></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:14px;padding:16px"><strong style="color:#fff">Growth edge</strong><p style="color:#EAF3EB;margin:6px 0 0;font-size:1.06rem">Trusting others with her inner world, not isolating when overwhelmed, letting faith balance facts.</p></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:14px;padding:16px"><strong style="color:#fff">Why numerology fits her</strong><p style="color:#EAF3EB;margin:6px 0 0;font-size:1.06rem">A 7 healer doesn't just feel energy — she wants to understand its pattern. Numbers give her the map.</p></div>
+        </div>
+        <style>@media(min-width:760px){#sevenGrid{grid-template-columns:1fr 1fr 1fr !important}}</style>
+      </div>
+
+      <div style="height:20px"></div>
+
+      <div class="school-grid">
+        <!-- Calculator -->
+        <div class="panel" id="calculator">
+          <span class="kicker">Start Here • Lesson 1</span>
+          <h3>Find Your Life Path Number</h3>
+          <p>Enter a birth date and watch the reduction — the exact method Sabina is learning. Master numbers <strong>11, 22, and 33</strong> are not reduced further.</p>
+          <div style="margin-top:16px">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" value="1990-07-14">
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn btn-primary" onclick="calcLifePath()" style="flex:1">Calculate My Number ✦</button>
+            <button class="btn btn-outline" onclick="trySabina()">Show a 7 Example</button>
+          </div>
+          <div class="calc-result" id="calcResult">
+            <div style="display:flex;gap:16px;align-items:center">
+              <div class="big-num" id="bigNum">7</div>
+              <div><strong id="calcTitle" style="font-size:1.1rem">Life Path 7 — The Seeker</strong><p id="calcDesc" style="margin:4px 0 0;color:var(--muted);font-size:1.06rem"></p></div>
+            </div>
+            <p class="calc-steps" id="calcSteps"></p>
+            <p id="sabinaNote" style="margin-top:10px;font-weight:700;color:var(--sage-dark)"></p>
+          </div>
+
+          <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+            <h3 style="font-size:24px">Tap a number to explore it</h3>
+            <div class="numbers" id="numGrid"></div>
+            <div class="num-detail" id="numDetail">
+              <strong id="ndTitle">7 — The Seeker</strong>
+              <p id="ndText" style="margin:6px 0 0;color:var(--muted)">Truth, study, intuition, and inner wisdom. A 7 scans — like scanning for viruses, she quietly checks beneath the surface and notices what doesn't belong before she speaks. Sabina's path.</p>
+              <p id="ndKeywords" style="margin:8px 0 0;font-weight:800;font-size:1rem"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study tracker -->
+        <div>
+          <div class="panel">
+            <span class="kicker">Sabina's Study Tracker</span>
+            <h3>My Learning Journey</h3>
+            <p>Tick off lessons as you complete them. This preview keeps your ticks for this visit — on the live site they'd save to your private student account.</p>
+            <div class="progress-wrap" style="background:var(--sage-light);color:var(--ink)">
+              <div style="display:flex;justify-content:space-between;font-weight:800"><span>Course progress</span><span id="progText">0 of 8 lessons</span></div>
+              <div class="progress-bar" style="background:rgba(0,0,0,.12)"><div class="progress-fill" id="progFill" style="background:var(--sage)"></div></div>
+              <p style="font-size:1rem;font-weight:600;color:var(--muted);margin:8px 0 0" id="progMsg">Begin with Lesson 1 — your own chart first, always.</p>
+            </div>
+            <div class="lesson-list" id="lessonList"></div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm" onclick="resetProgress()">Reset ticks</button>
+              <a href="#curriculum" class="btn btn-gold btn-sm">See Full Curriculum ↓</a>
+            </div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="panel" style="background:var(--gold-light)">
+            <span class="kicker">For Sabina • From Your Teacher</span>
+            <h3 style="font-size:26px">A note on learning as a 7</h3>
+            <p>"Don't rush the numbers, Sabina. A Seven learns by sitting with one truth until it opens. Read, rest, reflect — then read again. Your Reiki hands already know energy. Numerology will teach you its language."</p>
+            <p style="font-weight:800;margin-top:10px">— Master Paul, Neo School of Pythagorean Numerology • AMA</p>
+            <div style="background:#fff;border-radius:12px;padding:14px;margin-top:14px;border:1px solid var(--line)">
+              <strong>📖 This week's study rhythm</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:1.05rem">
+                <li><strong>Mon:</strong> Read one lesson (20 min, tea, no phone)</li>
+                <li><strong>Wed:</strong> Practice — calculate 3 birth dates by hand</li>
+                <li><strong>Fri:</strong> Journal — where did you see your 7 this week?</li>
+                <li><strong>Sun:</strong> Bring one question to your mentorship check-in</li>
+              </ul>
+              <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:1.02rem"><strong style="color:var(--ink)">Dog Day — December 18.</strong> A small note in the school calendar: Sabina's next Dog day — a quiet day to rest, reflect, and return to the lessons.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curriculum -->
+      <div id="curriculum">
+        <h3 style="color:#fff;font-size:36px;margin-top:36px">The Curriculum — Six Modules</h3>
+        <p style="color:#DFEBE0;max-width:700px;font-size:1.12rem">A complete foundation, in the order Master Paul teaches it. Each module lives as its own page inside Sabina's school on the live site, with video, notes, and practice charts.</p>
+        <div class="modules">
+          <article class="module"><div class="module-head"><h3>Foundations of Numbers</h3><span class="module-num">01</span></div><p>Where numerology comes from, why numbers carry vibration, and how to reduce any date or name correctly — without skipping master numbers.</p><ul><li>The 1–9 archetypes at a glance</li><li>Reduction method, step by step</li><li>Master numbers 11 • 22 • 33</li></ul></article>
+          <article class="module"><div class="module-head"><h3>Life Path — Your Main Road</h3><span class="module-num">02</span></div><p>Sabina's home module. Calculate and interpret every Life Path, including her deep study of the 7: gifts, shadows, careers, and calling.</p><ul><li>All Life Paths 1–9 + masters</li><li>Strengths, challenges &amp; life lessons</li><li>Chart practice: family &amp; clients (with permission)</li></ul></article>
+          <article class="module"><div class="module-head"><h3>Personal Year &amp; Cycles</h3><span class="module-num">03</span></div><p>Life moves in 9-year seasons. Learn to read where someone is in their cycle — when to plant, when to harvest, when to rest.</p><ul><li>Personal Year 1–9 calculation</li><li>Personal Month &amp; Day</li><li>Reading timing for healing work</li></ul></article>
+          <article class="module"><div class="module-head"><h3>Names &amp; Expression</h3><span class="module-num">04</span></div><p>What the birth name reveals: Expression, Soul Urge, and Personality numbers — and how a name and a birth date speak to each other.</p><ul><li>The A–Z number chart</li><li>Soul Urge: the inner desire</li><li>Missing numbers &amp; karmic lessons</li></ul></article>
+          <article class="module"><div class="module-head"><h3>Compatibility &amp; Relationships</h3><span class="module-num">05</span></div><p>How numbers meet. Reading pairs, families, and client dynamics with compassion — never as a label, always as a lens.</p><ul><li>Life Path pairings</li><li>Harmony, growth &amp; friction numbers</li><li>Ethics: reading for others responsibly</li></ul></article>
+          <article class="module"><div class="module-head"><h3>Numerology in Healing Practice</h3><span class="module-num">06</span></div><p>Sabina's integration module: bringing numbers onto the Reiki table — intake, intention-setting, crystal choice, and follow-up by Personal Year.</p><ul><li>Pre-session Life Path insight</li><li>Crystals by number &amp; chakra</li><li>Building her Reiki + Reading offering</li></ul></article>
+        </div>
+
+        <div style="display:grid;gap:14px;margin-top:20px" id="journalGrid">
+          <div style="background:#fff;color:var(--ink);border-radius:18px;padding:20px">
+            <strong style="font-family:'Cormorant Garamond',serif;font-size:24px">✎ Journal Prompts for a 7</strong>
+            <ol style="color:var(--muted);margin:10px 0 0;padding-left:20px">
+              <li>What truth have I been circling but not naming?</li>
+              <li>Where does solitude restore me — and where does it hide me?</li>
+              <li>What did today's numbers teach me about a client I held space for?</li>
+            </ol>
+          </div>
+          <div style="background:#E9C99A;color:#2F4438;border-radius:18px;padding:20px">
+            <strong style="font-family:'Cormorant Garamond',serif;font-size:24px">Her School, Her Way</strong>
+            <p style="margin:8px 0 0">On the live site, this school sits behind Sabina's student login — clients see Bare &amp; Bloom, Sabina sees her lessons, notes, and progress when she signs in. One website. Two doors.</p>
+            <a href="#book" class="btn" style="background:#2F4438;color:#fff;margin-top:14px">Ask About Joining AMA →</a>
+          </div>
+        </div>
+        <style>@media(min-width:760px){#journalGrid{grid-template-columns:1fr 1fr !important}}</style>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEW / REDESIGN -->
+  <section id="new">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">Redesign Notes • For Review</span>
+        <h2>Old site → <em>New site</em></h2>
+        <p>This mockup keeps everything clients loved about Bare &amp; Bloom, and gives Sabina a proper home to grow — as a healer and as a student.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-card old">
+          <span class="tag">Before</span><h3>The Old Bare &amp; Bloom</h3>
+          <ul>
+            <li>Single page with services listed, hard to book from a phone</li>
+            <li>No clear story — who Sabina is got lost</li>
+            <li>Social links only (Instagram / TikTok), no home base</li>
+            <li>No place to learn, journal, or grow her practice</li>
+            <li>Clients had to DM to ask basic questions</li>
+          </ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="compare-card new">
+          <span class="tag" style="color:var(--sage)">After • This Mockup</span><h3>The New Bare &amp; Bloom</h3>
+          <ul>
+            <li><strong>Warm, phone-first design in sage + pink</strong> — big type, book in two taps</li>
+            <li><strong>Sabina front and centre</strong> — her story, her real portrait, her 7, her voice</li>
+            <li><strong>Three Rooms</strong> — The Reset (hands-on), Healing Across Space (distance), The Signature (aura + tarot)</li>
+            <li><strong>Maggi's welcome panel</strong> — Maggi, receptionist at Ask Morpheus Alliance, is the host; placeholder video until she records her final synced intro</li>
+            <li><strong>Clear services + new Reiki + Life Path offering</strong></li>
+            <li><strong>Private Neo School of Pythagorean Numerology inside her own site</strong> — calculator, curriculum, tracker &amp; journal</li>
+            <li><strong>FAQ + booking form</strong> so DMs are for real connection</li>
+            <li><strong>AMA connection</strong> — mentorship with Master Paul woven in, not bolted on</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIND WORDS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Kind Words</span><h2>What rest <em>feels like</em> here</h2><p style="font-size:1.02rem;font-weight:600">Illustrative quotes for the mockup layout — Sabina will replace these with her real client words before launch.</p></div>
+      <div class="testis">
+        <div class="testi"><p>"I came in wired and left like I'd slept for a week. Sabina just knows where the tension lives."</p><footer>— Reiki client, Edmonton</footer></div>
+        <div class="testi"><p>"The crystals, the quiet, the way she explains everything — I felt safe from the first minute."</p><footer>— Crystal Healing client</footer></div>
+        <div class="testi"><p>"Distance Reiki sounded strange to me. That night I slept through for the first time in months."</p><footer>— Distance Reiki client</footer></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" style="background:var(--bg2);border-top:1px solid var(--line)">
+    <div class="wrap booking">
+      <div>
+        <span class="kicker">Book &amp; Connect</span>
+        <h2 style="font-size:44px;margin-top:8px">Ready to <em style="color:var(--sage)">bloom?</em></h2>
+        <p style="color:var(--muted);margin-top:12px">Send a booking request and Sabina will confirm your time personally. Prefer socials? Find Bare &amp; Bloom on Instagram and TikTok — those links move over to the new site exactly as they are.</p>
+        <div class="booking-card" style="margin-top:18px">
+          <strong>Studio Notes</strong>
+          <ul style="color:var(--muted);margin:10px 0 0;padding-left:18px">
+            <li>Edmonton studio — exact address shared on booking confirmation</li>
+            <li>Please arrive scent-light; the studio is a low-fragrance space</li>
+            <li>Distance sessions worldwide, Edmonton time</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <span class="pill">Instagram — @bareandbloomhealing</span>
+            <span class="pill">TikTok — Bare &amp; Bloom</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-card">
+        <h3 style="font-size:28px">Request a session</h3>
+        <p style="color:var(--muted);font-size:1.05rem">This mockup form creates a ready-to-send message — nothing is stored.</p>
+        <form onsubmit="submitBooking(event)">
+          <div class="form-grid two">
+            <div><label for="bname">Your name</label><input id="bname" type="text" placeholder="Your name" required></div>
+            <div><label for="bemail">Email</label><input id="bemail" type="email" placeholder="you@email.com" required></div>
+          </div>
+          <div class="form-grid two" style="margin-top:12px">
+            <div><label for="bservice">Session</label><select id="bservice"><option>Room 1 — The Reset: Hands-On Reiki — 60 min</option><option>Room 2 — Healing Across Space: Distance Reiki — 45 min</option><option>Room 3 — The Signature: Aura + Tarot + Reiki — 90 min</option><option>Signature Reiki — 60 min</option><option>Reiki + Crystal Healing — 90 min</option><option>Chakra Balancing — 60 min</option><option>Distance Reiki — 45 min</option><option>Reiki + Life Path Reading — 90 min</option><option>Bloom Together — for two</option></select></div>
+            <div><label for="bdate">Preferred date</label><input id="bdate" type="date"></div>
+          </div>
+          <div style="margin-top:12px"><label for="bnote">Anything Sabina should know? (optional)</label><textarea id="bnote" rows="3" placeholder="How you're feeling, your intention, your Life Path if you know it…"></textarea></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px" type="submit">Create My Booking Message →</button>
+          <div id="bookOut" style="display:none;margin-top:14px;background:var(--sage-light);border-radius:12px;padding:14px;font-size:1.05rem"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:48px">
+    <div class="wrap" style="max-width:820px">
+      <div class="section-head"><span class="kicker">Questions</span><h2>Before you <em>book or study</em></h2></div>
+      <div class="faq">
+        <details open><summary>What is Reiki, in plain words?</summary><p>Reiki is a Japanese energy-healing practice. You rest, fully clothed, while the practitioner channels universal life energy through their hands to support your body's own healing, calm, and balance.</p></details>
+        <details><summary>Do I need to believe in numerology to enjoy the reading add-on?</summary><p>Not at all. Think of it as a reflective lens — a pattern to consider, not a prediction. Sabina shares it gently, and your Reiki session is complete with or without it.</p></details>
+        <details><summary>Is the Neo School of Pythagorean Numerology open to the public?</summary><p>In this design, the school is Sabina's private study room inside her own website — her AMA mentorship space. Clients see the invitation to ask about AMA; Sabina signs in to reach her lessons.</p></details>
+        <details><summary>What does Life Path 7 mean for Sabina as a healer?</summary><p>Depth. A 7 needs to understand, not just perform. A seven scans first — quietly, like scanning for viruses — checking beneath the surface for what doesn't belong before she says a word. That steady, research-driven quality is why clients feel truly seen in her sessions — and why numerology is a natural next study for her.</p></details>
+        <details><summary>Can I book Distance Reiki from outside Edmonton?</summary><p>Yes — Room 2, Healing Across Space, is Sabina's distance Reiki. Sessions are booked in Edmonton time and held wherever you can rest undisturbed. You'll receive a voice-note summary afterwards.</p></details>
+        <details><summary>Which room should I choose first?</summary><p>Most people start in Room 1, The Reset — hands-on Reiki in the studio. Choose Room 2 if you can't come in person, and Room 3, The Signature, when you want aura cleansing and tarot woven into your healing.</p></details>
+        <details><summary>What happens in The Signature (Aura + Tarot)?</summary><p>Sabina begins with an aura cleanse, pulls tarot and oracle cards to name the theme, then gives you a full Reiki session. You leave with a photo of your spread and a mini crystal.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo"><span class="logo-mark">B</span><span class="logo-text"><strong>Bare &amp; Bloom</strong><small>Healing • Edmonton</small></span></div>
+      <p class="small" style="margin-top:14px;max-width:420px">Bare &amp; Bloom Healing — Reiki, crystal healing, and now numerology study, all under one roof. Sabina's new home on the web, designed as an AMA client site.</p>
+      <p class="script" style="margin-top:10px">come as you are, leave in bloom ♡</p>
+    </div>
+    <div><strong>Explore</strong><ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px" class="small"><li><a href="#about">About Sabina</a></li><li><a href="#services">Healing Sessions</a></li><li><a href="#school">Pythagorean Numerology</a></li><li><a href="#book">Book a Session</a></li></ul></div>
+    <div><strong>Pythagorean Numerology</strong><ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px" class="small"><li>Life Path 7 — The Seeker</li><li>6 Modules • 8 Starter Lessons</li><li>Mentorship: Master Paul • AMA</li><li>Student login on live site</li></ul></div>
+  </div>
+  <div class="wrap"><p class="small" style="border-top:1px solid var(--line);margin-top:24px;padding-top:16px">Mockup preview — November 2026 • Bare &amp; Bloom Healing, Edmonton, AB • Design concept for Sabina's review. Sabina's portrait is her real photo, pulled from her current Bare &amp; Bloom website; the session images are illustrative mood photos until she shares her own session photos. Prices and booking links are mockup placeholders for her review.</p></div>
+</footer>
+
+<div class="tour" id="tourBar" aria-label="Auto-scroll tour controls">
+  <span class="tour-label"><span class="tour-dot" aria-hidden="true"></span><span>Auto-scroll tour</span><span class="tour-hint" id="tourHint" style="opacity:.75;font-weight:600">— starts automatically</span></span>
+  <button class="tour-btn" id="tourBtn" type="button" aria-pressed="false">▶ Start tour</button>
+  <button class="tour-top" id="tourTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var NUMBERS = {
+ 1:{title:"1 — The Leader",text:"Independence, initiative, and new beginnings. The pioneer who learns to lead without isolating.",kw:"Keywords: driven • original • self-reliant"},
+ 2:{title:"2 — The Diplomat",text:"Sensitivity, partnership, and patience. The peacemaker who feels everything and harmonises it.",kw:"Keywords: gentle • intuitive • cooperative"},
+ 3:{title:"3 — The Creator",text:"Expression, joy, and communication. The storyteller whose words and art lift the room.",kw:"Keywords: charismatic • creative • optimistic"},
+ 4:{title:"4 — The Builder",text:"Foundation, order, and endurance. The one who turns ideas into something that lasts.",kw:"Keywords: loyal • practical • grounded"},
+ 5:{title:"5 — The Freedom Seeker",text:"Change, movement, and experience. The traveller who learns through living it, not reading it.",kw:"Keywords: curious • adaptable • energetic"},
+ 6:{title:"6 — The Nurturer",text:"Home, responsibility, and love in action. The heart of the family and community.",kw:"Keywords: caring • responsible • harmonious"},
+ 7:{title:"7 — The Seeker",text:"Truth, study, intuition, and inner wisdom. A 7 scans — like scanning for viruses, she quietly checks beneath the surface and notices what doesn't belong before she speaks. The researcher of numbers — Sabina's path.",kw:"Keywords: analytical • spiritual • introspective • scanning"},
+ 8:{title:"8 — The Powerhouse",text:"Abundance, authority, and mastery of the material world. The builder of legacy and wealth with integrity.",kw:"Keywords: ambitious • capable • karmic"},
+ 9:{title:"9 — The Humanitarian",text:"Compassion, completion, and old-soul wisdom. The giver who learns to love and let go.",kw:"Keywords: compassionate • wise • idealistic"},
+ 11:{title:"11 — Master Illuminator",text:"A master number: heightened intuition and inspiration. The sensitive light-bearer who teaches by presence.",kw:"Keywords: inspired • intuitive • electric"},
+ 22:{title:"22 — Master Builder",text:"A master number: vision made real at scale. The architect who can turn a spiritual idea into a lasting structure.",kw:"Keywords: visionary • disciplined • legacy"},
+ 33:{title:"33 — Master Teacher",text:"A master number: healing love in service. The teacher whose compassion itself is the lesson.",kw:"Keywords: healing • selfless • uplifting"}
+};
+var LESSONS = [
+ "Lesson 1 — My own chart: calculate my Life Path 7 by hand",
+ "Lesson 2 — The 1–9 archetypes: one page of notes each",
+ "Lesson 3 — Reduction practice: 10 birth dates, no calculator",
+ "Lesson 4 — Master numbers: when NOT to reduce (11 / 22 / 33)",
+ "Lesson 5 — Personal Year: work out my current season",
+ "Lesson 6 — Names: Expression & Soul Urge for 'Sabina'",
+ "Lesson 7 — Compatibility: reading two charts with kindness",
+ "Lesson 8 — Integration: design my Reiki + Life Path session"
+];
+var done = {};
+function renderLessons(){
+  var list=document.getElementById('lessonList'); list.innerHTML='';
+  LESSONS.forEach(function(t,i){
+    var lab=document.createElement('label'); lab.className='lesson'+(done[i]?' done':'');
+    lab.innerHTML='<input type="checkbox" '+(done[i]?'checked':'')+' onchange="toggleLesson('+i+',this.checked)"><span>'+t+'</span>';
+    list.appendChild(lab);
+  });
+  var c=Object.keys(done).filter(function(k){return done[k]}).length;
+  document.getElementById('progText').textContent=c+' of '+LESSONS.length+' lessons';
+  document.getElementById('progFill').style.width=(c/LESSONS.length*100)+'%';
+  document.getElementById('progMsg').textContent = c===0 ? 'Begin with Lesson 1 — your own chart first, always.' : c<LESSONS.length ? 'Beautiful, Sabina — '+c+' done. A 7 learns deep, not fast. Keep going.' : '✦ Foundation complete! Time to bring your questions to Master Paul.';
+}
+function toggleLesson(i,v){ done[i]=v; renderLessons(); if(v) showToast('Lesson ticked — lovely work, Sabina ✿'); }
+function resetProgress(){ done={}; renderLessons(); }
+
+function renderNumbers(){
+  var g=document.getElementById('numGrid'); g.innerHTML='';
+  [1,2,3,4,5,6,7,8,9,11,22,33].forEach(function(n){
+    var b=document.createElement('button'); b.className='num-btn'+(n===7?' active':''); b.innerHTML=n+'<small>'+NUMBERS[n].title.split('—')[1].trim().split(' ')[0]+'</small>';
+    b.onclick=function(){ selectNum(n,b); }; g.appendChild(b);
+  });
+}
+function selectNum(n,btn){
+  document.querySelectorAll('.num-btn').forEach(function(x){x.classList.remove('active')}); if(btn) btn.classList.add('active');
+  document.getElementById('ndTitle').textContent=NUMBERS[n].title;
+  document.getElementById('ndText').textContent=NUMBERS[n].text;
+  document.getElementById('ndKeywords').textContent=NUMBERS[n].kw;
+}
+function sumDigits(n){ while(n>9){ var s=0; String(n).split('').forEach(function(d){s+=+d}); n=s; if(n===11||n===22||n===33) break; } return n; }
+function reduceKeepMaster(n){
+  var steps=[n];
+  while(n>9 && n!==11 && n!==22 && n!==33){ var s=0; String(n).split('').forEach(function(d){s+=+d}); n=s; steps.push(n); }
+  return {val:n, steps:steps};
+}
+function calcLifePath(){
+  var v=document.getElementById('dob').value; if(!v){ showToast('Pick a birth date first'); return; }
+  var parts=v.split('-'); var y=+parts[0], m=+parts[1], d=+parts[2];
+  var total = String(y).split('').reduce(function(a,c){return a+ +c},0) + String(m).split('').reduce(function(a,c){return a+ +c},0) + String(d).split('').reduce(function(a,c){return a+ +c},0);
+  // Proper method: sum all digits of full date
+  var all=(parts[0]+parts[1]+parts[2]).split('').reduce(function(a,c){return a+ +c},0);
+  var r=reduceKeepMaster(all);
+  showResult(r.val, 'Full date digits sum to '+all+' → '+r.steps.join(' → ')+' . '+(r.val===11||r.val===22||r.val===33?'Master number — we stop and honour it.':'Reduced to a single Life Path number.'));
+}
+function trySabina(){
+  // Example that reduces to 7: 1985-09-16 digits: 1+9+8+5+0+9+1+6=39 -> 12 -> 3? use a known 7 example: 1991-04-07 = 1+9+9+1+0+4+0+7=31 -> 4 no. Let's craft: use date input set to one that gives 7: 1988-07-07: 1+9+8+8+0+7+0+7=40->4. Simpler: set a demonstrative date 1977-01-05: 1+9+7+7+0+1+0+5=30->3. Search mental: need sum 34->7, 25->7, 43->7. 1990-07-16: 1+9+9+0+0+7+1+6=33 master. Use 1980-05-07: 1+9+8+0+0+5+0+7=30->3. Use 1965-04-18: 1+9+6+5+0+4+1+8=34->7 ✓
+  document.getElementById('dob').value='1965-04-18';
+  calcLifePath();
+  document.getElementById('sabinaNote').textContent='This worked example lands on 7 — just like Sabina. Try your own date above and see your road.';
+}
+function showResult(n, stepsText){
+  var info=NUMBERS[n]||NUMBERS[7];
+  document.getElementById('calcResult').classList.add('show');
+  document.getElementById('bigNum').textContent=n;
+  document.getElementById('calcTitle').textContent='Life Path '+info.title;
+  document.getElementById('calcDesc').textContent=info.text+' '+info.kw;
+  document.getElementById('calcSteps').textContent=stepsText;
+  document.getElementById('sabinaNote').textContent = n===7 ? '✦ Same as Sabina — a fellow Seeker. You two will have plenty to talk about in session.' : '';
+  selectNum(n,null);
+  document.querySelectorAll('.num-btn').forEach(function(x){ if(x.textContent.trim().startsWith(String(n))) x.classList.add('active'); });
+}
+function submitBooking(e){
+  e.preventDefault();
+  var name=document.getElementById('bname').value, svc=document.getElementById('bservice').value, date=document.getElementById('bdate').value, note=document.getElementById('bnote').value;
+  var out=document.getElementById('bookOut'); out.style.display='block';
+  out.innerHTML='<strong>Your message is ready, '+name.split(' ')[0]+':</strong><br>"Hi Sabina, I\'d love to book <b>'+svc+'</b>'+(date?' around <b>'+date+'</b>':'')+'. '+(note?note+' ':'')+'— sent from the new Bare &amp; Bloom site."<br><span style="color:var(--muted)">On the live site this button emails Sabina / opens her booking calendar directly.</span>';
+  showToast('Booking message created ✿');
+}
+function showToast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},3200); }
+function bookRoom(name){
+  var sel=document.getElementById('bservice');
+  if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===name){ sel.selectedIndex=i; break; } } }
+  var target=document.getElementById('book');
+  if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  showToast('Lovely choice — '+name.split(':')[0]+' is ready below ✿');
+}
+
+/* ---- Smooth auto-scroll tour — starts automatically on open ---- */
+(function(){
+  var btn=document.getElementById('tourBtn'), bar=document.getElementById('tourBar'), hint=document.getElementById('tourHint'), topBtn=document.getElementById('tourTop');
+  if(!btn||!bar) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing=false, rafId=null, lastTs=null, resumeTimer=null, userHold=false, wasPlayingBeforeHidden=false;
+  var SPEED=58; /* px per second — slow enough to read, fast enough to clearly see it moving */
+  function maxScroll(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function atBottom(){ return window.scrollY >= maxScroll() - 4; }
+  function instantTo(y){ try{ window.scrollTo({left:0, top:y, behavior:'instant'}); }catch(e){ window.scrollTo(0, y); } }
+  function setUI(){
+    bar.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if(atBottom() && !playing){ btn.textContent='↺ Replay tour'; if(hint) hint.textContent='— you reached the end'; }
+    else if(playing){ btn.textContent='❚❚ Pause'; if(hint) hint.textContent='— auto-scrolling · touch to pause'; }
+    else { btn.textContent='▶ Start tour'; if(hint) hint.textContent='— starts automatically'; }
+  }
+  function step(ts){
+    if(!playing) return;
+    if(lastTs==null) lastTs=ts;
+    var dt=Math.min(64, ts-lastTs); lastTs=ts;
+    var y=window.scrollY + (SPEED*dt/1000);
+    if(y >= maxScroll()){ instantTo(maxScroll()); stop(); showToast('Tour complete — you reached the bottom ✿'); return; }
+    /* 'instant' is essential: the page CSS uses scroll-behavior:smooth for anchor
+       links, which would otherwise fight every frame of this glide and make it
+       look like it is not moving at all. */
+    instantTo(y);
+    rafId=requestAnimationFrame(step);
+  }
+  function start(){
+    if(playing) return;
+    if(atBottom()) instantTo(0);
+    playing=true; lastTs=null; setUI();
+    rafId=requestAnimationFrame(step);
+  }
+  function stop(){ playing=false; lastTs=null; if(rafId) cancelAnimationFrame(rafId); rafId=null; setUI(); }
+  function pauseForUser(e){
+    if(e && e.target && bar.contains(e.target)) return; /* taps on the tour bar itself are handled by its buttons */
+    if(!playing) return;
+    stop(); userHold=true;
+    if(hint) hint.textContent='— paused · resuming in a few seconds…';
+    clearTimeout(resumeTimer);
+    resumeTimer=setTimeout(function(){ userHold=false; if(!atBottom() && !document.hidden && !window.__maggiListening) start(); }, 4000);
+  }
+  btn.addEventListener('click', function(){ clearTimeout(resumeTimer); userHold=false; if(playing) stop(); else start(); });
+  topBtn.addEventListener('click', function(){ clearTimeout(resumeTimer); userHold=false; stop(); window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); setUI(); });
+  /* Touch / scroll / keys pause the glide so the reader is always in control */
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){ window.addEventListener(ev, pauseForUser, {passive:true}); });
+  window.addEventListener('keydown', function(e){ if(['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)>=0) pauseForUser(e); });
+  document.addEventListener('focusin', function(e){ if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { clearTimeout(resumeTimer); stop(); } });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ wasPlayingBeforeHidden=playing; if(playing) stop(); }
+    else if(wasPlayingBeforeHidden && !userHold && !atBottom() && !window.__maggiListening){ wasPlayingBeforeHidden=false; start(); }
+  });
+  window.addEventListener('scroll', function(){ if(!playing) setUI(); }, {passive:true});
+  setUI();
+  /* Auto-start the tour automatically shortly after the page opens — no tap needed.
+     Starts from wherever the page is (not only the very top), unless the visitor
+     prefers reduced motion, in which case Start stays manual for accessibility. */
+  if(!reduce){
+    if(hint) hint.textContent='— starting automatically…';
+    setTimeout(function(){ if(!userHold && !document.hidden) start(); }, 900);
+  } else if(hint){ hint.textContent='— tap Start when ready'; }
+})();
+
+/* ---- Maggi welcome video: clean panel, no controls or overlays.
+       Maggi, receptionist at Ask Morpheus Alliance. It plays all the
+       time, muted, so picture and voice stay together in one take.
+       Tap the panel to hear her; tap again to mute. Tapping never
+       restarts or pauses it, and nothing pops up when you tap. ---- */
+(function(){
+  var panel=document.getElementById('maggiPanel'), vid=document.getElementById('maggiVideo');
+  if(!panel||!vid) return;
+  vid.muted=true;
+  window.__maggiListening=false;
+  function keepPlaying(){ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); }
+  function syncLabel(){
+    panel.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
+    panel.setAttribute('aria-label', vid.muted
+      ? "Maggi's welcome video, playing silently. Activate to hear her, activate again to mute."
+      : "Maggi's welcome video, playing with sound. Activate to mute.");
+  }
+  function toggleSound(){
+    vid.muted=!vid.muted;
+    window.__maggiListening=!vid.muted;
+    if(vid.paused) keepPlaying();
+    syncLabel();
+  }
+  panel.addEventListener('click', toggleSound);
+  panel.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleSound(); } });
+  /* Playing all the time: never pause it for scrolling away — when it
+     comes back into view, and when the tab becomes visible again,
+     make sure the loop is still running. */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) keepPlaying(); });
+    }, {threshold:.2});
+    io.observe(vid);
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) keepPlaying(); });
+  syncLabel();
+  keepPlaying();
+})();
+
+renderLessons(); renderNumbers(); selectNum(7,null); calcLifePath();
+</script>
+</body>
+</html>

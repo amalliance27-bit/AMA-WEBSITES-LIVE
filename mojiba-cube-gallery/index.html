@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mojiba Cube Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f1e5; --bg2:#efe5d2; --ink:#211812; --muted:#6f5f4c; --card:#fffaf0;
+    --line:#ddcfb2; --gold:#9a7420; --gold-bright:#c9a24b; --red:#a52a20;
+    --stage:#171008; --chip:rgba(20,12,4,.72); --chip-ink:#f7ecd2;
+    --shadow:0 24px 60px rgba(60,38,8,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131009; --bg2:#1a1409; --ink:#f3ead6; --muted:#bfae8d; --card:#1f1810;
+      --line:#3a2d1a; --gold:#c9a24b; --gold-bright:#e3c169; --red:#d84a3a;
+      --stage:#0b0805; --shadow:0 24px 60px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 60%);
+    color:var(--ink); min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{min-height:44px}
+  .wrap{max-width:640px;margin:0 auto;padding:22px 16px 48px}
+  header{text-align:center;margin-bottom:6px}
+  .kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 6px}
+  h1{font-family:"Spectral",Georgia,serif;font-weight:700;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.05;margin:0}
+  h1 .ase{color:var(--red)}
+  .sub{color:var(--muted);font-size:.95rem;line-height:1.5;margin:10px auto 0;max-width:46ch}
+  /* story segments */
+  .segments{display:flex;gap:3px;margin:20px 2px 12px}
+  .segments i{flex:1;height:3px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+  .segments i.done{background:var(--gold-bright)}
+  .segments i.now{background:var(--gold-bright);opacity:.55}
+  /* 3D stage */
+  .stage-wrap{display:flex;flex-direction:column;align-items:center}
+  .scene{
+    --w:min(88vw,440px);
+    width:var(--w); height:calc(var(--w)*1.28);
+    perspective:1400px; perspective-origin:50% 50%;
+    position:relative; touch-action:pan-y; cursor:grab; user-select:none;
+    -webkit-user-select:none; border-radius:6px;
+  }
+  .scene:active{cursor:grabbing}
+  .cube{
+    position:absolute; inset:0; transform-style:preserve-3d;
+    /* Pushed back by half the width so the front face sits exactly in the
+       frame at rest instead of magnifying toward the viewer and spilling
+       over the text above and below. */
+    transform:translateZ(calc(var(--w)/-2)) rotateY(var(--rot,0deg));
+    will-change:transform;
+  }
+  .cube.anim{transition:transform .68s cubic-bezier(.22,.9,.28,1)}
+  .face{
+    position:absolute; inset:0; overflow:hidden; background:var(--stage);
+    backface-visibility:hidden; border-radius:4px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+  .face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .face .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  .face.front{transform:rotateY(0deg) translateZ(calc(var(--w)/2))}
+  .face.right{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+  .face.left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+  .scene-frame{
+    position:relative; border-radius:6px; box-shadow:var(--shadow);
+    background:var(--stage); padding:0; line-height:0;
+  }
+  .counter{
+    position:absolute; top:12px; right:12px; z-index:5; line-height:1;
+    background:var(--chip); color:var(--chip-ink); font-weight:700; font-size:.85rem;
+    padding:8px 12px; border-radius:99px; letter-spacing:.06em; backdrop-filter:blur(4px);
+  }
+  .turn-hint{
+    position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:5; line-height:1;
+    background:var(--chip); color:var(--chip-ink); font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:600; padding:7px 12px; border-radius:99px;
+    pointer-events:none; white-space:nowrap; backdrop-filter:blur(4px);
+  }
+  /* caption */
+  .caption{
+    margin-top:22px; text-align:center; min-height:118px; padding:0 6px;
+  }
+  .cap-num{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin:0 0 6px}
+  .cap-title{font-family:"Spectral",Georgia,serif;font-size:clamp(1.35rem,5vw,1.7rem);font-weight:600;line-height:1.2;margin:0}
+  .cap-by{color:var(--muted);font-size:.95rem;line-height:1.55;margin:8px auto 0;max-width:52ch}
+  /* controls */
+  .controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .nav-btn{
+    display:inline-flex;align-items:center;gap:8px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font:inherit; font-weight:600; font-size:.95rem;
+    padding:10px 20px; border-radius:99px; cursor:pointer; min-width:118px; justify-content:center;
+  }
+  .nav-btn:active{transform:scale(.97)}
+  .nav-btn.primary{background:var(--gold-bright);border-color:var(--gold-bright);color:#221806}
+  .play-btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font:inherit;font-weight:600;font-size:.88rem;padding:10px 16px;border-radius:99px;cursor:pointer;
+  }
+  .play-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
+  /* filmstrip */
+  .strip-head{display:flex;align-items:baseline;justify-content:space-between;margin:38px 2px 12px;gap:12px;flex-wrap:wrap}
+  .strip-head h2{font-family:"Spectral",Georgia,serif;font-size:1.25rem;margin:0;font-weight:600}
+  .strip-head p{margin:0;color:var(--muted);font-size:.85rem}
+  .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  @media (max-width:480px){.strip{grid-template-columns:repeat(4,1fr)}}
+  .thumb{
+    position:relative;border:2px solid transparent;border-radius:6px;overflow:hidden;padding:0;
+    background:var(--stage);cursor:pointer;aspect-ratio:1;line-height:0;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb span{
+    position:absolute;left:4px;bottom:4px;line-height:1;background:var(--chip);color:var(--chip-ink);
+    font-size:.68rem;font-weight:700;padding:3px 6px;border-radius:99px;
+  }
+  .thumb.active{border-color:var(--gold-bright)}
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.6}
+  footer a{color:var(--gold)}
+  @media (prefers-reduced-motion: reduce){
+    .cube.anim{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">Mojiba Asé · The Gallery</p>
+    <h1>The Cube <span class="ase">Gallery</span></h1>
+    <p class="sub">All twenty-eight pictures, each one on the face of a turning cube. Swipe, drag, tap the sides of the picture, or use the arrows — the next picture turns in, just like a story.</p>
+  </header>
+
+  <div class="segments" id="segments" aria-hidden="true"></div>
+
+  <div class="stage-wrap">
+    <div class="scene-frame">
+      <div class="scene" id="scene" role="application" aria-label="Cube gallery. Use left and right arrow keys, swipe, or the Previous and Next buttons to turn the cube.">
+        <div class="cube" id="cube">
+          <div class="face left"><img id="imgLeft" alt=""><div class="shade" id="shadeLeft"></div></div>
+          <div class="face front"><img id="imgFront" alt=""><div class="shade" id="shadeFront"></div></div>
+          <div class="face right"><img id="imgRight" alt=""><div class="shade" id="shadeRight"></div></div>
+        </div>
+      </div>
+      <div class="counter" id="counter">1 / 28</div>
+      <div class="turn-hint" id="turnHint">Swipe or tap to turn</div>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cap-num" id="capNum">Picture 1 of 28</p>
+    <h2 class="cap-title" id="capTitle"></h2>
+    <p class="cap-by" id="capBy"></p>
+  </section>
+
+  <div class="controls">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous picture">← Prev</button>
+    <button class="play-btn" id="playBtn" type="button" aria-pressed="false">▶ Auto-turn</button>
+    <button class="nav-btn primary" id="nextBtn" type="button" aria-label="Next picture">Next →</button>
+  </div>
+
+  <div class="strip-head">
+    <h2>All Twenty-Eight</h2>
+    <p>Tap any small picture to jump straight to it.</p>
+  </div>
+  <div class="strip" id="strip"></div>
+
+  <footer>
+    Pictures and captions from the gallery on the
+    <a href="https://amalliance27-bit.github.io/MOJIBA-ASE-SPLASH/" target="_blank" rel="noopener">Mojiba Splash site</a>,
+    in the same order. Cube turn inspired by story-style flipping.
+  </footer>
+</main>
+
+<script>
+var PICS = [
+ {f:"mango.jpg", t:"Before the mango tree", b:"Photo by Destinee Condison (Atmos, 2022).", alt:"Mojiba Ase in a magenta dress before a mango tree"},
+ {f:"portrait.jpg", t:"The green-dress portrait", b:"about.me", alt:"Mojiba Ase in a green dress"},
+ {f:"river.jpg", t:"By the river", b:"Orange \u201cLOVE IS\u201d tee, gold veil.", alt:"Mojiba Ase in a river wearing an orange LOVE IS t-shirt and gold veil"},
+ {f:"lane-pair.jpg", t:"Mojiba and Lane at the big drum", b:"", alt:"Mojiba Ase in green at a big drum with Lane beside her"},
+ {f:"lane.jpg", t:"Lane in the pink cherry-blossom kimono", b:"", alt:"Lane in a pink cherry-blossom kimono beside a drum"},
+ {f:"jablogz.jpg", t:"Smelling a blue flower, eyes closed", b:"", alt:"Mojiba Ase smelling a blue flower, eyes closed"},
+ {f:"signe.jpg", t:"With Signe, May 2026", b:"", alt:"Mojiba Ase beside Signe outdoors, May 2026"},
+ {f:"skool.jpg", t:"\u201cMojiba Kulchah 777\u201d", b:"Her stylized Skool profile artwork.", alt:"Mojiba Kulchah 777 stylized profile artwork with peacock feathers"},
+ {f:"ossie.jpg", t:"Count Ossie, seated with his drum", b:"\u00a9 The Gleaner Co. Ltd.", alt:"Count Ossie seated with a hand drum"},
+ {f:"ossie-drummers.jpg", t:"Count Ossie with two drummers", b:"", alt:"Count Ossie seated with two other drummers"},
+ {f:"wareika-comic.jpg", t:"The Wareika Hill comic page", b:"Artwork (Trombone Man comic, Adam Reeves), not a photo.", alt:"Wareika Hill comic page from the Trombone Man comic by Adam Reeves"},
+ {f:"ossie-memorial-poster.jpg", t:"The 50th Memorial Gathering poster", b:"For Dada Count Ossie, the Father of Nyabinghi Drumming. Heroes Day, Sunday October 18, 2026, 2PM to 8PM \u2014 Grounation, Mystic Revelation of Rastafari Drumming & Chanting. \u201cIsn\u2019t it ironic that on Heroes Day a hero transitioned.\u201d", alt:"Poster for the 50th Memorial Gathering for Dada Count Ossie, the Father of Nyabinghi Drumming, Heroes Day, Sunday October 18, 2026"},
+ {f:"think-life-black-tee.jpg", t:"Think Life \u2014 the black tee, worn on a Kingston street", b:"Mojiba\u2019s words on it: \u201cLife is a maze \u2014 think life and find your way out. The only way to conquer negativity is to remain positive.\u201d \u2014 Mojiba.", alt:"A young woman with Rasta-coloured braids on a Kingston street wearing Mojiba\u2019s black Think Life t-shirt"},
+ {f:"think-life-white-tee.jpg", t:"Think Life \u2014 the white tee, King Street, Kingston", b:"\u201cThink Life \u2014 Life Is a Maze, Find Your Way Out.\u201d", alt:"A young woman with dreadlocks and an orange beret on King Street, Kingston, wearing Mojiba\u2019s white Think Life t-shirt"},
+ {f:"book-love.jpg", t:"LOVE \u2014 A Rasta Girl Story", b:"By Mojiba", alt:"Book cover \u2014 LOVE, A Rasta Girl Story, By Mojiba"},
+ {f:"book-goddess-glow-guru.jpg", t:"GODDESS GLOW GURU", b:"12 Celestial Mantras, Beauty Is heART!, Mojiba Ase \u2014 Celestial Vault", alt:"Book cover \u2014 GODDESS GLOW GURU, 12 Celestial Mantras, by Mojiba Ase"},
+ {f:"book-mojibaism.jpg", t:"MOJIBAISM \u2014 RETURN TO SELF", b:"Mojiba, A Coffee Book of Sacred Reminders", alt:"Book cover \u2014 MOJIBAISM, Return to Self, by Mojiba"},
+ {f:"book-philosophy-opinions.jpg", t:"PHILOSOPHY & OPINIONS OF MOJIBA", b:"By Mojiba Kulchah", alt:"Book cover \u2014 Philosophy & Opinions of Mojiba, by Mojiba Kulchah"},
+ {f:"book-17.jpg", t:"17", b:"Poe-hymns of Spirituality, Philosophy & Self Love, Mojiba Ase\u2019", alt:"Book cover \u2014 17, Poe-hymns of Spirituality, Philosophy and Self Love, by Mojiba Ase"},
+ {f:"book-moji-heartbeat.jpg", t:"Moji and the Heartbeat of the Hills", b:"By Shilo E", alt:"Book cover \u2014 Moji and the Heartbeat of the Hills, by Shilo E"},
+ {f:"book-count-ossie.jpg", t:"THE LEGENDARY COUNT OSSIE", b:"Tributes From Across The World, Compiled by Mojiba A.K.A Count Ossie Pickney", alt:"Book cover \u2014 The Legendary Count Ossie, Tributes From Across The World, compiled by Mojiba"},
+ {f:"book-tias-life-lessons.jpg", t:"Tia\u2019s Life Lessons", b:"by Mojiba", alt:"Book cover \u2014 Tia\u2019s Life Lessons by Mojiba"},
+ {f:"book-relationship-realities.jpg", t:"RELATIONSHIP REALITIES FOR YOUNG PEOPLE", b:"A No-BS Guide to Love, Lust, Self-Respect & Sanity, By MOJIBA", alt:"Book cover \u2014 Relationship Realities for Young People, by Mojiba"},
+ {f:"book-womb-healing-cards.jpg", t:"Mojiba Kulchah \u2014 Womb Healing Medit8tion Cards", b:"30 Sacred Cards For Daily Use", alt:"Book cover \u2014 Womb Healing Medit8tion Cards by Mojiba Kulchah"},
+ {f:"book-ras-tafari.jpg", t:"RAS TAFARI & EMPRESS MENEN \u2014 Rise and Shine", b:"Activities For Children, By MOJIBA", alt:"Book cover \u2014 Ras Tafari and Empress Menen, Rise and Shine, activities for children, by Mojiba"},
+ {f:"book-amy-jacques-garvey.jpg", t:"AMY JACQUES GARVEY \u2014 KNOW YOURSELF", b:"Activities For Children, By President Mojiba", alt:"Book cover \u2014 Amy Jacques Garvey, Know Yourself, activities for children, by President Mojiba"},
+ {f:"book-enter-me.jpg", t:"ENTER ME", b:"Mojiba Ase \u2014 Celestial Vault", alt:"Book cover \u2014 Enter Me, Mojiba Ase, Celestial Vault"},
+ {f:"warrior-prayer-hands.jpg", t:"Prayer hands with doves \u2014 WARRIOR", b:"", alt:"Prayer hands with white doves against a bright blue sky \u2014 WARRIOR"}
+];
+var N = PICS.length;
+var idx = 0, busy = false, playing = false, timer = null;
+var scene = document.getElementById('scene');
+var cube = document.getElementById('cube');
+var imgF = document.getElementById('imgFront'), imgR = document.getElementById('imgRight'), imgL = document.getElementById('imgLeft');
+var shF = document.getElementById('shadeFront'), shR = document.getElementById('shadeRight'), shL = document.getElementById('shadeLeft');
+var counter = document.getElementById('counter');
+var capNum = document.getElementById('capNum'), capTitle = document.getElementById('capTitle'), capBy = document.getElementById('capBy');
+var segWrap = document.getElementById('segments');
+var strip = document.getElementById('strip');
+
+function src(i){ return 'assets/pics/' + PICS[(i % N + N) % N].f; }
+function setFace(img, i){ var p = PICS[(i % N + N) % N]; img.src = src(i); img.alt = p.alt; }
+function setRot(deg){
+  cube.style.setProperty('--rot', deg + 'deg');
+  var a = Math.min(Math.abs(deg) / 90, 1);
+  shF.style.opacity = (a * 0.45).toFixed(3);
+  if (deg < 0) { shR.style.opacity = ((1 - a) * 0.45).toFixed(3); shL.style.opacity = 0; }
+  else if (deg > 0) { shL.style.opacity = ((1 - a) * 0.45).toFixed(3); shR.style.opacity = 0; }
+  else { shR.style.opacity = 0; shL.style.opacity = 0; }
+}
+function render(){
+  setFace(imgF, idx); setFace(imgR, idx + 1); setFace(imgL, idx - 1);
+  var p = PICS[idx];
+  counter.textContent = (idx + 1) + ' / ' + N;
+  capNum.textContent = 'Picture ' + (idx + 1) + ' of ' + N;
+  capTitle.textContent = p.t;
+  capBy.textContent = p.b || '';
+  capBy.style.display = p.b ? '' : 'none';
+  var segs = segWrap.children;
+  for (var i = 0; i < segs.length; i++){
+    segs[i].className = i < idx ? 'done' : (i === idx ? 'now' : '');
+  }
+  var thumbs = strip.children;
+  for (var j = 0; j < thumbs.length; j++) thumbs[j].classList.toggle('active', j === idx);
+}
+function turn(dir){
+  if (busy) return;
+  busy = true;
+  cube.classList.add('anim');
+  setRot(dir > 0 ? -90 : 90);
+  var done = function(){
+    cube.removeEventListener('transitionend', done);
+    idx = (idx + dir + N) % N;
+    cube.classList.remove('anim');
+    setRot(0);
+    render();
+    busy = false;
+  };
+  cube.addEventListener('transitionend', done);
+  setTimeout(function(){ if (busy && cube.classList.contains('anim')) done(); }, 850);
+}
+function goTo(i){
+  if (busy || i === idx) return;
+  idx = (i % N + N) % N;
+  cube.classList.remove('anim');
+  setRot(0);
+  render();
+}
+/* segments + strip */
+for (var s = 0; s < N; s++){ var seg = document.createElement('i'); segWrap.appendChild(seg); }
+PICS.forEach(function(p, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'thumb'; b.setAttribute('aria-label', 'Go to picture ' + (i + 1) + ': ' + p.t);
+  var im = document.createElement('img'); im.src = src(i); im.alt = ''; im.loading = 'lazy';
+  var sp = document.createElement('span'); sp.textContent = (i + 1);
+  b.appendChild(im); b.appendChild(sp);
+  b.addEventListener('click', function(){ stopPlay(); goTo(i); });
+  strip.appendChild(b);
+});
+/* preload neighbours lazily */
+PICS.forEach(function(p){ var im = new Image(); im.src = 'assets/pics/' + p.f; });
+
+document.getElementById('nextBtn').addEventListener('click', function(){ stopPlay(); turn(1); });
+document.getElementById('prevBtn').addEventListener('click', function(){ stopPlay(); turn(-1); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowRight'){ stopPlay(); turn(1); }
+  else if (e.key === 'ArrowLeft'){ stopPlay(); turn(-1); }
+});
+/* drag / swipe / tap */
+var dragX = null, dragMoved = 0, dragW = 1;
+scene.addEventListener('pointerdown', function(e){
+  if (busy) return;
+  dragX = e.clientX; dragMoved = 0; dragW = scene.clientWidth || 1;
+  cube.classList.remove('anim');
+  scene.setPointerCapture(e.pointerId);
+});
+scene.addEventListener('pointermove', function(e){
+  if (dragX === null || busy) return;
+  var dx = e.clientX - dragX;
+  dragMoved = Math.max(dragMoved, Math.abs(dx));
+  var deg = Math.max(-90, Math.min(90, dx / dragW * 90));
+  setRot(deg);
+});
+function endDrag(e){
+  if (dragX === null) return;
+  var dx = e.clientX - dragX;
+  var wasTap = dragMoved < 8;
+  dragX = null;
+  if (busy) return;
+  if (wasTap){
+    setRot(0);
+    var rect = scene.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    stopPlay();
+    if (x < rect.width * 0.32) turn(-1);
+    else if (x > rect.width * 0.68) turn(1);
+    return;
+  }
+  if (dx <= -55) { stopPlay(); turn(1); }
+  else if (dx >= 55) { stopPlay(); turn(-1); }
+  else { cube.classList.add('anim'); setRot(0); setTimeout(function(){ cube.classList.remove('anim'); }, 700); }
+}
+scene.addEventListener('pointerup', endDrag);
+scene.addEventListener('pointercancel', function(){ dragX = null; cube.classList.add('anim'); setRot(0); setTimeout(function(){ cube.classList.remove('anim'); }, 700); });
+/* auto-turn */
+var playBtn = document.getElementById('playBtn');
+function startPlay(){
+  playing = true; playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = '\u275a\u275a Auto-turn on';
+  timer = setInterval(function(){ turn(1); }, 4200);
+}
+function stopPlay(){
+  if (!playing) return;
+  playing = false; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '\u25b6 Auto-turn';
+  if (timer) clearInterval(timer); timer = null;
+}
+playBtn.addEventListener('click', function(){ playing ? stopPlay() : startPlay(); });
+
+render();
+setRot(0);
+</script>
+</body>
+</html>

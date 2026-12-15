@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Sponsor E-Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --page: #101013;
+        --card: #000000;
+        --gold: #eec25a;
+        --gold-strong: #f6cf6b;
+        --white: #ffffff;
+        --blue: #5ea2ff;
+        --red: #ff5a68;
+        --fuchsia: #ff4fe3;
+        --muted: #b9b9c2;
+        --btn: #1c1c21;
+        --btn-line: #34343c;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--page);
+        color: var(--white);
+        font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, a.btn { min-height: 3rem; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+      .intro { text-align: center; margin: 0.5rem auto 1.25rem; max-width: 40rem; }
+      .intro p {
+        margin: 0; color: var(--muted);
+        font-size: 1.08rem; font-weight: 500; line-height: 1.5;
+      }
+      .intro p strong { color: var(--white); font-weight: 600; }
+
+      /* Card picker */
+      .picker {
+        display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;
+        margin: 0 auto 1.75rem;
+      }
+      .picker button {
+        font: inherit; font-weight: 600; font-size: 1.02rem;
+        color: var(--muted); background: var(--btn);
+        border: 1px solid var(--btn-line); border-radius: 999px;
+        padding: 0.65rem 1.35rem; cursor: pointer;
+      }
+      .picker button[aria-pressed="true"] {
+        color: #111; background: var(--gold); border-color: var(--gold);
+      }
+      .picker button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+      /* ---------- THE E-CARD TEMPLATE (identical for every sponsor) ---------- */
+      .cards {
+        display: grid; gap: 2rem;
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      @media (min-width: 900px) {
+        .cards { grid-template-columns: 1fr 1fr; }
+        .cards.single { grid-template-columns: minmax(0, 540px); justify-content: center; }
+      }
+      .ecard {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 1.25rem 1.25rem 2rem;
+        text-align: center;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+      }
+      .ecard[hidden] { display: none; }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px;
+        margin: -1px; padding: 0; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+
+      /* The flyer image is the card — the whole image is the link. */
+      .flyer-link {
+        display: block; border-radius: 18px;
+      }
+      .flyer-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+      .flyer {
+        width: 100%; height: auto; display: block;
+        border-radius: 18px;
+      }
+      .tap-hint {
+        color: var(--muted);
+        font-size: 1rem; font-weight: 600;
+        margin: 0.9rem 0 0;
+      }
+
+      .actions {
+        display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+        margin: 1.1rem 0 0;
+      }
+      .actions a, .actions button {
+        font: inherit; font-weight: 600; font-size: 1.02rem;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.7rem 1.15rem; border-radius: 999px;
+        text-decoration: none; cursor: pointer;
+        color: var(--white); background: var(--btn);
+        border: 1px solid var(--btn-line);
+      }
+      .actions .primary { background: var(--gold); border-color: var(--gold); color: #111; }
+      .actions svg { width: 19px; height: 19px; flex: none; }
+      .copied-note {
+        min-height: 1.4em; margin: 0.7rem 0 0;
+        color: var(--gold); font-weight: 600; font-size: 1rem;
+      }
+
+      /* Template spec */
+      .template {
+        max-width: 44rem; margin: 3rem auto 0;
+        background: #17171b; border-radius: 20px;
+        padding: 1.6rem 1.5rem 1.4rem;
+      }
+      .template h2 {
+        margin: 0 0 0.4rem; font-size: 1.35rem; font-weight: 700; color: var(--gold);
+      }
+      .template p { margin: 0 0 0.9rem; color: var(--muted); font-size: 1.02rem; line-height: 1.5; }
+      .template ol {
+        margin: 0; padding-left: 1.4rem; color: var(--white);
+        font-size: 1.05rem; font-weight: 500; line-height: 1.75;
+      }
+      .template ol span { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="intro">
+        <p><strong>AMA Sponsor e-cards.</strong> Tap a flyer to open that sponsor&rsquo;s site, tap Call to ring them, or save the business straight to your contacts.</p>
+      </div>
+
+      <div class="picker" role="group" aria-label="Choose a card">
+        <button type="button" data-show="both" aria-pressed="true">Both cards</button>
+        <button type="button" data-show="prophete" aria-pressed="false">Prophete Universal</button>
+        <button type="button" data-show="shelby" aria-pressed="false">Shelby&rsquo;s Fine Cuisine</button>
+      </div>
+
+      <div class="cards" id="cards">
+        <!-- ============ CARD 1 — PROPHETE UNIVERSAL ============ -->
+        <article class="ecard" id="card-prophete" aria-label="Prophete Universal e-card">
+          <h2 class="sr-only">Prophete Universal</h2>
+          <a class="flyer-link" href="https://amalliance27-bit.github.io/PROPHETEUNIVERSAL-LLC/" target="_blank" rel="noopener" aria-label="Open the Prophete Universal site">
+            <img class="flyer" src="assets/flyer-prophete.png" alt="Prophete Universal flyer — AMA Sponsor. &ldquo;Protecting your family is our #1 priority.&rdquo; Tax, Home, Auto, Life Insurance. Phone (786) 877-7635. www.propheteuniversal.com. We Connect." />
+          </a>
+          <p class="tap-hint">Tap the flyer to open the site</p>
+          <div class="actions">
+            <a class="primary" href="tel:+17868777635">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call
+            </a>
+            <a href="https://www.propheteuniversal.com" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <button type="button" data-save="prophete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Save contact
+            </button>
+          </div>
+          <p class="copied-note" aria-live="polite"></p>
+        </article>
+
+        <!-- ============ CARD 2 — SHELBY'S FINE CUISINE ============ -->
+        <article class="ecard" id="card-shelby" aria-label="Shelby's Fine Cuisine e-card">
+          <h2 class="sr-only">Shelby&rsquo;s Fine Cuisine</h2>
+          <a class="flyer-link" href="https://amalliance27-bit.github.io/SHELBY-WEBSITE/order/?v=28" target="_blank" rel="noopener" aria-label="Open the Shelby's Fine Cuisine order page">
+            <img class="flyer" src="assets/flyer-shelby.png" alt="Shelby's Fine Cuisine flyer — AMA Proud Sponsor, over a sunset skyline with a plate of grilled chicken, rice and plantains. &ldquo;Shelby tastes so good.&rdquo;" />
+          </a>
+          <p class="tap-hint">Tap the flyer to open the order page</p>
+          <div class="actions">
+            <a class="primary" href="tel:+17868777635">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call
+            </a>
+            <a href="https://shelbysfinecuisine.com" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <button type="button" data-save="shelby">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Save contact
+            </button>
+          </div>
+          <p class="copied-note" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <section class="template" aria-label="E-card template">
+        <h2>The Template</h2>
+        <p>Every AMA sponsor flyer is built the exact same way, in this order, at these sizes — make one, and every one after it follows the same template. On the e-card, the whole flyer is one tap away from the sponsor&rsquo;s site.</p>
+        <ol>
+          <li>AMA Sponsor <span>— large, gold, with clear space above it and below it</span></li>
+          <li>Logo <span>— round, big and clear</span></li>
+          <li>Business name <span>— extra large, bold, gold</span></li>
+          <li>Quote <span>— bold italic, in the business colour, set large enough to read at a glance</span></li>
+          <li>Services <span>— bold white</span></li>
+          <li>Phone <span>— extra large, bold, gold</span></li>
+          <li>Website <span>— bold and large, in the business colour</span></li>
+          <li>QR code <span>— large, on the flyer</span></li>
+          <li>We Connect. <span>— gold, under the QR code</span></li>
+          <li>Tap the flyer <span>— the whole image opens that sponsor&rsquo;s site</span></li>
+        </ol>
+      </section>
+    </main>
+
+    <script>
+      // Card picker: show both cards, or one at a time.
+      var cardsBox = document.getElementById('cards');
+      var prophete = document.getElementById('card-prophete');
+      var shelby = document.getElementById('card-shelby');
+      document.querySelectorAll('.picker button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.picker button').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          var show = btn.getAttribute('data-show');
+          prophete.hidden = show === 'shelby';
+          shelby.hidden = show === 'prophete';
+          cardsBox.classList.toggle('single', show !== 'both');
+        });
+      });
+
+      // Save contact: builds a vCard file and downloads it.
+      var contacts = {
+        prophete: {
+          file: 'prophete-universal.vcf',
+          lines: [
+            'BEGIN:VCARD', 'VERSION:3.0',
+            'FN:Prophete Universal', 'ORG:Prophete Universal',
+            'TITLE:AMA Sponsor',
+            'TEL;TYPE=WORK,VOICE:+1-786-877-7635',
+            'URL:https://www.propheteuniversal.com',
+            'NOTE:Tax \\u00b7 Home \\u00b7 Auto \\u00b7 Life Insurance — "Protecting your family is our #1 priority"',
+            'END:VCARD'
+          ]
+        },
+        shelby: {
+          file: 'shelbys-fine-cuisine.vcf',
+          lines: [
+            'BEGIN:VCARD', 'VERSION:3.0',
+            "FN:Shelby's Fine Cuisine", "ORG:Shelby's Fine Cuisine",
+            'TITLE:AMA Sponsor',
+            'TEL;TYPE=WORK,VOICE:+1-786-877-7635',
+            'URL:https://shelbysfinecuisine.com',
+            'NOTE:Caribbean \\u00b7 Haitian \\u00b7 American Fusion — "hmmm Shelby taste so good"',
+            'END:VCARD'
+          ]
+        }
+      };
+      document.querySelectorAll('[data-save]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var c = contacts[btn.getAttribute('data-save')];
+          var blob = new Blob([c.lines.join('\r\n')], { type: 'text/vcard' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = c.file;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          note(btn, 'Contact card downloaded — open it to save.');
+        });
+      });
+
+      function note(btn, msg) {
+        var card = btn.closest('.ecard');
+        var el = card ? card.querySelector('.copied-note') : null;
+        if (el) {
+          el.textContent = msg;
+          clearTimeout(el._t);
+          el._t = setTimeout(function () { el.textContent = ''; }, 3500);
+        }
+      }
+    </script>
+  </body>
+</html>

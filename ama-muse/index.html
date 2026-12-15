@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>What is Muse? — AMA</title>
+    <meta name="description" content="Muse is your own personal AI agent from Meta. AMA connects you: redeem 1 billion tokens within 48 hours, set up Muse in the United States, and turn on Opera VPN." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Public+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #000000;
+        --paper: #ffffff;
+        --blue: #0057e8;
+        --button-blue: #0066ff;
+        --burgundy: #6d1229;
+        --burgundy-accent: #f2c894;
+        --rule: #000000;
+      }
+      * { box-sizing: border-box; }
+      html {
+        overflow-x: clip;
+        scroll-behavior: auto;
+      }
+      body {
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        /* Nothing here may grab the finger: the page slides freely
+           up and down the moment it is touched. */
+        touch-action: auto;
+        overflow-wrap: break-word;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 700;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 22px 72px;
+      }
+      h1, h2, .display {
+        font-family: "Fredoka", "Public Sans", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      p { margin: 0; }
+      a { color: var(--blue); }
+      a:focus-visible {
+        outline: 4px solid var(--blue);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        text-align: center;
+        padding: 48px 0 48px;
+      }
+      .qa-line {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        white-space: nowrap;
+      }
+      .qa-badge {
+        flex: none;
+        width: 1.45em;
+        height: 1.45em;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 0.52em;
+        line-height: 1;
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .qa-answer .qa-badge { background: var(--blue); }
+      h1.qa-question {
+        margin-top: 0;
+        font-size: clamp(30px, 9.5vw, 68px);
+        line-height: 1.05;
+      }
+      .qa-answer {
+        margin-top: 22px;
+        font-family: "Fredoka", "Public Sans", sans-serif;
+        font-weight: 700;
+        font-size: clamp(18px, 6.2vw, 44px);
+        line-height: 1.1;
+      }
+      .ama-presenter { margin: 0 0 46px; }
+      .ama-mark {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(52px, 13vw, 88px);
+        line-height: 0.95;
+        letter-spacing: 0.04em;
+        text-indent: 0.04em;
+      }
+      .ama-full {
+        margin-top: 10px;
+        font-size: clamp(16px, 5vw, 26px);
+        white-space: nowrap;
+        font-weight: 800;
+        color: var(--blue);
+      }
+      .muse-logo-tile {
+        width: clamp(150px, 42vw, 196px);
+        height: clamp(150px, 42vw, 196px);
+        margin: 40px auto 6px;
+        border-radius: 27%;
+        background: #ffffff;
+        border: 3px solid #d7e4f8;
+        box-shadow: 0 14px 34px rgba(0, 87, 232, 0.20);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 26px;
+      }
+      .muse-logo-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .muse-logo-tile.small {
+        width: 104px; height: 104px; margin: 0 auto 26px; padding: 15px;
+        border-color: rgba(255,255,255,0.65); box-shadow: none;
+      }
+      h1 {
+        margin-top: 42px;
+        font-size: clamp(20px, 7vw, 52px);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+      .subtitle {
+        margin-top: 14px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: clamp(24px, 6vw, 34px);
+        color: var(--blue);
+      }
+
+      .muse-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+        padding: 14px clamp(18px, 5vw, 32px) 14px clamp(14px, 4vw, 22px);
+        border-radius: 999px;
+        background: var(--button-blue);
+        color: #ffffff;
+        font-family: "Fredoka", "Public Sans", sans-serif;
+        font-weight: 700;
+        font-size: clamp(17px, 5.2vw, 30px);
+        line-height: 1.15;
+        text-decoration: none;
+        white-space: nowrap;
+        max-width: 100%;
+      }
+      .muse-link:active { background: #0047c7; }
+      .muse-link .btn-logo {
+        width: 1.55em; height: 1.55em; flex: none;
+        background: #ffffff; border-radius: 26%;
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0.16em;
+      }
+      .muse-link .btn-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .redeem-panel .muse-link {
+        margin-top: 38px;
+        background: var(--button-blue);
+        color: #ffffff;
+        box-shadow: 0 0 0 4px #ffffff;
+      }
+      .redeem-panel .muse-link:active { background: #0047c7; }
+
+      /* ---------- Sections ---------- */
+      section {
+        border-top: 6px solid var(--rule);
+        padding: 52px 0 8px;
+        margin-top: 52px;
+      }
+      h2 {
+        font-size: clamp(20px, 6vw, 42px);
+        line-height: 1.12;
+        white-space: nowrap;
+      }
+      h2.h2-long { font-size: clamp(13px, 4.6vw, 34px); }
+      .lead {
+        margin-top: 26px;
+        font-size: clamp(21px, 5.4vw, 27px);
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .blue-note {
+        margin-top: 20px;
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.4;
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* What Muse is — three big statements */
+      .truths { margin-top: 36px; display: grid; gap: 30px; }
+      .truth p:first-child {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(26px, 6.8vw, 36px);
+        line-height: 1.1;
+      }
+      .truth p:last-child {
+        margin-top: 8px;
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.4;
+        color: var(--blue);
+      }
+
+      /* What it does — rows */
+      .does { margin-top: 34px; }
+      .does-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 240px) 1fr;
+        gap: 8px 28px;
+        padding: 22px 0;
+        border-top: 3px solid var(--ink);
+        align-items: baseline;
+      }
+      .does-row:last-child { border-bottom: 3px solid var(--ink); }
+      .does-row h3 {
+        margin: 0;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(24px, 6vw, 32px);
+        line-height: 1.05;
+      }
+      .does-row p {
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.4;
+        color: var(--blue);
+      }
+      .does-row p, .steps li > div, .redeem-steps li > span:last-child { min-width: 0; }
+      @media (max-width: 560px) {
+        .does-row { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- Redeem ---------- */
+      .redeem {
+        border-top: none;
+        margin-top: 64px;
+        padding: 0;
+      }
+      .redeem-panel {
+        background: var(--burgundy);
+        color: #ffffff;
+        border-radius: 36px;
+        padding: clamp(36px, 8vw, 64px) clamp(24px, 6vw, 56px);
+        text-align: center;
+      }
+      .redeem-kicker {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(22px, 6vw, 30px);
+        letter-spacing: 0.14em;
+        text-indent: 0.14em;
+        text-transform: uppercase;
+        color: var(--burgundy-accent);
+      }
+      .redeem-panel h2 {
+        margin-top: 18px;
+        color: #ffffff;
+        font-size: clamp(28px, 8.5vw, 56px);
+        line-height: 1.08;
+        white-space: normal;
+      }
+      .redeem-panel h2 .line-long { font-size: 0.74em; }
+      .redeem-panel h2 .line { display: block; white-space: nowrap; }
+      .redeem-panel h2 .tokens { color: var(--burgundy-accent); }
+      .redeem-how {
+        margin-top: 30px;
+        font-size: clamp(22px, 5.8vw, 29px);
+        line-height: 1.4;
+        font-weight: 800;
+      }
+      .redeem-steps {
+        margin: 34px auto 0;
+        padding: 0;
+        list-style: none;
+        text-align: left;
+        max-width: 620px;
+        display: grid;
+        gap: 22px;
+      }
+      .redeem-steps li {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 16px;
+        align-items: start;
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.4;
+        font-weight: 700;
+      }
+      .num {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        background: var(--blue);
+        color: #ffffff;
+        flex: none;
+      }
+      .redeem-steps .num { background: #ffffff; color: var(--burgundy); }
+
+      /* Numbered steps (light sections) */
+      .steps {
+        margin: 36px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 30px;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .steps h3 {
+        margin: 4px 0 0;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.12;
+      }
+      .steps p {
+        margin-top: 8px;
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.42;
+        color: var(--blue);
+      }
+      .steps p strong { color: var(--ink); }
+
+      .source-line {
+        margin-top: 36px;
+        font-size: clamp(20px, 5.2vw, 24px);
+        line-height: 1.45;
+        color: var(--blue);
+      }
+      .source-line a {
+        display: inline-block;
+        padding: 6px 2px;
+        font-weight: 800;
+        text-underline-offset: 4px;
+      }
+
+      /* Opera — what it is, its logo, and the download, right above
+         the VPN setup so nobody has to guess. */
+      .opera-intro {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .opera-logo-tile {
+        margin-top: 0;
+        border-color: #f6c9cf;
+        box-shadow: 0 14px 34px rgba(200, 0, 40, 0.20);
+        padding: 20px;
+      }
+      .opera-name {
+        margin-top: 30px;
+        font-family: "Fredoka", "Public Sans", sans-serif;
+        font-weight: 700;
+        font-size: clamp(32px, 8.5vw, 48px);
+        line-height: 1.08;
+      }
+      .opera-what {
+        margin: 18px auto 0;
+        max-width: 640px;
+        font-size: clamp(22px, 5.8vw, 29px);
+        line-height: 1.4;
+        font-weight: 800;
+      }
+      .opera-what .red-o { color: #c80028; }
+      .opera-link { background: #c80028; }
+      .opera-link:active { background: #9c001f; }
+      .opera-note {
+        margin-top: 18px;
+        font-size: clamp(20px, 5.2vw, 25px);
+        line-height: 1.4;
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* Maggi explains */
+      .maggi-body {
+        margin-top: 28px;
+        display: grid;
+        gap: 24px;
+      }
+      .maggi-body p {
+        font-size: clamp(22px, 5.8vw, 29px);
+        line-height: 1.42;
+        font-weight: 800;
+      }
+      .maggi-body p .blue { color: var(--blue); }
+
+      /* Screenshot splash */
+      .shots {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 18px;
+      }
+      @media (min-width: 700px) {
+        .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      .shot {
+        margin: 0; padding: 0; border: none; background: none;
+        font: inherit; text-align: center; cursor: pointer; min-width: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .shot img {
+        width: 100%; height: auto; display: block;
+        border-radius: 22px; border: 3px solid var(--ink);
+        background: #ffffff;
+      }
+      .shot span {
+        display: block; margin-top: 12px;
+        font-family: "Fredoka", sans-serif; font-weight: 700;
+        font-size: clamp(19px, 5vw, 24px); line-height: 1.15; color: var(--ink);
+      }
+      .shot small {
+        display: block; margin-top: 4px;
+        font-size: clamp(16px, 4.4vw, 19px); font-weight: 800; color: var(--blue);
+      }
+      .shot:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; border-radius: 22px; }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(0, 0, 0, 0.92);
+        display: none; flex-direction: column;
+        align-items: center; justify-content: center;
+        padding: 24px 18px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img {
+        max-width: min(92vw, 520px); max-height: 76vh; width: auto; height: auto;
+        border-radius: 24px; background: #ffffff;
+      }
+      .lightbox p {
+        margin-top: 18px; color: #ffffff; text-align: center;
+        font-family: "Fredoka", sans-serif; font-weight: 700;
+        font-size: clamp(22px, 6vw, 30px);
+      }
+      .lightbox button {
+        margin-top: 18px; padding: 14px 34px; border: none; border-radius: 999px;
+        background: var(--button-blue); color: #ffffff; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 24px;
+      }
+
+      /* Auto-scroll stop pill */
+      .scroll-stop {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 50; display: none;
+        padding: 14px 30px; border: 3px solid #ffffff; border-radius: 999px;
+        background: var(--button-blue); color: #ffffff; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 22px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.35); white-space: nowrap;
+      }
+      .scroll-stop.show { display: block; }
+
+      /* Footer */
+      footer {
+        border-top: 6px solid var(--rule);
+        margin-top: 64px;
+        padding-top: 48px;
+        text-align: center;
+      }
+      .footer-ama {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(38px, 10vw, 54px);
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-indent: 0.04em;
+      }
+      .footer-full {
+        margin-top: 14px;
+        font-size: clamp(15px, 4.6vw, 24px);
+        white-space: nowrap;
+        font-weight: 800;
+      }
+      .footer-connect {
+        margin-top: 12px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: clamp(24px, 6vw, 34px);
+        color: var(--blue);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="ama-presenter">
+          <p class="ama-mark">AMA</p>
+          <p class="ama-full">Ask Morpheus Anything</p>
+        </div>
+        <h1 class="qa-line qa-question"><span class="qa-badge" aria-hidden="true">Q</span><span>What is Muse?</span></h1>
+        <p class="qa-line qa-answer"><span class="qa-badge" aria-hidden="true">A</span><span>Muse — Your Own Agent</span></p>
+        <p class="subtitle">We connect.</p>
+        <div class="muse-logo-tile"><img src="assets/muse-logo-blue.png" alt="Muse logo — the blue handwritten M" width="800" height="800" /></div>
+        <a class="muse-link" href="https://muse.ai" target="_blank" rel="noopener"><span class="btn-logo" aria-hidden="true"><img src="assets/muse-logo-blue.png" alt="" /></span><span>Download Muse&nbsp;&rarr;</span></a>
+      </header>
+
+      <section aria-labelledby="what-is">
+        <h2 id="what-is">Your Own Personal Agent</h2>
+        <p class="lead">Muse is your own personal AI agent from Meta.</p>
+        <div class="truths">
+          <div class="truth">
+            <p>It remembers.</p>
+            <p>Your agent learns what matters to you, so you do not have to start over every time.</p>
+          </div>
+          <div class="truth">
+            <p>It works while you live your life.</p>
+            <p>Give it a job, and it gets on with it while you do everything else.</p>
+          </div>
+          <div class="truth">
+            <p>You stay in control.</p>
+            <p>Nothing goes out until you approve it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="what-it-does">
+        <h2 id="what-it-does">What It Does For You</h2>
+        <div class="does">
+          <div class="does-row">
+            <h3>Emails</h3>
+            <p>Reads, sorts, and drafts — you approve before anything sends.</p>
+          </div>
+          <div class="does-row">
+            <h3>Shopping</h3>
+            <p>Finds your options and compares them for you.</p>
+          </div>
+          <div class="does-row">
+            <h3>Bookings</h3>
+            <p>Helps with tables, stays, and reservations.</p>
+          </div>
+          <div class="does-row">
+            <h3>Forms</h3>
+            <p>Works through the paperwork with you, step by step.</p>
+          </div>
+          <div class="does-row">
+            <h3>Goals</h3>
+            <p>Keeps your goals moving, one step at a time.</p>
+          </div>
+          <div class="does-row">
+            <h3>Trips</h3>
+            <p>Plans the route, the stays, and the days.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="screenshots">
+        <h2 id="screenshots">See Muse</h2>
+        <p class="lead">Screenshots — tap one to see it big.</p>
+        <div class="shots">
+          <button type="button" class="shot" data-caption="Takes things off your plate">
+            <img src="assets/shot-plate.jpg" alt="Screenshot: Muse found a field trip form in email and filled it out" width="640" height="1315" loading="lazy" />
+            <span>Takes things off your plate</span><small>Tap to open</small>
+          </button>
+          <button type="button" class="shot" data-caption="You approve first">
+            <img src="assets/shot-approve.jpg" alt="Screenshot: Muse asks you to approve a purchase before anything is spent" width="640" height="1317" loading="lazy" />
+            <span>You approve first</span><small>Tap to open</small>
+          </button>
+          <button type="button" class="shot" data-caption="Tickets and reservations">
+            <img src="assets/shot-tickets.jpg" alt="Screenshot: Muse tracks ticket prices and books reservations" width="640" height="1325" loading="lazy" />
+            <span>Tickets &amp; reservations</span><small>Tap to open</small>
+          </button>
+          <button type="button" class="shot" data-caption="Connect your apps">
+            <img src="assets/shot-connect.jpg" alt="Screenshot: connect the apps you already use, like Gmail and Google Calendar" width="640" height="1327" loading="lazy" />
+            <span>Connect your apps</span><small>Tap to open</small>
+          </button>
+          <button type="button" class="shot" data-caption="Muse from Meta — your personal AI agent">
+            <img src="assets/shot-appstore.jpg" alt="Screenshot: the Muse from Meta app page, your personal AI agent" width="674" height="1200" loading="lazy" />
+            <span>Muse from Meta</span><small>Tap to open</small>
+          </button>
+          <button type="button" class="shot" data-caption="Trips, planned for you">
+            <img src="assets/shot-japan.jpg" alt="Screenshot: Muse planned a December Japan trip across Tokyo, Hakone and Kyoto" width="560" height="551" loading="lazy" />
+            <span>Trips, planned for you</span><small>Tap to open</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="redeem" aria-labelledby="redeem-heading">
+        <div class="redeem-panel">
+          <div class="muse-logo-tile small"><img src="assets/muse-logo-blue.png" alt="Muse logo — the blue handwritten M" width="800" height="800" /></div>
+          <p class="redeem-kicker">Redeem</p>
+          <h2 id="redeem-heading">
+            <span class="line">Redeem</span>
+            <span class="line line-long tokens">1 billion tokens</span>
+            <span class="line line-long">within 48 hours</span>
+          </h2>
+          <p class="redeem-how">Scan the QR in the commercial / tap here to start your invite.</p>
+          <ol class="redeem-steps">
+            <li>
+              <span class="num" aria-hidden="true">1</span>
+              <span>Scan the QR code at the end of the commercial with your phone camera.</span>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">2</span>
+              <span>Follow the invite that opens, and finish setting up your Muse.</span>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">3</span>
+              <span>Do it within 48 hours, so your 1 billion tokens are redeemed in time.</span>
+            </li>
+          </ol>
+          <a class="muse-link" id="redeem-download" href="https://muse.ai" target="_blank" rel="noopener"><span class="btn-logo" aria-hidden="true"><img src="assets/muse-logo-blue.png" alt="" /></span><span>Download Muse&nbsp;&rarr;</span></a>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-us">
+        <h2 id="how-us" class="h2-long">How to Use Muse in the United States</h2>
+        <ol class="steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Download the Muse app</h3>
+              <p>On an iPhone, get it from the <strong>Apple App Store</strong>. On an Android phone, get it from <strong>Google Play</strong>. Search for <strong>Muse</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Sign in</h3>
+              <p>Open the app and sign in. If you came from the commercial, use the invite you scanned so your tokens land on your account.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Set up your agent</h3>
+              <p>Follow the steps on your screen. Tell your agent who you are and what matters to you — that is how it learns to help you.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">4</span>
+            <div>
+              <h3>Give it your first task</h3>
+              <p>Start with one real job — an email, a booking, a trip. Your agent works on it, and nothing goes out until you approve it.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="opera-vpn">
+        <div class="opera-intro">
+          <div class="muse-logo-tile opera-logo-tile"><img src="assets/opera-logo.png" alt="Opera logo — the red letter O" width="600" height="600" /></div>
+          <p class="opera-name">This is Opera</p>
+          <p class="opera-what">Opera is a web browser — like Chrome or Safari. Look for the <span class="red-o">red O</span>. That is the Opera logo.</p>
+          <a class="muse-link opera-link" href="https://www.opera.com" target="_blank" rel="noopener"><span class="btn-logo" aria-hidden="true"><img src="assets/opera-logo.png" alt="" /></span><span>Download Opera&nbsp;&rarr;</span></a>
+          <p class="opera-note">Free from opera.com — for your phone or your computer.</p>
+        </div>
+        <h2 id="opera-vpn">Opera VPN Setup</h2>
+        <p class="lead">Opera has a VPN built right into the browser — for people in the country and out of the country, to help protect you. Turn it on, then use Muse through Opera.</p>
+        <ol class="steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Open Opera</h3>
+              <p>Find the <strong>red O</strong> on your phone or computer, and open Opera. No red O yet? Tap <strong>Download Opera</strong> above first.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Go to Settings</h3>
+              <p>In Opera, open <strong>Settings</strong>. Look for <strong>Advanced</strong>, then <strong>Privacy &amp; security</strong> — on some versions, VPN sits under <strong>Features</strong> instead. Check on your phone: the menu names can look a little different.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Turn on Enable VPN</h3>
+              <p>Under <strong>VPN</strong>, turn on <strong>Enable VPN</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">4</span>
+            <div>
+              <h3>Switch the VPN on</h3>
+              <p>A <strong>VPN</strong> button appears at the left end of the address bar. Tap or click it, and turn the VPN on. Leave the location as it is, or choose <strong>the Americas</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">5</span>
+            <div>
+              <h3>Use Muse through Opera</h3>
+              <p>With the VPN on, open Muse inside Opera and use it there. The VPN works in the Opera browser, so keep Muse open in Opera while you use it.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="source-line">
+          Steps checked against Opera's own help pages:
+          <a href="https://help.opera.com/en/latest/features/#VPN">Opera Help — VPN</a>
+          and
+          <a href="https://help.opera.com/en/faq">Opera Help — FAQ</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="maggi">
+        <h2 id="maggi">Maggi Explains</h2>
+        <div class="maggi-body">
+          <p>Here is the whole thing, plain and simple.</p>
+          <p>First, <span class="blue">scan the QR code</span> at the end of the commercial. That is your invite. Finish it <span class="blue">within 48 hours</span> and your 1 billion tokens are redeemed.</p>
+          <p>Next, download the <span class="blue">Muse app</span> — Apple App Store on an iPhone, Google Play on Android. Sign in, set up your agent, and give it one real job to start.</p>
+          <p>If you use Opera, turn on the <span class="blue">built-in VPN</span> in Settings first, then open Muse inside Opera.</p>
+          <p>That is it. Your own agent, working for you — and <span class="blue">nothing goes out until you approve it</span>.</p>
+        </div>
+        <p class="blue-note">These words were written for Maggi's explainer spot on this page.</p>
+      </section>
+
+      <footer>
+        <p class="footer-ama">AMA</p>
+        <p class="footer-full">AMA — Ask Morpheus Anything</p>
+        <p class="footer-connect">We connect.</p>
+      </footer>
+    </main>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+      <img id="lightbox-img" src="assets/shot-plate.jpg" alt="" />
+      <p id="lightbox-caption"></p>
+      <button type="button" id="lightbox-close">Close</button>
+    </div>
+    <button type="button" class="scroll-stop" id="scroll-stop">Stop scrolling</button>
+    <script>
+      (function () {
+        // Screenshot lightbox: tap a small screenshot, it opens big.
+        var box = document.getElementById("lightbox");
+        var boxImg = document.getElementById("lightbox-img");
+        var boxCap = document.getElementById("lightbox-caption");
+        var closeBtn = document.getElementById("lightbox-close");
+        function openShot(btn) {
+          var img = btn.querySelector("img");
+          boxImg.src = img.src;
+          boxImg.alt = img.alt;
+          boxCap.textContent = btn.getAttribute("data-caption") || "";
+          box.classList.add("open");
+          closeBtn.focus();
+        }
+        function closeShot() { box.classList.remove("open"); }
+        var shots = document.querySelectorAll(".shot");
+        for (var i = 0; i < shots.length; i++) {
+          shots[i].addEventListener("click", function () { stopAuto(); openShot(this); });
+        }
+        closeBtn.addEventListener("click", closeShot);
+        box.addEventListener("click", function (e) { if (e.target === box) closeShot(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeShot(); });
+
+        // Gentle auto-scroll down the page; it stops at Download Muse
+        // in the redeem panel. The reader's finger always wins: the
+        // first touch, slide, wheel, or key — even before the
+        // auto-scroll has started — cancels it for good, so the page
+        // slides freely up and down and never sticks or fights back.
+        var stopBtn = document.getElementById("scroll-stop");
+        var target = document.getElementById("redeem-download");
+        var raf = null, last = null, done = false, startTimer = null;
+        function stopAuto() {
+          done = true;
+          if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+          stopBtn.classList.remove("show");
+        }
+        function step(now) {
+          if (done) return;
+          if (last === null) last = now;
+          var dt = Math.min(now - last, 50); last = now;
+          window.scrollBy(0, (dt / 1000) * 85);
+          if (done) return;
+          var r = target.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.72) { stopAuto(); return; }
+          raf = requestAnimationFrame(step);
+        }
+        ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"].forEach(function (ev) {
+          window.addEventListener(ev, stopAuto, { passive: true });
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (e.buttons) stopAuto();
+        }, { passive: true });
+        stopBtn.addEventListener("click", stopAuto);
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced && target) {
+          startTimer = setTimeout(function () {
+            startTimer = null;
+            if (done || window.scrollY > 40 || box.classList.contains("open")) return;
+            stopBtn.classList.add("show");
+            raf = requestAnimationFrame(step);
+          }, 3200);
+        }
+      })();
+    </script>
+  </body>
+</html>

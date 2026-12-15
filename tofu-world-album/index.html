@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>TOFU World Album</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf3ec;
+        --bg-soft: #f3e7da;
+        --surface: #fffaf4;
+        --ink: #33241c;
+        --ink-soft: #6f5748;
+        --line: #e3d0bf;
+        --accent: #c2512f;
+        --accent-soft: #f6ddd2;
+        --sakura: #d96b8a;
+        --gold: #b97e1e;
+        --stage-bg: #221610;
+        --shadow: 0 18px 50px rgba(84, 48, 24, .22);
+        --thumb-ring: #c2512f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d130e;
+          --bg-soft: #271a13;
+          --surface: #2b1c14;
+          --ink: #f6e8dc;
+          --ink-soft: #c9ab97;
+          --line: #463226;
+          --accent: #ef8a63;
+          --accent-soft: #452a1e;
+          --sakura: #ef9ab4;
+          --gold: #e3b04f;
+          --stage-bg: #120b07;
+          --shadow: 0 18px 50px rgba(0, 0, 0, .5);
+          --thumb-ring: #ef8a63;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 40px; }
+
+      /* ---------- intro ---------- */
+      .intro { text-align: center; padding: 8px 6px 18px; }
+      .intro h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        letter-spacing: .04em;
+        margin: 0;
+        line-height: 1.1;
+      }
+      .intro h1 .world { color: var(--accent); font-style: italic; }
+      .intro p { margin: 8px auto 0; max-width: 560px; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
+      .facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+      .fact {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; font-size: .85rem; font-weight: 700; color: var(--ink-soft);
+      }
+      .fact b { color: var(--ink); }
+
+      /* ---------- stage ---------- */
+      .stage-card {
+        background: var(--stage-bg);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .segments { display: flex; gap: 5px; padding: 12px 14px 0; }
+      .seg { flex: 1; height: 4px; border-radius: 99px; background: rgba(255,255,255,.28); overflow: hidden; }
+      .seg > i { display: block; height: 100%; width: 0%; background: #fff; border-radius: 99px; }
+      .seg.done > i { width: 100%; }
+
+      .stage {
+        position: relative;
+        height: min(68vh, 620px);
+        min-height: 340px;
+        margin-top: 10px;
+        overflow: hidden;
+        touch-action: pan-y;
+        user-select: none;
+      }
+      .backdrop {
+        position: absolute; inset: -40px;
+        background-size: cover; background-position: center;
+        filter: blur(34px) brightness(.62) saturate(1.15);
+        opacity: 0; transition: opacity 1.4s ease;
+      }
+      .backdrop.on { opacity: 1; }
+      .slide {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; transition: opacity 1.4s ease;
+        pointer-events: none;
+      }
+      .slide.on { opacity: 1; pointer-events: auto; }
+      .slide img {
+        max-width: 100%; max-height: 100%;
+        width: auto; height: auto;
+        object-fit: contain;
+        box-shadow: 0 12px 44px rgba(0,0,0,.45);
+      }
+      .slide.on img { animation: kenburns 7s ease forwards; }
+      .slide.flip.on img { animation-name: kenburns-alt; }
+      @keyframes kenburns { from { transform: scale(1.0); } to { transform: scale(1.055); } }
+      @keyframes kenburns-alt { from { transform: scale(1.055); } to { transform: scale(1.0); } }
+
+      .nav-btn {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.35);
+        background: rgba(20, 10, 5, .45); color: #fff;
+        font-size: 1.35rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(4px);
+        transition: background .2s ease, transform .2s ease;
+        z-index: 5;
+      }
+      .nav-btn:hover { background: rgba(20, 10, 5, .75); }
+      .nav-btn:active { transform: translateY(-50%) scale(.94); }
+      .nav-prev { left: 12px; }
+      .nav-next { right: 12px; }
+
+      .caption-bar {
+        padding: 16px 20px 18px;
+        color: #fdf3ea;
+        display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+      }
+      .caption-text { flex: 1 1 260px; min-width: 0; }
+      .chapter {
+        font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+        color: var(--sakura); margin: 0 0 4px;
+      }
+      .caption-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 700; margin: 0; line-height: 1.2;
+      }
+      .caption-note { margin: 5px 0 0; color: #e8cdb8; font-size: .95rem; line-height: 1.5; }
+      .cap-anim { animation: capIn .8s ease both; }
+      @keyframes capIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+      .controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+      .counter { font-weight: 800; font-size: .9rem; color: #e8cdb8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ctl-btn {
+        width: 42px; height: 42px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.35);
+        background: rgba(255,255,255,.08); color: #fff;
+        cursor: pointer; font-size: 1rem;
+        display: flex; align-items: center; justify-content: center;
+        transition: background .2s ease;
+      }
+      .ctl-btn:hover { background: rgba(255,255,255,.2); }
+      .ctl-btn svg { width: 17px; height: 17px; fill: currentColor; display: block; }
+
+      /* ---------- filmstrip ---------- */
+      .strip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 2px 10px; flex-wrap: wrap; }
+      .strip-head h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.25rem; margin: 0; }
+      .view-toggle {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+      }
+      .view-toggle:hover { border-color: var(--accent); color: var(--accent); }
+      .filmstrip { display: flex; flex-wrap: wrap; gap: 8px; }
+      .thumb {
+        width: calc((100% - 7 * 8px) / 8); aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+        border: 3px solid transparent; padding: 0; cursor: pointer; background: var(--bg-soft);
+        transition: transform .2s ease, border-color .2s ease, opacity .2s ease;
+        opacity: .75;
+      }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb:hover { opacity: 1; transform: translateY(-2px); }
+      .thumb.active { border-color: var(--thumb-ring); opacity: 1; }
+      @media (max-width: 640px) {
+        .thumb { width: calc((100% - 4 * 8px) / 5); }
+        .stage { height: 58vh; min-height: 300px; }
+        .nav-btn { width: 40px; height: 40px; }
+      }
+
+      /* ---------- grid view ---------- */
+      .grid { display: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .grid.open { display: grid; }
+      .grid figure {
+        margin: 0; border-radius: 12px; overflow: hidden; cursor: pointer; position: relative;
+        background: var(--bg-soft); border: 1px solid var(--line);
+      }
+      .grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .35s ease; }
+      .grid figure:hover img { transform: scale(1.05); }
+      .grid figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px;
+        font-size: .78rem; font-weight: 700; color: #fff;
+        background: linear-gradient(transparent, rgba(20,10,5,.78));
+      }
+
+      footer { text-align: center; color: var(--ink-soft); font-size: .88rem; margin-top: 28px; line-height: 1.6; }
+      footer .heart { color: var(--sakura); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slide, .backdrop { transition: none; }
+        .slide.on img { animation: none; }
+        .cap-anim { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <h1>TOFU <span class="world">World</span></h1>
+        <p>The life of Tofuchan in fourteen photographs — from a tiny cream puppy with ears too big for her head, to the golden girl at the centre of her family.</p>
+        <div class="facts">
+          <span class="fact">Breed · <b>Pomchi</b></span>
+          <span class="fact">Born · <b>December 11, 2017</b></span>
+          <span class="fact">Turns nine · <b>December 2026</b></span>
+          <span class="fact">Coat · <b>Golden, full fluff or teddy groom</b></span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="Tofu photo slideshow">
+        <div class="segments" id="segments" aria-hidden="true"></div>
+        <div class="stage" id="stage">
+          <div class="backdrop" id="bdA"></div>
+          <div class="backdrop" id="bdB"></div>
+          <div id="slides"></div>
+          <button class="nav-btn nav-prev" id="prevBtn" aria-label="Previous photo">&#8249;</button>
+          <button class="nav-btn nav-next" id="nextBtn" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="caption-bar">
+          <div class="caption-text" id="captionText">
+            <p class="chapter" id="capChapter"></p>
+            <h2 class="caption-title" id="capTitle"></h2>
+            <p class="caption-note" id="capNote"></p>
+          </div>
+          <div class="controls">
+            <span class="counter" id="counter"></span>
+            <button class="ctl-btn" id="playBtn" aria-label="Pause slideshow"></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="strip-head">
+        <h2>Every photo</h2>
+        <button class="view-toggle" id="gridToggle" aria-expanded="false">View all as a grid</button>
+      </div>
+      <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Choose a photo"></div>
+      <div class="grid" id="grid"></div>
+
+      <footer>
+        Fourteen photographs, three duplicates left out — the whole album, nothing added.<br />
+        With her black poodle companion in the red tie, her cat friend in festive red, and the family who adore her. <span class="heart">&#10084;</span>
+      </footer>
+    </div>
+
+    <script>
+      var SLIDES = [
+        { src: "assets/tofu-01.jpg", chapter: "The Grown Girl", title: "A Day in the Park",
+          note: "Full golden fluff on green grass, tongue out, a white feather nearby — Tofu in her element.",
+          alt: "Tofu, a golden Pomchi with a full fluffy coat, standing on green grass with her tongue out" },
+        { src: "assets/tofu-02.jpg", chapter: "Puppy Days", title: "Those Ears",
+          note: "A cream long-haired puppy on the bed, ears standing tall — the Pomchi ears arrived before the rest of her did.",
+          alt: "Tiny cream Tofu puppy with very large upright ears sitting on a bed in a harness" },
+        { src: "assets/tofu-03.jpg", chapter: "Puppy Days", title: "The Grey-Fluffy Stage",
+          note: "Before the gold came in, her puppy coat ran silver-grey — a whole different little dog, with a bone tag already on.",
+          alt: "Young Tofu with a grey fluffy coat and a bone-shaped tag looking at the camera" },
+        { src: "assets/tofu-04.jpg", chapter: "Puppy Days", title: "Looking Up at Her World",
+          note: "Head tilted, eyes wide — the look that has been getting her whatever she wants ever since.",
+          alt: "Young fluffy Tofu looking up at the camera with her head tilted" },
+        { src: "assets/tofu-05.jpg", chapter: "Puppy Days", title: "Small Pup, Big Room",
+          note: "Sitting on the carpet in front of her people, small enough to fit in two hands.",
+          alt: "Tiny Tofu puppy sitting on a carpet with a person lying down behind her" },
+        { src: "assets/tofu-06.jpg", chapter: "Puppy Days", title: "Nap Time",
+          note: "Asleep in a lap, mid-dream — puppyhood's most important job, done properly.",
+          alt: "Puppy Tofu fast asleep curled up in someone's lap" },
+        { src: "assets/tofu-07.jpg", chapter: "Growing Golden", title: "Golden on Brick",
+          note: "Seen from above on the brick floor, surrounded by everyone's shoes — her adult orange coat in full bloom.",
+          alt: "Adult Tofu with a rich orange coat looking up from a red brick floor among shoes" },
+        { src: "assets/tofu-08.jpg", chapter: "Growing Golden", title: "Her Favourite Toy",
+          note: "Full fluff and guarding a much-loved plush — some toys are family too.",
+          alt: "Fluffy golden Tofu lying on a rug with a cream plush toy in front of her" },
+        { src: "assets/tofu-09.jpg", chapter: "The Teddy Groom", title: "Fresh from the Groomer",
+          note: "The short teddy cut on polished wood — same girl, half the fluff, twice the teddy bear.",
+          alt: "Tofu in a short teddy groom standing on a wood floor looking up" },
+        { src: "assets/tofu-10.jpg", chapter: "The Teddy Groom", title: "Waiting by the Door",
+          note: "Teddy groom, striped rug, best smile — ready the moment the door opens.",
+          alt: "Tofu in a teddy groom sitting on a striped rug by a glass door, tongue out" },
+        { src: "assets/tofu-11.jpg", chapter: "Friends & Family", title: "Best Friends, Matching Plaid",
+          note: "Perched on a bench with her black poodle companion — he wears the red tie, she wears the matching plaid bow.",
+          alt: "Tofu in a red plaid bow sitting on a bench beside a black poodle wearing a red tie" },
+        { src: "assets/tofu-12.jpg", chapter: "Friends & Family", title: "The Whole Gang",
+          note: "Couch portrait: the poodle in his tie, Tofu in the middle where she belongs, and their cat friend dressed in festive red.",
+          alt: "Tofu sitting on a couch between a black poodle in a red tie and a hairless cat in a red festive outfit" },
+        { src: "assets/tofu-13.jpg", chapter: "Friends & Family", title: "Tongue Out, Hood Up",
+          note: "Held up in a green knit hood, tongue fully out — nobody in this house takes themselves too seriously.",
+          alt: "Tofu being held up wearing a green knit hood with her tongue out" },
+        { src: "assets/tofu-14.jpg", chapter: "Friends & Family", title: "Tofu's Whole World",
+          note: "A sunny family selfie to close the album — three smiles, and Tofu right in front, tongue out, where she always is.",
+          alt: "Family selfie outdoors with Tofu held in front, her tongue out" }
+      ];
+
+      var DURATION = 5500;
+      var stage = document.getElementById("stage");
+      var slidesEl = document.getElementById("slides");
+      var segsEl = document.getElementById("segments");
+      var stripEl = document.getElementById("filmstrip");
+      var gridEl = document.getElementById("grid");
+      var capText = document.getElementById("captionText");
+      var capChapter = document.getElementById("capChapter");
+      var capTitle = document.getElementById("capTitle");
+      var capNote = document.getElementById("capNote");
+      var counterEl = document.getElementById("counter");
+      var playBtn = document.getElementById("playBtn");
+      var bd = [document.getElementById("bdA"), document.getElementById("bdB")];
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var current = 0, playing = !reduced, rafId = null, startStamp = null, elapsedBefore = 0, bdFlip = 0;
+
+      var ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2" width="4" height="12" rx="1"/><rect x="9.5" y="2" width="4" height="12" rx="1"/></svg>';
+      var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.3c0-.9 1-1.5 1.8-1L13 7c.8.5.8 1.6 0 2.1L5.8 14.7c-.8.5-1.8-.1-1.8-1V2.3z"/></svg>';
+
+      // Build slides, segments, thumbs, grid
+      SLIDES.forEach(function (s, i) {
+        var d = document.createElement("div");
+        d.className = "slide" + (i % 2 ? " flip" : "");
+        var img = document.createElement("img");
+        img.src = s.src; img.alt = s.alt;
+        if (i > 1) img.loading = "lazy";
+        d.appendChild(img);
+        slidesEl.appendChild(d);
+
+        var seg = document.createElement("div");
+        seg.className = "seg";
+        seg.appendChild(document.createElement("i"));
+        segsEl.appendChild(seg);
+
+        var t = document.createElement("button");
+        t.className = "thumb";
+        t.setAttribute("role", "tab");
+        t.setAttribute("aria-label", "Photo " + (i + 1) + ": " + s.title);
+        var ti = document.createElement("img");
+        ti.src = s.src; ti.alt = ""; ti.loading = "lazy";
+        t.appendChild(ti);
+        t.addEventListener("click", function () { goTo(i); restart(); });
+        stripEl.appendChild(t);
+
+        var fig = document.createElement("figure");
+        var gi = document.createElement("img");
+        gi.src = s.src; gi.alt = s.alt; gi.loading = "lazy";
+        var gc = document.createElement("figcaption");
+        gc.textContent = (i + 1) + ". " + s.title;
+        fig.appendChild(gi); fig.appendChild(gc);
+        fig.addEventListener("click", function () {
+          toggleGrid(false);
+          goTo(i); restart();
+          stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        });
+        gridEl.appendChild(fig);
+      });
+
+      var slideEls = slidesEl.children;
+      var segEls = segsEl.children;
+      var thumbEls = stripEl.children;
+
+      function renderCaption() {
+        var s = SLIDES[current];
+        capChapter.textContent = s.chapter;
+        capTitle.textContent = s.title;
+        capNote.textContent = s.note;
+        counterEl.textContent = (current + 1) + " / " + SLIDES.length;
+        capText.classList.remove("cap-anim");
+        void capText.offsetWidth;
+        capText.classList.add("cap-anim");
+      }
+
+      function setBackdrop(src) {
+        bdFlip = 1 - bdFlip;
+        var show = bd[bdFlip], hide = bd[1 - bdFlip];
+        show.style.backgroundImage = "url(" + src + ")";
+        show.classList.add("on");
+        hide.classList.remove("on");
+      }
+
+      function goTo(i) {
+        slideEls[current].classList.remove("on");
+        thumbEls[current].classList.remove("active");
+        thumbEls[current].removeAttribute("aria-selected");
+        current = (i + SLIDES.length) % SLIDES.length;
+        slideEls[current].classList.add("on");
+        thumbEls[current].classList.add("active");
+        thumbEls[current].setAttribute("aria-selected", "true");
+        setBackdrop(SLIDES[current].src);
+        for (var k = 0; k < segEls.length; k++) {
+          segEls[k].classList.toggle("done", k < current);
+          segEls[k].firstChild.style.width = k < current ? "100%" : "0%";
+        }
+        renderCaption();
+      }
+
+      function tick(stamp) {
+        if (!playing) return;
+        if (startStamp === null) startStamp = stamp - elapsedBefore;
+        var elapsed = stamp - startStamp;
+        var pct = Math.min(elapsed / DURATION, 1);
+        segEls[current].firstChild.style.width = (pct * 100) + "%";
+        if (elapsed >= DURATION) {
+          elapsedBefore = 0; startStamp = null;
+          goTo(current + 1);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+      function startTimer() {
+        cancelAnimationFrame(rafId);
+        if (playing) rafId = requestAnimationFrame(tick);
+      }
+      function restart() {
+        elapsedBefore = 0; startStamp = null;
+        startTimer();
+      }
+      function setPlaying(p) {
+        playing = p;
+        if (!playing) {
+          // freeze progress where it is
+          if (startStamp !== null) elapsedBefore = performance.now() - startStamp;
+          cancelAnimationFrame(rafId);
+        } else {
+          startStamp = null;
+          startTimer();
+        }
+        playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+        playBtn.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", function () { goTo(current - 1); restart(); });
+      document.getElementById("nextBtn").addEventListener("click", function () { goTo(current + 1); restart(); });
+      playBtn.addEventListener("click", function () { setPlaying(!playing); });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { goTo(current - 1); restart(); }
+        else if (e.key === "ArrowRight") { goTo(current + 1); restart(); }
+        else if (e.key === " " && e.target === document.body) { e.preventDefault(); setPlaying(!playing); }
+      });
+
+      // Swipe
+      var touchX = null;
+      stage.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 44) { goTo(current + (dx < 0 ? 1 : -1)); restart(); }
+        touchX = null;
+      }, { passive: true });
+
+      // Pause while the pointer is over the stage (desktop reading time)
+      stage.addEventListener("mouseenter", function () { if (playing) { if (startStamp !== null) elapsedBefore = performance.now() - startStamp; cancelAnimationFrame(rafId); } });
+      stage.addEventListener("mouseleave", function () { if (playing) { startStamp = null; startTimer(); } });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { cancelAnimationFrame(rafId); if (startStamp !== null) elapsedBefore = performance.now() - startStamp; }
+        else if (playing) { startStamp = null; startTimer(); }
+      });
+
+      // Grid toggle
+      var gridToggle = document.getElementById("gridToggle");
+      function toggleGrid(open) {
+        gridEl.classList.toggle("open", open);
+        stripEl.style.display = open ? "none" : "flex";
+        gridToggle.textContent = open ? "Back to filmstrip" : "View all as a grid";
+        gridToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      gridToggle.addEventListener("click", function () {
+        toggleGrid(!gridEl.classList.contains("open"));
+      });
+
+      // Init
+      bd[0].style.backgroundImage = "url(" + SLIDES[0].src + ")";
+      bd[0].classList.add("on");
+      goTo(0);
+      setPlaying(playing);
+      restart();
+    </script>
+  </body>
+</html>

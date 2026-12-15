@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Learning to Counsel using Astro Hypno Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#050811;
+    --bg2:#0B1122;
+    --panel:#111A30;
+    --panel2:#1A2440;
+    --line:rgba(255,255,255,.13);
+    --ink:#F4F6FF;
+    --muted:#B9C0DE;
+    --muted2:#8E97BC;
+    --gold:#FFC53D;
+    --radius:20px;
+    --n1:#EF3A2F; --n2:#B7A8FD; --n3:#F4B81C; --n4:#33C757; --n5:#17B8FE;
+    --n6:#FE5E8E; --n7:#7A6CFD; --n8:#FE8A1D; --n9:#11D6A0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:19px;line-height:1.6}
+  h1,h2,h3,.fred{font-family:"Fredoka","Nunito",sans-serif;letter-spacing:.01em}
+  button,[role="button"],select,input{font:inherit}
+  button{min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,197,61,.25)}
+  a{color:#8FD8FF}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+  .ama-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 0 4px;gap:8px}
+  .ama-mark{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:clamp(2.7rem,8vw,3.9rem);line-height:1;letter-spacing:.01em}
+  .ama-mark .r{color:#FF3B30}
+  .ama-mark .w{color:#FFFFFF}
+  .ama-name{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;color:#FFB81C;font-size:clamp(.92rem,3.1vw,1.32rem);line-height:1.25;letter-spacing:.34em;text-transform:uppercase;text-align:center;padding-left:.34em}
+  .hero{padding:26px 0 8px;text-align:center}
+  .hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 10px}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 14px;font-weight:700}
+  .hero p.lede{color:var(--muted);font-size:clamp(1.14rem,2.8vw,1.34rem);max-width:680px;margin:0 auto}
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 6px}
+  .how .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;text-align:left}
+  .how .step b{display:flex;align-items:center;gap:8px;font-family:"Fredoka";font-size:1rem;margin-bottom:4px}
+  .how .step .no{background:var(--gold);color:#221A00;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+  .how .step p{margin:0;color:var(--muted);font-size:1rem}
+  section{margin-top:44px}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 20px}
+  .sec-head h2{font-size:clamp(1.55rem,4.4vw,2.2rem);margin:0 0 8px}
+  .sec-head p{color:var(--muted);margin:0}
+  .lantern-emblem{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto 10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+  .calc label{font-weight:800;display:block;margin-bottom:8px}
+  .calc input[type="date"],.calc input[type="text"]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;min-height:48px;color-scheme:dark}
+  .btn{border:0;border-radius:999px;padding:16px 28px;font-weight:800;background:var(--gold);color:#221A00;font-size:1.06rem;min-height:56px}
+  .btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn:active{transform:scale(.98)}
+  .calc-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .hint{color:var(--muted2);font-size:.98rem;margin:12px 0 0}
+  /* key results */
+  .keys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .key-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;color:var(--ink);width:100%;display:flex;flex-direction:column;gap:6px;min-height:0}
+  .key-card:hover{border-color:rgba(255,255,255,.35)}
+  .key-card .klabel{font-family:"Fredoka";font-size:1.15rem}
+  .key-card .kformula{color:var(--muted2);font-size:.82rem;font-weight:700;letter-spacing:.02em}
+  .key-card .knum{font-family:"Fredoka";font-size:3rem;line-height:1;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;margin:6px 0 2px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .key-card .kname{font-weight:800}
+  .key-card .ktap{color:var(--gold);font-weight:800;font-size:.98rem;margin-top:auto}
+  .key-card.empty .knum{background:var(--panel2);color:var(--muted2);text-shadow:none}
+  /* perspective trio (three keys together) */
+  .trio{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 2px}
+  .trio .tchip{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .trio .tnum{font-family:"Fredoka";font-size:1.9rem;line-height:1;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .trio .tlab{font-size:.78rem;font-weight:800;color:var(--muted2);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+  /* perspective switcher */
+  .persp-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto}
+  .persp-tab{background:var(--panel);border:1px solid var(--line);color:#FFFFFF;border-radius:14px;padding:14px 8px;font-weight:800;min-height:56px;font-size:1rem}
+  .persp-tab[aria-pressed="true"]{background:#7C5E00;color:#FFFFFF;border-color:#7C5E00}
+  .persp-view{max-width:720px;margin:16px auto 0;background:#131A2C;border:1px solid var(--line);border-radius:18px;padding:24px 22px;text-align:center}
+  .persp-view .of{letter-spacing:.28em;font-weight:800;font-size:.94rem;text-transform:uppercase;margin:0 0 10px}
+  .persp-view .pnum{font-family:"Fredoka";font-size:3rem;line-height:1;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;margin:0 auto 10px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .persp-view .pnum.empty{background:var(--panel2);color:var(--muted2);text-shadow:none}
+  .persp-view h3{font-size:1.95rem;margin:0 0 6px}
+  .persp-view p{color:var(--muted);margin:0 0 12px}
+  .persp-view p:last-child{margin-bottom:0}
+  @media (max-width:560px){ .persp-tabs{grid-template-columns:1fr 1fr} }
+  /* four keys teaching */
+  .teach-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .teach{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .teach h3{margin:0 0 4px;font-size:1.25rem}
+  .teach .formula{color:var(--gold);font-weight:800;font-size:.85rem;letter-spacing:.04em;margin:0 0 8px}
+  .teach p{color:var(--muted);margin:0 0 10px}
+  .teach p:last-child{margin-bottom:0}
+  .teach .q{color:var(--ink);font-weight:700}
+  /* lanterns */
+  .lantern-zone{background:linear-gradient(180deg,#0A1128, #050811 70%);border:1px solid var(--line);border-radius:26px;padding:34px 18px 28px}
+  .lantern-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:880px;margin:0 auto}
+  .lantern{width:102px;height:102px;border-radius:22px;border:3px solid transparent;font-family:"Fredoka";font-size:2.4rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3);position:relative;padding:4px 6px;-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+  .lantern .lname{font-family:"Nunito",sans-serif;font-size:.68rem;font-weight:800;line-height:1.15;text-align:center;letter-spacing:.01em;max-width:100%}
+  .lantern[aria-pressed="true"]{border-color:#fff}
+  .lantern .done{position:absolute;top:-8px;right:-8px;background:#fff;color:#0B0F2A;border-radius:50%;width:24px;height:24px;font-size:.85rem;display:none;align-items:center;justify-content:center;font-family:"Nunito";font-weight:900}
+  .lantern.is-done .done{display:flex}
+  .lantern-caption{max-width:720px;margin:24px auto 0;background:#131A2C;border:1px solid var(--line);border-radius:18px;padding:24px 22px;text-align:center}
+  .lantern-caption .of{color:var(--c,#fff);letter-spacing:.28em;font-weight:800;font-size:.94rem;text-transform:uppercase;margin:0 0 6px}
+  .lantern-caption h3{font-size:1.95rem;margin:0 0 6px}
+  .lantern-caption p{color:var(--muted);margin:0 0 14px}
+  /* alphabet */
+  .alpha-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .alpha-cell{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:72px;display:flex;gap:14px;align-items:center;text-align:left;color:var(--ink);width:100%}
+  .alpha-cell .anum{font-family:"Fredoka";font-size:1.65rem;width:60px;height:60px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .alpha-cell .letters{font-family:"Fredoka";font-size:1.34rem;letter-spacing:.18em}
+  .alpha-cell .aname{color:var(--muted);font-size:.95rem;font-weight:700}
+  .name-breakdown{margin-top:14px;color:var(--muted);font-size:1.05rem;word-break:break-word}
+  .name-breakdown b{color:var(--ink)}
+  /* counsel steps */
+  .counsel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .counsel .c{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .counsel h3{margin:0 0 8px;font-size:1.12rem}
+  .counsel p{color:var(--muted);margin:0;font-size:1.05rem}
+  .counsel .time{color:var(--gold);font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  footer{margin-top:52px;text-align:center;color:var(--muted2);font-size:.97rem}
+  /* ---------- ROOM (splash lesson page) ---------- */
+  .room{position:fixed;inset:0;background:var(--bg);z-index:50;overflow-y:auto;display:none}
+  .room.open{display:block}
+  .room-inner{max-width:760px;margin:0 auto;padding:18px 18px 70px}
+  .room-top{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+  .back-btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:13px 20px;font-weight:800;min-height:52px}
+  .room-top .rt{color:var(--muted);font-weight:800;font-size:.9rem}
+  .room-hero{text-align:center;padding:18px 0 6px}
+  .room-hero .big{width:118px;height:118px;border-radius:30px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:"Fredoka";font-size:3.6rem;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .room-hero .of{letter-spacing:.26em;font-weight:800;font-size:.82rem;text-transform:uppercase;margin:0 0 6px}
+  .room-hero h2{font-size:clamp(1.7rem,5.4vw,2.4rem);margin:0 0 8px;line-height:1.12}
+  .room-hero .tag{color:var(--muted);margin:0 auto;max-width:520px}
+  /* lesson player */
+  .player{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:24px}
+  .player .p-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .player .p-head h3{margin:0;font-size:1.2rem}
+  .timer{font-family:"Fredoka";font-size:1.15rem;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .stage{margin:16px 0;border-radius:18px;background:radial-gradient(circle at 50% 38%, var(--stageGlow,rgba(255,255,255,.14)), transparent 62%),var(--bg2);border:1px solid var(--line);padding:26px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .stage .orb{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Fredoka";font-size:2.2rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .stage.playing .orb{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  @media (prefers-reduced-motion: reduce){.stage.playing .orb{animation:none} html{scroll-behavior:auto}}
+  .stage h4{margin:4px 0 0;font-size:1.4rem;font-family:"Fredoka"}
+  .stage p{color:var(--muted);margin:0;max-width:480px}
+  .progress{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0%;background:var(--gold);transition:width .5s linear}
+  .chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chapters button{flex:1;min-width:120px;background:var(--bg2);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:12px 8px;font-weight:800;font-size:.9rem;min-height:54px}
+  .chapters button.active{color:var(--ink);border-color:var(--gold)}
+  .player-controls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  /* reading */
+  .reading{margin-top:26px}
+  .reading h3,.quiz h3{font-size:1.35rem;margin:0 0 10px}
+  .reading p{color:var(--muted)}
+  .reading p b,.reading strong{color:var(--ink)}
+  .mantra-box{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:18px;margin-top:16px;text-align:center}
+  .mantra-box .mlabel{color:var(--gold);letter-spacing:.2em;font-size:.75rem;font-weight:800;text-transform:uppercase;margin:0 0 6px}
+  .mantra-box .mtext{font-family:"Fredoka";font-size:1.3rem;margin:0}
+  .mantra-box .msay{color:var(--muted);margin:8px 0 0;font-size:.92rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .mini{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .mini h4{margin:0 0 8px;font-size:1rem}
+  .mini ul{margin:0;padding-left:18px;color:var(--muted)}
+  /* quiz */
+  .quiz{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+  .quiz .qblock{margin-bottom:22px}
+  .quiz .qblock:last-of-type{margin-bottom:8px}
+  .quiz .qtext{font-weight:800;margin:0 0 10px}
+  .quiz .opts{display:grid;gap:8px}
+  .quiz .opt{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;font-weight:700;min-height:60px;font-size:1.02rem}
+  .quiz .opt.correct{border-color:#34C759;background:rgba(52,199,89,.16)}
+  .quiz .opt.wrong{border-color:#F04438;background:rgba(240,68,56,.14)}
+  .quiz .opt:disabled{opacity:.85;cursor:default}
+  .quiz .feedback{margin:8px 0 0;font-size:1rem;color:var(--muted);display:none}
+  .quiz .feedback.show{display:block}
+  .quiz-score{font-family:"Fredoka";font-size:1.15rem;margin-top:14px;display:none}
+  .quiz-score.show{display:block}
+
+  .answer-panel:empty{display:none}
+  .answer-panel .lantern-caption{max-width:640px}
+  /* on-screen tap pickers (no keyboard anywhere) */
+  .pick-display{display:flex;gap:10px;flex-wrap:wrap}
+  .readout{position:sticky;z-index:6;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+  .readout-top{top:8px}
+  .readout-bottom{position:fixed;left:50%;transform:translateX(-50%);width:min(1012px,calc(100% - 36px));bottom:10px;margin:0;z-index:40;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+  .readout-bottom.on{visibility:visible;opacity:1}
+  .pick-slot{flex:1;min-width:96px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .ps-label{display:block;color:var(--muted2);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+  .ps-value{font-family:"Fredoka";font-size:1.6rem}
+  .pick-label{font-weight:800;margin:18px 0 8px}
+  .tapkey{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 4px;font-weight:800;min-height:66px;font-size:1.2rem;line-height:1.25;-webkit-user-select:none;user-select:none}
+  .tapkey:active{transform:scale(.96)}
+  .tapkey.sel{background:var(--gold);color:#221A00;border-color:var(--gold)}
+  .tapkey.wide{grid-column:span 2}
+  .month-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  .digit-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:620px}
+  .digit-grid .tapkey{font-size:1.45rem;min-height:72px}
+  .alpha-pad{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  .alpha-pad .tapkey{font-size:1.35rem}
+  .name-display{font-family:"Fredoka";font-size:1.55rem;letter-spacing:.22em;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 10px;min-height:64px;margin-bottom:14px;word-break:break-all}
+  @media (max-width:560px){
+    .month-grid{grid-template-columns:repeat(3,1fr)}
+    .day-grid{grid-template-columns:repeat(5,1fr)}
+    .digit-grid{grid-template-columns:repeat(4,1fr)}
+    .alpha-pad{grid-template-columns:repeat(5,1fr)}
+  }
+  @media (max-width:820px){
+    .how{grid-template-columns:1fr 1fr}
+    .keys-grid{grid-template-columns:1fr 1fr}
+    .counsel{grid-template-columns:1fr}
+    .calc{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .teach-grid,.two-col{grid-template-columns:1fr}
+    .alpha-grid{grid-template-columns:1fr 1fr}
+    .lantern{width:90px;height:90px;border-radius:20px;font-size:2.05rem}
+    .lantern .lname{font-size:.6rem}
+    .keys-grid{grid-template-columns:1fr 1fr}
+    .key-card .knum{width:60px;height:60px;font-size:2.2rem;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="ama-head" role="banner">
+    <div class="ama-mark"><span class="r">A</span><span class="w">M</span><span class="r">A</span></div>
+    <div class="ama-name">ASK MORPHEUS ALLIANCE</div>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">Tutorial Center · Astro Numerology</p>
+    <h1>Learning to Counsel using Astro Hypno Therapy</h1>
+    <p class="lede">Learn the four birth keys — <strong>Psyche (the moon number), Attitude (the sun number), Life Path (the earth number)</strong> and <strong>Life Compass</strong> — press any key and the answer — the lantern’s meaning — shows right there; press that answer and the Test Room opens, with the multiple-choice check, the 2-minute lesson and the full reading.</p>
+    <div class="how" aria-label="How it works">
+      <div class="step"><b><span class="no">1</span> Enter a birth date</b><p>Tap the month, day and year on the site's own big keys — no phone keyboard, ever.</p></div>
+      <div class="step"><b><span class="no">2</span> Read your keys</b><p>Psyche — the moon number — Attitude — the sun number — and Life Path — the earth number — each land on a number from 1 to 9 — one of the Nine Lanterns. The Life Compass card shows its number; its room reads the three keys together.</p></div>
+      <div class="step"><b><span class="no">3</span> Press a key — see the answer</b><p>The lantern’s meaning shows right there, on the spot.</p></div>
+      <div class="step"><b><span class="no">4</span> Press the answer</b><p>The Test Room opens — multiple choice first, then the 2-minute lesson and reading to review.</p></div>
+    </div>
+  </header>
+
+  <!-- CALCULATOR -->
+  <section id="calculator" aria-labelledby="calc-h">
+    <div class="sec-head">
+      <h2 id="calc-h">Find the Four Birth Keys</h2>
+      <p>Tap a date of birth on the big keys. The keys are worked out the Astro Numerology way — every total is reduced to a single digit, 1 to 9. Psyche is the moon number. Attitude is the sun number. Life Path is the earth number. The Life Compass card carries its number — zodiac order + Life Path, reduced — and its room reads your Life Path, Attitude and Psyche together.</p>
+    </div>
+    <div class="card">
+      <div class="pick-display readout readout-top" aria-live="polite">
+        <div class="pick-slot"><span class="ps-label">Month</span><span class="ps-value slot-month">—</span></div>
+        <div class="pick-slot"><span class="ps-label">Day</span><span class="ps-value slot-day">—</span></div>
+        <div class="pick-slot"><span class="ps-label">Year</span><span class="ps-value slot-year">—</span></div>
+      </div>
+      <p class="pick-label" style="color:var(--gold)">1 · Tap the month</p>
+      <div class="month-grid" id="monthGrid" role="group" aria-label="Choose the birth month"></div>
+      <p class="pick-label" style="color:var(--gold)">2 · Tap the day</p>
+      <div class="day-grid" id="dayGrid" role="group" aria-label="Choose the birth day"></div>
+      <p class="pick-label" style="color:var(--gold)">3 · Tap the year — four digits on the number pad</p>
+      <div class="digit-grid" id="yearPad" role="group" aria-label="Tap the birth year digits"></div>
+      <div class="pick-display readout readout-bottom" aria-hidden="true">
+        <div class="pick-slot"><span class="ps-label">Month</span><span class="ps-value slot-month">—</span></div>
+        <div class="pick-slot"><span class="ps-label">Day</span><span class="ps-value slot-day">—</span></div>
+        <div class="pick-slot"><span class="ps-label">Year</span><span class="ps-value slot-year">—</span></div>
+      </div>
+      <div class="calc-actions" style="margin-top:18px">
+        <button class="btn" id="calcBtn" type="button">Calculate</button>
+        <button class="btn secondary" id="exampleBtn" type="button">Master Paul's example — Nov 1, 1967</button>
+        <button class="btn secondary" id="clearDateBtn" type="button">Start over</button>
+      </div>
+      <p class="hint" id="calcHint">Everything is tapped on the big keys above — the phone keyboard never opens. Method: Psyche — the moon number — is the birth day on its own · Attitude — the sun number — is month + day · Life Path — the earth number — is month + day + year · Life Compass is Via — zodiac order + Life Path, reduced. Worked example — Master Paul, born Nov 1, 1967: Psyche 1 (Bossy Mind) · Attitude 3 (Joker-Comedian) · Life Path 8 (Empowered Influence) · Via 7 (Self-Wisdom).</p>
+    </div>
+
+    <div class="keys-grid" id="keysGrid" style="margin-top:14px" aria-live="polite"></div>
+    <div class="answer-panel" id="keyAnswer" aria-live="polite"></div>
+  </section>
+
+  <!-- PERSPECTIVE SWITCHER -->
+  <section aria-labelledby="persp-h">
+    <div class="sec-head">
+      <h2 id="persp-h">Genesis</h2>
+      <p>Switch the perspective — tap a key and see it through that key: its number, its lantern and its meaning. All four keys together are the perspective.</p>
+    </div>
+    <div class="persp-tabs" id="perspTabs" role="group" aria-label="Choose a perspective — Psyche, Attitude, Life Path or Life Compass"></div>
+    <div class="persp-view" id="perspView" aria-live="polite"></div>
+  </section>
+
+  <!-- THE FOUR KEYS -->
+  <section aria-labelledby="keys-h">
+    <div class="sec-head">
+      <h2 id="keys-h">The Four Keys, One by One</h2>
+      <p>Each key answers a different question about a person. In a counselling session you read all four together — the same number means something different in each key.</p>
+    </div>
+    <div class="teach-grid" id="teachGrid"></div>
+  </section>
+
+  <!-- NINE LANTERNS -->
+  <section aria-labelledby="lanterns-h">
+    <div class="sec-head">
+      <img class="lantern-emblem" src="assets/lantern.png" alt="Golden lantern" width="96" height="96">
+      <h2 id="lanterns-h">The Nine Lanterns</h2>
+      <p>Nine number energies, nine lanterns. Tap a number to meet its lantern — the answer shows right there. Then press the answer to enter the Test Room.</p>
+    </div>
+    <div class="lantern-zone">
+      <div class="lantern-grid" id="lanternGrid" role="group" aria-label="The nine lantern numbers"></div>
+      <div class="lantern-caption" id="lanternCaption"></div>
+    </div>
+  </section>
+
+  <!-- ALPHABET / MANTRA KEYS -->
+  <section aria-labelledby="alpha-h">
+    <div class="sec-head">
+      <h2 id="alpha-h">MantraLand — The Alphabet Keys</h2>
+      <p>Every letter carries a number — the Energy Lanterns of the 9-Frequency System. Add the letters of a name, reduce to one digit, and the name speaks its own lantern. Tap any row and that number's answer shows right below — and tap the letter keys to spell a name, no keyboard needed.</p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 class="fred" style="margin:0 0 6px;font-size:1.25rem">Mantra Perspective — The Pythagorean Chart</h3>
+      <p style="color:var(--muted);margin:0 0 12px">The Mantra perspective is the name reading — Cornerstone, Capstone, Persona Dream, Persona Urge, Persona Niche. Every letter carries its value from the chart (MantraLand):</p>
+      <p class="fred" style="font-size:1.12rem;letter-spacing:.02em;margin:0 0 12px;line-height:1.7">A,J,S = 1 · B,K,T = 2 · C,L,U = 3 · D,M,V = 4 · E,N,W = 5<br>F,O,X = 6 · G,P,Y = 7 · H,Q,Z = 8 · I,R = 9</p>
+      <p style="color:var(--muted);margin:0"><b style="color:var(--ink)">Cornerstone</b> — first letter of the name · <b style="color:var(--ink)">Capstone</b> — last letter · <b style="color:var(--ink)">Persona Dream</b> — sum of the consonants in the first name · <b style="color:var(--ink)">Persona Urge</b> — sum of the vowels (A, E, I, O, U only) · <b style="color:var(--ink)">Persona Niche</b> — sum of ALL the letters in the first name.</p>
+    </div>
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div class="answer-panel" id="alphaAnswer" aria-live="polite"></div>
+    <div class="card" style="margin-top:14px">
+      <p class="pick-label" style="margin-top:0">Work out a name — tap its letters</p>
+      <div class="name-display" id="nameDisplay" aria-live="polite">— tap the letters —</div>
+      <div class="alpha-pad" id="alphaPad" role="group" aria-label="Tap the letters of a name"></div>
+      <div class="calc-actions" style="margin-top:14px">
+        <button class="btn" id="nameBtn" type="button">Work out this name</button>
+        <button class="btn secondary" id="nameBack" type="button">⌫ Delete a letter</button>
+        <button class="btn secondary" id="nameClear" type="button">Clear the name</button>
+      </div>
+      <div class="name-breakdown" id="nameResult">Tap the letters of a first name above and they will be added up here, step by step.</div>
+      <p class="hint">MantraLand identification keys: <b>MGKID</b> — Cornerstone + Life Path (Dean: D8 = D + Life Path 8) · <b>CSKID</b> — Cornerstone + Psyche + Attitude + Life Path (Dean: D138 = D + 1 + 3 + 8) · <b>DSKID</b> — CSKID + Tone + Glyph (Dean: D138-1Ben).</p>
+    </div>
+  </section>
+
+  <!-- COUNSELLING -->
+  <section aria-labelledby="counsel-h">
+    <div class="sec-head">
+      <h2 id="counsel-h">Using the Keys in a Session</h2>
+      <p>Astro Hypno Therapy counselling follows the same two-minute shape as the lesson rooms.</p>
+    </div>
+    <div class="counsel">
+      <div class="c"><p class="time">First 30 seconds</p><h3>Settle &amp; name the key</h3><p>Slow the breathing, soften the voice, and name the key you are reading — “Today we look at your Attitude.” A named key gives the mind a lantern to hold.</p></div>
+      <div class="c"><p class="time">Next 60 seconds</p><h3>Give the reading</h3><p>Say what the number means in that key — its gift first, then its growing edge. Speak in pictures the client can see: a list, a road, a flame, a tide.</p></div>
+      <div class="c"><p class="time">Last 30 seconds</p><h3>Close with the mantra</h3><p>Offer the number's mantra and one small action for the week. Let the client repeat the mantra once, out loud, before you move on.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Learning to Counsel using Astro Hypno Therapy · Tutorial Center for Astro Numerology — the Birth Keys, the Nine Lanterns and the Mantra Alphabet Keys.<br>Basis: The Guardian's Manual: NEO PROGRAM — Guardian training in Mantra and Genesis (AMA · Ask Morpheus Alliance).</p>
+  </footer>
+</div>
+
+<!-- ============ LESSON ROOM (splash page) ============ -->
+<div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="room-inner">
+    <div class="room-top">
+      <button class="back-btn" id="roomBack" type="button">← Back to the keys</button>
+      <span class="rt" id="roomCrumb"></span>
+    </div>
+    <div id="roomBody"></div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+var COLORS = {1:"var(--n1)",2:"var(--n2)",3:"var(--n3)",4:"var(--n4)",5:"var(--n5)",6:"var(--n6)",7:"var(--n7)",8:"var(--n8)",9:"var(--n9)"};
+
+var KEYS = {
+  psyche: {
+    label:"Psyche", formula:"Moon number · Birth day, reduced",
+    question:"Psyche — the moon number. Self-image — MIND: Psyche is mental Thought, the measure of thought, primal self-awareness and ego.",
+    meaning:"Psyche is the moon number. Psyche is a measure of how one sees self. Ego awareness when no one is around. MIND: Psyche is mental Thought. Zodiac is avatar eye (personality, approach). Psyche is the root sum of the birthday (day), reflecting your primal self-awareness and ego.",
+    counsel:"In session, the Psyche — the moon number — tells you what the client needs to feel safe and understood. Counsel to this key first, and the rest of the reading lands softly.",
+    roomIntro:"Psyche — the moon number. MIND — Psyche is mental Thought: the measure of thought, your primal self-awareness and ego"
+  },
+  attitude: {
+    label:"Attitude", formula:"Sun number · Month + Day, reduced",
+    question:"Attitude — the sun number. Daily habit — BODY: Attitude is habitual Act, the measure of the act.",
+    meaning:"Attitude is the sun number. BODY: Attitude is habitual Act. Element is avatar essence (aura, TAO). Attitude is the measure of the act — it sits between the Psyche, the measure of thought, and the Life Path, the metaphysical walk. Attitude is the sum of the day and month, showing your natural response to life and challenges.",
+    counsel:"In session, the Attitude — the sun number — shows you how the client will receive your words. Match their Attitude first, then lead them toward their Life Path.",
+    roomIntro:"Attitude — the sun number. BODY — Attitude is habitual Act: the measure of the act, your natural response to life and challenges"
+  },
+  lifepath: {
+    label:"Life Path", formula:"Earth number · Month + Day + Year, reduced",
+    question:"Life Path — the earth number. Life journey theme — SOUL: Life Path is a spiritual Walk, the walk your soul must take to get to know thyself.",
+    meaning:"Life Path is the earth number. SOUL: LifePath is a spiritual Walk. Animal is an avatar Spirit (character, primal, TAO). Life Path Number is a measure of one's spiritual needs: “Your Life Path is the walk your soul must take to get to know thyself.”",
+    counsel:"In session, the Life Path — the earth number — is the compass. When a client feels lost, bring them back to this key — it names the road they are actually on.",
+    roomIntro:"Life Path — the earth number. SOUL — Life Path is a spiritual Walk: the walk your soul must take to get to know thyself"
+  },
+  perspective: {
+    label:"Life Compass", formula:"Via — Zodiac order + Life Path, reduced",
+    question:"Via reads as a direction of destiny along the fourth dimensional life path — it leads the way to higher purpose, and answers come from within.",
+    meaning:"Via is also called the Life path compass — the hardware and software Astro Numerology connector, reading as a direction of destiny along the fourth dimensional life path. Algorithm for Via is root sum of Zodiac order added to Life Path number: Scorpio, the 8th House of Secret Desire, + Life Path 8 = 8 + 8 = 16 = 7, registered as Inner or self-wisdom, where answers come from within. Via leads the way to higher purpose along the four seasonal Life Path Pinnacles: Child, Adult, Master, Guru/Retirement.",
+    counsel:"In session, the Compass shows you the way things are when a client faces loss, grief or disappointment — and it leads the way to higher purpose. Read it with their Life Path, Attitude and Psyche together, and help them follow the Compass from where they are to what their life is for.",
+    roomIntro:"Via — the Life path compass: a direction of destiny along the fourth dimensional life path, leading the way to higher purpose"
+  },
+  mantra: {
+    label:"MantraLand Name", formula:"Letters of the name, added & reduced",
+    question:"The name's own keys — Cornerstone, Capstone, Persona Dream, Persona Urge and Persona Niche.",
+    meaning:"MantraLand reads a name by its keys: Cornerstone — the first letter of the name; Capstone — the last letter; Persona Dream — the sum of the consonants in the first name; Persona Urge — the sum of the vowels in the first name; Persona Niche — the sum of ALL the letters in the first name.",
+    counsel:"In session, the MantraLand Name shows the energy a person projects without trying. It is the key to how the world receives them.",
+    roomIntro:"the name's own keys — Cornerstone, Capstone, Persona Dream, Persona Urge and Persona Niche"
+  }
+};
+
+var NUMBERS = {
+  1:{ name:"Director", tag:"Independent, ambitious, instinct-driven, leader.",
+      core:"Independent and focused, Attitude 1 shines with self-motivation. They tend to take charge without asking for help, often battling self-esteem issues that drive them to prove themselves. They like to lead, and they need others to believe in them.",
+      gifts:["Independent","Ambitious","Instinct-driven","Leader"],
+      growth:["Can be controlling/rigid"],
+      counselFocus:"help them choose one clear first step and take it this week, while learning to let others walk beside them",
+      mantra:"I begin, and I trust my first step." },
+  2:{ name:"Mediator", tag:"Compassionate, intuitive peacekeeper — seeks harmony, avoids conflict.",
+      core:"Attitude 2 avatar has the gift of empathy and observation. Avoiding conflicts like the bubonic plague. These are the peacekeepers of the nine attitudes.",
+      gifts:["Avoids conflict","Seeks harmony","Compassionate","Intuitive","Peacekeeper"],
+      growth:["Can be overly sensitive"],
+      counselFocus:"help them honour their own feelings as clearly as they honour everyone else's, and say one honest thing kindly",
+      mantra:"I listen deeply, and I honour my own heart too." },
+  3:{ name:"Joker", tag:"Charming, creative, youthful, energetic, joyful.",
+      core:"Attitude 3 knows how to bring a smile to others. They're the charmer, the entertainer, orators and often carry temperamental personality and a Peter Pan vibe.",
+      gifts:["Charming","Creative","Youthful","Energetic","Joyful"],
+      growth:["Can be moody/validation-seeking"],
+      counselFocus:"help them finish one creation and share it, and to let their true feelings be heard underneath the laughter",
+      mantra:"My voice is a gift — I speak, I create, I shine." },
+  4:{ name:"List-Keeper", tag:"Reconstruct to build — order, learn, teach, check priority.",
+      core:"Attitude 4 avatar is grounded, structured, and often acts as a debater — the one who keeps records and argues all sides just to get to the truth.",
+      gifts:["Practical","Logical","Structured","Disciplined","Reliable"],
+      growth:["Can be argumentative/stubborn"],
+      counselFocus:"help them write the real list — three priorities, in order — then put the list down and rest, trusting what they have already built",
+      mantra:"I build in order, one true step at a time." },
+  5:{ name:"Traveler", tag:"Adventurous, curious, change-embracing, free-spirited.",
+      core:"The Attitude 5 is the free spirit — playful, flirtatious, and always up for an adventure.",
+      gifts:["Adventurous","Curious","Change-embracing","Free-spirited"],
+      growth:["Can be impulsive/uncommitted"],
+      counselFocus:"help them choose which change is truly theirs, commit to it for a season, and let depth grow roots under the adventure",
+      mantra:"I am free to change, and I choose my direction." },
+  6:{ name:"Caretaker", tag:"Caring, loyal, responsible, harmony-creating.",
+      core:"Attitude 6 is the caretaker — they are the ones who fix things when they fall apart.",
+      gifts:["Caring","Loyal","Responsible","Harmony-creating"],
+      growth:["Can be overly controlling/cautious"],
+      counselFocus:"help them receive care as gracefully as they give it, and release one thing that was never theirs to carry",
+      mantra:"I care for others, and I let myself be cared for." },
+  7:{ name:"Questioner-Teacher", tag:"Know to question — ask, process, seek, find.",
+      core:"Attitude 7 avatar is the ultimate observer and questioner — curious, reserved, and always observing.",
+      gifts:["Thoughtful","Introspective","Truth-seeking","Philosophical"],
+      growth:["Can be aloof/critical"],
+      counselFocus:"help them bring one inner discovery out into the open and share it, instead of keeping all their wisdom in the quiet room",
+      mantra:"I seek the truth, and I trust what I find within." },
+  8:{ name:"Negotiator", tag:"Strategic, resourceful, authoritative — manages resources well.",
+      core:"Attitude 8 is a natural business mind — driven, ambitious, and always seeking an opportunity window and focussed financial security.",
+      gifts:["Strategic","Resourceful","Authoritative","Manages resources well"],
+      growth:["Can seem materialistic/domineering"],
+      counselFocus:"help them aim their power at what will last — one legacy step, taken with rest built into the plan, not added after",
+      mantra:"I manifest what lasts, and I leave a mark of good." },
+  9:{ name:"Humanitarian", tag:"Empathetic, service-oriented, compassionate, responsible.",
+      core:"Attitude 9 is the volunteer. Nines are the caretakers of humanity — service men and women.",
+      gifts:["Empathetic","Service-oriented","Compassionate","Responsible"],
+      growth:["Can take on too much"],
+      counselFocus:"help them complete one chapter cleanly — forgive, release, bless it — so their compassion can flow to what is next",
+      mantra:"I complete, I forgive, and I let go in peace." }
+};
+
+/* ===== LANDS DATA — verbatim from Fatherland / MantraLand / GenesisLand ===== */
+/* Full titles of the Nine Lanterns of Attitude (GenesisLand, 08_ATTITUDE) */
+var LANTERN_FULL = {1:"Self-Motivated-Director",2:"Observer-Observer-Mediator",3:"Joker-Comedian",4:"List-Keeper-Devil-Advocate",5:"Spontaneous Traveler",6:"Nurturer-Controller",7:"Questioner-Observer-Teacher",8:"Business Opportunist",9:"Sentimental-Humanitarian"};
+/* Each key's own number titles (MantraLand Reference Part 1) */
+var KEY_TITLES = {
+  psyche:{1:"Bossy Mind",2:"Intuitive Mind",3:"Active Mind",4:"Strategic Mind",5:"Mercurial Mind",6:"Mastering/Working Mind",7:"Analytical Mind",8:"Managerial Mind",9:"Broadmind Volunteer"},
+  lifepath:{1:"Pioneer Leader",2:"Diplomat Lover",3:"Communicative Artist",4:"Career Builder",5:"Rebel Adventurer",6:"Master Nurturer",7:"Seeker",8:"Empowered Influence",9:"Humanitarian Service"},
+  perspective:{1:"Self-Development",2:"Self-Pace",3:"Self-Expression",4:"Self-Discipline",5:"Self-Emancipation",6:"Self-Harmony",7:"Self-Wisdom",8:"Self-Empower",9:"Surrender/Selflessness"},
+  mantra:{1:"Pioneer/Leader",2:"Diplomat/Partner",3:"Communicator",4:"Builder/Worker",5:"Adventurer/Transformer",6:"Nurturer/Entertainer",7:"Analyst/Seeker",8:"Trailblazer/Power",9:"Humanitarian"}
+};
+/* Each key's own defining lines, verbatim from the lands */
+var KEY_LINES = {
+  psyche:{
+    1:"Individuals with Psyche 1 view themselves as born leaders – driven, ambitious, and fiercely independent. Their ego lens is that of “The Leader”.",
+    2:"Those with Psyche 2 perceive themselves through a lens of harmony and sensitivity. They are the “peacekeepers” or nurturers of the psyche world.",
+    3:"Born on the 3rd, 12th, 21st or 30th sees the world through a creative, expressive lens. Often termed “the Active Mind,” they have a playful, enthusiastic ego pattern.",
+    4:"The Psyche 4 person views life through a practical, structured lens. Dubbed “The Strategic Mind,” they are the pragmatic builders and planners.",
+    5:"The Psyche 5 views the world as an adventure of possibilities. Known as “The Mercurial Mind,” this mind is highly adaptable, curious, and ever-changing.",
+    6:"Psyche 6 sees life through a responsible, nurturing lens. Called the “Mastering Mind” number, this mind's ego is focused on care and service.",
+    7:"Psyche 7 looks at life through an inquisitive, reflective lens. This is the “Seeker of Wisdom”.",
+    8:"Psyche 8 interprets life through an ambitious, resourceful lens. Called “Empowered Mind,” they view themselves as managerial, capable project leaders with a strong sense of judgment.",
+    9:"Psyche 9 filters the world through a wide-hearted, humanitarian lens. Called “Broad Mind,” 9's see themselves as part of a larger whole."
+  },
+  lifepath:{
+    1:"Life Path One soul seeks independence, individuality, and innovation — lifespan walk of pioneers, driven by leadership and initiative.",
+    2:"Life Path Two soul seeks peace, balance, connection, and cooperation — lifespan walk of diplomats, guided by love, unity, and common purpose.",
+    3:"Life Path Three soul seeks expression, creativity, and joy — lifespan walk of communicators, guided by inspiration in living color.",
+    4:"Life Path Four soul seeks order, structure, and stability — lifespan walk of career-builders, led by self-discipline and endurance.",
+    5:"Life Path Five soul seeks freedom, movement, and change — lifespan walk of explorers and rebels, guided by experience and curiosity.",
+    6:"Life Path Six soul seeks harmony, mastership, and responsibility — lifespan walk of nurturers, guided by devotion, care, and balance.",
+    7:"Life Path Seven soul seeks truth, wisdom, and mental will — lifespan walk of loners at heart, guided by reflection, study, and insight.",
+    8:"Life Path Eight soul seeks to empower, influence, and command — lifespan walk of warriors, guided by ambition, authority, and life projects.",
+    9:"Life Path Nine soul seeks compassion, completion, and release — lifespan walk of humanitarians, guided by service, forgiveness, and higher cause."
+  }
+};
+/* Cornerstone titles and keywords (MantraLand) */
+var CORNERSTONE = {1:"Assertive",2:"Balanced",3:"Creative",4:"Determined",5:"Eager",6:"Fostering",7:"Gnostic",8:"Ambitious",9:"Idealistic"};
+var CORNERSTONE_KW = {1:"Aggressive, Autonomy, Action, Ambition",2:"Cooperation, Diplomacy, Duality, Adaptability",3:"Charismatic, Communicative, Expression, Imagination",4:"Disciplined, Duty, Dependable, Dedication",5:"Energetic, Enterprise, Exploration, Freedom",6:"Familial, Faithful, Responsible, Nurturing",7:"Guestimating, Guidance, Research, Wisdom",8:"Ambitious and persistent to finish",9:"Independent, Inspirational, Intuitive"};
+/* the title a number carries inside a given key, and the line that defines it there */
+function titleFor(keyId, n, full){
+  if(keyId === "attitude") return full ? LANTERN_FULL[n] : NUMBERS[n].name;
+  if(keyId === "mantra") return LANTERN_FULL[n];
+  var t = KEY_TITLES[keyId];
+  return t ? t[n] : NUMBERS[n].name;
+}
+function keyLine(keyId, n){
+  if(keyId === "perspective") return KEYS.perspective.meaning;
+  var l = KEY_LINES[keyId];
+  return l ? l[n] : NUMBERS[n].core;
+}
+/* each Perspective tab lights up in its own colour when selected */
+var KEY_COLORS = { psyche:"#075985", attitude:"#B4234F", lifepath:"#177A33", perspective:"#7C5E00" };
+/* readable tints of the same tab colours, for the big heading inside the Perspective view (tab words stay white) */
+var KEY_HEADING_COLORS = { psyche:"#38BDF8", attitude:"#FB7185", lifepath:"#4ADE80", perspective:"#FFC53D" };
+/* Perspective heading before a date is worked out: each key's own AMA descriptor, so the key name itself appears on its tab only */
+var KEY_DESCRIPTOR = { psyche:"The Moon Number", attitude:"The Sun Number", lifepath:"The Earth Number", perspective:"Via" };
+/* Perspective view body: each key's meaning, said once — no key name (that lives on its tab only), no descriptor repeat (the heading carries it), no word repeated */
+var PERSP_BODY = {
+  psyche:"A measure of how one sees self — ego awareness when nobody is around, mental thought and primal knowing, drawn from the birth day, reduced.",
+  attitude:"Habitual act — a measure of doing, your natural response to life and challenges, drawn from month plus day, reduced.",
+  lifepath:"A spiritual walk — the road your soul must take to know thyself, drawn from month, day and year, reduced.",
+  perspective:"A direction of destiny along the fourth-dimensional path — guidance toward higher purpose, with answers found within, drawn from zodiac order plus earth-key total, reduced."
+};
+/* a key's title — Moon number, Sun number, Earth number, the Life Compass tag — always sits on one line, never wrapping */
+function oneLineTitle(formula){
+  var cut = formula.indexOf(" · ");
+  if(cut === -1) return formula;
+  return '<span style="white-space:nowrap">'+formula.slice(0,cut)+'</span>'+formula.slice(cut);
+}
+
+var LETTERS = {A:1,J:1,S:1, B:2,K:2,T:2, C:3,L:3,U:3, D:4,M:4,V:4, E:5,N:5,W:5, F:6,O:6,X:6, G:7,P:7,Y:7, H:8,Q:8,Z:8, I:9,R:9};
+var ALPHA_ROWS = [ [1,"A J S"],[2,"B K T"],[3,"C L U"],[4,"D M V"],[5,"E N W"],[6,"F O X"],[7,"G P Y"],[8,"H Q Z"],[9,"I R"] ];
+
+/* ================= HELPERS ================= */
+function reduceNum(n){ while(n>9){ var s=0; String(n).split("").forEach(function(d){ s+=parseInt(d,10); }); n=s; } return n; }
+function $(id){ return document.getElementById(id); }
+var completedRooms = {}; /* in-session only */
+var currentKey = "lifepath";
+var selectedLantern = 4;
+
+/* ================= FOUR KEYS TEACHING CARDS ================= */
+(function buildTeach(){
+  var order = ["psyche","attitude","lifepath","perspective"];
+  $("teachGrid").innerHTML = order.map(function(k){
+    var key = KEYS[k];
+    var formulaHtml = (k === "perspective")
+      ? 'VIA<br><span style="white-space:normal">ZODIAC ORDER + LIFE PATH, REDUCED</span>'
+      : oneLineTitle(key.formula.toUpperCase());
+    return '<article class="teach"><h3>The '+key.label+' Key</h3><p class="formula"'+(k === "perspective" ? ' style="line-height:1.5;overflow-wrap:break-word"' : '')+'>'+formulaHtml+'</p>'+
+      '<p class="q">'+key.question+'</p><p>'+key.meaning+'</p><p>'+key.counsel+'</p></article>';
+  }).join("");
+})();
+
+/* ================= KEY RESULT CARDS ================= */
+var keyResults = { psyche:null, attitude:null, lifepath:null, perspective:null };
+function renderKeyCards(){
+  var order = ["psyche","attitude","lifepath","perspective"];
+  $("keysGrid").innerHTML = order.map(function(k){
+    var key = KEYS[k], n = keyResults[k];
+    if(n === null){
+      return '<button type="button" class="key-card empty" data-key="'+k+'" disabled style="cursor:default">'+
+        '<span class="klabel">'+key.label+'</span><span class="kformula">'+oneLineTitle(key.formula)+'</span>'+
+        '<span class="knum">?</span><span class="kname">Tap a birth date above</span>'+
+        '<span class="ktap">Your number will appear here</span></button>';
+    }
+    return '<button type="button" class="key-card" data-key="'+k+'" data-num="'+n+'" aria-label="Open the '+key.label+' lesson room for number '+n+'">'+
+      '<span class="klabel">'+key.label+'</span><span class="kformula">'+oneLineTitle(key.formula)+'</span>'+
+      '<span class="knum" style="background:'+COLORS[n]+'">'+n+'</span>'+
+      '<span class="kname">'+titleFor(k, n, true)+'</span>'+
+      '<span class="ktap">Tap to see the answer →</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".key-card[data-num]"), function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.getAttribute("data-key") === "perspective"){ showPerspectiveAnswer(); return; }
+      showAnswer("keyAnswer", btn.getAttribute("data-key"), parseInt(btn.getAttribute("data-num"),10));
+    });
+  });
+}
+renderKeyCards();
+
+/* ================= PERSPECTIVE SWITCHER ================= */
+var currentPersp = "psyche";
+function renderPerspView(){
+  var order = ["psyche","attitude","lifepath","perspective"];
+  $("perspTabs").innerHTML = order.map(function(k){
+    var n = keyResults[k];
+    var active = (currentPersp===k);
+    var style = active ? ' style="background:'+KEY_COLORS[k]+';border-color:'+KEY_COLORS[k]+';color:#FFFFFF"' : '';
+    return '<button type="button" class="persp-tab" data-persp="'+k+'" aria-pressed="'+active+'"'+style+' aria-label="Show the '+KEYS[k].label+' perspective">'+KEYS[k].label+(n!==null ? ' · '+n : '')+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".persp-tab"), function(btn){
+    btn.addEventListener("click", function(){ currentPersp = btn.getAttribute("data-persp"); renderPerspView(); });
+  });
+  var key = KEYS[currentPersp], n = keyResults[currentPersp], view = $("perspView");
+  if(n === null){
+    view.innerHTML =
+      '<p class="of" style="color:var(--gold)">Perspective</p>' +
+      '<div class="pnum empty" aria-hidden="true">?</div>' +
+      '<h3 style="color:'+KEY_HEADING_COLORS[currentPersp]+';white-space:nowrap">'+KEY_DESCRIPTOR[currentPersp]+'</h3>' +
+      '<p>'+PERSP_BODY[currentPersp]+'</p>' +
+      '<p>Tap birth-date keys up top, then press Calculate.</p>';
+    return;
+  }
+  var d = NUMBERS[n];
+  view.innerHTML =
+    '<p class="of" style="color:var(--gold)">Perspective</p>' +
+    '<div class="pnum" style="background:'+COLORS[n]+'" aria-hidden="true">'+n+'</div>' +
+    '<h3 style="color:'+KEY_HEADING_COLORS[currentPersp]+'">'+n+' — '+titleFor(currentPersp, n, true)+'</h3>' +
+    '<p style="margin-bottom:8px"><b>'+d.tag+'</b></p>' +
+    '<p>'+PERSP_BODY[currentPersp]+'</p>';
+}
+renderPerspView();
+
+var compassSign = "", compassOrder = 0;
+function zodiacFor(m, d){
+  var md = m*100 + d;
+  if(md>=321 && md<=419) return ["Aries",1];
+  if(md>=420 && md<=520) return ["Taurus",2];
+  if(md>=521 && md<=620) return ["Gemini",3];
+  if(md>=621 && md<=722) return ["Cancer",4];
+  if(md>=723 && md<=822) return ["Leo",5];
+  if(md>=823 && md<=922) return ["Virgo",6];
+  if(md>=923 && md<=1022) return ["Libra",7];
+  if(md>=1023 && md<=1121) return ["Scorpio",8];
+  if(md>=1122 && md<=1221) return ["Sagittarius",9];
+  if(md>=1222 || md<=119) return ["Capricorn",10];
+  if(md>=120 && md<=218) return ["Aquarius",11];
+  return ["Pisces",12];
+}
+function calculateKeys(){
+  if(!selMonth || !selDay || selYear.length !== 4){
+    $("calcHint").textContent = "Not yet — tap a month, tap a day, and tap all four year digits on the number pad. Then your four keys will appear below.";
+    return;
+  }
+  var year = parseInt(selYear,10), month = selMonth, day = selDay;
+  var daysInMonth = new Date(year, month, 0).getDate();
+  if(day > daysInMonth){
+    $("calcHint").textContent = MONTH_NAMES[month-1]+" "+year+" has only "+daysInMonth+" days — tap a day up to "+daysInMonth+".";
+    return;
+  }
+  var yearDigits = String(year).split("").reduce(function(a,d){return a+parseInt(d,10);},0);
+  keyResults.psyche = reduceNum(day);
+  keyResults.attitude = reduceNum(month + day);
+  keyResults.lifepath = reduceNum(month + day + yearDigits);
+  var zod = zodiacFor(month, day);
+  compassSign = zod[0]; compassOrder = zod[1];
+  keyResults.perspective = reduceNum(compassOrder + keyResults.lifepath);
+  renderKeyCards();
+  renderPerspView();
+  var isMasterPaul = (month===11 && day===1 && year===1967);
+  $("calcHint").textContent = (isMasterPaul ? "Master Paul — born Nov 1, 1967. " : "") + "Worked out step by step: Psyche (the moon number) = day "+day+" → "+keyResults.psyche+" ("+titleFor("psyche", keyResults.psyche, true)+") · Attitude (the sun number) = "+month+" + "+day+" = "+(month+day)+" → "+keyResults.attitude+" ("+titleFor("attitude", keyResults.attitude, true)+") · Life Path (the earth number) = "+month+" + "+day+" + "+yearDigits+" (from "+year+") = "+(month+day+yearDigits)+" → "+keyResults.lifepath+" ("+titleFor("lifepath", keyResults.lifepath, true)+") · Life Compass / Via = "+compassSign+" is sign "+compassOrder+" + Life Path "+keyResults.lifepath+" = "+(compassOrder+keyResults.lifepath)+" → "+keyResults.perspective+" ("+titleFor("perspective", keyResults.perspective, true)+"). Tap any key to enter its room — the Life Compass room reads your Life Path, Attitude and Psyche together.";
+  $("keysGrid").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+$("calcBtn").addEventListener("click", calculateKeys);
+$("exampleBtn").addEventListener("click", function(){ selMonth = 11; selDay = 1; selYear = "1967"; syncPickers(); calculateKeys(); });
+
+
+/* ================= ON-SCREEN TAP PICKERS (no keyboard) ================= */
+var selMonth = null, selDay = null, selYear = "";
+var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function syncPickers(){
+  var mTxt = selMonth ? MONTH_NAMES[selMonth-1] : "—";
+  var dTxt = selDay ? selDay : "—";
+  var yTxt = selYear ? (selYear + "____".slice(selYear.length)) : "—";
+  Array.prototype.forEach.call(document.querySelectorAll(".slot-month"), function(el){ el.textContent = mTxt; });
+  Array.prototype.forEach.call(document.querySelectorAll(".slot-day"), function(el){ el.textContent = dTxt; });
+  Array.prototype.forEach.call(document.querySelectorAll(".slot-year"), function(el){ el.textContent = yTxt; });
+  Array.prototype.forEach.call(document.querySelectorAll("#monthGrid .tapkey"), function(b){
+    b.classList.toggle("sel", parseInt(b.getAttribute("data-m"),10) === selMonth);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dayGrid .tapkey"), function(b){
+    b.classList.toggle("sel", parseInt(b.getAttribute("data-d"),10) === selDay);
+  });
+}
+(function buildPickers(){
+  $("monthGrid").innerHTML = MONTH_SHORT.map(function(m, i){
+    return '<button type="button" class="tapkey" data-m="'+(i+1)+'" aria-label="Month '+(i+1)+', '+MONTH_NAMES[i]+'">'+m+'<br>'+(i+1)+'</button>';
+  }).join("");
+  var days = "";
+  for(var d=1; d<=31; d++){ days += '<button type="button" class="tapkey" data-d="'+d+'" aria-label="Day '+d+'">'+d+'</button>'; }
+  $("dayGrid").innerHTML = days;
+  var pad = "";
+  for(var n=1; n<=9; n++){ pad += '<button type="button" class="tapkey" data-y="'+n+'" aria-label="Year digit '+n+'">'+n+'</button>'; }
+  pad += '<button type="button" class="tapkey" data-y="0" aria-label="Year digit 0">0</button>';
+  pad += '<button type="button" class="tapkey" id="yearBack" aria-label="Delete the last year digit">⌫</button>';
+  pad += '<button type="button" class="tapkey" id="yearClear" aria-label="Clear the year">Clear</button>';
+  $("yearPad").innerHTML = pad;
+  Array.prototype.forEach.call(document.querySelectorAll("#monthGrid .tapkey"), function(b){
+    b.addEventListener("click", function(){ selMonth = parseInt(b.getAttribute("data-m"),10); syncPickers(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dayGrid .tapkey"), function(b){
+    b.addEventListener("click", function(){ selDay = parseInt(b.getAttribute("data-d"),10); syncPickers(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#yearPad .tapkey[data-y]"), function(b){
+    b.addEventListener("click", function(){ if(selYear.length < 4){ selYear += b.getAttribute("data-y"); syncPickers(); } });
+  });
+  $("yearBack").addEventListener("click", function(){ selYear = selYear.slice(0,-1); syncPickers(); });
+  $("yearClear").addEventListener("click", function(){ selYear = ""; syncPickers(); });
+  $("clearDateBtn").addEventListener("click", function(){
+    selMonth = null; selDay = null; selYear = ""; syncPickers();
+    $("calcHint").textContent = "Cleared. Tap a month, tap a day, then tap the year on the number pad.";
+  });
+  syncPickers();
+})();
+
+/* bottom readout: a fixed bar that stays at the bottom of the screen
+   whenever the date picker is on screen, so the date being tapped is
+   always visible — even while pressing the year keys at the bottom. */
+(function watchPicker(){
+  var bar = document.querySelector(".readout-bottom");
+  var card = document.querySelector("#calculator .card");
+  if(!bar) return;
+  if(!card || !("IntersectionObserver" in window)){ bar.classList.add("on"); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ bar.classList.toggle("on", en.isIntersecting); });
+  }, {threshold:0.02});
+  io.observe(card);
+})();
+
+/* name letter pad */
+var nameStr = "";
+function syncName(){ $("nameDisplay").textContent = nameStr ? nameStr : "— tap the letters —"; }
+(function buildAlphaPad(){
+  var html = "";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(ch){
+    html += '<button type="button" class="tapkey" data-letter="'+ch+'" aria-label="Letter '+ch+'">'+ch+'</button>';
+  });
+  $("alphaPad").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll("#alphaPad .tapkey"), function(b){
+    b.addEventListener("click", function(){ if(nameStr.length < 24){ nameStr += b.getAttribute("data-letter"); syncName(); } });
+  });
+  $("nameBack").addEventListener("click", function(){ nameStr = nameStr.slice(0,-1); syncName(); });
+  $("nameClear").addEventListener("click", function(){ nameStr = ""; syncName(); $("nameResult").textContent = "Cleared. Tap the letters of a first name and they will be added up here, step by step."; });
+  syncName();
+})();
+
+/* ================= NINE LANTERNS ================= */
+function renderLanterns(){
+  var html = "";
+  for(var n=1;n<=9;n++){
+    html += '<button type="button" class="lantern'+(completedRooms[n]?" is-done":"")+'" data-num="'+n+'" aria-pressed="'+(selectedLantern===n)+'" aria-label="Lantern '+n+', '+LANTERN_FULL[n]+'" style="background:'+COLORS[n]+'"><span>'+n+'</span><span class="lname">'+NUMBERS[n].name+'</span><span class="done" aria-hidden="true">✓</span></button>';
+  }
+  $("lanternGrid").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll(".lantern"), function(btn){
+    btn.addEventListener("click", function(){
+      selectedLantern = parseInt(btn.getAttribute("data-num"),10);
+      renderLanterns(); renderLanternCaption();
+    });
+  });
+}
+function renderLanternCaption(){
+  var n = selectedLantern, d = NUMBERS[n];
+  $("lanternCaption").style.setProperty("--c", COLORS[n]);
+  $("lanternCaption").innerHTML =
+    '<p class="of" style="color:'+COLORS[n]+'">Lantern '+n+' of 9</p><h3>'+LANTERN_FULL[n]+'</h3><p>'+d.tag+'</p><p>'+d.core+'</p>'+(d.unnamed ? '<p style="font-size:.86rem;color:var(--muted2)">This lantern’s name is Master Paul’s to set — until he names it, learn it by its number and its energy.</p>' : '')+
+    '<button type="button" class="btn" id="enterLanternRoom">Test Room</button>'+
+    (currentKey==="perspective"
+      ? '<p style="margin:12px 0 0;font-size:.96rem">Life Compass is your <b>Life Path, Attitude and Psyche together</b>. Press the answer button and the Life Compass Room opens with your multiple-choice check.</p>'
+      : '<p style="margin:12px 0 0;font-size:.96rem">The answer above is read as your <b>'+KEYS[currentKey].label+'</b> key. Press the answer button and the Test Room opens with your multiple-choice check.</p>');
+  $("enterLanternRoom").addEventListener("click", function(){
+    if(currentKey==="perspective" && keyResults.lifepath!==null){ openPerspectiveRoom(); return; }
+    openRoom(currentKey, n);
+  });
+}
+renderLanterns(); renderLanternCaption();
+
+/* key-card selection also sets which key the lantern room uses */
+document.addEventListener("click", function(e){
+  var kc = e.target.closest ? e.target.closest(".key-card[data-num]") : null;
+  if(kc){ currentKey = kc.getAttribute("data-key"); }
+});
+
+/* ================= ALPHABET KEYS ================= */
+(function buildAlpha(){
+  $("alphaGrid").innerHTML = ALPHA_ROWS.map(function(row){
+    var n = row[0];
+    return '<button type="button" class="alpha-cell" data-num="'+n+'" aria-label="Alphabet key '+n+', letters '+row[1]+', '+LANTERN_FULL[n]+'">'+
+      '<span class="anum" style="background:'+COLORS[n]+'">'+n+'</span>'+
+      '<span><span class="letters">'+row[1]+'</span><br><span class="aname">'+LANTERN_FULL[n]+'</span></span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".alpha-cell"), function(btn){
+    btn.addEventListener("click", function(){ showAnswer("alphaAnswer", "mantra", parseInt(btn.getAttribute("data-num"),10)); });
+  });
+})();
+
+$("nameBtn").addEventListener("click", function(){
+  var raw = nameStr.trim();
+  if(!raw){ $("nameResult").textContent = "Tap the letters of a name first — then watch them add up."; return; }
+  var letters = raw.toUpperCase().split("").filter(function(ch){ return LETTERS[ch]; });
+  if(!letters.length){ $("nameResult").textContent = "That name has no letters to add up yet. Tap the letter keys above to spell a name."; return; }
+  var steps = letters.map(function(ch){ return "<b>"+ch+"</b> = "+LETTERS[ch]; }).join(" · ");
+  var total = letters.reduce(function(a,ch){ return a + LETTERS[ch]; },0);
+  var finalN = reduceNum(total);
+  var firstL = letters[0], lastL = letters[letters.length-1];
+  $("nameResult").innerHTML = steps + "<br>Persona Niche — sum of ALL the letters: <b>"+total+"</b> → reduced: <b>"+finalN+" — "+titleFor("mantra", finalN, true)+"</b>."+
+    "<br>Cornerstone — first letter <b>"+firstL+"</b> = "+LETTERS[firstL]+": <b>"+CORNERSTONE[LETTERS[firstL]]+"</b> ("+CORNERSTONE_KW[LETTERS[firstL]]+")."+
+    "<br>Capstone — last letter <b>"+lastL+"</b> = "+LETTERS[lastL]+". "+
+    '<button type="button" class="btn" id="openNameRoom" style="margin-left:8px;padding:9px 18px">Press the answer — enter the Test Room for '+finalN+'</button>';
+  $("openNameRoom").addEventListener("click", function(){ openRoom("mantra", finalN); });
+});
+
+
+/* ================= THE ANSWER (shows right where you pressed) ================= */
+function showAnswer(panelId, keyId, num){
+  currentKey = keyId;
+  selectedLantern = num;
+  renderLanterns(); renderLanternCaption();
+  var key = KEYS[keyId], d = NUMBERS[num];
+  var panel = $(panelId);
+  panel.innerHTML =
+    '<div class="lantern-caption" style="margin-top:14px">' +
+      '<p class="of" style="color:'+COLORS[num]+'">Your answer · '+key.label+' '+num+' · Lantern '+num+' of 9</p>' +
+      '<h3>'+num+' — '+titleFor(keyId, num, true)+'</h3>' +
+      '<p style="margin-bottom:8px"><b>'+d.tag+'</b></p>' +
+      '<p>'+keyLine(keyId, num)+'</p>' + (d.unnamed ? '<p style="font-size:.86rem;color:var(--muted2)">This lantern’s name is Master Paul’s to set — until he names it, learn it by its number and its energy.</p>' : '') +
+      '<p style="margin-bottom:16px">Gifts: '+d.gifts.join(" · ")+'</p>' +
+      '<button type="button" class="btn" id="'+panelId+'Btn">✓ Press this answer — enter the Test Room</button>' +
+    '</div>';
+  document.getElementById(panelId+"Btn").addEventListener("click", function(){ openRoom(keyId, num); });
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ================= PERSPECTIVE — THE THREE KEYS TOGETHER ================= */
+function trioChipsHTML(){
+  return ["lifepath","attitude","psyche"].map(function(k){
+    var n = keyResults[k];
+    return '<span class="tchip"><span class="tnum" style="background:'+COLORS[n]+'">'+n+'</span><span class="tlab">'+KEYS[k].label+' '+n+'</span></span>';
+  }).join("");
+}
+function showPerspectiveAnswer(){
+  var lp = keyResults.lifepath, at = keyResults.attitude, ps = keyResults.psyche, cp = keyResults.perspective;
+  if(lp===null || at===null || ps===null) return;
+  currentKey = "perspective";
+  selectedLantern = cp;
+  renderLanterns(); renderLanternCaption();
+  var panel = $("keyAnswer");
+  panel.innerHTML =
+    '<div class="lantern-caption" style="margin-top:14px">' +
+      '<p class="of" style="color:var(--gold)">Your answer · Life Compass — the three keys together</p>' +
+      '<h3>Via — the Life Path Compass</h3>' +
+      '<div class="trio" style="justify-content:center">' + trioChipsHTML() + '</div>' +
+      '<p style="margin-bottom:8px">Your Life Compass is your <b>Life Path '+lp+' — '+titleFor("lifepath", lp, true)+'</b>, your <b>Attitude '+at+' — '+titleFor("attitude", at, true)+'</b> and your <b>Psyche '+ps+' — '+titleFor("psyche", ps, true)+'</b>, read together. The number on the Life Compass card is Via: '+compassSign+' (sign '+compassOrder+') + Life Path '+lp+' → '+cp+' — '+titleFor("perspective", cp, true)+'.</p>' +
+      '<p>'+KEYS.perspective.meaning+'</p>' +
+      '<button type="button" class="btn" id="perspRoomBtn">✓ Press this answer — enter the Life Compass Room</button>' +
+    '</div>';
+  document.getElementById("perspRoomBtn").addEventListener("click", function(){ openPerspectiveRoom(); });
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function openPerspectiveRoom(){
+  var lp = keyResults.lifepath, at = keyResults.attitude, ps = keyResults.psyche, cp = keyResults.perspective;
+  if(lp===null || at===null || ps===null || cp===null) return;
+  currentKey = "perspective";
+  var key = KEYS.perspective;
+  stopLesson();
+  lessonSeconds = 0; lessonPlaying = false;
+  var trio = [ {k:"lifepath", n:lp}, {k:"attitude", n:at}, {k:"psyche", n:ps} ];
+
+  var chapters = [
+    { t:"Welcome — settle in", text:"Welcome to the Life Compass room. For the next two minutes, breathe slowly and hold one picture in mind: three lanterns shining together — your Life Path "+lp+", your Attitude "+at+" and your Psyche "+ps+". Life Compass is these three, read together — "+key.roomIntro+"." },
+    { t:"The core meaning", text:"Via, the Life Path Compass, is the hardware and software Astro Numerology connector: the root sum of Zodiac order + the Life Path number, reduced to a single digit, read along the four seasonal Life Path Pinnacles — Child, Adult, Master, Guru/Retirement. The AMA codes' example: Scorpio, the 8th sign, + Life Path 8 = 16 → 7. Your Via: "+compassSign+", sign "+compassOrder+", + Life Path "+lp+" = "+(compassOrder+lp)+" → "+cp+" — "+titleFor("perspective", cp, true)+"." },
+    { t:"In counselling", text:"When you counsel a Life Compass, the Compass shows you the way things are when a client faces loss, grief or disappointment — and leads the way to higher purpose. Read the three keys together with it: begin with the Psyche — what the client needs to feel safe — then the Attitude they bring to your words, then the Life Path road underneath it all." },
+    { t:"Mantra & close", text:"Close the two minutes with the three mantras, one for each lantern. Life Path "+lp+": \u201C"+NUMBERS[lp].mantra+"\u201D Attitude "+at+": \u201C"+NUMBERS[at].mantra+"\u201D Psyche "+ps+": \u201C"+NUMBERS[ps].mantra+"\u201D Let the client choose the one that speaks loudest today, and give them one small action for the week that matches it." }
+  ];
+
+  var quiz = [
+    { q:"What is Via, the Life Path Compass?",
+      options:["Zodiac order number + Life Path number, reduced","The Life Path number on its own","The zodiac sign on its own, with no number"], answer:0,
+      why:"Via is zodiac order + Life Path, reduced to a single digit." },
+    { q:"In the AMA codes' example, Scorpio — the 8th sign — with Life Path 8 gives what Via?",
+      options:["16, left unreduced","8","7 — 16 reduced to a single digit"], answer:2,
+      why:"8 + 8 = 16, and 16 reduces to 7. Via is always reduced to a single digit." },
+    { q:"How is this person's Via worked out?",
+      options:["The zodiac order of the birth sign + the Life Path, reduced","The Life Path + the Psyche, reduced","The month + the birth day, reduced"], answer:0,
+      why:"Via = zodiac order + Life Path, reduced. Here: "+compassSign+" is sign "+compassOrder+", + Life Path "+lp+" = "+(compassOrder+lp)+" \u2192 "+cp+"." }
+  ];
+  quiz.forEach(function(item, i){
+    var correct = item.options[item.answer];
+    var rest = item.options.filter(function(_, idx){ return idx !== item.answer; });
+    var pos = i % 3;
+    item.options = [];
+    var ri = 0;
+    for(var s=0;s<3;s++){ item.options.push(s===pos ? correct : rest[ri++]); }
+    item.answer = pos;
+  });
+
+  var trioHero = trio.map(function(t){
+    return '<div><div class="big" style="background:'+COLORS[t.n]+';width:92px;height:92px;font-size:2.7rem;border-radius:24px;margin:0 auto 8px">'+t.n+'</div><p class="of" style="color:'+COLORS[t.n]+';margin:0">'+KEYS[t.k].label+' '+t.n+'</p><p style="color:var(--muted);margin:2px 0 0;font-weight:700">'+titleFor(t.k, t.n, false)+'</p></div>';
+  }).join("");
+  var trioOrbs = trio.map(function(t){
+    return '<div class="orb" style="background:'+COLORS[t.n]+'">'+t.n+'</div>';
+  }).join("");
+
+  $("roomCrumb").textContent = "Test Room · Life Compass Key · Life Path "+lp+" · Attitude "+at+" · Psyche "+ps;
+  $("roomBody").innerHTML =
+    '<div class="room-hero">'+
+      '<div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">'+trioHero+'</div>'+
+      '<p class="of" style="color:var(--gold)">Test Room · Life Compass — the three keys together</p>'+
+      '<h2 id="roomTitle">Life Compass — Via, the Life Path Compass</h2>'+
+      '<p class="tag">Life Path '+lp+' · Attitude '+at+' · Psyche '+ps+' — read together. The Life Compass number: '+cp+' — '+titleFor("perspective", cp, true)+'.</p>'+
+    '</div>'+
+
+    '<div class="player" aria-label="Two minute lesson player">'+
+      '<div class="p-head"><h3>\uD83C\uDFAC The 2-Minute Lesson</h3><span class="timer" id="lessonTimer">0:00 / 2:00</span></div>'+
+      '<div class="stage" id="lessonStage" style="--stageGlow:rgba(255,197,61,.35)">'+
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+trioOrbs+'</div>'+
+        '<h4 id="chapterTitle">'+chapters[0].t+'</h4><p id="chapterText">'+chapters[0].text+'</p>'+
+      '</div>'+
+      '<div class="progress" aria-hidden="true"><i id="lessonBar"></i></div>'+
+      '<div class="chapters" id="chapterBtns">'+
+        chapters.map(function(c,i){ return '<button type="button" data-ch="'+i+'" class="'+(i===0?"active":"")+'">'+fmtTime(i*30)+" \u00B7 "+c.t.split(" \u2014 ")[0].split(" & ")[0]+'</button>'; }).join("")+
+      '</div>'+
+      '<div class="player-controls">'+
+        '<button type="button" class="btn" id="playBtn">\u25B6 Start the 2-minute lesson</button>'+
+        '<button type="button" class="btn secondary" id="restartBtn">\u21BA Restart</button>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="reading"><h3>The Reading — Life Compass</h3>'+
+      '<p><b>Via — the Life Compass:</b> zodiac order + Life Path, reduced. Scorpio, the 8th sign, + Life Path 8: 8 + 8 = 16 \u2192 7.</p>'+
+      '<p>In session, the Compass shows you the way things are when a client faces loss, grief or disappointment \u2014 and it leads the way to higher purpose. Read it with their Life Path, Attitude and Psyche together, and help them follow the Compass from where they are to what their life is for.</p>'+
+    '</div>'+
+
+    '<div class="quiz" aria-label="Multiple choice check"><h3>\u2713 Check Your Understanding</h3>'+
+      '<p style="color:var(--muted);margin-top:0">Multiple choice, in the style of The Guardian’s Manual: NEO PROGRAM. Answer all three to complete this room.</p>'+
+      quiz.map(function(item, qi){
+        return '<div class="qblock" data-q="'+qi+'"><p class="qtext">'+(qi+1)+'. '+item.q+'</p><div class="opts">'+
+          item.options.map(function(opt, oi){ return '<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+opt+'</button>'; }).join("")+
+          '</div><p class="feedback" id="fb-'+qi+'"></p></div>';
+      }).join("")+
+      '<p class="quiz-score" id="quizScore"></p>'+
+    '</div>';
+
+  var quizEl = document.querySelector("#roomBody .quiz");
+  var playerEl = document.querySelector("#roomBody .player");
+  if(quizEl && playerEl){
+    playerEl.parentNode.insertBefore(quizEl, playerEl);
+    var reviewH = document.createElement("h3");
+    reviewH.textContent = "Review \u2014 the 2-Minute Lesson & the Reading";
+    reviewH.style.cssText = "font-family:Fredoka;font-size:1.35rem;margin:34px 0 0";
+    playerEl.parentNode.insertBefore(reviewH, playerEl);
+  }
+
+  var stage = $("lessonStage");
+  function showChapter(idx){
+    $("chapterTitle").textContent = chapters[idx].t;
+    $("chapterText").textContent = chapters[idx].text;
+    Array.prototype.forEach.call(document.querySelectorAll("#chapterBtns button"), function(b){
+      b.classList.toggle("active", parseInt(b.getAttribute("data-ch"),10)===idx);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#chapterBtns button"), function(b){
+    b.addEventListener("click", function(){
+      lessonSeconds = parseInt(b.getAttribute("data-ch"),10)*30;
+      updateLessonUI();
+    });
+  });
+  function updateLessonUI(){
+    $("lessonTimer").textContent = fmtTime(Math.min(lessonSeconds,120))+" / 2:00";
+    $("lessonBar").style.width = Math.min(lessonSeconds/120*100,100)+"%";
+    showChapter(chapterFor(Math.min(lessonSeconds,119)));
+  }
+  function stopLessonP(){ if(lessonTimer){ clearInterval(lessonTimer); lessonTimer=null; } lessonPlaying=false; var st=$("lessonStage"); if(st) st.classList.remove("playing"); var pb=$("playBtn"); if(pb) pb.textContent="\u25B6 Start the 2-minute lesson"; }
+  window.__stopLesson = stopLessonP;
+
+  $("playBtn").addEventListener("click", function(){
+    if(lessonPlaying){ stopLessonP(); return; }
+    if(lessonSeconds>=120){ lessonSeconds=0; }
+    lessonPlaying = true; stage.classList.add("playing");
+    $("playBtn").textContent = "\u23F8 Pause the lesson";
+    lessonTimer = setInterval(function(){
+      lessonSeconds++;
+      if(lessonSeconds>=120){ lessonSeconds=120; updateLessonUI(); stopLessonP(); $("playBtn").textContent="\u21BA Play it again"; return; }
+      updateLessonUI();
+    }, 1000);
+    updateLessonUI();
+  });
+  $("restartBtn").addEventListener("click", function(){ lessonSeconds=0; updateLessonUI(); });
+
+  var answered = {}, score = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".quiz .opt"), function(btn){
+    btn.addEventListener("click", function(){
+      var qi = parseInt(btn.getAttribute("data-q"),10), oi = parseInt(btn.getAttribute("data-o"),10);
+      if(answered[qi] !== undefined) return;
+      answered[qi] = oi;
+      var item = quiz[qi], correct = (oi === item.answer);
+      if(correct) score++;
+      Array.prototype.forEach.call(document.querySelectorAll('.quiz .opt[data-q="'+qi+'"]'), function(b){
+        b.disabled = true;
+        var bo = parseInt(b.getAttribute("data-o"),10);
+        if(bo === item.answer) b.classList.add("correct");
+        else if(bo === oi) b.classList.add("wrong");
+      });
+      var fb = $("fb-"+qi);
+      fb.textContent = (correct ? "\u2713 Correct. " : "Not quite \u2014 the lit answer is the right one. ") + item.why;
+      fb.classList.add("show");
+      if(Object.keys(answered).length === quiz.length){
+        var sc = $("quizScore");
+        sc.textContent = score === 3 ? "\u2605 Room complete \u2014 3 of 3. You can counsel this Life Compass with confidence." :
+          "Room finished \u2014 "+score+" of 3. Re-read the reading above, then try the room again any time.";
+        sc.classList.add("show");
+      }
+    });
+  });
+
+  $("room").classList.add("open");
+  $("room").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  renderLanternCaption();
+}
+
+/* ================= TEST ROOM ================= */
+var lessonTimer = null, lessonSeconds = 0, lessonPlaying = false;
+
+function chapterFor(sec){ return sec < 30 ? 0 : sec < 60 ? 1 : sec < 90 ? 2 : 3; }
+function fmtTime(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+
+function openRoom(keyId, num){
+  if(keyId === "perspective"){ openPerspectiveRoom(); return; }
+  currentKey = keyId;
+  var key = KEYS[keyId], d = NUMBERS[num];
+  stopLesson();
+  lessonSeconds = 0; lessonPlaying = false;
+
+  var chapters = [
+    { t:"Welcome — settle in", text:"Welcome to the "+key.label+" room. For the next two minutes, breathe slowly and hold one picture in mind: a lantern carrying the number "+num+". This room teaches what "+num+" means as your "+key.label+" — "+key.roomIntro+"." },
+    { t:"The core meaning", text:keyLine(keyId, num) },
+    { t:"In counselling", text:"When you counsel a "+key.label+" "+num+", "+d.counselFocus+". Name the gift first — a client grows faster from strength than from correction." },
+    { t:"Mantra & close", text:"Close the two minutes with the mantra of "+num+": “"+d.mantra+"” Say it once slowly, let the client repeat it, and give them one small action for the week that matches this key." }
+  ];
+
+  var others = [1,2,3,4,5,6,7,8,9].filter(function(x){ return x!==num; });
+  var quiz = [
+    { q:"What is the core gift of "+num+" — "+titleFor(keyId, num, true)+"?",
+      options:[ d.gifts[0], NUMBERS[others[0]].gifts[0], NUMBERS[others[1]].gifts[0] ], answer:0,
+      why:"The first gift listed in the reading is the heart of "+num+": "+d.gifts[0].toLowerCase()+"." },
+    { q:"What is a growing edge to watch for with a "+num+"?",
+      options:[ NUMBERS[others[2]].growth[0], d.growth[0], NUMBERS[others[3]].growth[0] ], answer:1,
+      why:"Every lantern has a shadow side. For "+num+" it begins with: "+d.growth[0].toLowerCase()+"." },
+    { q:"In a "+key.label+" session, what is the best support for a "+num+" client?",
+      options:[ NUMBERS[others[4]].counselFocus, NUMBERS[others[5]].counselFocus, "Help them "+d.counselFocus ], answer:2,
+      why:"Counsel to the key and the number together: for "+key.label+" "+num+", you "+d.counselFocus+"." }
+  ];
+  /* rotate correct answers into varied positions deterministically */
+  quiz.forEach(function(item, i){
+    var correct = item.options[item.answer];
+    var rest = item.options.filter(function(_, idx){ return idx !== item.answer; });
+    var pos = i % 3;
+    item.options = [];
+    var ri = 0;
+    for(var s=0;s<3;s++){ item.options.push(s===pos ? correct : rest[ri++]); }
+    item.answer = pos;
+  });
+
+  $("roomCrumb").textContent = "Test Room · "+key.label+" Key · Lantern "+num+" of 9";
+  $("roomBody").innerHTML =
+    '<div class="room-hero">'+
+      '<div class="big" style="background:'+COLORS[num]+'">'+num+'</div>'+
+      '<p class="of" style="color:'+COLORS[num]+'">Test Room · '+key.label+' '+num+' · Lantern '+num+' of 9</p>'+
+      '<h2 id="roomTitle">'+key.label+" "+num+" — "+titleFor(keyId, num, true)+'</h2>'+
+      '<p class="tag">'+d.tag+'</p>'+
+    '</div>'+
+
+    '<div class="player" aria-label="Two minute lesson player">'+
+      '<div class="p-head"><h3>🎬 The 2-Minute Lesson</h3><span class="timer" id="lessonTimer">0:00 / 2:00</span></div>'+
+      '<div class="stage" id="lessonStage" style="--stageGlow:'+COLORS[num]+'55">'+
+        '<div class="orb" style="background:'+COLORS[num]+'">'+num+'</div>'+
+        '<h4 id="chapterTitle">'+chapters[0].t+'</h4><p id="chapterText">'+chapters[0].text+'</p>'+
+      '</div>'+
+      '<div class="progress" aria-hidden="true"><i id="lessonBar"></i></div>'+
+      '<div class="chapters" id="chapterBtns">'+
+        chapters.map(function(c,i){ return '<button type="button" data-ch="'+i+'" class="'+(i===0?"active":"")+'">'+fmtTime(i*30)+" · "+c.t.split(" — ")[0].split(" & ")[0]+'</button>'; }).join("")+
+      '</div>'+
+      '<div class="player-controls">'+
+        '<button type="button" class="btn" id="playBtn">▶ Start the 2-minute lesson</button>'+
+        '<button type="button" class="btn secondary" id="restartBtn">↺ Restart</button>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="reading"><h3>The Reading — '+key.label+' '+num+'</h3>'+
+      '<p><b>What this key is:</b> '+key.meaning+'</p>'+
+      '<p><b>What '+num+' brings to it:</b> '+keyLine(keyId, num)+'</p>'+
+      '<p><b>Traits — GenesisLand overview:</b> '+d.gifts.join(", ")+' · '+d.growth[0].toLowerCase()+'.</p>'+
+      '<div class="two-col"><div class="mini"><h4>✦ Gifts of '+num+'</h4><ul>'+d.gifts.map(function(g){return "<li>"+g+"</li>";}).join("")+'</ul></div>'+
+      '<div class="mini"><h4>✦ Growing edges</h4><ul>'+d.growth.map(function(g){return "<li>"+g+"</li>";}).join("")+'</ul></div></div>'+
+      '<div class="mantra-box"><p class="mlabel">Mantra for '+num+'</p><p class="mtext">“'+d.mantra+'”</p>'+
+      '<p class="msay">Say it to your client like this: “Your '+key.label+' is '+num+' — '+titleFor(keyId, num, true)+'. This week, live your mantra: '+d.mantra+'”</p></div>'+
+    '</div>'+
+
+    '<div class="quiz" aria-label="Multiple choice check"><h3>✓ Check Your Understanding</h3>'+
+      '<p style="color:var(--muted);margin-top:0">Multiple choice, in the style of The Guardian’s Manual: NEO PROGRAM. Answer all three to complete this room.</p>'+
+      quiz.map(function(item, qi){
+        return '<div class="qblock" data-q="'+qi+'"><p class="qtext">'+(qi+1)+'. '+item.q+'</p><div class="opts">'+
+          item.options.map(function(opt, oi){ return '<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+opt+'</button>'; }).join("")+
+          '</div><p class="feedback" id="fb-'+qi+'"></p></div>';
+      }).join("")+
+      '<p class="quiz-score" id="quizScore"></p>'+
+    '</div>';
+
+  /* Test Room order: the multiple-choice test first, then the lesson & reading to review */
+  var quizEl = document.querySelector("#roomBody .quiz");
+  var playerEl = document.querySelector("#roomBody .player");
+  if(quizEl && playerEl){
+    playerEl.parentNode.insertBefore(quizEl, playerEl);
+    var reviewH = document.createElement("h3");
+    reviewH.textContent = "Review \u2014 the 2-Minute Lesson & the Reading";
+    reviewH.style.cssText = "font-family:Fredoka;font-size:1.35rem;margin:34px 0 0";
+    playerEl.parentNode.insertBefore(reviewH, playerEl);
+  }
+
+  /* wire chapters */
+  var stage = $("lessonStage");
+  function showChapter(idx){
+    $("chapterTitle").textContent = chapters[idx].t;
+    $("chapterText").textContent = chapters[idx].text;
+    Array.prototype.forEach.call(document.querySelectorAll("#chapterBtns button"), function(b){
+      b.classList.toggle("active", parseInt(b.getAttribute("data-ch"),10)===idx);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#chapterBtns button"), function(b){
+    b.addEventListener("click", function(){
+      lessonSeconds = parseInt(b.getAttribute("data-ch"),10)*30;
+      updateLessonUI(chapters); if(lessonPlaying){ /* keep playing from here */ }
+    });
+  });
+  function updateLessonUI(){
+    $("lessonTimer").textContent = fmtTime(Math.min(lessonSeconds,120))+" / 2:00";
+    $("lessonBar").style.width = Math.min(lessonSeconds/120*100,100)+"%";
+    showChapter(chapterFor(Math.min(lessonSeconds,119)));
+  }
+  function stopLesson(){ if(lessonTimer){ clearInterval(lessonTimer); lessonTimer=null; } lessonPlaying=false; var st=$("lessonStage"); if(st) st.classList.remove("playing"); var pb=$("playBtn"); if(pb) pb.textContent="▶ Start the 2-minute lesson"; }
+  window.__stopLesson = stopLesson;
+
+  $("playBtn").addEventListener("click", function(){
+    if(lessonPlaying){ stopLesson(); return; }
+    if(lessonSeconds>=120){ lessonSeconds=0; }
+    lessonPlaying = true; stage.classList.add("playing");
+    $("playBtn").textContent = "⏸ Pause the lesson";
+    lessonTimer = setInterval(function(){
+      lessonSeconds++;
+      if(lessonSeconds>=120){ lessonSeconds=120; updateLessonUI(); stopLesson(); $("playBtn").textContent="↺ Play it again"; return; }
+      updateLessonUI();
+    }, 1000);
+    updateLessonUI();
+  });
+  $("restartBtn").addEventListener("click", function(){ lessonSeconds=0; updateLessonUI(); });
+
+  /* wire quiz */
+  var answered = {}, score = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".quiz .opt"), function(btn){
+    btn.addEventListener("click", function(){
+      var qi = parseInt(btn.getAttribute("data-q"),10), oi = parseInt(btn.getAttribute("data-o"),10);
+      if(answered[qi] !== undefined) return;
+      answered[qi] = oi;
+      var item = quiz[qi], correct = (oi === item.answer);
+      if(correct) score++;
+      Array.prototype.forEach.call(document.querySelectorAll('.quiz .opt[data-q="'+qi+'"]'), function(b){
+        b.disabled = true;
+        var bo = parseInt(b.getAttribute("data-o"),10);
+        if(bo === item.answer) b.classList.add("correct");
+        else if(bo === oi) b.classList.add("wrong");
+      });
+      var fb = $("fb-"+qi);
+      fb.textContent = (correct ? "✓ Correct. " : "Not quite — the lit answer is the right one. ") + item.why;
+      fb.classList.add("show");
+      if(Object.keys(answered).length === quiz.length){
+        var sc = $("quizScore");
+        sc.textContent = score === 3 ? "★ Room complete — 3 of 3. You can counsel this lantern with confidence." :
+          "Room finished — "+score+" of 3. Re-read the reading above, then try the room again any time.";
+        sc.classList.add("show");
+        if(score >= 2){ completedRooms[num] = true; renderLanterns(); }
+      }
+    });
+  });
+
+  $("room").classList.add("open");
+  $("room").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  renderLanternCaption();
+}
+function stopLesson(){ if(window.__stopLesson) window.__stopLesson(); }
+$("roomBack").addEventListener("click", function(){
+  stopLesson();
+  $("room").classList.remove("open");
+  document.body.style.overflow = "";
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && $("room").classList.contains("open")){ $("roomBack").click(); }
+});
+</script>
+</body>
+</html>

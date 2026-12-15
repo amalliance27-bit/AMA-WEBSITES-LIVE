@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Free AI Video — What's True</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9ede8; --ink:#18211b; --muted:#5c6a60;
+    --line:#d7ddd5; --teal:#0d6e5f; --teal-soft:#dff0ea;
+    --green:#177245; --green-soft:#e0f2e4;
+    --amber:#9a6206; --amber-soft:#fbf0d3;
+    --red:#b42318; --red-soft:#fde8e4;
+    --grey:#5b6570; --grey-soft:#e8ebee;
+    --shadow:0 1px 2px rgba(20,30,22,.06),0 8px 24px rgba(20,30,22,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --surface:#1a201a; --surface2:#232a23; --ink:#edf2ec; --muted:#a7b3a8;
+      --line:#333d33; --teal:#4cc2ab; --teal-soft:#17352e;
+      --green:#5fce8a; --green-soft:#173324;
+      --amber:#eab54d; --amber-soft:#3a2f10;
+      --red:#ff8a7a; --red-soft:#3d1d18;
+      --grey:#aeb8c0; --grey-soft:#262c31;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55}
+  h1,h2,h3,.display{font-family:"Archivo",-apple-system,sans-serif;letter-spacing:-.01em;line-height:1.12;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--teal);text-underline-offset:2px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+
+  /* Lead */
+  .lead{padding:36px 0 8px}
+  .lead h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;max-width:14ch}
+  .lead h1 em{font-style:normal;color:var(--teal)}
+  .lead p.sub{font-size:1.13rem;color:var(--muted);max-width:62ch;margin:14px 0 0}
+  .checked{margin-top:14px;font-size:.92rem;color:var(--muted)}
+  .scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px}
+  .score{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .score b{display:block;font-family:"Archivo",sans-serif;font-size:2rem;line-height:1}
+  .score span{font-size:.86rem;color:var(--muted);display:block;margin-top:6px}
+  .score.true b{color:var(--green)} .score.part b{color:var(--amber)} .score.false b{color:var(--red)} .score.grey b{color:var(--grey)}
+
+  section{margin-top:44px}
+  .sec-head{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin:8px 0 0;max-width:68ch}
+
+  /* Flow hero card */
+  .flowcard{background:var(--surface);border:2px solid var(--teal);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .flowcard .topline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .flowcard h2{font-size:1.7rem;font-weight:900}
+  .verdict{display:inline-flex;align-items:center;gap:7px;font-family:"Archivo",sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px;white-space:nowrap}
+  .verdict::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+  .v-true{background:var(--green-soft);color:var(--green)}
+  .v-part{background:var(--amber-soft);color:var(--amber)}
+  .v-false{background:var(--red-soft);color:var(--red)}
+  .v-grey{background:var(--grey-soft);color:var(--grey)}
+  .bigfact{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1.25rem,3vw,1.6rem);margin:16px 0 4px}
+  .bigfact .mono{color:var(--teal)}
+  .buys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .buy{background:var(--surface2);border-radius:12px;padding:14px}
+  .buy b{display:block;font-family:"Archivo",sans-serif;font-size:1.5rem}
+  .buy span{font-size:.88rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--surface)}
+  .tblwrap{overflow:hidden;border:1px solid var(--line);border-radius:12px}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-family:"Archivo",sans-serif;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .notes{margin:14px 0 0;padding-left:20px}
+  .notes li{margin:6px 0}
+  .warn{background:var(--amber-soft);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.95rem}
+  .warn b{font-family:"Archivo",sans-serif}
+  .danger{background:var(--red-soft)}
+  .src{font-size:.85rem;color:var(--muted);margin-top:12px}
+
+  /* Calculator */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .calcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  label.flabel{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;margin-bottom:6px}
+  select,input[type="number"]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:1rem}
+  .calc-out{margin-top:18px;background:var(--teal-soft);border-radius:12px;padding:16px}
+  .calc-out p{margin:4px 0}
+  .calc-out .headline{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.2rem}
+
+  /* Filters + video cards */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-family:"Archivo",sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;min-height:2.5rem}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .vcard h3{font-size:1.12rem;font-weight:800}
+  .vcard .chan{font-size:.88rem;color:var(--muted)}
+  .vcard .claim{font-size:.97rem}
+  .vcard .claim b{font-family:"Archivo",sans-serif}
+  .vcard .reality{font-size:.95rem;border-top:1px dashed var(--line);padding-top:10px}
+  .vcard details{font-size:.93rem;color:var(--muted)}
+  .vcard summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:700;color:var(--ink);padding:6px 0}
+  .vcard .watch{margin-top:auto;font-size:.9rem}
+  .hidden{display:none !important}
+
+  .traps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .trap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .trap h3{font-size:1.02rem;margin-bottom:6px}
+  .trap p{margin:0;font-size:.94rem;color:var(--muted)}
+  .trap .n{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:600;font-size:.85rem;display:block;margin-bottom:6px}
+
+  .steps{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 22px;box-shadow:var(--shadow)}
+  .steps li{margin:14px 0}
+  .openq{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:20px 22px}
+  .openq li{margin:8px 0}
+  .sources{font-size:.9rem;color:var(--muted)}
+  .sources li{margin:7px 0;overflow-wrap:anywhere}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:.88rem;color:var(--muted)}
+
+  @media (max-width:760px){
+    .scoreboard{grid-template-columns:1fr 1fr}
+    .buys,.calcgrid{grid-template-columns:1fr}
+    .vgrid,.traps{grid-template-columns:1fr}
+    table,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-bottom:2px solid var(--line);padding:8px 0}
+    tbody tr:last-child{border-bottom:none}
+    td{border-bottom:none;padding:4px 12px}
+    td.num{text-align:left}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="lead">
+    <h1>Free AI video: what's <em>true</em>, what's a trap</h1>
+    <p class="sub">You asked for a real investigation into the “free” and “unlimited” AI video videos — because some are lying and some are true. Ten YouTube videos were checked claim-by-claim against the tools' own pricing pages and help docs, plus Google Flow itself. Here is the plain answer for each one.</p>
+    <p class="checked">Checked <strong>December 6, 2026</strong> · No sign-ins, no payments, no personal data entered anywhere during the research · Prices are US prices as reported that day and can change.</p>
+    <div class="scoreboard" aria-label="Summary of verdicts">
+      <div class="score true"><b>2</b><span>claims hold up — true free, with hard limits (Google Flow, and There's An AI For That)</span></div>
+      <div class="score part"><b>2</b><span>partly true — the workflow works for $0, but the headline overpromises</span></div>
+      <div class="score false"><b>6</b><span>misleading — “unlimited” that isn't, signup credits sold as daily credits, or a paid bundle sold as free</span></div>
+      <div class="score grey"><b>1</b><span>could not be verified — the tools were never named, so nothing could be confirmed</span></div>
+    </div>
+    <p class="checked">The one-line pattern: <strong>every “unlimited” in the set turned out to mean “no visible counter,” “one free model only,” “a limited-time offer,” or “make more accounts.”</strong> Only one claim in ten is close to what its title promises.</p>
+  </header>
+
+  <!-- ============ GOOGLE FLOW ============ -->
+  <section id="flow" aria-labelledby="flow-h">
+    <div class="flowcard">
+      <div class="topline">
+        <h2 id="flow-h">Google Flow — the one you asked about first</h2>
+        <span class="verdict v-true">True free · Limited</span>
+      </div>
+      <p class="bigfact">Yes, Flow is genuinely free: <span class="mono">50 credits every day</span>, Google account only, no card, 18+.</p>
+      <p style="margin:0;color:var(--muted)">But 50 credits is a small allowance. What it actually buys per day, per account:</p>
+      <div class="buys">
+        <div class="buy"><b>2 clips</b><span>Omni Flash 1.2 at 720p, 8 seconds each — 24 credits a take. 2 credits are left stranded, not enough for anything.</span></div>
+        <div class="buy"><b>5 clips</b><span>Veo 3.1 Lite at 720p — 10 credits per generation, 4, 6 or 8 seconds (length doesn't change the price).</span></div>
+        <div class="buy"><b>6 clips</b><span>Omni Flash 1.2 at 360p, 8 seconds each — 8 credits a take, at lower quality.</span></div>
+      </div>
+      <div class="tblwrap">
+        <table aria-label="Google Flow credit costs">
+          <thead><tr><th>Model</th><th>What you get</th><th class="num">Cost</th><th class="num">Free clips / day</th></tr></thead>
+          <tbody>
+            <tr><td>Omni Flash 1.2 — 720p</td><td>Up to 10s, 3 credits per second</td><td class="num">8s = 24 · 10s = 30</td><td class="num">2 × 8s, or 1 × 10s</td></tr>
+            <tr><td>Omni Flash 1.2 — 360p</td><td>Up to 10s, 1 credit per second</td><td class="num">8s = 8 · 10s = 10</td><td class="num">6 × 8s, or 5 × 10s</td></tr>
+            <tr><td>Veo 3.1 Lite — 720p</td><td>4, 6 or 8 seconds, flat price</td><td class="num">10 per generation</td><td class="num">5</td></tr>
+            <tr><td>Longer clips, 11–15s</td><td>720p, 6 credits per extra second</td><td class="num" colspan="2">Paid plans only (Plus / Pro / Ultra)</td></tr>
+            <tr><td>Extend a clip · Upscale to 720p/1080p</td><td>Extend: 3 credits/second · Upscale: 0 credits for 1–10s</td><td class="num" colspan="2">Subscribers only</td></tr>
+            <tr><td>Upscale to 4K</td><td>50 credits flat for 1–10s</td><td class="num" colspan="2">Ultra only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><strong>The day starts at your first generation.</strong> Your 50 credits arrive when you first generate that day; the next 50 come 24 hours after that first use. Unused credits <strong>do not roll over</strong>.</li>
+        <li><strong>Peak hours:</strong> roughly 14:00–17:00 UTC, free (non-subscriber) accounts “may not be able to generate videos without a subscription.” Images and Flow Agent still work.</li>
+        <li><strong>Images are the free workhorse:</strong> image generation in Flow doesn't spend video credits — up to 400/day (Nano Banana 2.1/Lite, shared) plus 20/day Pro on free accounts, per a December 3, 2026 tracker.</li>
+        <li><strong>Watermark:</strong> every Flow output carries an invisible SynthID watermark on every plan. The visible watermark is a toggle (auto-applied in India, South Korea and Vietnam unless on Ultra 20x). Google says it won't claim ownership of your content, but <strong>no explicit free-tier commercial-use grant was found in Flow Help</strong> — don't assume a free commercial licence.</li>
+        <li><strong>Paid, if you ever want it (US):</strong> Google AI Plus $4.99/month (+200 credits/month), Pro $19.99/month (+1,000/month), Ultra $99.99/month (+10,000/month) or $199.99/month (+25,000/month). One Flow-page crawl still showed Plus at $7.99 — likely non-US or stale. Google warns limits “are subject to change at any time”; check Settings in the prompt box for the latest costs.</li>
+      </ul>
+      <div class="warn">
+        <b>Out-of-date warning — December 5, 2026:</b> Google retired Veo 3.1 Fast, Veo 3.1 Quality and Omni Flash 1.1 from Flow. Any video quoting Fast at 20 credits, Quality at 100, or the old Omni prices is describing models that no longer exist in Flow.
+      </div>
+      <div class="warn danger">
+        <b>Multiple free accounts — high risk, not a feature.</b> Google's Terms forbid “creating fake accounts” and “bypassing Google's protective measures.” Making accounts just to get around the 50-credit daily limit is circumvention, and November 2026 account-disable notices cited accounts “created or used with multiple other accounts to violate Google's policies.” Linked accounts (same device, IP, phone or recovery email) can be flagged together — and a ban can touch Gmail and Drive, not just Flow. No official Google page endorses it.
+      </div>
+      <p class="src">Source: Google Flow Help, “Manage your Google Flow credits” — <a href="https://support.google.com/flow/answer/16526234?hl=en&ref_topic=16908930">support.google.com/flow/answer/16526234</a> (read live Dec 6, 2026). Pricing page <a href="https://flow.google.com/pricing">flow.google.com/pricing</a> opened Dec 6 showed only a sign-in shell; cash prices are from Google AI plan pages as reported by multiple December 2026 trackers.</p>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calc" aria-labelledby="calc-h">
+    <div class="sec-head">
+      <h2 id="calc-h">Do the math before you start a batch</h2>
+      <p>Pick a model and a number of takes. The calculator uses only Flow's official rates above, so you can see exactly how many free days — or accounts — a job really needs.</p>
+    </div>
+    <div class="calc">
+      <div class="calcgrid">
+        <div>
+          <label class="flabel" for="model">Model &amp; quality</label>
+          <select id="model">
+            <option value="24">Omni Flash 1.2 — 720p, 8s (24 credits)</option>
+            <option value="30">Omni Flash 1.2 — 720p, 10s (30 credits)</option>
+            <option value="8">Omni Flash 1.2 — 360p, 8s (8 credits)</option>
+            <option value="10">Veo 3.1 Lite — 720p, up to 8s (10 credits)</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="takes">Takes needed</label>
+          <input type="number" id="takes" value="35" min="1" max="10000" />
+        </div>
+        <div>
+          <label class="flabel" for="days">Days available</label>
+          <input type="number" id="days" value="7" min="1" max="365" />
+        </div>
+      </div>
+      <div class="calc-out" id="calcOut" aria-live="polite"></div>
+      <p class="src">Worked example from the research — a batch of ~840 credits (35 takes × 24) over Dec 15–21: one free account makes 14 takes in 7 days (336 usable credits), short by 21 takes / 504 credits. Three free accounts used perfectly every day give capacity for 42 takes — the minimum that covers 35. The same batch on Veo Lite is 350 credits = exactly 35 takes on one account in 7 days; on Omni 360p it's 280 credits, done in 6 days on one account. Paid check: Plus (200 + 7×50 = 550) is <em>not</em> enough alone for 840; Pro (1,000 + 350 = 1,350) covers it. Note the multi-account route carries the ban risk described above.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE 10 VIDEOS ============ -->
+  <section id="videos" aria-labelledby="videos-h">
+    <div class="sec-head">
+      <h2 id="videos-h">The 10 videos, one by one</h2>
+      <p>Each card gives the claim in the title, the verdict, and what $0 actually gets you. Tap “The details” on any card for the numbers behind the verdict.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter verdicts">
+      <button class="fbtn" data-filter="all" aria-pressed="true">All 10</button>
+      <button class="fbtn" data-filter="true" aria-pressed="false">True free</button>
+      <button class="fbtn" data-filter="part" aria-pressed="false">Partly true</button>
+      <button class="fbtn" data-filter="false" aria-pressed="false">Misleading</button>
+      <button class="fbtn" data-filter="grey" aria-pressed="false">Couldn't verify</button>
+    </div>
+    <div class="vgrid" id="vgrid">
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading</span>
+        <h3>“Create 2 Hour Long AI Movies 100% FREE”</h3>
+        <p class="chan">Glory C (Glory Ceey) · 60.8K subscribers · published Nov 17, 2026 · 20:51</p>
+        <p class="claim"><b>The claim:</b> a free app makes AI movies 1–3 hours long, completely free, and “you are going to be monetized.”</p>
+        <p class="reality"><b>Reality:</b> the app is <strong>GenV</strong> — real, free to download with ads, 6–10 second clips at up to 720p. But a 2-hour movie is 720–1,200 separate clips, and no free quota supplies that. 1080p and 15-second clips are paywalled (“upgrade to Pro”), the size of the free quota is unpublished, and the video is also a funnel into her paid 5-day class.</p>
+        <details>
+          <summary>The details</summary>
+          <p>The tool is never named in the description — it was identified by listening to the video (0:00–5:23): “download this app known as Gen V… continue with Google.” Models shown in-app: Muse AI Video and xAI Grok Lite variants. GenV's App Store listing (Nov 2026) shows in-app purchases: Premium Weekly $7.99, Premium Monthly $19.99, and a 2,000-credit pack for $9.99. For scale: Grok itself gives its free tier <em>no video access at all</em> — video starts at SuperGrok (~$30/month). Even at an optimistic 10 free clips a day, a 2-hour movie takes 72–120 days of daily generation, plus re-rolls. Nothing in the video or the listing demonstrates scripted dialogue with reliable lip sync across hundreds of clips. The paid class was advertised at ₦40,000 / $50 / £45 (Aug 31, 2026 cohort), with a “free master prompt” email capture on the side.</p>
+        </details>
+        <p class="watch"><a href="https://youtu.be/KIugXH4tDqE">Watch the video</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading as framed</span>
+        <h3>“The 9 BEST FREE &amp; UNLIMITED AI Video Generators (Ranked)”</h3>
+        <p class="chan">Malva AI · ~20 min · 89K views</p>
+        <p class="claim"><b>The claim:</b> nine free <em>and unlimited</em> generators, ranked.</p>
+        <p class="reality"><b>Reality:</b> a useful tour — but every one of the nine has a cap, a meter, a paywall, or an unpublished limit. The video itself concedes this in its disclaimer: “free” and “unlimited” refer only to “the specific features and modes demonstrated.” The Higgsfield segment is a paid sponsorship (disclosed). Full tool-by-tool table is below.</p>
+        <details>
+          <summary>The details</summary>
+          <p>The two headline “unlimited” claims: <strong>Vheer</strong> — unlimited applies only to its one free “Vheer Quality” image-to-video model; the free plan is 50 credits/month, personal use only, and premium models (Veo 3.1, Sora 2, Seedance, Hailuo) cost credits. <strong>Vibes AI</strong> (Meta) — no visible credit counter, but Meta's own help confirms a free daily usage limit; going beyond it means Meta One Core $7.99/mo or Premium $19.99/mo. <strong>Qwen</strong> — a hands-on test (Nov 4, 2026) showed a 720p 5s clip labelled “Uses 30 credits”: metered, not unlimited. See the nine-tool table below for the rest.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=aG5OgGFYYuw">Watch the video</a> · Sponsored link in its description goes to Higgsfield; free PDF at malvaai.com/pdf</p>
+      </article>
+
+      <article class="vcard" data-verdict="part">
+        <span class="verdict v-part">Partly true · Limited</span>
+        <h3>“I Found a LEGAL Way to NEVER Run Out of Google Flow”</h3>
+        <p class="chan">AI Prof · 2.42K subscribers · published Nov 2, 2026 · 19:24</p>
+        <p class="claim"><b>The claim:</b> a legal method so you never run out of Flow credits.</p>
+        <p class="reality"><b>Reality:</b> the workflow is real and genuinely useful — plan scenes in ChatGPT, generate the <em>images</em> first (they don't spend video credits), then animate only the chosen images at the cheapest settings, and edit in CapCut. But it's credit <em>management</em>, not unlimited credits: the free ceiling is still 50/day.</p>
+        <details>
+          <summary>The details</summary>
+          <p>An 80-scene movie at the demo's 7 credits/scene = 560 credits = 12 days of perfect free use — and that 7-credit rate was the now-retired Omni 1.1 at 360p. At today's Omni 1.2 720p rate (24 credits/scene), 80 scenes = 1,920 credits = 39 free days. Two money links in the description are unnamed cutt.ly shorteners (“free starter credits &amp; ultra-cheap AI videos”; “up to 60% OFF”): the first returned HTTP 403 when checked on Dec 6, 2026 and its destination could not be resolved — <strong>affiliate or not: unknown; free credits real or not: unverified. Don't click blind.</strong> The offer of Google AI Pro “at an affordable price” if you comment ACCESS is off-page and unverified — the real price is $19.99/month, and the only legitimate free Pro route found is the student offer (free for 1 year, redeem by Dec 31, 2026, card needed, then $19.99/month). The video's Veo price list (Fast 20 / Quality 100 / Lite 10) is already partly obsolete: Fast and Quality were retired Dec 5, 2026.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=0JQ4Rc1v6pk">Watch the video</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading</span>
+        <h3>“MAGI-2 AI is Here — Get FREE Credits for AI Image to Video!”</h3>
+        <p class="chan">Victoria Utin · published ~Dec 4, 2026</p>
+        <p class="claim"><b>The claim:</b> “FREE 2,000 AI CREDITS” for MAGI AI, making videos with Seedance.</p>
+        <p class="reality"><b>Reality:</b> no MAGI-2 site found offers 2,000 free credits — and MAGI-2 and Seedance are two different models from two different companies, conflated in the video. The realistic free MAGI-2 allowance across reseller sites is <strong>one 5-second clip</strong> (25–90 signup credits).</p>
+        <details>
+          <summary>The details</summary>
+          <p>MAGI-2 is real: Sand.ai's model, released Nov 24, 2026, up to 30s at 1080p with synchronised audio. Its official API costs $0.08/second at 1080p (5s = $0.40; 30s = $2.40) and documents <em>no</em> free tier or signup credits. Seedance 2.5 is ByteDance's separate model (from $0.103/second at 480p on BytePlus — about 7.1× MAGI-2's price at 1080p). Reseller reality check: magi2.studio gives 90 free credits (exactly one 5s clip); trymagi-2.com gives 25; magi2aivideo.app gives 80 that expire in 30 days; one site's free accounts can't run MAGI-2 at all. Where “2,000 free credits” <em>does</em> appear is seedance2.today — a third-party Seedance 2.0 reseller (not ByteDance, not MAGI), where 2,000 credits buy about 20 five-second image-to-video clips at 2K by its own table. Watermark and commercial terms for the MAGI resellers are largely unpublished — unresolved.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=QtW0kXPH58Q">Watch the video</a> · No URL was named in the fetched description</p>
+      </article>
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading</span>
+        <h3>“FREE &amp; UNLIMITED AI Video Generators Better Than Paid Ones”</h3>
+        <p class="chan">Tech Advent · 40.7K subscribers · 10:07 · 44K views</p>
+        <p class="claim"><b>The claim:</b> two free unlimited generators, plus “a simple trick” to go beyond the limits.</p>
+        <p class="reality"><b>Reality:</b> Tool 1 is Meta's Vibes AI — real, but capped by an unpublished daily limit. Tool 2 is an unnamed MiniMax H3 reseller whose “30 credits every day” is really a <em>one-time</em> 30-credit signup grant. And the “simple trick” is logging out and making new Gmail accounts to farm the grant again — multi-account farming, with ban risk.</p>
+        <details>
+          <summary>The details</summary>
+          <p>The video claims a “20 second video in 1080p completely free” on the H3 reseller. The resellers' own pricing says otherwise: H3 video runs about 50 credits/second at 768P, so 20 seconds ≈ 1,000 credits; 30 credits buys at most a few seconds at low resolution (one reseller: 30 trial credits = 3 standard 5s 480p clips). The trick, in the video's own words: log out, “create a new account using Gmail… we will receive another 30 credits… Suppose we have 10 Gmail accounts… we can generate 30 videos daily.” That is evading a per-account limit, not a feature — see the multi-account warning in the Flow section. The channel's related claims also fail: there is no unlimited free Seedance 2.5 anywhere checked (the only official free route is Dreamina's 120 credits/day, watermarked), and Veo 3.1 is never “free unlimited, no sign-up” — it needs a Google account and Flow's 50 credits/day.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=uGR3bxNwSrA">Watch the video</a> · No tools named and no links in the description text</p>
+      </article>
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading as framed</span>
+        <h3>“4 AI Video Generators for 100% FREE &amp; UNLIMITED Videos”</h3>
+        <p class="chan">Tech Advent</p>
+        <p class="claim"><b>The claim:</b> rotate between four free tools and you'll always be able to keep creating, free and unlimited.</p>
+        <p class="reality"><b>Reality:</b> rotation is addition, not unlimited. Four tools at 3–5 free clips a day each = 12–20 short clips a day total, in different styles and quality, with separate sign-ins, watermarks and terms — and every cap is a promotional free tier that can be cut without notice. The four tools are <strong>not named</strong> in the description, so they couldn't be checked one by one.</p>
+        <details>
+          <summary>The details</summary>
+          <p>The description's own concession gives the game away: “no matter how one platform changes its limits, you'll always have other options” — an admission the offers are fragile. A related video from the same channel promises “Unlimited AI Videos On Your PC For $0/MONTH” with no model, hardware or download named — unverified. For context: open-weight video models do exist, but running them locally typically needs a 16–24GB-VRAM GPU, tens of GB of downloads and minutes of rendering per short clip. $0/month in subscription is not $0 in hardware, electricity or time.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=FT-2TB1PqN4">Watch the video</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="part">
+        <span class="verdict v-part">Partly true · Limited</span>
+        <h3>“How to Make VIRAL AI Baby Cartoon Videos for FREE (1 Master Prompt)”</h3>
+        <p class="chan">Baby cartoon tutorial · pipeline: Claude + Gemini + Flow + CapCut</p>
+        <p class="claim"><b>The claim:</b> one master prompt in Claude writes the story; Gemini makes the images; Flow makes the 10-second clips — no subscription needed.</p>
+        <p class="reality"><b>Reality:</b> every step genuinely works for $0. The bottleneck is Flow: a 10s 720p clip costs 30 credits, so the free daily allowance buys <strong>one</strong> such clip per account per day. A typical 6-clip cartoon (60s) needs 180 credits at 720p — 6 days on one account, or switch to Veo Lite 8s clips (60 credits for 6, two days).</p>
+        <details>
+          <summary>The details</summary>
+          <p><strong>Claude free:</strong> true, with a cap — no card, but Anthropic doesn't publish an exact message count; observed at roughly 15–40 messages per 5-hour window. One master-prompt run fits comfortably in a session. <strong>Gemini free:</strong> Nano Banana 2 does keep a character consistent across edits; the free limit is unpublished by Google, commonly reported ~20 images/day (cut from ~100/day earlier in 2026), refreshing every ~5 hours up to a weekly cap. In Flow, images don't spend video credits (up to 400/day + 20 Pro). Roundups list Gemini free images as personal/limited for commercial use — check the terms. <strong>CapCut free:</strong> true for this job — exports up to 1080p with no watermark on clean edits built from free assets; the watermark appears only if you use a Pro-tagged template, effect, sticker or music. Note: the video's links include an affiliate-style tracking link (insmind) alongside the tool links.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=k0GemlLdgbM">Watch the video</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="false">
+        <span class="verdict v-false">Misleading · Time-limited</span>
+        <h3>“Forget Seedance 2.5! Create 3-Minute AI Videos FREE &amp; UNLIMITED”</h3>
+        <p class="chan">Monetize With Joy · tool: Infinall AI</p>
+        <p class="claim"><b>The claim:</b> Infinall AI makes up to 3-minute videos, free and unlimited, no credit card.</p>
+        <p class="reality"><b>Reality:</b> the unlimited offer appears genuinely live <em>right now</em> — but only as a <strong>Year-End offer</strong> on Infinall's own pricing page. Infinall's own docs say the Video tab is normally <strong>locked behind Pro ($30/month)</strong>, and normal Free is 1,000 credits/month. When the offer ends, expect the lock back.</p>
+        <details>
+          <summary>The details</summary>
+          <p>Infinall contradicts itself: its pricing page says Free is “Unlimited, 0 credits (Year End offer)” and “After the sale, Free gives you 1,000 credits every month,” while its docs page (updated Oct 26, 2026) says “Video — Locked. The server says 'Video is part of the Pro plan.'” What <em>is</em> open on Free normally is Motion (10–60s animated videos, credits apply) — not the same as the Video tab. The 3-minute videos run on MiniMax H3 Max Turbo and LTX 2.5 Pro. Watermark and commercial-use terms for Infinall's free tier were not established from the pages checked — unresolved. The description's other push, Edimakor's “70% Off + Free 2,000 Credits,” is an affiliate offer where the 2,000 credits are a bonus bundled with a <em>paid</em> VIP plan ($34.97–$48.97 in the Black Friday sale, Nov 10 – Dec 11, 2026) — not free credits. Edimakor's ordinary free tier is 30 credits for new users, with watermarked exports.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=dW-HPjxaCnA">Watch the video</a> · <a href="https://infinall.ai/pricing">infinall.ai/pricing</a> · <a href="https://infinall.ai/docs/getting-started/free-vs-pro">Infinall docs: free vs pro</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="grey">
+        <span class="verdict v-grey">Outdated · Could not verify</span>
+        <h3>“4 NEW AI Video Generators for 100% FREE &amp; UNLIMITED Videos”</h3>
+        <p class="chan">Kuyik Bassey</p>
+        <p class="claim"><b>The claim:</b> four new generators, 100% free and unlimited.</p>
+        <p class="reality"><b>Reality:</b> the four tools are never named in the description — only a WhatsApp group and a Telegram channel are linked — so nothing could be checked against live sites today. The video's own caveat is the most honest in the set: “This was working as of the time this video was made in case it stops working later.” That honesty is also the admission: these offers are fragile.</p>
+        <details>
+          <summary>The details</summary>
+          <p>One adjacent lead — from a different post, not this video: a Kuyik Bassey Facebook post (Sep 18, 2026) promotes longer free videos on the Dola platform with Seedance 2.5. Don't conflate the two, but if the usual suspects (Vibes, TAAFT, ZSky, Dola/Seedance) are among the four, their real limits are the ones documented on this page — none of them is unlimited.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=dnDOI9bdsuA">Watch the video</a></p>
+      </article>
+
+      <article class="vcard" data-verdict="true">
+        <span class="verdict v-true">True free · Limited — best claim in the set</span>
+        <h3>“Create 100 AI Videos FREE Every Day!”</h3>
+        <p class="chan">Wokobucci Coach · tool: There's An AI For That (TAAFT)</p>
+        <p class="claim"><b>The claim:</b> one tool gives you 100 free video generations every day.</p>
+        <p class="reality"><b>Reality:</b> confirmed on the tool's own page: <strong>100 videos per day, sign-in required, no credit card, and “Generated content is 100% free to use, including commercial use.”</strong> The limits are real but different: every clip is exactly <strong>8 seconds</strong>, output measured at ~480p, the model is unnamed, and there's a shared queue — measured at ~18 minutes per video in independent testing.</p>
+        <details>
+          <summary>The details</summary>
+          <p>TAAFT is primarily a directory of 50,000+ AI tools (founded Dec 2022, Bucharest, Romania; revenue from listing fees, sponsorships and ads — which is plausibly why the generator can be genuinely free). The generator is its own built-in “mini tool” at free.theresanaiforthat.com; it doesn't say which model powers it, and the output file's metadata names only a generic FFmpeg encoder — the reasonable reading is that it wraps an existing model. The quota shows live above the Generate button (“98 of 100 videos left today”) and resets at midnight UTC. Settings: prompt, up to 6 reference images (references only — <em>not</em> a first frame, so it isn't true image-to-video), Fast or Quality mode, landscape/portrait, an enhance-my-prompt toggle, and audio is included. “No watermark” is reported by testers but is <em>not</em> stated on TAAFT's own page — treat it as observed, not guaranteed. In full: 100 × 8s = up to 13m20s of footage a day, if you queue generations and leave them to run. <strong>Not tested live by this research</strong> — verdict rests on the tool page and an independent test (Nov 25, 2026). Re-check the page before relying on the quota.</p>
+        </details>
+        <p class="watch"><a href="https://www.youtube.com/watch?v=aHzhBJwSJSU">Watch the video</a> · <a href="https://free.theresanaiforthat.com/@taaft/video-generator/comment/683814/">The TAAFT video generator page</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ MALVA'S NINE TOOLS ============ -->
+  <section id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">Malva's nine tools — what each free tier really is</h2>
+      <p>From the ranked video above, checked tool by tool (late Nov / early Dec 2026). Two of them — SnapGen and Pavo AI — have conflicting sources and are flagged rather than settled.</p>
+    </div>
+    <div class="tblwrap">
+      <table aria-label="Nine tools and their real free tiers">
+        <thead><tr><th>Tool</th><th>The real free tier</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Google Flow</strong></td><td>50 credits/day — see the Flow section above.</td><td>Limited free</td></tr>
+          <tr><td><strong>Vheer</strong></td><td>Homepage promises “unlimited, no signup, watermark-free,” but the pricing page says Free = 50 credits/month, personal use only. “Unlimited” covers only the free Vheer Quality image-to-video model (a 5s clip at 0 credits, checked Nov 28, 2026); clips 4–10s, silent. Premium models cost credits; Premium is $9.99/mo.</td><td>Limited free — “unlimited” is one model</td></tr>
+          <tr><td><strong>Vibes AI</strong> (Meta)</td><td>Free, no visible counter, 4 versions per prompt, ~5–9s clips. But Meta help confirms a free daily usage limit (unpublished number); Meta One Core $7.99/mo or Premium $19.99/mo goes beyond it. No blanket commercial licence published. Under-18s blocked.</td><td>Limited free — “unlimited” = no visible counter</td></tr>
+          <tr><td><strong>Qwen</strong></td><td>Widely claimed “unlimited, no watermark.” A Nov 4, 2026 hands-on test showed a 720p 5s clip labelled “Uses 30 credits” — metered. 5s clips with audio, no watermark observed.</td><td>Limited free / misleading as framed</td></tr>
+          <tr><td><strong>TikTok Symphony</strong></td><td>Free for TikTok for Business. Images, avatars, dubbing and editing use no credits; video generation costs 1 credit/second from a weekly allowance (refreshes Monday 00:00 UTC, amount not published). Higher tiers need an Ads Manager link, a recent ad, or — for Dreamina Seedance — $5,000 ad spend in 30 days. Outputs are AI-labelled and can't be published as ads off TikTok unless TikTok permits it.</td><td>Limited free</td></tr>
+          <tr><td><strong>Arena</strong></td><td>Free within a daily credit balance; Arena says it offers no paid way to remove rate limits. Video Arena is Battle mode only, login required: 2 generations per 24 hours, clips typically 5–8s, you can't choose the model. Prompts may be used to improve the service and for marketing.</td><td>Limited free</td></tr>
+          <tr><td><strong>Google Vids</strong></td><td>Personal accounts: 60 seconds of AI video clips per month per Google's limits page — though the launch announcement said “up to three 15-second videos per month” (which is 45s, not 60s; the discrepancy is flagged, unresolved). Resets on the 1st, no rollover. Clips 3–15s at 720p/1080p, invisible SynthID watermark.</td><td>Limited free</td></tr>
+          <tr><td><strong>Higgsfield</strong> (sponsored in the video)</td><td>Free plan: $0 with 0 monthly credits; new accounts get 10 credits once. Paid from Starter $19/mo / 270 credits (other Dec 2026 sources show $15/mo / 200 — prices changed in late 2026; a live check is needed). Free plan: limited models, 1 generation at a time, no commercial use, possible watermark.</td><td>Limited free</td></tr>
+          <tr><td><strong>SnapGen</strong></td><td><strong>Conflicting sources, unresolved.</strong> snapgen.ai (via a Dec 5, 2026 secondary): a free plan with Grok 1.5 Lite at 5 free videos/day and pay-as-you-go Premium ($10 = 2,000 credits). snapgenai.io (Nov 2026): <em>no</em> free plan, only daily check-in credits totalling 64 over 7 days. These may be two different products sharing a name — don't quote a single SnapGen number without a live check of snapgen.ai/pricing.</td><td>Could not verify</td></tr>
+          <tr><td><strong>Pavo AI</strong></td><td><strong>Conflicting sources, unresolved.</strong> Reports range from 10 credits on signup expiring in 30 days, to 100 free credits on daily login, to no ongoing free tier at all (minimum $192/year). At best a tiny trial — not unlimited.</td><td>Limited free at best — likely a trial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ THE TRAPS ============ -->
+  <section id="traps" aria-labelledby="traps-h">
+    <div class="sec-head">
+      <h2 id="traps-h">The six traps to watch for</h2>
+      <p>Every misleading claim in this set uses one of these moves. If you see one, you already know the answer.</p>
+    </div>
+    <div class="traps">
+      <div class="trap"><span class="n">TRAP 01</span><h3>A one-time gift sold as a daily allowance</h3><p>“30 credits every day” was a single 30-credit signup grant — enough for about three 5-second low-resolution clips, once. The most repeated trap in the whole set.</p></div>
+      <div class="trap"><span class="n">TRAP 02</span><h3>A sale sold as a permanent free tier</h3><p>Infinall's “unlimited” is a Year-End offer; Edimakor's “free 2,000 credits” are a bonus inside a paid plan. When the offer ends, the free tier underneath is small — or locked.</p></div>
+      <div class="trap"><span class="n">TRAP 03</span><h3>“Unlimited” with no visible counter</h3><p>Vibes AI shows no counter, but Meta's help confirms a daily limit. No counter ≠ no limit. Same with Vheer: “unlimited” meant one free model, while the good models cost credits.</p></div>
+      <div class="trap"><span class="n">TRAP 04</span><h3>The multi-account “trick”</h3><p>Logging out and farming fresh signup grants with more Gmail accounts is evading a per-account limit. Google's terms forbid fake accounts and bypassing protective measures, and linked accounts can be banned together — Gmail and Drive included.</p></div>
+      <div class="trap"><span class="n">TRAP 05</span><h3>Unnamed tools and shortened links</h3><p>Videos that never name the tool, and descriptions whose only links are unnamed shorteners (cutt.ly, link.hitpaw.com), can't be checked — that is the point. One checked link returned HTTP 403 and its destination stays unknown. Don't click blind.</p></div>
+      <div class="trap"><span class="n">TRAP 06</span><h3>Yesterday's prices</h3><p>Google retired Veo 3.1 Fast, Veo 3.1 Quality and Omni Flash 1.1 on Dec 5, 2026. Any tutorial quoting their prices (Fast 20, Quality 100) is already out of date — and “free” tiers everywhere can be cut without notice.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT ACTUALLY WORKS ============ -->
+  <section id="works" aria-labelledby="works-h">
+    <div class="sec-head">
+      <h2 id="works-h">What genuinely works for $0</h2>
+      <p>Stripped of the hype, these are the free routes the research actually confirmed — with their real ceilings attached.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Google Flow, used the smart way.</strong> 50 credits/day. Spend them on Veo 3.1 Lite (5 clips/day) or save them for 2 good Omni 720p takes. Generate your images inside Flow first — up to 400/day without touching video credits — and animate only the keepers. Avoid video generation at peak hours (~14:00–17:00 UTC) on the free tier.</li>
+      <li><strong>There's An AI For That, for volume.</strong> 100 clips/day, no card, commercial use allowed on the tool's own terms — if 8-second, ~480p clips and a ~18-minute queue fit the job. Queue them and let them run; don't sit and watch each one render.</li>
+      <li><strong>The baby-cartoon pipeline, at its real pace.</strong> Claude free writes the story and prompts, Gemini free keeps characters consistent (~20 images/day reported), CapCut free edits and exports at 1080p with no watermark on clean edits. Just plan for one 10s 720p Flow clip a day — or use 8s Veo Lite clips to move five times faster.</li>
+      <li><strong>Rotation, honestly.</strong> Using several free tiers on different days is a fine coping strategy — 12–20 short clips a day across four tools is a realistic combined ceiling. Just never build a deadline on a promotional tier staying free.</li>
+      <li><strong>If a job truly needs paid credits, the honest prices:</strong> Google AI Pro $19.99/month (+1,000 Flow credits/month) covers an 840-credit batch inside a week on one account; Plus at $4.99/month does not, on its own. Students: Google AI Pro is free for 1 year if redeemed by Dec 31, 2026 (card required, then $19.99/month).</li>
+    </ol>
+  </section>
+
+  <!-- ============ OPEN QUESTIONS ============ -->
+  <section id="open" aria-labelledby="open-h">
+    <div class="sec-head">
+      <h2 id="open-h">Still open — said plainly</h2>
+      <p>These could not be settled on December 6, 2026, and this page won't pretend otherwise.</p>
+    </div>
+    <div class="openq">
+      <ul style="margin:0;padding-left:20px">
+        <li><strong>Two videos' tools were never identified</strong> (Tech Advent's rotation video; Kuyik Bassey's four generators). Neither description names them and no transcript was captured. Closing this means listening to each video and noting the tool names.</li>
+        <li><strong>GenV's free quota size is unpublished</strong> — no official GenV pricing or terms page was found, only App Store listings and roundups.</li>
+        <li><strong>The AI Prof video's two cutt.ly links:</strong> destinations unknown. One returned HTTP 403 and was not re-requested; the other was not attempted. Whether they are affiliate links, and whether the “free starter credits” are real, is unverified.</li>
+        <li><strong>SnapGen and Pavo AI:</strong> conflicting sources on both (see the table). Higgsfield's current prices also conflict across December 2026 sources. All three need a live pricing-page check before quoting a number.</li>
+        <li><strong>Google Vids:</strong> 60 seconds/month (limits page) vs “three 15-second videos/month” (launch announcement) — the discrepancy stands.</li>
+        <li><strong>Flow free-tier commercial use:</strong> no explicit grant found in Flow Help; secondary sources split. Don't assume one.</li>
+        <li><strong>Infinall:</strong> free-tier watermark and commercial terms not established, and the Year-End offer has no published end date in the material checked — it was live in videos dated ~Dec 4–5, 2026.</li>
+        <li><strong>TAAFT:</strong> the underlying model is unnamed; resolution reports conflict (measured 480×864 vs other summaries' “1280p”); queue time varies with load. Not tested live by this research.</li>
+        <li><strong>MAGI-2 video's linked site</strong> was not established — if it points to seedance2.today or another reseller, the 2,000 credits would be that reseller's Seedance grant, still not “MAGI AI” credits.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section id="sources" aria-labelledby="sources-h">
+    <div class="sec-head">
+      <h2 id="sources-h">Sources</h2>
+      <p>Research conducted December 6, 2026. “Verified live” means read or listened to in the research browser that day; other items are web-index fetches dated as noted in the sections above.</p>
+    </div>
+    <ul class="sources">
+      <li><strong>Google Flow (official):</strong> <a href="https://support.google.com/flow/answer/16526234?hl=en&ref_topic=16908930">support.google.com/flow/answer/16526234</a> — “Manage your Google Flow credits,” read live Dec 6, 2026. <a href="https://flow.google.com/pricing">flow.google.com/pricing</a> — opened Dec 6, sign-in shell only.</li>
+      <li><strong>Glory C / GenV:</strong> <a href="https://www.youtube.com/watch?v=KIugXH4tDqE">youtube.com/watch?v=KIugXH4tDqE</a> (verified live; listened 0:00–5:23); publish date via <a href="https://zolotube.com/watch?v=KIugXH4tDqE">zolotube.com/watch?v=KIugXH4tDqE</a>; GenV App Store listing via appshunter.io (Nov 2026) and like-points.com roundup.</li>
+      <li><strong>Malva AI:</strong> <a href="https://www.youtube.com/watch?v=aG5OgGFYYuw">youtube.com/watch?v=aG5OgGFYYuw</a>; per-tool pricing pages as cited in the table (vheer.com, Meta help for Vibes, chat.qwen.ai, TikTok Symphony, arena.ai, Google Vids limits, higgsfield.ai, snapgen.ai / snapgenai.io, pavoai.video) — index, late Nov / early Dec 2026.</li>
+      <li><strong>AI Prof:</strong> <a href="https://www.youtube.com/watch?v=0JQ4Rc1v6pk">youtube.com/watch?v=0JQ4Rc1v6pk</a>; summary via youtubesummary.com; links <a href="https://cutt.ly/1yDxaiOH">cutt.ly/1yDxaiOH</a> (HTTP 403 on Dec 6, not re-requested) and cutt.ly/IyDcqH40 (unresolved — shown as text, not a link, deliberately).</li>
+      <li><strong>MAGI-2:</strong> <a href="https://www.youtube.com/watch?v=QtW0kXPH58Q">youtube.com/watch?v=QtW0kXPH58Q</a>; Sand.ai / MAGI-2 and Seedance 2.5 pricing via index (magi2ai.io, magiai.io, magi2.studio, trymagi-2.com, magi2aivideo.app, magi-2-ai.video, magi-2ai.art, magi2video.com, seedance2.today).</li>
+      <li><strong>Tech Advent:</strong> <a href="https://www.youtube.com/watch?v=uGR3bxNwSrA">youtube.com/watch?v=uGR3bxNwSrA</a> (verified live; listened) and <a href="https://www.youtube.com/watch?v=FT-2TB1PqN4">youtube.com/watch?v=FT-2TB1PqN4</a> (description only; tools unidentified). MiniMax H3 resellers: miniultra.tech, minimax-h3.ai, minimax-h3.io, h3max.me (index).</li>
+      <li><strong>Baby cartoon:</strong> <a href="https://www.youtube.com/watch?v=k0GemlLdgbM">youtube.com/watch?v=k0GemlLdgbM</a> (description, Dec 6); Gemini, Claude and CapCut free-limit sources as cited in the card (Nov–Dec 2026).</li>
+      <li><strong>Infinall / Edimakor:</strong> <a href="https://www.youtube.com/watch?v=dW-HPjxaCnA">youtube.com/watch?v=dW-HPjxaCnA</a>; <a href="https://infinall.ai/pricing">infinall.ai/pricing</a>; <a href="https://infinall.ai/docs/getting-started/free-vs-pro">infinall.ai/docs/getting-started/free-vs-pro</a> (updated Oct 26, 2026); Edimakor Black Friday sale via Send2Press / BizWireExpress (Nov 10 – Dec 11, 2026).</li>
+      <li><strong>Kuyik Bassey:</strong> <a href="https://www.youtube.com/watch?v=dnDOI9bdsuA">youtube.com/watch?v=dnDOI9bdsuA</a> (description, Dec 6; tools unidentified).</li>
+      <li><strong>Wokobucci / TAAFT:</strong> <a href="https://www.youtube.com/watch?v=aHzhBJwSJSU">youtube.com/watch?v=aHzhBJwSJSU</a>; independent test at <a href="https://terryl.in/en/blog/theresanaiforthat-video-generator">terryl.in/en/blog/theresanaiforthat-video-generator</a> (tested Nov 25, 2026; read Dec 6); tool page <a href="https://free.theresanaiforthat.com/@taaft/video-generator/comment/683814/">free.theresanaiforthat.com — video generator</a> (index).</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Verdicts reflect what was checkable on December 6, 2026. Free tiers change without notice — before relying on any number here, re-check the tool's own pricing or help page, especially Flow's credit costs (Settings in the prompt box) and any offer described as “unlimited.”</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Flow calculator ---
+  var model=document.getElementById('model'),
+      takesEl=document.getElementById('takes'),
+      daysEl=document.getElementById('days'),
+      out=document.getElementById('calcOut');
+  function num(el,fallback){ var v=parseInt(el.value,10); return (isNaN(v)||v<1)?fallback:v; }
+  function calc(){
+    var cost=parseInt(model.value,10);
+    var takes=num(takesEl,1), days=num(daysEl,1);
+    var perDay=Math.floor(50/cost);
+    var total=takes*cost;
+    var perAccount=perDay*days;
+    var accounts=perAccount>0?Math.ceil(takes/perAccount):0;
+    var daysOne=perDay>0?Math.ceil(takes/perDay):0;
+    var usable=perDay*cost*days;
+    out.innerHTML =
+      '<p class="headline">'+takes+' takes = '+total+' credits total</p>' +
+      '<p>One free account makes <strong>'+perDay+' takes/day</strong> at this setting ('+(perDay*cost)+' of 50 credits usable; the rest is stranded).</p>' +
+      '<p>On <strong>one account</strong>: about <strong>'+daysOne+' days</strong>. ' +
+      'Within <strong>'+days+' days</strong>: you would need <strong>'+accounts+' free account'+(accounts===1?'':'s')+'</strong> used perfectly every day ('+usable+' usable credits per account in that window).</p>' +
+      '<p style="font-size:.9rem">Reminder: extra accounts used to farm daily credits are the multi-account workaround flagged above — a ban risk under Google\'s terms, not a free-tier feature.</p>';
+  }
+  [model,takesEl,daysEl].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  calc();
+
+  // --- Verdict filter ---
+  var btns=document.querySelectorAll('.fbtn');
+  var cards=document.querySelectorAll('.vcard');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.classList.toggle('hidden', f!=='all' && c.getAttribute('data-verdict')!==f);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mayan Compatibility Sites — Pick One</title>
+<style>
+:root{
+  --bg:#ffffff; --ink:#000000; --blue:#0645c8; --soft:#eef3ff; --line:#000000;
+  --gold:#f5b301; --gold-ink:#000000; --pick:#0a6b2d; --warn:#fff3cd;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1020;--ink:#ffffff;--blue:#8db4ff;--soft:#1a2140;--line:#ffffff;--warn:#3a2f08;--pick:#4ade80}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Verdana,Geneva,Tahoma,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;font-weight:900;margin:6px 0 10px}
+.lede{font-size:clamp(20px,3.4vw,26px);font-weight:700;line-height:1.35;margin:0 0 8px}
+.smallblue{color:var(--blue);font-size:17px;font-weight:700;line-height:1.45}
+.warn{background:var(--warn);border:3px solid var(--line);border-radius:16px;padding:16px 18px;margin:20px 0}
+.warn p{margin:0;font-size:20px;font-weight:800;line-height:1.4}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.filters button{min-height:52px;padding:10px 18px;font-size:18px;font-weight:900;
+  border:3px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+#pickbar{display:none;background:var(--soft);border:4px solid var(--pick);border-radius:16px;
+  padding:16px 18px;margin:18px 0;font-size:22px;font-weight:900;line-height:1.35}
+#pickbar a{color:var(--blue)}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900;margin:38px 0 6px;line-height:1.15}
+.groupnote{color:var(--blue);font-size:18px;font-weight:700;margin:0 0 16px;line-height:1.4}
+.card{border:3px solid var(--line);border-radius:20px;padding:20px;margin:0 0 18px;background:var(--bg)}
+.card.picked{outline:6px solid var(--pick);outline-offset:2px}
+.num{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:900;
+  font-size:20px;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.card h3{font-size:clamp(26px,5vw,36px);font-weight:900;line-height:1.15;margin:0 0 6px}
+.domain{color:var(--blue);font-size:18px;font-weight:800;word-break:break-all;margin:0 0 14px}
+.row{font-size:20px;font-weight:700;line-height:1.45;margin:0 0 10px}
+.row b{text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.open{display:inline-flex;align-items:center;min-height:56px;padding:12px 22px;border-radius:14px;
+  background:var(--gold);color:var(--gold-ink);font-size:20px;font-weight:900;text-decoration:none;
+  border:3px solid var(--line)}
+.pickbtn{min-height:56px;padding:12px 22px;border-radius:14px;background:var(--bg);color:var(--ink);
+  font-size:20px;font-weight:900;border:3px solid var(--line);cursor:pointer}
+.card.picked .pickbtn{background:var(--pick);color:#fff}
+.hidden{display:none!important}
+footer{margin-top:40px;border-top:3px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mayan Compatibility Sites</h1>
+  <p class="lede">Master Paul — here is the list. Every site I found that does Mayan compatibility. Open each one, look at it, then pick the one you want.</p>
+  <p class="smallblue">15 sites, found December 9, 2026. Tap OPEN SITE to see it. Tap PICK THIS ONE to mark your choice.</p>
+
+  <div class="warn"><p>Watch the count: some sites use the traditional Tzolk&rsquo;in count, and some use Dreamspell. The same birthday can give a different sign on each one. That is the first thing to check when you pick.</p></div>
+
+  <div id="pickbar" role="status"></div>
+
+  <nav class="filters" aria-label="Filter the list">
+    <button type="button" data-filter="all" aria-pressed="true">ALL 15</button>
+    <button type="button" data-filter="calc" aria-pressed="false">CALCULATORS</button>
+    <button type="button" data-filter="guide" aria-pressed="false">CHARTS &amp; GUIDES</button>
+    <button type="button" data-filter="builder" aria-pressed="false">FOR BUILDERS</button>
+  </nav>
+
+  <section data-group="calc">
+    <h2>A. Calculators — put in two people</h2>
+    <p class="groupnote">These do the work for you. Most take two birthdays. One takes the two signs.</p>
+    <div id="cards-calc"></div>
+  </section>
+
+  <section data-group="guide">
+    <h2>B. Charts &amp; guides — read the pairings</h2>
+    <p class="groupnote">No calculator. These write out which signs go with which, and how the scoring works.</p>
+    <div id="cards-guide"></div>
+  </section>
+
+  <section data-group="builder">
+    <h2>C. For builders — put it in your own page</h2>
+    <p class="groupnote">Not pages for visitors. These are tools a builder uses to put Mayan compatibility inside another site or app.</p>
+    <div id="cards-builder"></div>
+  </section>
+
+  <footer>
+    <p class="smallblue">Tell Luna the number you pick, and that is the one that goes in the sideshow.</p>
+  </footer>
+</main>
+
+<script>
+var SITES = [
+ // ---- A calculators ----
+ {g:"calc",n:"Sacred Astrology",d:"mysacredastrology.com/comp",
+  url:"https://mysacredastrology.com/comp",
+  put:"Two birthdays.",
+  get:"One new sign made from the two of you — the composite relationship sign. Example on their page: 4 Cauac + 4 Chicchan makes 8 Ix. Traditional count.",
+  cost:"Free to enter both dates. Paid reports are offered on the site."},
+ {g:"calc",n:"Mayan Astrology Calculator",d:"mayanastrologycalculator.com/compatibility",
+  url:"https://mayanastrologycalculator.com/compatibility",
+  put:"Two birthdays, and pick romantic, friendship, work, or general.",
+  get:"Both signs, a percentage score, and a short reading on tone rhythm and how the two signs meet. Traditional count.",
+  cost:"Free reading. Longer 11-page PDF report is $12."},
+ {g:"calc",n:"Mayan.org — Sign Compatibility",d:"mayan.org/tools",
+  url:"https://mayan.org/tools/",
+  put:"Two birthdays. On the tools page, tap Sign Compatibility.",
+  get:"How the two day signs work together — romantic, platonic, or professional — read through elements and directions. Traditional count.",
+  cost:"Tools page; check the site for any cost."},
+ {g:"calc",n:"Exsignum — Mayan Compatibility",d:"exsignum.com/en/tools/mayan-calculator/compatibility",
+  url:"https://exsignum.com/en/tools/mayan-calculator/compatibility",
+  put:"Two birthdays.",
+  get:"Both day signs with their tones, a match percentage, and the full pair reading. It names the relationship between the signs: same sign, analog, occult, or antipode (opposite). Traditional count.",
+  cost:"Free. No sign-up. Dates stay in your browser."},
+ {g:"calc",n:"InstaAstro — Mayan Match Calculator",d:"instaastro.com/relationship/mayan-match",
+  url:"https://instaastro.com/relationship/mayan-match/",
+  put:"Pick the two signs from the boxes. No birthdays needed.",
+  get:"A love score and the compatibility reading for that pair of signs. The page also lists compatible and incompatible signs for all 20 signs.",
+  cost:"Free."},
+ {g:"calc",n:"My Mayan Sign",d:"mymayansign.cytd.ai",
+  url:"https://mymayansign.cytd.ai/",
+  put:"Two birthdays, in their compatibility calculator.",
+  get:"Each person&rsquo;s day sign and galactic tone, and how the two energies interact — where they harmonize and where they rub. Traditional count.",
+  cost:"Free basic calculator. Detailed reports for a fee."},
+ {g:"calc",n:"Tzolk&rsquo;in Calendar — Kin for Two",d:"tzolkincalendar.com/mayan-birth-chart",
+  url:"https://tzolkincalendar.com/mayan-birth-chart/",
+  put:"Two people&rsquo;s kin. This one is Dreamspell, not the traditional count.",
+  get:"The combined oracle: add the two solar seals and the two tones to get one shared kin — what the pair can learn, their shared strengths and weaknesses, and what they can create together.",
+  cost:"Method explained free on the page. Kin for Two reading and sessions are offered."},
+
+ // ---- B guides ----
+ {g:"guide",n:"Astronlogia — Mayan Astrology Compatibility",d:"astronlogia.com/astrology-explained/mayan-astrology-compatibility",
+  url:"https://astronlogia.com/astrology-explained/mayan-astrology-compatibility/",
+  put:"Nothing. You read it.",
+  get:"All 20 signs written out, each with its meaning, traits, and the signs it is compatible with. K&rsquo;iche&rsquo; names with directions, like B&rsquo;atz, East Monkey.",
+  cost:"Free to read."},
+ {g:"guide",n:"Le Grand Grimoire — Exploring Mayan Astrology Compatibility",d:"legrandgrimoire.com/guides/astrology-zodiac/exploring-mayan-astrology-compatibility",
+  url:"https://www.legrandgrimoire.com/guides/astrology-zodiac/exploring-mayan-astrology-compatibility/",
+  put:"Nothing. You read it.",
+  get:"A long guide: where the system comes from, the 20 day signs and who each one works with and clashes with, and what the number adds.",
+  cost:"Free to read."},
+ {g:"guide",n:"Little Astronomy — Mayan Zodiac Signs",d:"littleastronomy.com/mayan-zodiac-signs",
+  url:"https://littleastronomy.com/mayan-zodiac-signs/",
+  put:"Nothing. You read it, and it shows how to work out a sign.",
+  get:"All 20 day signs with traits, strengths, challenges, and a &ldquo;pairs with&rdquo; line for compatibility on each sign.",
+  cost:"Free to read."},
+ {g:"guide",n:"PruthaVastu — Sacred Resonance",d:"pruthavastu.com/articles/post/15856",
+  url:"https://pruthavastu.com/articles/post/15856/sacred-resonance-decoding-relationship-dynamics-through-the-tzolkin-calendar/",
+  put:"Nothing. You read it.",
+  get:"How a compatibility score is built, layer by layer: day sign 30%, galactic tone 35%, element and direction 35%, for a score out of 100.",
+  cost:"Free to read."},
+ {g:"guide",n:"Calculator.City — Mayan Astrology Calculator",d:"cal56.calculator.city/mayan-astrology-calculator",
+  url:"https://cal56.calculator.city/mayan-astrology-calculator/",
+  put:"One birthday.",
+  get:"That person&rsquo;s profile, with their most compatible day signs and most compatible numbers listed. One person at a time, not a pair.",
+  cost:"Free."},
+
+ // ---- C builders ----
+ {g:"builder",n:"RoxyAPI — Mayan Compatibility API",d:"roxyapi.com/docs/guides/mesoamerican-astrology",
+  url:"https://roxyapi.com/docs/guides/mesoamerican-astrology",
+  put:"Two birth dates, sent by a program.",
+  get:"Both nawals, the five structural ties between them with the weight of each, a composite score, and a verdict. Built for putting a compatibility widget in another site.",
+  cost:"API service for builders."},
+ {g:"builder",n:"Kaabalah — Maya Astrology Library",d:"docs.kaabalah.com/modules/maya",
+  url:"https://docs.kaabalah.com/modules/maya/",
+  put:"Two birth dates, in code.",
+  get:"The relationship composite, following the method in Kenneth Johnson&rsquo;s book Mayan Calendar Astrology, credited to Guatemalan daykeepers. Traditional count.",
+  cost:"Developer library and docs."},
+ {g:"builder",n:"Homo Universalis — Soul Synastry (Glama)",d:"glama.ai/mcp/connectors/ai.homouniversalis",
+  url:"https://glama.ai/mcp/connectors/ai.homouniversalis/four-pillars-tzolkin-dreamspell-hexagram-gene-keys-genekeys-sephiroth-tree-of-life-gematria-arcana-chakras-kundalini-ayurveda-elements-relationship-matchmaking-couple-lineage",
+  put:"Two birth dates, through an AI tool connection.",
+  get:"Compatibility between two people across Tzolk&rsquo;in and several other systems at once — astrology, Gene Keys, I-Ching, and more.",
+  cost:"Tool for AI builders."}
+];
+
+var pickbar = document.getElementById('pickbar');
+SITES.forEach(function(s,i){
+  var card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML =
+    '<span class="num">No. '+(i+1)+'</span>'+
+    '<h3>'+s.n+'</h3>'+
+    '<p class="domain">'+s.d+'</p>'+
+    '<p class="row"><b>You put in:</b> '+s.put+'</p>'+
+    '<p class="row"><b>You get:</b> '+s.get+'</p>'+
+    '<p class="row"><b>Cost:</b> '+s.cost+'</p>'+
+    '<div class="actions">'+
+      '<a class="open" href="'+s.url+'" target="_blank" rel="noopener">OPEN SITE &#8599;</a>'+
+      '<button type="button" class="pickbtn">PICK THIS ONE</button>'+
+    '</div>';
+  card.querySelector('.pickbtn').addEventListener('click',function(){
+    document.querySelectorAll('.card.picked').forEach(function(c){
+      c.classList.remove('picked');
+      c.querySelector('.pickbtn').textContent='PICK THIS ONE';
+    });
+    card.classList.add('picked');
+    this.textContent='YOUR PICK \u2713';
+    pickbar.style.display='block';
+    pickbar.innerHTML='YOUR PICK: No. '+(i+1)+' — '+s.n+
+      '<br><a href="'+s.url+'" target="_blank" rel="noopener">Open it again &#8599;</a>'+
+      '<br>Tell Luna: &ldquo;Number '+(i+1)+'&rdquo;';
+    pickbar.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('cards-'+s.g).appendChild(card);
+});
+
+document.querySelectorAll('.filters button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('section[data-group]').forEach(function(sec){
+      sec.classList.toggle('hidden', f!=='all' && sec.getAttribute('data-group')!==f);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mayan Union — Where the Math Comes From</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#0a0a0a; --muted:#334155; --blue:#1d4ed8;
+    --red:#c8102e; --gold:#b45309; --panel:#f1f5f9; --line:#0a0a0a;
+    --chip:#e0e7ff; --good:#065f46; --warn-bg:#fff7ed; --warn:#9a3412;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0b0f; --ink:#ffffff; --muted:#cbd5e1; --blue:#93c5fd;
+      --red:#ff5a6e; --gold:#fbbf24; --panel:#17171f; --line:#ffffff;
+      --chip:#1e293b; --good:#6ee7b7; --warn-bg:#241407; --warn:#fdba74;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size:20px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{max-width:980px;margin:0 auto;padding:28px 20px 72px}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.05;margin:0}
+  h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:900;letter-spacing:-.02em}
+  h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:900;margin-bottom:14px}
+  h3{font-size:1.45rem;font-weight:800}
+  p{margin:0 0 16px;max-width:44em}
+  a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+  .small{font-size:1rem;color:var(--blue);font-weight:700}
+  .muted{color:var(--muted)}
+  section{margin-top:56px}
+  .answer{
+    border:4px solid var(--line); padding:26px 22px; margin-top:26px;
+    box-shadow:10px 10px 0 var(--red);
+  }
+  .answer .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.15}
+  .eq{
+    display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:24px 0 8px;
+  }
+  .eq .box{
+    flex:1 1 150px;border:3px solid var(--line);padding:16px;text-align:center;background:var(--panel);
+  }
+  .eq .box.result{background:var(--ink);color:var(--bg)}
+  .eq .sign{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.9rem;line-height:1.1}
+  .eq .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:3rem;line-height:1;color:var(--red)}
+  .eq .result .num{color:var(--gold)}
+  .eq .op{align-self:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:2.2rem}
+  .strike{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--red)}
+  .wheel{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:18px;
+  }
+  .wheel div{
+    border:2px solid var(--line);padding:12px 10px;text-align:center;font-weight:700;background:var(--bg);
+  }
+  .wheel .n{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.7rem}
+  .wheel .hot{background:var(--chip);outline:3px solid var(--blue);outline-offset:-3px}
+  .wheel .hit{background:var(--ink);color:var(--bg)}
+  .wheel .hit .n{color:var(--gold)}
+  .calc{border:4px solid var(--line);padding:24px 20px;background:var(--panel)}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:640px){ .calc-grid{grid-template-columns:1fr} }
+  label{display:block;font-weight:700;margin-bottom:6px}
+  select{
+    width:100%;min-height:56px;font:inherit;font-weight:700;padding:10px 12px;
+    border:3px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);
+  }
+  .calc-out{
+    margin-top:22px;border-top:4px solid var(--line);padding-top:18px;
+    font-size:1.25rem;font-weight:700;
+  }
+  .calc-out .final{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-top:8px;
+  }
+  .proof{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media (max-width:720px){ .proof{grid-template-columns:1fr} }
+  .card{border:3px solid var(--line);padding:20px}
+  .card .math{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.45;margin:10px 0}
+  .card .res{color:var(--good);font-weight:900}
+  blockquote{
+    margin:18px 0;padding:18px 20px;border-left:8px solid var(--red);
+    background:var(--panel);font-size:1.2rem;font-weight:700;
+  }
+  blockquote footer{font-size:1rem;color:var(--blue);margin-top:8px}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:18px 0}
+  .steps li{
+    counter-increment:step;position:relative;padding:16px 16px 16px 76px;
+    border-top:3px solid var(--line);
+  }
+  .steps li::before{
+    content:counter(step);position:absolute;left:8px;top:14px;
+    width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.4rem;
+  }
+  .warn{border:3px solid var(--warn);background:var(--warn-bg);padding:20px 22px}
+  .warn h3{color:var(--warn);margin-bottom:10px}
+  ul{padding-left:1.3em}
+  li{margin-bottom:10px}
+  .sources li{margin-bottom:14px;overflow-wrap:anywhere}
+  .tag{
+    display:inline-block;border:2px solid var(--line);padding:2px 10px;font-weight:700;
+    font-size:.95rem;margin-bottom:12px;background:var(--chip);
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="small">MASTER PAUL'S QUESTION, ANSWERED</p>
+  <h1>Ben is 13. Men is 15.<br>How do they become Etznab?</h1>
+
+  <div class="answer">
+    <p class="big">They don't add 13&nbsp;+&nbsp;15.<br>
+    First, they <span style="color:var(--red)">renumber the signs</span> — starting the count at Chuen instead of Imix.</p>
+    <p style="margin-top:14px">In that rotated count, Ben is <strong>3</strong> and Men is <strong>5</strong>.
+    Then it is simple addition: <strong>3&nbsp;+&nbsp;5&nbsp;=&nbsp;8</strong>, and the 8th sign in that count is <strong>Etznab</strong>.
+    Your tones do the same: <strong>1&nbsp;+&nbsp;7&nbsp;=&nbsp;8</strong>. That is how your union reading gets <strong>8&nbsp;Etznab</strong>.</p>
+  </div>
+
+  <div class="eq" aria-label="The union calculation">
+    <div class="box">
+      <div class="sign">1 Ben</div>
+      <div class="muted">standard count: <span class="strike">13</span></div>
+      <div class="num">3</div>
+      <div>Chuen-first count</div>
+    </div>
+    <div class="op">+</div>
+    <div class="box">
+      <div class="sign">7 Men</div>
+      <div class="muted">standard count: <span class="strike">15</span></div>
+      <div class="num">5</div>
+      <div>Chuen-first count</div>
+    </div>
+    <div class="op">=</div>
+    <div class="box result">
+      <div class="sign">Etznab</div>
+      <div>8th from Chuen</div>
+      <div class="num">8</div>
+      <div>tones: 1 + 7 = 8</div>
+    </div>
+  </div>
+  <p class="muted">If you added the standard numbers — 13 + 15 = 28, minus 20 = 8 — you would land on the 8th sign of the
+  <em>standard</em> count, which is Lamat, not Etznab. The starting point is the whole trick. Same circle of 20 signs,
+  same order — the count just begins at a different place: Chuen, the Monkey sign.</p>
+
+  <section>
+    <h2>The rotated count, in full</h2>
+    <p>Number the 20 day signs 1 to 20 starting from <strong>Chuen</strong>. Ben sits at 3, Men at 5, and their sum, 8, is Etznab.</p>
+    <div class="wheel" id="wheel" aria-label="The twenty signs numbered from Chuen"></div>
+    <p class="small" style="margin-top:14px">Note: mysacredastrology.com's own general sign list is Imix-first (Imix 1 … Chuen 11 … Ahau 20).
+    The Chuen-first numbering is specific to this composite method — which is exactly why it looked hidden.</p>
+  </section>
+
+  <section>
+    <h2>Try the math yourself</h2>
+    <p>Pick any two birth signs and tones. The calculator renumbers from Chuen, adds, and wraps around
+    (over 20 for signs, over 13 for tones) — the same rule, every time.</p>
+    <div class="calc">
+      <div class="calc-grid">
+        <div>
+          <label for="signA">First person's sign</label>
+          <select id="signA"></select>
+          <label for="toneA" style="margin-top:14px">First person's tone (1–13)</label>
+          <select id="toneA"></select>
+        </div>
+        <div>
+          <label for="signB">Second person's sign</label>
+          <select id="signB"></select>
+          <label for="toneB" style="margin-top:14px">Second person's tone (1–13)</label>
+          <select id="toneB"></select>
+        </div>
+      </div>
+      <div class="calc-out" id="calcOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The proof: the website's own examples</h2>
+    <p><a href="https://mysacredastrology.com/comp">mysacredastrology.com</a> calls this the
+    “mathematical union of your two Tzolkin birth signs” — but it never prints the formula.
+    So we checked its four published couple readings against the Chuen-first rule. <strong>All four match exactly.</strong></p>
+
+    <div class="proof">
+      <article class="card">
+        <span class="tag">mysacredastrology.com</span>
+        <h3>Brad Pitt &amp; Angelina Jolie</h3>
+        <p class="math">4 Cauac + 4 Chicchan<br>
+        Cauac is 9, Chicchan is 15<br>
+        9 + 15 = 24 → 24 − 20 = 4 = Ix<br>
+        Tones: 4 + 4 = 8<br>
+        <span class="res">Union: 8 Ix</span> ✓ matches the site</p>
+        <a href="https://mysacredastrology.com/posts/brangelina-mayan-compatibility">Read their reading on the site</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">mysacredastrology.com</span>
+        <h3>JFK &amp; Marilyn Monroe</h3>
+        <p class="math">5 Manik + 5 Chicchan<br>
+        Manik is 17, Chicchan is 15<br>
+        17 + 15 = 32 → 32 − 20 = 12 = Ik<br>
+        Tones: 5 + 5 = 10<br>
+        <span class="res">Union: 10 Ik</span> ✓ matches the site</p>
+        <a href="https://mysacredastrology.com/posts/jfk-and-marilyn-compatibility">Read their reading on the site</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">mysacredastrology.com</span>
+        <h3>Taylor Swift &amp; Travis Kelce</h3>
+        <p class="math">6 Chuen + 2 Ik<br>
+        Chuen is 1, Ik is 12<br>
+        1 + 12 = 13 = Akbal<br>
+        Tones: 6 + 2 = 8<br>
+        <span class="res">Union: 8 Akbal</span> ✓ matches the site</p>
+        <a href="https://mysacredastrology.com/posts/taylor-swift-x-travis-kelce">Read their reading on the site</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">mysacredastrology.com — the decisive one</span>
+        <h3>Bill &amp; Hillary Clinton</h3>
+        <p class="math">5 Muluc + 9 Ik<br>
+        Muluc is 19, Ik is 12<br>
+        19 + 12 = 31 → 31 − 20 = 11 = Imix<br>
+        Tones: 5 + 9 = 14 → 14 − 13 = 1<br>
+        <span class="res">Union: 1 Imix</span> ✓ matches the site</p>
+        <p class="muted">This one wraps <em>both</em> the sign and the tone — the clearest fingerprint of the rule.</p>
+        <a href="https://mysacredastrology.com/posts/clintons-compatibility">Read their reading on the site</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the method comes from</h2>
+    <ol class="steps">
+      <li>
+        <h3>The website shows results, not the recipe</h3>
+        <p>mysacredastrology.com presents a “Composite Relationship Sign” — a “Third Entity” born from merging two birth signs —
+        and its calculator page calls it a “mathematical synthesis.” But no public page on the site states the numbering,
+        the addition, or the wrap-around rule, and no book or author is credited there. A site search for “Johnson” returned nothing.</p>
+        <p class="small">Source: <a href="https://mysacredastrology.com/posts/mayan-astrology-compatibility">mysacredastrology.com compatibility guide</a> ·
+        <a href="https://mysacredastrology.com/comp">its calculator page</a> (checked 9 Dec 2026)</p>
+      </li>
+      <li>
+        <h3>One other source states the formula word for word</h3>
+        <blockquote>
+          “The composite adds the two birth signs, numbered 1 to 20 from Chuen as Johnson numbers them, and wraps over 20.
+          It adds the two tones and wraps over 13.”
+          <footer>— <a href="https://docs.kaabalah.com/modules/maya/">Kaabalah Docs</a>, describing the method of Kenneth Johnson,
+          <em>Mayan Calendar Astrology: Mapping Your Inner Cosmos</em> (2011)</footer>
+        </blockquote>
+        <p>That is the exact rule that reproduces all four of the website's examples — and your 8 Etznab.</p>
+      </li>
+      <li>
+        <h3>Johnson says he learned it in Guatemala</h3>
+        <p>His publisher describes the book as containing “a little known technique for assessing human relationships by
+        combining two horoscopes into a composite,” with material obtained from Mayan astrologers in Guatemala.
+        Kaabalah names his Guatemalan daykeeper teachers for other parts of the system — but <strong>no specific teacher
+        is named for the composite technique itself</strong>.</p>
+        <p class="small">Source: <a href="https://jaguarwisdom.org/en/?view=article&id=292:mayan-calendar-astrology&catid=56">Johnson's publisher page (Jaguar Wisdom)</a></p>
+      </li>
+      <li>
+        <h3>Hold the origin claim lightly</h3>
+        <p>A critical summary of Johnson's book warns that he mixes what he heard in Guatemala with his own reading,
+        and treats the compatibility material as the author's own. So: the <em>math</em> is certain — it checks out 4 for 4.
+        Whether the composite is an old daykeeper teaching or Johnson's own synthesis is <strong>not independently settled</strong>.</p>
+        <p class="small">Source: <a href="https://mayanastro.com/en/books/mayan-calendar-astrology">Mayanastro's summary of Johnson (2011)</a></p>
+      </li>
+    </ol>
+    <p class="muted">Other Mayan compatibility calculators we found use different methods entirely — scoring systems and
+    oracle relationships, openly described by one as “not a documented historical Maya matching formula.”
+    Kaabalah Docs is the only other publisher found stating this exact Chuen-first add-and-wrap rule.</p>
+  </section>
+
+  <section>
+    <div class="warn">
+      <h3>What we could not verify</h3>
+      <ul>
+        <li>Whether mysacredastrology.com states the formula anywhere non-public — inside its paid compatibility report, a video, or an unindexed page. Its public pages do not.</li>
+        <li>Whether its live calculator returns this composite for any pair of dates: the form requires an email address, so it was not submitted. The check rests on the four case studies the page itself displays.</li>
+        <li>Whether Johnson's book, in its own words, credits a named daykeeper for the composite. Only secondary summaries were read, not the book itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>So, Master Paul — the short answer</h2>
+    <p style="font-size:1.3rem;font-weight:700">Ben 13 and Men 15 are their places in the standard count.
+    The union method turns the wheel so Chuen is 1. Then Ben is 3, Men is 5, and 3 + 5 = 8 — Etznab, the mirror.
+    Your tones, 1 + 7, land on 8 as well. Two 8s, one mirror: <strong>8 Etznab</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://mysacredastrology.com/comp">mysacredastrology.com/comp</a> — the compatibility calculator; “the mathematical union of your two Tzolkin birth signs” (verified live 9 Dec 2026; form not submitted)</li>
+      <li><a href="https://mysacredastrology.com/posts/mayan-astrology-compatibility">mysacredastrology.com compatibility guide</a> — the composite / “Third Entity”</li>
+      <li><a href="https://mysacredastrology.com/posts/brangelina-mayan-compatibility">Brad Pitt &amp; Angelina Jolie: 4 Cauac + 4 Chicchan → 8 Ix</a></li>
+      <li><a href="https://mysacredastrology.com/posts/jfk-and-marilyn-compatibility">JFK &amp; Marilyn Monroe: 5 Manik + 5 Chicchan → 10 Ik</a></li>
+      <li><a href="https://mysacredastrology.com/posts/taylor-swift-x-travis-kelce">Taylor Swift &amp; Travis Kelce: 6 Chuen + 2 Ik → 8 Akbal</a></li>
+      <li><a href="https://mysacredastrology.com/posts/clintons-compatibility">Bill &amp; Hillary Clinton: 5 Muluc + 9 Ik → 1 Imix</a></li>
+      <li><a href="https://docs.kaabalah.com/modules/maya/">Kaabalah Docs</a> — the formula stated explicitly, attributed to Kenneth Johnson (2011)</li>
+      <li><a href="https://jaguarwisdom.org/en/?view=article&id=292:mayan-calendar-astrology&catid=56">Jaguar Wisdom</a> — Johnson's publisher page for <em>Mayan Calendar Astrology</em></li>
+      <li><a href="https://mayanastro.com/en/books/mayan-calendar-astrology">Mayanastro</a> — critical summary of Johnson (2011)</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+// The 20 signs in Chuen-first order (index + 1 = composite number).
+var SIGNS = ["Chuen","Eb","Ben","Ix","Men","Cib","Caban","Etznab","Cauac","Ahau",
+             "Imix","Ik","Akbal","Kan","Chicchan","Cimi","Manik","Lamat","Muluc","Oc"];
+
+function standardNumber(chuenNumber){ // Chuen is 11th in the standard Imix-first count
+  return ((chuenNumber + 9) % 20) + 1;
+}
+
+// Wheel
+var wheel = document.getElementById("wheel");
+SIGNS.forEach(function(name, i){
+  var d = document.createElement("div");
+  if (name === "Ben" || name === "Men") d.className = "hot";
+  if (name === "Etznab") d.className = "hit";
+  d.innerHTML = '<span class="n">' + (i + 1) + '</span>' + name +
+    '<br><span style="font-size:.9rem;opacity:.75">standard ' + standardNumber(i + 1) + '</span>';
+  wheel.appendChild(d);
+});
+
+// Calculator
+function fillSigns(el, selected){
+  SIGNS.forEach(function(name, i){
+    var o = document.createElement("option");
+    o.value = i + 1;
+    o.textContent = name + "  (Chuen-count " + (i + 1) + " · standard " + standardNumber(i + 1) + ")";
+    if (name === selected) o.selected = true;
+    el.appendChild(o);
+  });
+}
+function fillTones(el, selected){
+  for (var t = 1; t <= 13; t++){
+    var o = document.createElement("option");
+    o.value = t; o.textContent = t;
+    if (t === selected) o.selected = true;
+    el.appendChild(o);
+  }
+}
+var signA = document.getElementById("signA"), signB = document.getElementById("signB");
+var toneA = document.getElementById("toneA"), toneB = document.getElementById("toneB");
+fillSigns(signA, "Ben");  fillSigns(signB, "Men");
+fillTones(toneA, 1);      fillTones(toneB, 7);
+
+function wrap(sum, max){ return ((sum - 1) % max) + 1; }
+
+function update(){
+  var a = +signA.value, b = +signB.value, ta = +toneA.value, tb = +toneB.value;
+  var sSum = a + b, sRes = wrap(sSum, 20);
+  var tSum = ta + tb, tRes = wrap(tSum, 13);
+  var sStep = sSum > 20 ? sSum + " − 20 = " + sRes : String(sRes);
+  var tStep = tSum > 13 ? tSum + " − 13 = " + tRes : String(tRes);
+  document.getElementById("calcOut").innerHTML =
+    SIGNS[a - 1] + " is " + a + " and " + SIGNS[b - 1] + " is " + b +
+    " in the Chuen-first count.<br>" +
+    "Signs: " + a + " + " + b + " = " + sStep + " → " + SIGNS[sRes - 1] + "<br>" +
+    "Tones: " + ta + " + " + tb + " = " + tStep +
+    '<div class="final">Union: ' + tRes + " " + SIGNS[sRes - 1] + "</div>";
+}
+[signA, signB, toneA, toneB].forEach(function(el){ el.addEventListener("change", update); });
+update();
+</script>
+</body>
+</html>

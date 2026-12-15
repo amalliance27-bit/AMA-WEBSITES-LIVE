@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Infinite Peace — The Mimic Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ea; --bg2:#efe8d8; --surface:#fffdf7; --surface2:#f2ecdd;
+  --ink:#1c2436; --ink2:#4a5468; --line:#ddd3bd;
+  --gold:#9a6b12; --gold-bg:#f6e7bd; --verm:#b5341f; --verm-bg:#f9e3dc;
+  --teal:#175e5a; --teal-bg:#ddefec; --pink:#a8436b; --pink-bg:#f7e2ec;
+  --night:#141d33; --chip:#ece5d2;
+  --shadow:0 10px 30px rgba(28,36,54,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1322; --bg2:#111a2e; --surface:#16203a; --surface2:#1a2745;
+    --ink:#ece7d9; --ink2:#aeb6c8; --line:#2c3a5c;
+    --gold:#e8b84b; --gold-bg:#3a2f14; --verm:#ff8a70; --verm-bg:#3d211a;
+    --teal:#7fd1c8; --teal-bg:#16332f; --pink:#f0a8c4; --pink-bg:#38202e;
+    --night:#e8b84b; --chip:#1e2a47;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.15;margin:0}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- hero ---------- */
+.hero{background:var(--night);color:#f3ecd9;padding:0}
+@media (prefers-color-scheme: dark){ .hero{background:#080d1a} }
+.hero-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;padding:44px 0 40px}
+.hero .series{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e8b84b;margin:0 0 14px}
+.hero h1{font-size:clamp(38px,6vw,62px);font-weight:800;color:#fdf8ea}
+.hero h1 em{font-style:normal;color:#e8b84b}
+.hero .lede{font-size:19px;color:#cfd6e6;max-width:34em;margin:18px 0 0}
+.hero .verdict{margin-top:22px;background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.45);border-radius:10px;padding:14px 16px;color:#f3ecd9;font-size:16px}
+.hero .verdict strong{color:#e8b84b}
+.phone{justify-self:center;width:min(280px,72vw);border-radius:28px;overflow:hidden;border:6px solid #232c44;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.phone figcaption{background:#232c44;color:#aeb6c8;font-size:12.5px;padding:8px 12px;text-align:center;line-height:1.45}
+.statband{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.14);border-top:1px solid rgba(255,255,255,.14)}
+.statband div{background:rgba(255,255,255,.03);padding:16px 14px;text-align:center}
+.statband b{display:block;font-family:"Shippori Mincho",serif;font-size:26px;color:#fdf8ea}
+.statband span{font-size:12.5px;color:#aeb6c8;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{padding:52px 0 8px}
+.sec-head{max-width:46em}
+.sec-head .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--verm);margin:0 0 8px}
+.sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+.sec-head p{color:var(--ink2);margin:12px 0 0;font-size:17.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0 0 10px;color:var(--ink2)}
+.card p:last-child{margin-bottom:0}
+.src{font-size:12.5px;font-family:"IBM Plex Mono",monospace;color:var(--ink2)}
+.src a{color:var(--ink2)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;vertical-align:middle}
+.b-verified{background:var(--teal-bg);color:var(--teal)}
+.b-index{background:var(--chip);color:var(--ink2)}
+.b-derived{background:var(--gold-bg);color:var(--gold)}
+.b-unverified{background:var(--verm-bg);color:var(--verm)}
+.b-supplied{background:var(--pink-bg);color:var(--pink)}
+
+/* tables */
+.tblwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+th{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--surface2)}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+.num{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+#lane td.num{white-space:normal}
+
+/* chart */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);margin-top:24px}
+.chart h3{font-size:19px;margin-bottom:4px}
+.chart .sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;margin:9px 0;font-size:14.5px}
+.bar-track{height:20px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-size:14px;text-align:right}
+
+/* composition diagram */
+.comp{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start;margin-top:26px}
+.comp svg{width:100%;height:auto;background:#101a30;border-radius:14px;box-shadow:var(--shadow)}
+.checklist{list:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px 13px 44px;position:relative;font-size:16px}
+.checklist li::before{content:"✔";position:absolute;left:15px;top:12px;color:var(--teal);font-weight:700}
+.checklist li b{display:block}
+.checklist li span{color:var(--ink2);font-size:14.5px}
+
+/* steps */
+.steps{counter-reset:step;margin-top:28px;display:grid;gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.step-head{width:100%;display:flex;gap:16px;align-items:flex-start;background:none;border:none;cursor:pointer;text-align:left;padding:20px 22px;font:inherit;color:inherit}
+.step-num{counter-increment:step;flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--verm);color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-head h3{font-size:20px;flex:1}
+.step-head .chev{color:var(--ink2);font-size:20px;transition:transform .2s}
+.step.open .chev{transform:rotate(180deg)}
+.step-body{display:none;padding:0 22px 22px 78px;color:var(--ink2)}
+.step.open .step-body{display:block}
+.step-body p{margin:0 0 10px}
+.step-body ul{margin:0 0 10px;padding-left:20px}
+.promptbox{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.promptbox pre{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.55;margin:0;color:var(--ink)}
+.copybtn{margin-top:10px;background:var(--night);color:#0d1322;border:none;border-radius:8px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme: dark){ .copybtn{background:var(--gold);color:#14100a} }
+@media (prefers-color-scheme: light){ .copybtn{background:#1c2436;color:#f7f3ea} }
+.copybtn:focus-visible,.step-head:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.copied{font-size:13.5px;color:var(--teal);margin-left:10px;font-weight:600}
+
+/* callouts */
+.callout{border-radius:14px;padding:20px 22px;margin-top:24px;border:1px solid var(--line)}
+.callout.gold{background:var(--gold-bg)}
+.callout.red{background:var(--verm-bg)}
+.callout h3{font-size:19px;margin-bottom:6px}
+.callout p{margin:0;color:var(--ink)}
+.openq{background:var(--surface);border:1px dashed var(--verm);border-radius:14px;padding:22px;margin-top:24px}
+.openq li{margin-bottom:8px;color:var(--ink2)}
+.openq li b{color:var(--ink)}
+
+footer{margin-top:60px;background:var(--bg2);border-top:1px solid var(--line);padding:36px 0 48px}
+footer h2{font-size:24px;margin-bottom:14px}
+footer ol{padding-left:20px;color:var(--ink2);font-size:14.5px}
+footer li{margin-bottom:7px;overflow-wrap:anywhere}
+.foot-note{color:var(--ink2);font-size:14px;margin-top:18px}
+
+@media (max-width:700px){
+  /* Wide tables reflow into stacked rows — no sideways scroll */
+  .tblwrap{overflow-x:visible}
+  table{min-width:0}
+  table thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  table, table tbody, table tr, table td{display:block;width:100%}
+  table tr{padding:10px 0 6px;border-bottom:2px solid var(--line)}
+  table tr:last-child{border-bottom:none}
+  table td{border-bottom:none;padding:5px 16px}
+  table td:first-child{font-size:17.5px;padding-top:6px}
+  table .num{white-space:normal}
+}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding-top:34px}
+  .phone{width:min(210px,56vw);margin-top:6px}
+  .statband{grid-template-columns:repeat(2,1fr)}
+  .statband div:last-child{grid-column:1/-1}
+  .grid2,.grid3,.comp{grid-template-columns:1fr}
+  .step-body{padding-left:22px}
+  .bar-row{grid-template-columns:96px 1fr 62px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="series">A mimic plan · Researched Oct 30–31, 2026</p>
+      <h1>Infinite Peace —<br>the <em>format</em>, taken apart</h1>
+      <p class="lede">The Reel in the screenshot — “Infinite peace, part 18” by <strong>@cyborg.digitalart</strong> — is a moonlit Japanese garden: full moon centred over a pond, its reflection rippling, sakura framing the scene, a red arched bridge, lanterns. This page documents how that account and its lane actually work, then gives a step-by-step plan to build the same kind of piece in an original moon-and-sakura world.</p>
+      <div class="verdict"><strong>The short answer:</strong> there is no single secret pipeline. The account discloses a <strong>rotating partner stack</strong> — ImagineArt, InVideo, PixVerse, VidWud, Atlabs AI — credited per post. Which tool made part 18 specifically is <strong>unverified</strong>. What <em>is</em> reproducible is the lane’s documented workflow: AI still → one gentle animation pass → loop in CapCut → numbered series → the 4K version sold as a wallpaper.</div>
+    </div>
+    <figure class="phone" style="margin:0">
+      <img src="assets/part18-screenshot.jpg" alt="Screenshot of the 'Infinite peace part 18' Reel by cyborg.digitalart: a full moon centred over a pond in a moonlit Japanese garden, its reflection rippling in the water, cherry blossoms framing the scene, a red arched bridge and glowing lanterns, with Instagram engagement counts down the right side" />
+      <figcaption>The source screenshot, as supplied — 1,290 × 2,796 px. Instagram serves Reels at 1080 wide at most, so what the audience receives is below 4K regardless of how the art was made.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap" style="padding-bottom:28px">
+    <div class="statband" role="group" aria-label="Part 18 engagement, as shown in the supplied screenshot">
+      <div><b>118K</b><span>Likes</span></div>
+      <div><b>21.6K</b><span>Saves</span></div>
+      <div><b>19.8K</b><span>Sends</span></div>
+      <div><b>6,414</b><span>Shares</span></div>
+      <div><b>659</b><span>Comments</span></div>
+    </div>
+    <p class="src" style="color:#aeb6c8;margin-top:10px">Part 18 figures are as supplied in the screenshot — they could not be independently re-read from Instagram (signed-out access redirects to a login page). “Shares” and “sends” may be two renderings of related UI counts; totals on this page use them as supplied. <span class="badge b-supplied">As supplied</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ WHY IT WORKS ============ -->
+<section id="anatomy">
+  <div class="sec-head">
+    <p class="k">01 · The picture</p>
+    <h2>One glance, one anchor, one reflection</h2>
+    <p>Part 18 fits the lane’s winning template precisely: a rippling moon reflection (water), cherry blossoms framing the shot (the particle motion), lanterns (flicker), and a centred full moon as the static anchor. Stillness is the product; motion is only proof of life.</p>
+  </div>
+  <div class="comp">
+    <svg viewBox="0 0 360 480" role="img" aria-label="Diagram of the composition: centred full moon in the top half, sakura framing the top corners, a red arched bridge across the middle, and the moon's reflection in the pond below, on the same vertical axis">
+      <rect width="360" height="480" fill="#101a30"/>
+      <g fill="#f7e2ec" opacity=".9">
+        <circle cx="26" cy="30" r="17"/><circle cx="58" cy="14" r="12"/><circle cx="8" cy="66" r="11"/>
+        <circle cx="334" cy="30" r="17"/><circle cx="302" cy="14" r="12"/><circle cx="352" cy="66" r="11"/>
+      </g>
+      <g fill="#ffffff"><circle cx="120" cy="52" r="1.6"/><circle cx="238" cy="34" r="1.4"/><circle cx="196" cy="86" r="1.3"/><circle cx="88" cy="110" r="1.2"/><circle cx="276" cy="104" r="1.5"/></g>
+      <line x1="180" y1="16" x2="180" y2="464" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="6 6" opacity=".8"/>
+      <circle cx="180" cy="128" r="42" fill="#f6e7bd"/>
+      <circle cx="180" cy="128" r="52" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity=".55"/>
+      <text x="180" y="66" fill="#e8b84b" font-size="12" text-anchor="middle" font-family="monospace">CENTRED MOON</text>
+      <path d="M60 268 Q180 224 300 268" stroke="#c8402a" stroke-width="9" fill="none"/>
+      <path d="M60 268 Q180 224 300 268" stroke="#8f2718" stroke-width="2" fill="none"/>
+      <text x="180" y="212" fill="#ff8a70" font-size="12" text-anchor="middle" font-family="monospace">ONE RED ACCENT — THE BRIDGE</text>
+      <rect x="52" y="252" width="10" height="22" fill="#3a2f14"/><circle cx="57" cy="248" r="6" fill="#e8b84b"/>
+      <rect x="298" y="252" width="10" height="22" fill="#3a2f14"/><circle cx="303" cy="248" r="6" fill="#e8b84b"/>
+      <rect y="290" width="360" height="190" fill="#0a2e33"/>
+      <ellipse cx="180" cy="356" rx="30" ry="52" fill="#e8b84b" opacity=".5"/>
+      <ellipse cx="180" cy="356" rx="13" ry="34" fill="#f6e7bd" opacity=".75"/>
+      <ellipse cx="180" cy="326" rx="46" ry="7" fill="none" stroke="#7fd1c8" stroke-width="1.6" opacity=".7"/>
+      <ellipse cx="180" cy="356" rx="62" ry="10" fill="none" stroke="#7fd1c8" stroke-width="1.4" opacity=".5"/>
+      <ellipse cx="180" cy="388" rx="78" ry="13" fill="none" stroke="#7fd1c8" stroke-width="1.2" opacity=".35"/>
+      <text x="180" y="448" fill="#7fd1c8" font-size="12" text-anchor="middle" font-family="monospace">REFLECTION ON THE SAME AXIS</text>
+      <text x="24" y="130" fill="#f0a8c4" font-size="11" font-family="monospace">SAKURA</text>
+      <text x="296" y="130" fill="#f0a8c4" font-size="11" font-family="monospace">FRAME</text>
+    </svg>
+    <div>
+      <ul class="checklist">
+        <li><b>Centred celestial anchor</b><span>A single full moon (or low sun) on the vertical axis — the eye lands in under a second.</span></li>
+        <li><b>Water reflection doubling it</b><span>Symmetry gives instant “wallpaper” readability at thumbnail size.</span></li>
+        <li><b>Dark foreground frame</b><span>Blossom branches, bridge, lanterns — depth without a second focal point.</span></li>
+        <li><b>One saturated accent</b><span>The red bridge against a blue-teal night. One accent only.</span></li>
+        <li><b>One moving element, plus particles</b><span>Rippling reflection <em>or</em> falling petals <em>or</em> drifting clouds — never competing motions.</span></li>
+        <li><b>The thumbnail test</b><span>Shrink the frame to 10% size: it must still read as “moon over water.” That is the gate every part has to pass.</span></li>
+      </ul>
+      <p class="src" style="margin-top:14px">Composition synthesis from the research report, §§2 &amp; 4 (analysis, based on the documented lane pattern).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ACCOUNT ============ -->
+<section id="account">
+  <div class="sec-head">
+    <p class="k">02 · The account</p>
+    <h2>Not just scenery — a wallpaper business</h2>
+    <p>@cyborg.digitalart (operator name “Vikas chauhan” per influData) runs numbered nature series alongside anime and celebrity “Peace / chilling” pieces — and almost every Reel is re-sold on Ko-fi as a 4K live wallpaper. Scenery is one strand of that business, not the whole of it.</p>
+  </div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Item</th><th>Finding</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td><b>Followers</b></td><td><span class="num">~879K</span> — influData states only the growth (+85.7K = +10.8% in a month), so prior ≈ 793K and current ≈ 879K. No source stated the absolute count directly; treat as an estimate, ± a few %.</td><td><span class="badge b-derived">Derived</span><br><span class="src">infludata.com</span></td></tr>
+        <tr><td><b>Growth &amp; engagement</b></td><td>+10.8% / month · average engagement <span class="num">2.29%</span> · Profile Score <span class="num">8.0</span></td><td><span class="badge b-index">Index</span><br><span class="src">infludata.com</span></td></tr>
+        <tr><td><b>Positioning</b></td><td>“Motion/Graphics Designer — Imagineart Ambassador | Invideo Partner — DM for commissions”; Ko-fi: “Graphic Design and Motion Design Expert … Anime Lover”</td><td><span class="badge b-index">Index</span><br><span class="src">YouTube bio via Invidious mirror; ko-fi.com</span></td></tr>
+        <tr><td><b>Monetisation</b></td><td>Ko-fi shop, <span class="num">661 supporters</span>; 4K mobile/desktop live wallpapers at <span class="num">$12</span> (most) / <span class="num">$15</span> (Akaza Fireworks Peace); “Spiderman chilling” alone “just passed 500 sales”</td><td><span class="badge b-verified">Verified live</span><br><span class="src">ko-fi.com/cyborgdigitalart</span></td></tr>
+        <tr><td><b>Series structure</b></td><td>The “Infinite” universe: <em>Infinite Peace</em> (at least to part 18), <em>Infinite Sky</em> (+ part 2), <em>Infinite Night</em>, <em>Infinite Lights</em>, <em>Underwater Peace</em> — plus character pieces: Naruto, Solo Leveling, Spider-Man, Ronaldo, Luffy, Goku, Itachi Uchiha, Team Akatsuki</td><td><span class="badge b-index">Index</span><br><span class="src">Ko-fi shop listings</span></td></tr>
+        <tr><td><b>Running since</b></td><td>The original “Infinite Peace” post linked from Ko-fi has a December-2024-era shortcode, so the series has run <b>at least ~22 months</b> by Oct 2026. Mirrored captions are dated 2025; YouTube videos go back 1 year+. Exact creation date and total post count: unverified.</td><td><span class="badge b-index">Index</span><br><span class="src">ko-fi.com product link</span></td></tr>
+        <tr><td><b>Posting cadence</b></td><td>Instagram cadence is <b>unverified</b> — no source states it. Proxies only: YouTube uploads cluster at roughly 1–3 posts/week (recent videos 0:30–3:35 long, 128–5.3K views); Ko-fi shows a burst of launches ~1 month ago, consistent with a near-daily-to-several-per-week Reel cadence feeding shop drops.</td><td><span class="badge b-unverified">Unverified</span><br><span class="src">Invidious mirror; ko-fi.com</span></td></tr>
+        <tr><td><b>Cross-platform</b></td><td>YouTube is a minor mirror — Instagram is the business.</td><td><span class="badge b-index">Index</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <h3>Part 18 vs. a typical post</h3>
+    <p class="sub">Part 18 is a hit, not the average. Its ~166K total interactions are roughly <b>8×</b> the ~20K interactions per post implied by influData’s 2.29% average engagement on ~879K followers (derived). Its engagement equals ~18.9% of the follower count; likes alone ≈ 13.4%.</p>
+    <div class="bar-row"><span>Likes</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#b5341f"></div></div><span class="bar-val">118K</span></div>
+    <div class="bar-row"><span>Saves</span><div class="bar-track"><div class="bar-fill" style="width:18.3%;background:#a8436b"></div></div><span class="bar-val">21.6K</span></div>
+    <div class="bar-row"><span>Sends</span><div class="bar-track"><div class="bar-fill" style="width:16.8%;background:#a8436b"></div></div><span class="bar-val">19.8K</span></div>
+    <div class="bar-row"><span>Shares</span><div class="bar-track"><div class="bar-fill" style="width:5.4%;background:#9a6b12"></div></div><span class="bar-val">6,414</span></div>
+    <div class="bar-row"><span>Comments</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:#9a6b12"></div></div><span class="bar-val">659</span></div>
+    <div class="bar-row"><span>Typical post (all interactions)</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:#175e5a"></div></div><span class="bar-val">≈20K</span></div>
+    <p class="sub" style="margin:14px 0 0">Saves + sends combined: <b>41.4K</b> — about <b>35%</b> of the like count. That is the signature of wallpaper content: people keep it for a phone screen and send it to someone. Instagram head Adam Mosseri names watch time, likes per reach and <b>sends per reach</b> as the top ranking signals, with sends weighing more for non-followers (Jan 2025, via Mana Studio). A calm, loopable, save-worthy scene is engineered to maximise exactly sends + saves + replays. <span class="badge b-derived">Derived</span> <span class="badge b-index">Index</span></p>
+  </div>
+</section>
+
+<!-- ============ THE FORMAT ============ -->
+<section id="format">
+  <div class="sec-head">
+    <p class="k">03 · The format</p>
+    <h2>Short, looped, barely moving — on purpose</h2>
+    <p>Part 18’s exact duration, loop seam and audio track are unverified — no indexed mirror names them. Everything below is the documented lane pattern plus tool limits, and is labelled as inference where it is inference.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>Length: a 10-second master loop</h3>
+      <p>The animation tools in this lane generate <b>5, 8 or 10 s</b> clips (PixVerse V5.5: 5/8/10 s, 9:16, up to 1080p); Runway Gen-4.5 generates 2–10 s shots; Kling clips are 5–10 s. The lane tutorial is explicit: Immersity exports a 10-second video — “if you want to make the video longer… duplicate the video, it will be 20 seconds, and if you add a transition no one will notice it.”</p>
+      <p>His own YouTube uploads of similar material run 0:30, 0:30, 1:10, 1:30 — a ~10 s loop repeated or compiled to 30 s+. <b>Plan on a 10 s master loop, posted at 10–30 s (1–3 repeats).</b></p>
+      <p class="src">Sources: wavespeed.ai (PixVerse specs) · youtubetotranscript.com (tutorial transcript, verified live) · Invidious mirror <span class="badge b-index">Index</span></p>
+    </div>
+    <div class="card">
+      <h3>Loops: four documented joins</h3>
+      <p>Effectively loops in construction, even if not mathematically seamless:</p>
+      <p><b>(a)</b> duplicate + transition · <b>(b)</b> duplicate + reverse (ping-pong / boomerang) · <b>(c)</b> split-and-reverse · <b>(d)</b> overlay the first second at the end with a 0.5–1 s cross-dissolve.</p>
+      <p>Reels autoplay and loop in the app, so a near-seamless join converts directly into replays — and replays into watch time.</p>
+      <p class="src">Source: hailuoai.video loop guide <span class="badge b-index">Index</span></p>
+    </div>
+    <div class="card">
+      <h3>Motion: one or two gentle moves</h3>
+      <p><b>Water</b> — ripples, shimmer, drifting reflections. <b>Particles</b> — falling petals, fireflies, drifting clouds, twinkling lights. <b>Vegetation</b> — gently swaying in the breeze. <b>Camera</b> — exactly one slow move: a pan, or a slow push-in.</p>
+      <p>Tutorials warn explicitly: focus on one type of movement only; overloaded prompts break. Kling’s Motion Brush is sold for isolating zones like flowing water and drifting clouds.</p>
+      <p class="src">Sources: Ghibli/Kling motion-prompt guides; Kling tutorial <span class="badge b-index">Index</span></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Audio: trending, calm, in-app <span class="badge b-unverified">Part 18 track unverified</span></h3>
+      <p>The lane pattern is consistent: use <b>trending music from inside Instagram</b> — the original audio via its audio page, so the Reel is indexed under it — rather than an uploaded copy. Ghibli-style guides claim soft piano / ambient gets more shares.</p>
+      <p>Currently-trending calm audios that fit this lane (Dash Social, Oct 2026): <b>“golden hour (piano instrumental) – Chilled Pig”</b> (2.2M Reels), described as calm/whimsical for dreamy visuals, and <b>“Valleys – WOAH”</b> (75K Reels) for atmospheric, cinematic scenery.</p>
+      <p class="src">Sources: viral-Reels tutorial transcript · dashsocial.com <span class="badge b-index">Index</span></p>
+    </div>
+    <div class="card">
+      <h3>Captions: a six-part formula</h3>
+      <p>From mirrored captions of his own posts, the structure is: <b>(1)</b> 2–4-word emotional title + series number · <b>(2)</b> a commercial CTA (“HD Wallpaper link in bio”) · <b>(3)</b> a follow CTA · <b>(4)</b> a binary-choice comment prompt (“Which one is your Favourite? Comment down your Favourite one”) · <b>(5)</b> a sponsor/tool @-credit · <b>(6)</b> “Do not repost” + a hashtag block mixing 2–3 huge tags (#aiart, #digitalart, #midjourney), his own brand tag (#cyborgdigitalart), and subject tags.</p>
+      <p>For scenery parts, the subject tags swap to the scene — sakura, moon, japan, garden, peace / calm / aesthetic.</p>
+      <p class="src">Source: Pinterest mirrors of his captions <span class="badge b-index">Index</span></p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <h3>The 4K question, settled</h3>
+    <p>Instagram does <b>not</b> deliver 4K Reels. Recommended Reel spec is <b>1080 × 1920 (9:16), at least 720 px wide, at least 30 fps</b>; Reels can run up to 20 minutes, but over 3 minutes they are not recommended to non-followers. A 4K vertical upload (2160 × 3840) is <b>recompressed and downscaled — Instagram does not promise 4K playback</b>, and Meta’s publishing API caps Reels at 1920 px wide / 300 MB. In this business, “4K” is the <em>paid wallpaper file</em>, not the Reel. Best practice: edit in 4K for reframing room if you like, but <b>export a clean 1080 × 1920 H.264 MP4 at ~8–12 Mbps</b> and let your editor — not Instagram’s compressor — do the downscale.</p>
+    <p class="src" style="margin-top:8px">Source: revid.ai, citing the Instagram Help Center and Meta developer docs <span class="badge b-index">Index</span></p>
+  </div>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section id="method">
+  <div class="sec-head">
+    <p class="k">04 · The production method</p>
+    <h2>A rotating partner stack — not one secret pipeline</h2>
+    <p>What the account itself discloses is verified at account level, not per-part. Anyone claiming a fixed “Midjourney → Kling” pipeline for part 18 is guessing.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Disclosed, at account level</h3>
+      <p><b>ImagineArt Ambassador</b> — posts are captioned “Created with @imagineartofficial”. ImagineArt’s own VideoCraft integrated Kling 1.5 with Motion Brush in Jan 2025, so “made in ImagineArt” can itself mean Kling under the hood.</p>
+      <p><b>InVideo Partner</b> — InVideo’s homepage showcases @cyborg.digitalart as a creator.</p>
+      <p><b>PixVerse</b> — Grand Prize (<b>$2,000</b>), Instagram Reel category, PixVerse V5 4-Day Free Challenge, per PixVerse’s official winners page.</p>
+      <p><b>Rotating per-post credits</b> — VidWud (“This video is made with @vidwud.ai”), Atlabs AI (“Created with @atlabsai”), ImagineArt. Tool companies supply credits and deals; the caption is the ad.</p>
+      <p class="src">Sources: docs.pixverse.ai (verified live) · Pinterest caption mirrors · InVideo homepage <span class="badge b-verified">Verified live</span> <span class="badge b-index">Index</span></p>
+    </div>
+    <div class="card">
+      <h3>How the lane in general is made</h3>
+      <p><b>Still image</b> — Leonardo AI (Anime preset, 9:16; 150 free credits/day in the tutorial), Midjourney (“the best” quality per the same tutorial), ImagineArt, Flux, Dreamina/Seedream. Lock the composition in the still; the video tool will not fix a bad frame.</p>
+      <p><b>Upscale</b> — Midjourney 2x (to 2048 px; older V5.2 4x to 4096 px), Topaz Gigapixel (up to 6x), ImagineArt’s built-in upscale. Needed for the paid 4K file and a cleaner animation source — not for Instagram delivery.</p>
+      <p><b>Image-to-video</b> — Immersity AI (3D-parallax zoom; the tutorial says the viral account “also use[s] the same animation style”), Leonardo Motion, Kling, PixVerse, Runway, Midjourney video. The prompt describes <em>motion only</em>, not the scene again.</p>
+      <p><b>Finish</b> — CapCut (free): duplicate, reverse, transitions, slight speed-up, trending audio, watermark text. Then Ko-fi / Gumroad for the shop.</p>
+      <p class="src">Sources: Rahat K tutorial transcript (verified live) · aitoolz.ai · Kling / Ghibli guides <span class="badge b-index">Index</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE LANE ============ -->
+<section id="lane">
+  <div class="sec-head">
+    <p class="k">05 · The lane</p>
+    <h2>Who else wins at peaceful scenery</h2>
+    <p>Scenery demand dwarfs any single AI account — and the partner-credit model works at small scale too.</p>
+  </div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Account</th><th>What it is</th><th>Scale (sourced)</th><th>Caveat</th></tr></thead>
+      <tbody>
+        <tr><td><b>@cyborg.digitalart</b></td><td>AI art + animated scenery / anime wallpapers, numbered “Infinite…” series</td><td class="num">~879K followers · 2.29% avg engagement · +10.8%/mo</td><td>Follower count derived (see §02)</td></tr>
+        <tr><td><b>@earthpix</b></td><td>Non-AI scenery / travel aggregator — the ceiling of the scenery lane</td><td class="num">24.2M followers</td><td>Index (EcoFreek)</td></tr>
+        <tr><td><b>@pixel_muse_</b></td><td>AI-art feed</td><td class="num">498,848 followers · 1,197 posts</td><td>Crawl ~205 days old — treat as stale / lower-bound</td></tr>
+        <tr><td><b>@wiz_aiart</b></td><td>AI fantasy / anime illustration (Japanese)</td><td class="num">37,494 followers · 2.76% engagement · ~14 posts/month · avg 1,213 likes/Reel</td><td>Kolr, updated 2026-08-13 — the realistic small-creator cadence benchmark</td></tr>
+        <tr><td><b>@heydin.ai</b></td><td>AI filmmaker on the partner-credit model (Runway, Kling, PixVerse, CapCut, Topaz…)</td><td class="num">~17–18K followers · single posts at 213–242K plays</td><td>ViralSpy, Oct 2026 — proof a small account out-performs its follower count via tool partnerships</td></tr>
+        <tr><td><b>@missmeow.ai · @dianelaid · @robotson_ai</b></td><td>AI Reel creators in the same PixVerse V5 cohort (Most Viral / Best Anime / Best Realism)</td><td>Prize-recognised</td><td>Follower counts not sourced; prizes verified live on the PixVerse winners page</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="background:var(--surface);box-shadow:var(--shadow)">
+    <h3>What distinguishes the winners</h3>
+    <p>One-glance composition · one moving element · series numbering under a two-word brand (“Infinite peace — part 18” promises an endless, collectable feed — viewers follow for the <em>next</em> part and binge the back catalogue) · “peace / calm” in the title itself, because the emotion is the search term and the send reason · save/send engineering (vertical, text-free, loopable, usable as a phone wallpaper) · a shop behind the Reel · and tool-partner arbitrage — a different AI tool credited per post, and those tools’ contests entered and won.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ THE MIMIC PLAN ============ -->
+<div style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:52px">
+<div class="wrap">
+<section id="plan" style="padding-top:44px">
+  <div class="sec-head">
+    <p class="k">06 · The mimic plan</p>
+    <h2>Thirteen steps to your own moon garden</h2>
+    <p>For a moon-and-sakura garden world, vertical 9:16, using only widely available tools. Tap any step to open it. The two prompts and the caption template are copy-ready — the still prompt and motion prompt are reproduced from the research report.</p>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="step open">
+      <button class="step-head" aria-expanded="true"><span class="step-num">1</span><h3>Fix the world bible first — 30 minutes, once</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Write down the invariants you will reuse for every part: night-blue / teal palette + one red accent; full moon always centred on the vertical axis; pond in the lower half; sakura framing the top corners; the same red arched bridge, the same two stone lanterns, the same pagoda silhouette position. Consistency <em>is</em> the series.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">2</span><h3>Generate the still — the slot prompt, at 9:16</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>In Midjourney, Leonardo (Anime preset), ImagineArt or Flux, at <b>9:16</b>, use this slot structure — style, anchor, midground, reflection, frame, mood:</p>
+        <div class="promptbox">
+          <pre id="stillPrompt">[STYLE] serene anime digital painting, Studio-Ghibli-inspired, ultra-detailed, saturated night colours — [ANCHOR] huge full moon perfectly centred in a deep indigo starry sky — [MIDGROUND] traditional Japanese garden, red arched taiko bridge over a still pond, stone lanterns with warm glowing light, small pagoda in mist — [REFLECTION] perfect rippling moon reflection in the pond, vertical symmetry — [FRAME] cherry-blossom branches with pink sakura framing the top corners, petals on the water — [MOOD/LIGHT] peaceful, calm, dreamy, cinematic lighting, no people, no text --ar 9:16</pre>
+          <button class="copybtn" data-copy="stillPrompt">Copy the still prompt</button><span class="copied" hidden>Copied ✓</span>
+        </div>
+        <p>Generate 8–16. Keep only frames where the moon is centred, the reflection is unbroken, and nothing important sits in Instagram’s bottom ~35% (caption / UI zone) or top ~14%.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">3</span><h3>Gate it with the composition checklist</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Centred moon ✔ · reflection symmetry ✔ · dark foreground frame ✔ · one red accent only ✔ · no people, no text, no competing focal point ✔. Reject anything that fails one. The thumbnail test — shrink to 10% size; it must still read as “moon over water” — is the gate.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">4</span><h3>Upscale the winner into the master file</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Midjourney 2x upscale, or Topaz Gigapixel / the generator’s built-in upscale, to ~2160 × 3840. This file is (a) your animation source and (b) your future paid 4K wallpaper. Keep it — do <b>not</b> upload it to Instagram as-is (see step 8).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">5</span><h3>Animate — one motion pass, 10 seconds, 9:16</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>In PixVerse, Kling or Runway (image-to-video; Immersity if you want the cheaper 3D-parallax zoom style), prompt <b>motion only</b>:</p>
+        <div class="promptbox">
+          <pre id="motionPrompt">Gentle ripples slowly spreading across the pond, moon reflection shimmering, cherry-blossom petals falling very slowly, lantern flames flickering softly, stars twinkling faintly, camera slowly pushing in, peaceful, seamless loop, no new objects, no people, keep composition exactly the same</pre>
+          <button class="copybtn" data-copy="motionPrompt">Copy the motion prompt</button><span class="copied" hidden>Copied ✓</span>
+        </div>
+        <p>Settings: longest available duration (PixVerse 8–10 s / Kling 10 s), low / creative-off motion if offered. Negative prompts: <span class="mono">morphing, warping, new objects, text, people, fast camera</span>. If the tool has a motion brush (Kling / ImagineArt VideoCraft), paint <b>only</b> the water + petal zones and lock the moon and bridge.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">6</span><h3>Build the seamless loop in CapCut (free)</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Import the 10 s clip → duplicate it → apply a 0.5–1 s <b>cross-dissolve</b> at the join, or duplicate + <b>Reverse</b> the copy for a ping-pong loop (safest for a slow push-in: reverse turns it into a push-out, which reads as breathing). Target a <b>20–30 s</b> timeline — 2–3 loop repeats.</p>
+        <p>Add the watermark small and low-opacity in a corner <em>outside</em> the reflection: <span class="mono">YOURNAME DIGITAL ART</span>. A slight speed trim (0.9–1.1×) is the tutorial-documented trick to make the loop feel alive.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">7</span><h3>Choose audio from inside Instagram</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Search Reels audio for a currently-trending calm instrumental — the pattern is solo piano / ambient pad, e.g. the “golden hour (piano instrumental)” class of audio — and <b>use the original audio via the audio page</b> so your Reel is indexed under it. No lyrics, no beat drop, nothing that fights a loop. Volume low; the picture is the product.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">8</span><h3>Export for what Instagram actually delivers</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p><b>1080 × 1920, 30 fps, H.264 MP4, ~10 Mbps</b>, AAC audio. Upload with “upload at highest quality” enabled. Keep the 2160 × 3840 master offline for the shop.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">9</span><h3>Caption with his formula — in your own words</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <div class="promptbox">
+          <pre id="captionTemplate">Infinite peace — part 1 🌸🌕
+4K live wallpaper — link in bio 👆🏻
+Follow @yourhandle for a new peaceful world every day
+Which do you prefer — moon garden or lake dawn? Comment 👇
+Made with [tool] @toolhandle  (only if true)
+❌ Do not repost without credit ❌
+#aiart #digitalart #midjourney #anime #aesthetic #peaceful #calm #sakura #japan #moon #wallpaper #reels #serene #lofi — plus your own brand tag in every post; swap the scene tags per part</pre>
+          <button class="copybtn" data-copy="captionTemplate">Copy the caption template</button><span class="copied" hidden>Copied ✓</span>
+        </div>
+        <p>Hashtags: mix sizes, ~12–20, and keep your own brand tag in every post. Turn on Instagram’s <b>AI label / “AI info”</b> disclosure when posting — Meta requires disclosure for photorealistic AI video / realistic audio and labels detected AI content, and the account in this research itself carries the “AI-generated profile” self-description. Do not hide the AI nature.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">10</span><h3>Run it as a series, on a cadence you can hold</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>Number every part; do not break the world. <b>Daily for the first 30 parts if you can; minimum 4–5/week.</b> (The sourced small-account benchmark, @wiz_aiart, posts ~14/month; tutorial lane accounts post near-daily.) Batch-produce a week — 7 stills → 7 animations → 1 CapCut session — in one sitting. Vary <em>one</em> variable per part — season, weather, moon phase, blossom colour — never the composition grammar.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">11</span><h3>Open the shop on day one</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>List each part on Ko-fi / Gumroad as a “4K mobile live wallpaper” at <b>$3–12</b> (his price is $12; the tutorial example used $3 and sold 1,700+). The Reel caption’s “link in bio” line is what converts saves into sales. Add a DM-commissions line to the bio.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">12</span><h3>Enter the tools’ contests; credit the tools</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>This is how the original got a $2,000 PixVerse grand prize and ambassador / partner billing at ImagineArt and InVideo: post the Reel in tool challenges, tag the tool, and pitch the tool’s partner programme once a Reel passes ~50K views. Treat each tool credit as a distribution channel, not a confession.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <button class="step-head" aria-expanded="false"><span class="step-num">13</span><h3>Measure sends and saves — and stay in original scenery</h3><span class="chev">▾</span></button>
+      <div class="step-body">
+        <p>After each part, record likes, <b>sends, saves</b>, and average watch time / loops. A part with sends + saves above ~25% of likes (part 18: 41.4K / 118K ≈ 35%) is a template — make its sequel next. Kill variations that only get likes.</p>
+        <p><b>Do not copy his anime / celebrity subjects</b> (Naruto, Spider-Man, Ronaldo): those carry third-party IP risk his scenery series does not. The moon-and-sakura world is original and safe to commercialise.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout red">
+    <h3>Start with 8, expand to 16 — the house method fits this format</h3>
+    <p>The lane’s own construction is the same shape: a short master clip that stands on its own (the tools generate 5–10 s), then expansion by duplication — duplicate to 20 s with a transition “no one will notice,” or duplicate + reverse — out to a 20–30 s posted loop. Build the short piece first, prove the loop seam is invisible, then expand it. Nothing rushed; the last frame should feel like the first.</p>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ============ OPEN QUESTIONS ============ -->
+<div class="wrap">
+<section id="open">
+  <div class="sec-head">
+    <p class="k">07 · Honest gaps</p>
+    <h2>What could not be verified</h2>
+    <p>Marked plainly, per the research — these are open questions, not blanks to fill with guesses.</p>
+  </div>
+  <div class="openq">
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Exact follower count, post count, account creation date, Instagram posting cadence.</b> Instagram redirected the signed-out research browser to a login page; no sign-in was attempted. The ~879K follower total is <em>derived</em> from influData’s +85.7K = +10.8% growth figure, not directly stated by any source.</li>
+      <li><b>Part 18’s duration, loop seam, and audio track.</b> No indexed mirror, transcript or listing names them. The length / loop / audio findings on this page are the documented lane pattern + tool limits, labelled as inference.</li>
+      <li><b>Which tool generated or animated part 18.</b> The account discloses a rotating partner stack (ImagineArt, InVideo, PixVerse, VidWud, Atlabs) at account / per-post level for <em>other</em> posts; no credit for part 18 was found.</li>
+      <li><b>Part 18’s engagement figures</b> are as supplied in the screenshot (118K likes / 659 comments / 6,414 shares / 19.8K sends / 21.6K saves) and could not be independently re-read from Instagram. “Shares” and “sends” may be two renderings of related UI counts.</li>
+      <li><b>@pixel_muse_’s follower count</b> comes from a crawl ~205 days old; treat as stale.</li>
+      <li><b>Operator location.</b> influData places the account in “Tokyo/Japan” rankings — this appears to be a category / location artefact of the ranking site, not evidence the operator is in Japan; the Ko-fi / YouTube presence gives no confirmed location. Not relied on anywhere on this page.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h2>Sources</h2>
+    <p class="foot-note" style="margin:0 0 14px">All read 2026-10-30/31 for the underlying research report. “Verified live” = opened / fetched in full; “index” = search-index text; “derived” = arithmetic from a sourced figure.</p>
+    <ol>
+      <li>infludata — Top 20 Japan Art &amp; Creativity Instagram Influencers (Oct 2026): +85.7K / +10.8%, engagement 2.29%, Profile Score 8.0 — <a href="https://infludata.com/rankings/top-20-influencer-japan-art-instagram">infludata.com/rankings/top-20-influencer-japan-art-instagram</a> — index</li>
+      <li>Ko-fi — Cyborg.DigitalArt page (661 supporters, bio) — <a href="https://ko-fi.com/cyborgdigitalart">ko-fi.com/cyborgdigitalart</a> — verified live</li>
+      <li>Ko-fi — “Infinite Peace 4K Mobile Live wallpaper”, $12, linking the original Instagram post — <a href="https://ko-fi.com/s/a83c810b34?utm_source=ig&utm_medium=social&utm_content=link_in_bio">ko-fi.com/s/a83c810b34</a> — index / verified live</li>
+      <li>Ko-fi shop listings (Infinite Sky / Infinite Night / Akaza / Spider-Man…) — <a href="https://ko-fi.com/cyborgdigitalart/gallery">ko-fi.com/cyborgdigitalart/gallery</a> — index</li>
+      <li>YouTube channel mirror (Invidious) — “Imagineart Ambassador | Invideo Partner”, video lengths / dates / views — <a href="https://invidious.tiekoetter.com/channel/UCj069LL7xRZ3A_704L3-yaw">invidious.tiekoetter.com/channel/UCj069LL7xRZ3A_704L3-yaw</a> — index / verified live</li>
+      <li>PixVerse official docs — V5 Challenge winners: Grand Prize $2,000 (Instagram Reel), @cyborg.digitalart — <a href="https://docs.pixverse.ai/PixVerse-V5-4-Day-Free-Challenge-Winners-2653e99bf35080da8d77d6b5aa73dcd7">docs.pixverse.ai</a> — verified live</li>
+      <li>Pinterest mirror of @cyborg.digitalart captions (VidWud / ImagineArt / Atlabs credits, hashtag block) — <a href="https://ar.pinterest.com/pin/dibujos-in-2025--5066618329889076/">ar.pinterest.com/pin/dibujos-in-2025--5066618329889076</a> — index</li>
+      <li>Rahat K (YouTube transcript) — “How to Make $5000 With Viral AI Generated ANIME Reels”: Leonardo → Immersity (10 s) → CapCut duplicate-to-20 s, trending music, wallpaper / course monetisation — <a href="https://youtubetotranscript.com/transcript?v=xsTHMtq3UEg">youtubetotranscript.com/transcript?v=xsTHMtq3UEg</a> — verified live</li>
+      <li>AIToolz — “How to Create Viral Live Nature Videos with AI” (Leonardo + Immersity) — <a href="https://aitoolz.ai/how-to-create-viral-live-nature-videos-with-ai/">aitoolz.ai/how-to-create-viral-live-nature-videos-with-ai</a> — index</li>
+      <li>Ghibli animation guide — Runway / Kling motion prompts, one-motion rule, 4–10 s durations — <a href="https://ultimateaiprompts.blogspot.com/2026/03/how-to-turn-your-ghibli-ai-images-into.html">ultimateaiprompts.blogspot.com</a> — index</li>
+      <li>Kling AI tutorial — image-to-video, Motion Brush, camera controls — <a href="https://www.easyaitutorials.com/2026/09/kling-ai-video-generator-tutorial-free.html">easyaitutorials.com</a> — index</li>
+      <li>PixVerse V5.5 image-to-video specs — 5/8/10 s, 360p–1080p, 9:16 — <a href="https://wavespeed.ai/models/pixverse/pixverse-v5.5/image-to-video">wavespeed.ai/models/pixverse/pixverse-v5.5/image-to-video</a> — index</li>
+      <li>Hailuo AI — “How to Create Infinite Loops on TikTok &amp; Reels” (split-and-reverse, overlay cross-dissolve) — <a href="https://hailuoai.video/pages/blog/how-to-make-seamless-loop-videos">hailuoai.video/pages/blog/how-to-make-seamless-loop-videos</a> — index</li>
+      <li>Revid — Instagram Reel size / resolution (1080×1920, no 4K delivery, API 1920px / 300MB caps, export guidance) — <a href="https://www.revid.ai/blog/instagram-reel-size">revid.ai/blog/instagram-reel-size</a> · <a href="https://www.revid.ai/blog/ig-reels-resolution">revid.ai/blog/ig-reels-resolution</a> — index</li>
+      <li>Dash Social — Trending Instagram Reels Songs (Oct 2026): calm piano instrumental examples — <a href="https://www.dashsocial.com/blog/trending-instagram-reels-songs?ref=serena.sassify.xyz">dashsocial.com/blog/trending-instagram-reels-songs</a> — index</li>
+      <li>Mana Studio — Mosseri ranking signals (watch time, likes per reach, sends per reach) — <a href="https://www.manastudio.in/article/how-to-get-massive-reach-on-instagram-reels-in-2026">manastudio.in</a> — index</li>
+      <li>EcoFreek — @earthpix 24.2M followers — <a href="https://ecofreek.com/biodegradable/5-must-follow-instagram-accounts-for-nature-lovers/">ecofreek.com</a> — index</li>
+      <li>Instastatistics — @pixel_muse_ 498,848 followers / 1,197 posts (stale crawl) — <a href="https://instastatistics.com/pixel_muse_">instastatistics.com/pixel_muse_</a> — index</li>
+      <li>Kolr — @wiz_aiart 37,494 followers, 2.76% engagement, ~14 posts/month — <a href="https://www.kolr.ai/influencer/b3c337f6-3847-4b74-999e-d148ac496004?lang=en">kolr.ai</a> — index</li>
+      <li>ViralSpy — @heydin.ai ~17–18K followers, 213–242K plays — <a href="https://viralspy.com/blog/elevenlabs-tiktok-strategy">viralspy.com/blog/elevenlabs-tiktok-strategy</a> — index</li>
+      <li>Topaz Labs — Gigapixel upscaling (up to 6x) — <a href="https://www.topazlabs.com/topaz-gigapixel">topazlabs.com/topaz-gigapixel</a> — index</li>
+      <li>Postora — Meta AI-content labelling rules / “AI-generated profile” label (Aug 2026) — <a href="https://www.postora.org/blog/ai-generated-content-labels-social-media-2026">postora.org/blog/ai-generated-content-labels-social-media-2026</a> — index</li>
+      <li>ImagineArt / Kling 1.5 VideoCraft press release (Motion Brush integration, Jan 2025) — <a href="https://markets.financialcontent.com/stocks/article/abnewswire-2025-1-9-imagineart-launches-cutting-edge-ai-video-generator-for-creative-innovation">markets.financialcontent.com</a> — index</li>
+    </ol>
+    <p class="foot-note">Researched 2026-10-30 (PDT) / 2026-10-31 (UTC). Part 18 engagement figures are as supplied in the screenshot and are flagged as such wherever they appear.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Accordion steps
+  var heads = document.querySelectorAll('.step-head');
+  heads.forEach(function(h){
+    h.addEventListener('click', function(){
+      var step = h.parentElement;
+      var open = step.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  // Copy buttons
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if(!el) return;
+      var text = el.textContent;
+      var note = btn.parentElement.querySelector('.copied');
+      function done(){ if(note){ note.hidden = false; setTimeout(function(){ note.hidden = true; }, 2200); } }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

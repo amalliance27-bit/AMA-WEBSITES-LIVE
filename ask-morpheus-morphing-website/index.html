@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Ask Morpheus — Morphing Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#120b06; --bg2:#1d1208; --panel:#211509; --panel2:#2a1a0b;
+    --ink:#f6ead2; --muted:#cdb894; --faint:#9c8460;
+    --gold:#e8b64c; --gold-soft:#f3d189;
+    --accent:#e8b64c; --accent2:#b97a2a; --glow:rgba(232,182,76,.35);
+    --line:rgba(232,182,76,.28);
+    --serif:"Marcellus",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55;
+    background:
+      radial-gradient(1100px 620px at 50% -120px, var(--glow), transparent 62%),
+      radial-gradient(800px 500px at 90% 30%, rgba(185,122,42,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    background-color:var(--bg);
+    transition:background .8s ease;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .stars{position:fixed; inset:0; pointer-events:none; opacity:.55;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #ffe9b8 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 12%, #ffe9b8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 42%, #fff3d6 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 55%, #ffe9b8 50%, transparent 51%),
+      radial-gradient(1px 1px at 60% 70%, #fff3d6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 82%, #ffe9b8 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 28%, #fff3d6 50%, transparent 51%),
+      radial-gradient(1px 1px at 95% 78%, #ffe9b8 50%, transparent 51%);
+  }
+  main{position:relative; max-width:1060px; margin:0 auto; padding:0 20px 70px}
+  section{margin-top:64px}
+  h1,h2,h3{font-family:var(--serif); font-weight:400; line-height:1.15; margin:0}
+  h2{font-size:clamp(28px,5.4vw,40px); text-align:center}
+  .sub{text-align:center; color:var(--muted); max-width:640px; margin:12px auto 0; font-size:17px}
+  .rule{width:120px; height:1px; margin:20px auto 0;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+  button,input{font-family:var(--sans); min-height:48px}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold-soft); outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center; padding:64px 0 8px; margin-top:0}
+  .lantern{width:92px; height:92px; margin:0 auto 18px; display:block;
+    filter:drop-shadow(0 0 26px var(--glow)); transition:filter .8s}
+  .kicker{letter-spacing:.34em; text-transform:uppercase; font-size:12.5px; color:var(--accent); margin:0 0 14px}
+  h1{font-size:clamp(44px,9.5vw,84px); letter-spacing:.01em}
+  h1 .morph-name{color:var(--accent); transition:color .8s}
+  .hero-quote{font-family:var(--serif); font-size:clamp(21px,4.6vw,30px); line-height:1.35;
+    max-width:760px; margin:26px auto 0; color:var(--gold-soft)}
+  .hero-welcome{max-width:640px; margin:18px auto 0; color:var(--muted); font-size:18px}
+  .hero-welcome b{color:var(--ink); font-weight:500}
+
+  /* ---------- entry flow: three doors, warning, splash, mantra ---------- */
+  .morph-card{max-width:860px; margin:44px auto 0; padding:30px 26px 26px; text-align:center;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:22px;
+    box-shadow:0 0 60px -18px var(--glow), inset 0 1px 0 rgba(255,233,184,.12);
+    transition:border-color .8s, box-shadow .8s}
+  .morph-card h2{font-size:clamp(25px,5vw,32px)}
+  .morph-card p{color:var(--muted); margin:10px auto 0; max-width:560px}
+  .stage[hidden]{display:none}
+  .stage h2:focus{outline:none}
+  .doors{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; text-align:left}
+  .door{padding:22px 20px; color:var(--ink); background:rgba(0,0,0,.28);
+    border:1px solid var(--line); border-radius:18px; transition:border-color .25s, transform .15s}
+  .door:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .door .d-num{font-family:var(--serif); color:var(--accent); font-size:14px; letter-spacing:.22em}
+  .door .d-name{display:block; font-family:var(--serif); font-size:24px; margin-top:8px}
+  .door .d-line{display:block; color:var(--muted); font-size:15px; line-height:1.5; margin-top:8px}
+  .door.featured{border-color:var(--accent);
+    background:radial-gradient(300px 160px at 50% 0%,var(--glow),transparent 75%),rgba(0,0,0,.28)}
+  .warning-mark{font-family:var(--serif); font-size:15px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 12px}
+  .warning-text{font-family:var(--serif); font-size:clamp(20px,4.4vw,26px); line-height:1.45;
+    color:var(--ink) !important; max-width:640px !important}
+  .splash{margin:6px auto 0; padding:38px 20px 30px; border:1px solid var(--line); border-radius:18px;
+    background:radial-gradient(420px 220px at 50% 0%,var(--glow),transparent 72%),rgba(0,0,0,.3)}
+  .splash .s-name{font-family:var(--serif); font-size:clamp(34px,7vw,52px); color:var(--gold-soft); margin:0}
+  .splash .s-quote{font-family:var(--serif); font-size:19px; color:var(--muted); margin-top:10px}
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:24px}
+  .primary-btn{padding:14px 26px; font-size:17px; font-weight:600; letter-spacing:.03em;
+    color:#241503; background:linear-gradient(180deg,var(--gold-soft),var(--accent));
+    border:none; border-radius:14px; box-shadow:0 8px 30px -8px var(--glow); transition:transform .15s}
+  .primary-btn:hover{transform:translateY(-1px)}
+  .ghost-btn{padding:13px 24px; font-size:16px; color:var(--gold-soft);
+    background:transparent; border:1px solid var(--line); border-radius:14px}
+  .ghost-btn:hover{border-color:var(--accent)}
+  .back-link{margin-top:20px; padding:8px 14px; font-size:15px; color:var(--faint);
+    background:none; border:none; text-decoration:underline; text-underline-offset:3px}
+  .back-link:hover{color:var(--gold-soft)}
+  .mantra-field{max-width:520px; margin:24px auto 0; text-align:left}
+  .mantra-field label{display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:7px}
+
+  /* ---------- morph form ---------- */
+  .fields{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px; text-align:left}
+  .fields .wide-field{grid-column:1/-1}
+  .fields label{display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:7px}
+  .fields input,.mantra-field input{width:100%; padding:12px 14px; font-size:17px; color:var(--ink);
+    background:rgba(0,0,0,.32); border:1px solid var(--line); border-radius:12px; color-scheme:dark}
+  .fields input::placeholder,.mantra-field input::placeholder{color:var(--faint)}
+  .morph-btn{width:100%; margin-top:18px; padding:15px; font-size:18px; font-weight:600; letter-spacing:.04em;
+    color:#241503; background:linear-gradient(180deg,var(--gold-soft),var(--accent));
+    border:none; border-radius:14px; box-shadow:0 8px 30px -8px var(--glow); transition:transform .15s, box-shadow .3s}
+  .morph-btn:hover{transform:translateY(-1px)}
+  .example-btn{margin-top:14px; padding:10px 18px; font-size:15.5px; color:var(--gold-soft);
+    background:transparent; border:1px solid var(--line); border-radius:999px}
+  .example-btn:hover{border-color:var(--accent)}
+  .form-error{display:none; margin-top:14px; color:#ffb59d; font-size:15.5px}
+
+  /* ---------- reading ---------- */
+  #reading{display:none}
+  body.morphed #reading{display:block}
+  .iam{text-align:center; font-family:var(--serif); font-size:clamp(24px,5.4vw,36px); color:var(--accent); margin-top:16px}
+  .realm-line{text-align:center; color:var(--muted); margin:8px auto 0; max-width:620px}
+  .seq{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:34px}
+  .seq-panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:18px; padding:24px 22px; text-align:center}
+  .seq-panel .s-label{font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent)}
+  .seq-panel .s-big{font-family:var(--serif); font-size:clamp(28px,5.6vw,38px); line-height:1.2;
+    color:var(--gold-soft); margin-top:10px; overflow-wrap:break-word}
+  .seq-panel p{color:var(--muted); font-size:15.5px; margin:10px 0 0}
+  .seq-panel .mantra-echo{font-family:var(--serif); font-size:19px; color:var(--ink)}
+  .key-rows{text-align:left; margin-top:14px}
+  .key-rows div{display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+    padding:9px 0; border-top:1px solid var(--line)}
+  .key-rows div:first-child{border-top:none}
+  .key-rows .kr-name{color:var(--muted); font-size:15px}
+  .key-rows .kr-val{font-family:var(--serif); font-size:24px; color:var(--accent); letter-spacing:.06em; white-space:nowrap}
+  .key-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:16px; margin-top:16px}
+  .key{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:18px; padding:22px 20px; transition:border-color .8s}
+  .key .k-label{font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent)}
+  .key .k-num{font-family:var(--serif); font-size:56px; line-height:1.05; color:var(--gold-soft); margin-top:6px}
+  .key .k-title{font-family:var(--serif); font-size:21px; margin-top:2px}
+  .key .k-how{color:var(--faint); font-size:14.5px; margin-top:8px}
+  .key .k-line{color:var(--muted); font-size:15.5px; margin-top:8px}
+  .genesis{text-align:center; margin-top:30px; padding:26px 20px; border:1px solid var(--line);
+    border-radius:18px; background:radial-gradient(420px 180px at 50% 0%,var(--glow),transparent 70%),var(--panel)}
+  .genesis .g-code{font-family:var(--serif); font-size:clamp(40px,9vw,60px); letter-spacing:.14em; color:var(--accent)}
+  .genesis p{color:var(--muted); margin:8px auto 0; max-width:560px}
+  .swatches{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
+  .swatch{display:flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border:1px solid var(--line);
+    border-radius:999px; font-size:14.5px; color:var(--muted)}
+  .swatch i{width:20px; height:20px; border-radius:50%; display:block; border:1px solid rgba(255,255,255,.25)}
+
+  /* ---------- philosophy / laws ---------- */
+  .quotes{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:36px}
+  .quote{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px 24px}
+  .quote p{font-family:var(--serif); font-size:20px; line-height:1.45; margin:0; color:var(--ink)}
+  .quote cite{display:block; margin-top:16px; font-style:normal; font-size:13px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--accent)}
+  .laws{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:36px}
+  .law{background:var(--panel); border:1px solid rgba(232,182,76,.16); border-radius:16px; padding:20px}
+  .law .n{font-family:var(--serif); color:var(--accent); font-size:15px; letter-spacing:.18em}
+  .law h3{font-size:20px; margin-top:6px}
+  .law p{color:var(--muted); font-size:15.5px; margin:8px 0 0}
+  .law.spotlight{border-color:var(--accent); box-shadow:0 0 34px -10px var(--glow)}
+  .law .spot-tag{display:none; margin-top:12px; font-size:12.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--accent)}
+  .law.spotlight .spot-tag{display:block}
+  .time-genesis{max-width:760px; margin:36px auto 0; text-align:center; color:var(--muted); font-size:18px}
+  .time-genesis b{color:var(--gold-soft); font-weight:500}
+  footer{margin-top:80px; text-align:center; color:var(--faint); font-size:14.5px}
+  footer .f-line{font-family:var(--serif); color:var(--muted); font-size:17px}
+  .reveal{animation:rise .7s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none} html{scroll-behavior:auto}}
+  @media (max-width:640px){
+    .doors{grid-template-columns:1fr}
+    .door{padding:18px}
+    .btn-row .primary-btn,.btn-row .ghost-btn{width:100%}
+  }
+  @media (max-width:560px){
+    main{padding:0 16px 60px}
+    .hero{padding-top:44px}
+    .fields{grid-template-columns:1fr}
+    section{margin-top:52px}
+    .morph-card{padding:26px 18px 22px}
+  }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main id="page">
+
+  <!-- ============ HERO / DOORWAY ============ -->
+  <header class="hero" id="hero">
+    <svg class="lantern" viewBox="0 0 100 100" role="img" aria-label="A glowing lantern">
+      <circle cx="50" cy="52" r="34" fill="none" stroke="var(--accent)" stroke-width="1.6" opacity=".55"/>
+      <circle cx="50" cy="52" r="25" fill="var(--glow)" opacity=".5"/>
+      <path d="M50 30 C58 40 60 47 50 60 C40 47 42 40 50 30 Z" fill="var(--gold-soft)"/>
+      <path d="M38 68 Q50 74 62 68 L58 78 Q50 82 42 78 Z" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <line x1="50" y1="8" x2="50" y2="18" stroke="var(--accent)" stroke-width="1.8"/>
+      <circle cx="50" cy="21" r="3" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    </svg>
+    <p class="kicker" id="kicker">Ask Morpheus</p>
+    <h1 id="greeting">Welcome, <span class="morph-name">visitor</span></h1>
+    <p class="hero-quote" id="heroQuote">“Time is master and genesis is cosmic potential.”</p>
+    <p class="hero-welcome" id="heroWelcome">You don’t need to know anything about numbers to be here.
+      This is a place for <b>philosophy first</b> — how time moves, how a life begins,
+      and what a day is asking of you. Choose how you want to come in.</p>
+  </header>
+
+  <!-- ============ THE ENTRY FLOW ============ -->
+  <div class="morph-card" id="morphCard">
+
+    <!-- 1 · three options on arrival -->
+    <div class="stage" id="stage-doors">
+      <h2 tabindex="-1">How do you want to come in?</h2>
+      <p>Three ways through the door. Pick the one that fits you today.</p>
+      <div class="doors">
+        <button class="door" type="button" id="doorSplash">
+          <span class="d-num">01</span>
+          <span class="d-name">Splash Baby</span>
+          <span class="d-line">Just the splash. See the introduction, feel the place —
+            no name, no numbers, nothing asked of you.</span>
+        </button>
+        <button class="door" type="button" id="doorGuest">
+          <span class="d-num">02</span>
+          <span class="d-name">Guest</span>
+          <span class="d-line">Come in as a guest. Walk the philosophy and the twelve laws,
+            and look around as long as you like.</span>
+        </button>
+        <button class="door featured" type="button" id="doorExperience">
+          <span class="d-num">03</span>
+          <span class="d-name">Experience</span>
+          <span class="d-line">Come in with intention. Your mantra, your Genesis, your key
+            and your CSKID — and the whole website morphs for you.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 · the warning, before the experience -->
+    <div class="stage" id="stage-warning" hidden>
+      <p class="warning-mark">Warning</p>
+      <h2 tabindex="-1">Before you enter the tunnel</h2>
+      <p class="warning-text">This experience is through our vision and understanding of
+        astronumerology. It will be a unique experience — where the whole world is
+        waiting for you at the end of this tunnel.</p>
+      <div class="btn-row">
+        <button class="primary-btn" type="button" id="warningEnter">I understand — enter the tunnel</button>
+        <button class="ghost-btn" type="button" data-back-doors>Not yet</button>
+      </div>
+    </div>
+
+    <!-- 3 · introduction, then the splash: guest or experience -->
+    <div class="stage" id="stage-splash" hidden>
+      <h2 tabindex="-1">An introduction</h2>
+      <p>Ask Morpheus is a place for philosophy first — how time moves, how a life begins,
+        and what a day is asking of you. This section is the new school: numerology,
+        nothing else. When you are ready, the splash is yours.</p>
+      <div class="splash">
+        <p class="s-name">Ask Morpheus</p>
+        <p class="s-quote">“Time is master and genesis is cosmic potential.”</p>
+      </div>
+      <div class="btn-row">
+        <button class="ghost-btn" type="button" id="splashGuest">Go in as a Guest</button>
+        <button class="primary-btn" type="button" id="splashExperience">Come in with intention — the Experience</button>
+      </div>
+      <button class="back-link" type="button" data-back-doors>Back to the three doors</button>
+    </div>
+
+    <!-- guest landing -->
+    <div class="stage" id="stage-guest" hidden>
+      <h2 tabindex="-1">Welcome, guest</h2>
+      <p>You’re in as a guest. The philosophy and the twelve laws below are open to you —
+        read them slowly. If you want the site to know your name, the Experience is waiting.</p>
+      <div class="btn-row">
+        <button class="primary-btn" type="button" id="guestRead">Read the philosophy</button>
+        <button class="ghost-btn" type="button" id="guestExperience">Begin the Experience</button>
+      </div>
+      <button class="back-link" type="button" data-back-doors>Back to the three doors</button>
+    </div>
+
+    <!-- 4a · the mantra -->
+    <div class="stage" id="stage-mantra" hidden>
+      <h2 tabindex="-1">What’s your mantra?</h2>
+      <p>Every experience begins with the words you carry. Say yours —
+        or come in without one, and let the numbers speak first.</p>
+      <div class="mantra-field">
+        <label for="mantraInput">Your mantra</label>
+        <input id="mantraInput" type="text" placeholder="The words you live by" maxlength="120">
+      </div>
+      <div class="btn-row">
+        <button class="primary-btn" type="button" id="mantraContinue">Continue</button>
+      </div>
+      <button class="back-link" type="button" data-back-doors>Back to the three doors</button>
+    </div>
+
+    <!-- 4b · name, birthday, email -->
+    <div class="stage" id="stage-form" hidden>
+      <h2 tabindex="-1" id="morphTitle">Tell the school who you are</h2>
+      <p id="morphIntro">Your name, your birthday, and your email. That is all it takes —
+        the whole school changes around you, and from then on it talks to someone it knows.</p>
+      <form id="morphForm" novalidate>
+        <div class="fields">
+          <div>
+            <label for="nameInput">Your name</label>
+            <input id="nameInput" type="text" autocomplete="given-name" placeholder="e.g. Dean" maxlength="40">
+          </div>
+          <div>
+            <label for="dobInput">Your birthday</label>
+            <input id="dobInput" type="date" min="1900-01-01" max="2100-12-31">
+          </div>
+          <div class="wide-field">
+            <label for="emailInput">Your email</label>
+            <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" maxlength="80">
+          </div>
+        </div>
+        <button class="morph-btn" type="submit" id="morphBtn">Morph this website for me</button>
+        <p class="form-error" id="formError" role="alert"></p>
+      </form>
+      <button class="example-btn" type="button" id="deanBtn">Try the example — Dean · November 1, 1967</button>
+      <br>
+      <button class="back-link" type="button" data-back-doors>Back to the three doors</button>
+    </div>
+
+    <!-- after the morph -->
+    <div class="stage" id="stage-done" hidden>
+      <h2 tabindex="-1" id="doneTitle">This website is yours now</h2>
+      <p id="doneLine"></p>
+      <div class="btn-row">
+        <button class="primary-btn" type="button" id="doneReading">See my reading</button>
+        <button class="ghost-btn" type="button" id="resetBtn">Reset — morph for someone else</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PERSONAL READING (appears on morph) ============ -->
+  <section id="reading" aria-live="polite"></section>
+
+  <!-- ============ PHILOSOPHY ============ -->
+  <section id="philosophy">
+    <h2 id="philTitle">The philosophy</h2>
+    <div class="rule"></div>
+    <p class="sub" id="philSub">Before any system, there is a way of seeing.
+      These are Master Paul’s own words — the ground everything else stands on.</p>
+    <div class="quotes">
+      <div class="quote">
+        <p>“Time is master and genesis is cosmic potential. Every day is a window to a world.
+          A world we perceive as another day yet it is not so.”</p>
+        <cite>Master Paul</cite>
+      </div>
+      <div class="quote">
+        <p>“It’s a privilege not a right<br>To be alive.”</p>
+        <cite>Master Paul</cite>
+      </div>
+      <div class="quote">
+        <p>“We see obstacles as a catalyst to diversify, overcome and adapt.”</p>
+        <cite>Master Paul</cite>
+      </div>
+    </div>
+    <p class="time-genesis"><b>Time</b> is the master — every hour has its work.
+      <b>Genesis</b> is the beginning you were given — the day you arrived, carrying its own potential.
+      Put the two together and a life stops looking like chance. It starts looking like a window,
+      opened on purpose, one day at a time.</p>
+  </section>
+
+  <!-- ============ 12 UNIVERSAL LAWS ============ -->
+  <section id="laws">
+    <h2 id="lawsTitle">The 12 Universal Laws</h2>
+    <div class="rule"></div>
+    <p class="sub" id="lawsSub">The house stands on these twelve. Read them slowly —
+      they are philosophy you can use on an ordinary Tuesday.</p>
+    <div class="laws" id="lawGrid"></div>
+  </section>
+
+  <footer>
+    <p class="f-line">“We will leave a mark. And it’s AMA.”</p>
+    <p>Ask Morpheus · first mockup, for Master Paul’s eye</p>
+  </footer>
+</main>
+
+<script>
+/* ================= HOUSE DATA (Numbers Book / CPAL) ================= */
+var LETTERS = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+
+var NUMBERS = {
+  1:{lantern:"Director", cornerstone:"Assertive", psyche:"Bossy", attitude:"Self-Motivated Director",
+     lifepath:"Pioneer Leader", via:"Self-Development", realm:"Flatland", iam:"I am Architect",
+     directive:"Motivate Thyself", colours:[["Red","#d63a2f"],["Scarlet","#e2483d"],["Gold","#e8b64c"],["Orange","#e07b2a"]],
+     accent:"#e8a13c", accent2:"#d63a2f", bg:"#160b05", bg2:"#221006",
+     line:"One directs. The soul of one seeks independence, individuality, and innovation."},
+  2:{lantern:"Mediator", cornerstone:"Balanced", psyche:"Intuit", attitude:"Observer-Mediator",
+     lifepath:"Diplomat Lover", via:"Self-Pace", realm:"Dreamland", iam:"I am Presenter",
+     directive:"Pace Thyself", colours:[["Soft blue","#7fb2d9"],["Silver","#c9ccd4"],["Pale green","#a8c8a2"],["Cream","#f0e3c0"]],
+     accent:"#8fc3e8", accent2:"#5b84ad", bg:"#081019", bg2:"#0d1a29",
+     line:"Two observes, and two makes peace. The soul of two seeks balance, connection, and cooperation."},
+  3:{lantern:"Joker", cornerstone:"Creative", psyche:"Active", attitude:"Joker-Comedian",
+     lifepath:"Creative Artist", via:"Self-Expression", realm:"Awakeland", iam:"I am Teacher",
+     directive:"Express Thyself", colours:[["Yellow","#f2c531"],["Turquoise","#2bb3a3"],["Coral","#f07856"],["Bright blue","#3d8bfd"]],
+     accent:"#f2c531", accent2:"#2bb3a3", bg:"#171204", bg2:"#241a06",
+     line:"Three laughs, and three teaches by laughing. The soul of three seeks expression, creativity, and joy."},
+  4:{lantern:"Carrier Builder and List Keeper", cornerstone:"Determined", psyche:"Strategic", attitude:"List-Keeper",
+     lifepath:"Carrier Builder and List Keeper", via:"Self-Discipline", realm:"Auraland", iam:null,
+     directive:"Reconstruct Thyself", colours:[["Brown","#8a5a33"],["Forest green","#2e6b3e"],["Charcoal","#4a4a52"],["Navy","#2c4470"]],
+     accent:"#7fae6d", accent2:"#8a5a33", bg:"#0b110a", bg2:"#131c10",
+     line:"Four carries, and four keeps the list. All for 1, 1 for all. The soul of four seeks order, structure, and stability."},
+  5:{lantern:"Traveler", cornerstone:"Eager", psyche:"Mercurial", attitude:"Spontaneous",
+     lifepath:"Rebel Adventurer", via:"Self-Emancipation", realm:null, iam:null,
+     directive:"It’s a privilege not a right, to be alive", colours:[["Teal","#1f9e8f"],["Aqua","#4fd1c5"],["Purple","#8b5cc7"],["Silver","#c9ccd4"]],
+     accent:"#3ec9b6", accent2:"#8b5cc7", bg:"#061413", bg2:"#0b201d",
+     line:"Five travels. It’s a privilege not a right to be alive — Number 5."},
+  6:{lantern:"Caretaker", cornerstone:"Fostering", psyche:"Magnetic", attitude:"Nurturing-Control",
+     lifepath:"Master Nurturer", via:"Self-Harmony", realm:"Service Land", iam:"I am Messenger",
+     directive:"Master Thyself", colours:[["Rose","#d97b8f"],["Emerald green","#1f9d6b"],["Soft gold","#e3c878"],["Sky blue","#7fb2d9"]],
+     accent:"#e08ba0", accent2:"#1f9d6b", bg:"#150a10", bg2:"#20101a",
+     line:"Six nurtures. The soul of six seeks harmony, mastership, and responsibility."},
+  7:{lantern:"Questioner-Teacher", cornerstone:"Gnostic", psyche:"Analytical", attitude:"Questioner-Observing",
+     lifepath:"Seeker", via:"Self-Wisdom", realm:"Chronoland, the realm of time", iam:null,
+     directive:"Know Thyself", colours:[["Indigo","#4b5cc4"],["Violet","#8b5cc7"],["White","#f2f0e6"],["Midnight blue","#22336e"]],
+     accent:"#9a8cf0", accent2:"#4b5cc4", bg:"#0a0a1c", bg2:"#12122b",
+     line:"Seven questions, and seven teaches. The soul of seven seeks truth, wisdom, and mental will."},
+  8:{lantern:"Negotiator", cornerstone:"Ambitious", psyche:"Managerial", attitude:"Business-Opportunistic",
+     lifepath:"Negotiator", via:"Self-Empower", realm:"Wakeland", iam:null,
+     directive:"Empower Thyself", colours:[["Black","#26262b"],["Deep green","#175c3a"],["Burgundy","#7a1f33"],["Gold","#e8b64c"]],
+     accent:"#e8b64c", accent2:"#7a1f33", bg:"#100a06", bg2:"#1c1108",
+     line:"Eight negotiates. More than a builder — a manifestor and influencer, leaving something behind: longevity."},
+  9:{lantern:"Humanitarian", cornerstone:"Idealistic", psyche:"Volunteering", attitude:"Sentimental-Workaholic",
+     lifepath:"Humanitarian Servant", via:"Surrender / Selflessness", realm:"Houseland", iam:"I am Messenger",
+     directive:"Surrender Thyself", colours:[["Crimson","#c22744"],["Royal purple","#6d3bbf"],["White","#f2f0e6"],["Deep blue","#274b8f"]],
+     accent:"#d95d7b", accent2:"#6d3bbf", bg:"#140810", bg2:"#1f0d1a",
+     line:"Nine feels for all. The soul of nine seeks compassion, completion, and release."}
+};
+
+var PERSONAL_YEAR = {
+  1:"A year of beginnings — plant the seed, start the thing.",
+  2:"A year of patience — pace yourself, let partnerships form.",
+  3:"A year of expression — speak, create, be seen.",
+  4:"A year of building — order, lists, and steady work.",
+  5:"A year of movement — travel, change, stay loose.",
+  6:"A year of responsibility — home, family, and care.",
+  7:"A year of reflection — study, rest, know thyself.",
+  8:"A year of harvest — negotiate, manifest, leave a mark.",
+  9:"A year of completion — forgive, release, clear the table."
+};
+
+var ZODIAC = [ // [month, day, sign, order] — sign begins on this date
+  [1,20,"Aquarius",11],[2,19,"Pisces",12],[3,21,"Aries",1],[4,20,"Taurus",2],
+  [5,21,"Gemini",3],[6,21,"Cancer",4],[7,23,"Leo",5],[8,23,"Virgo",6],
+  [9,23,"Libra",7],[10,23,"Scorpio",8],[11,22,"Sagittarius",9],[12,22,"Capricorn",10]
+];
+
+var LAWS = [
+  ["Divine Oneness","Everything is connected. What you do to the whole, you do to yourself."],
+  ["Vibration","Everything moves. Nothing rests — every thought and word carries a frequency."],
+  ["Action","Thought alone changes nothing. The law answers what you actually do."],
+  ["Correspondence","As above, so below. The pattern outside mirrors the pattern inside."],
+  ["Cause & Effect","Every action returns. Nothing you send out is ever lost."],
+  ["Compensation","What you give comes back — in kind, in time, in measure."],
+  ["Attraction","Like draws like. You gather what your inner state is tuned to."],
+  ["Perpetual Transmutation of Energy","Energy is never destroyed, only changed. A hard season can be turned."],
+  ["Relativity","Nothing is big or small on its own — only beside something else."],
+  ["Polarity","Everything has its opposite, and the two are one thing at different degrees."],
+  ["Rhythm","Everything swings. Seasons rise and fall; learn to ride the swing."],
+  ["Gender","Masculine and feminine live in everything. Creation needs both."]
+];
+
+/* ================= CPAL MATH (live, from what is typed) ================= */
+function reduce(n){ while(n > 9){ n = String(n).split("").reduce(function(a,c){return a + (+c);}, 0); } return n; }
+function digitSum(n){ return String(n).split("").reduce(function(a,c){return a + (+c);}, 0); }
+
+function zodiac(month, day){
+  var sign = "Capricorn", order = 10;
+  for(var i = 0; i < ZODIAC.length; i++){
+    var z = ZODIAC[i];
+    if(month > z[0] || (month === z[0] && day >= z[1])){ sign = z[2]; order = z[3]; }
+  }
+  return {sign:sign, order:order};
+}
+
+function computeReading(name, year, month, day){
+  var firstLetter = name.replace(/[^A-Za-zÀ-ÿ]/g, "").charAt(0)
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  var cornerstone = LETTERS[firstLetter];
+  var psyche = reduce(day);
+  var attitude = reduce(month + day);
+  var lifepath = reduce(digitSum(month) + digitSum(day) + digitSum(year));
+  var zod = zodiac(month, day);
+  var via = reduce(zod.order + lifepath);
+  var genesis = [reduce(month), reduce(day), reduce(digitSum(year))];
+  var nowYear = new Date().getFullYear();
+  var universalYear = reduce(digitSum(nowYear));
+  var personalYear = reduce(universalYear + attitude);
+  return {
+    name:name, firstLetter:firstLetter, cornerstone:cornerstone, psyche:psyche,
+    attitude:attitude, lifepath:lifepath, zodiac:zod, via:via, genesis:genesis,
+    key:firstLetter + lifepath,
+    cskid:firstLetter + psyche + attitude + lifepath,
+    nowYear:nowYear, universalYear:universalYear, personalYear:personalYear
+  };
+}
+
+/* ================= ENTRY FLOW ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+var warned = false;
+var STAGES = ["doors","warning","splash","guest","mantra","form","done"];
+function showStage(name, focus){
+  STAGES.forEach(function(s){ $("stage-" + s).hidden = (s !== name); });
+  var el = $("stage-" + name);
+  el.classList.remove("reveal"); void el.offsetWidth; el.classList.add("reveal");
+  if(focus !== false){
+    var h = el.querySelector("h2");
+    if(h) h.focus({preventScroll:true});
+    $("morphCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+/* the Experience always passes the warning first */
+function beginExperience(){
+  if(warned){ showStage("mantra"); }
+  else { showStage("warning"); }
+}
+
+$("doorSplash").addEventListener("click", function(){ showStage("splash"); });
+$("doorGuest").addEventListener("click", function(){ showStage("guest"); });
+$("doorExperience").addEventListener("click", beginExperience);
+$("warningEnter").addEventListener("click", function(){
+  warned = true;
+  showStage("splash"); /* introduction, then the splash choice */
+});
+$("splashGuest").addEventListener("click", function(){ showStage("guest"); });
+$("splashExperience").addEventListener("click", beginExperience);
+$("guestExperience").addEventListener("click", beginExperience);
+$("guestRead").addEventListener("click", function(){
+  $("philosophy").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("mantraContinue").addEventListener("click", function(){
+  showStage("form");
+  $("nameInput").focus({preventScroll:true});
+});
+document.querySelectorAll("[data-back-doors]").forEach(function(btn){
+  btn.addEventListener("click", function(){ showStage("doors"); });
+});
+$("doneReading").addEventListener("click", function(){
+  $("reading").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* laws grid */
+$("lawGrid").innerHTML = LAWS.map(function(law, i){
+  return '<div class="law" data-law="' + (i + 1) + '">' +
+    '<div class="n">Law ' + (i + 1) + ' of 12</div><h3>' + law[0] + '</h3><p>' + law[1] + '</p>' +
+    '<div class="spot-tag" id="spot-' + (i + 1) + '"></div></div>';
+}).join("");
+
+function keyCard(label, num, title, how, line){
+  return '<div class="key"><div class="k-label">' + label + '</div>' +
+    '<div class="k-num">' + num + '</div><div class="k-title">' + title + '</div>' +
+    '<div class="k-how">' + how + '</div><p class="k-line">' + line + '</p></div>';
+}
+
+function morph(name, year, month, day, email, mantra){
+  var r = computeReading(name, year, month, day);
+  var lp = NUMBERS[r.lifepath];
+  var root = document.documentElement.style;
+  root.setProperty("--accent", lp.accent);
+  root.setProperty("--accent2", lp.accent2);
+  root.setProperty("--bg", lp.bg);
+  root.setProperty("--bg2", lp.bg2);
+  root.setProperty("--glow", lp.accent + "59");
+  root.setProperty("--line", lp.accent + "47");
+  document.body.classList.add("morphed");
+
+  var firstRaw = name.split(/\s+/)[0];
+  var first = esc(firstRaw);
+  $("greeting").innerHTML = 'Welcome, <span class="morph-name">' + first + '</span>';
+  $("kicker").textContent = "Ask Morpheus · morphed for " + firstRaw;
+  $("heroQuote").textContent = "“" + lp.directive + ".”";
+  $("heroWelcome").innerHTML = "You’re talking to <b>" + first + "</b> now — the school knows who is here. " +
+    "The whole environment has rearranged itself around you, " + first + ": your colours are the colours of " +
+    "<b>" + r.lifepath + " — the " + lp.lantern + "</b>, and the philosophy and the twelve laws " +
+    "now speak towards your birthday and your numbers.";
+  $("doneTitle").textContent = "Hello " + firstRaw + " — you’re " + r.key + " in this experience";
+  $("doneLine").textContent = firstRaw + " · " + email + " · born " +
+    month + "/" + day + "/" + year + " — Genesis Code " + r.genesis.join("-") +
+    ", CSKID " + r.cskid + ". Scroll: everything below has moved for you.";
+  showStage("done", false);
+
+  var realmBits = [];
+  if(lp.realm) realmBits.push("Realm: <b>" + lp.realm + "</b>");
+  realmBits.push("Lantern " + r.lifepath + " — the <b>" + lp.lantern + "</b>");
+  var swatches = lp.colours.map(function(c){
+    return '<span class="swatch"><i style="background:' + c[1] + '"></i>' + c[0] + '</span>';
+  }).join("");
+
+  /* the experience sequence: mantra -> greeting -> Genesis -> key, destiny, CSKID */
+  var mantraLine = mantra
+    ? '<p>Your mantra:</p><p class="mantra-echo">“' + esc(mantra) + '”</p>'
+    : '<p>You came in without a mantra — the numbers speak first.</p>';
+
+  $("reading").innerHTML =
+    '<h2>' + first + '’s reading</h2><div class="rule"></div>' +
+    '<div class="seq">' +
+      '<div class="seq-panel"><div class="s-label">The greeting</div>' +
+        '<div class="s-big">Hello ' + first + '</div>' + mantraLine + '</div>' +
+      '<div class="seq-panel"><div class="s-label">Genesis</div>' +
+        '<div class="s-big">Hi Life Path ' + r.lifepath + ' — you’re now ' + r.key +
+          ' in this experience</div>' +
+        '<p>Genesis Code ' + r.genesis.join("-") + ' — month, day, and year, each reduced: ' +
+          'the three numbers you were handed at the door of time.</p></div>' +
+      '<div class="seq-panel"><div class="s-label">Your key · your destiny · your CSKID</div>' +
+        '<div class="key-rows">' +
+          '<div><span class="kr-name">Your key — ' + r.firstLetter + ' for ' + first +
+            ', Life Path ' + r.lifepath + '</span><span class="kr-val">' + r.key + '</span></div>' +
+          '<div><span class="kr-name">Your destiny — VIA ' + r.via + ', ' + NUMBERS[r.via].via +
+            ' (' + r.zodiac.sign + ', sign ' + r.zodiac.order + ', + Life Path ' + r.lifepath + ')</span>' +
+            '<span class="kr-val">' + r.via + '</span></div>' +
+          '<div><span class="kr-name">Your CSKID — ' + r.firstLetter + ', then Psyche ' + r.psyche +
+            ', Attitude ' + r.attitude + ', Life Path ' + r.lifepath + '</span>' +
+            '<span class="kr-val">' + r.cskid + '</span></div>' +
+        '</div></div>' +
+    '</div>' +
+    '<p class="realm-line" style="margin-top:26px">You’re talking to ' + first + ' — born ' +
+    month + '/' + day + '/' + year + ', and every number below is ' + first + '’s own.</p>' +
+    (lp.iam ? '<p class="iam">“' + lp.iam + '.”</p>' : '<p class="iam">“' + lp.directive + '.”</p>') +
+    '<p class="realm-line">' + realmBits.join(" · ") + '<br>' + lp.line + '</p>' +
+    '<div class="key-grid">' +
+      keyCard("Cornerstone · first letter " + r.firstLetter, r.cornerstone,
+        NUMBERS[r.cornerstone].cornerstone,
+        r.firstLetter + " = " + r.cornerstone + " — the door of your name",
+        "The first letter is what stands in the doorway: how the world first meets you.") +
+      keyCard("Psyche · birth day", r.psyche, NUMBERS[r.psyche].psyche,
+        "Day " + day + " → " + r.psyche + " — the Moon number",
+        "Your inner self-image: who you are when nobody is around.") +
+      keyCard("Attitude · month + day", r.attitude, NUMBERS[r.attitude].attitude,
+        month + " + " + day + " = " + (month + day) + " → " + r.attitude + " — the Sun number",
+        "The face you bring to the world — your habitual way of meeting a day.") +
+      keyCard("Life Path · full birth date", r.lifepath, lp.lifepath,
+        month + "/" + day + "/" + year + " → " + r.lifepath + " — the Earth number",
+        "The road your soul walks to know thyself. This number sets the colours of this site.") +
+      keyCard("VIA · zodiac + Life Path", r.via, NUMBERS[r.via].via,
+        r.zodiac.sign + " is sign " + r.zodiac.order + "; " + r.zodiac.order + " + " + r.lifepath +
+          " = " + (r.zodiac.order + r.lifepath) + " → " + r.via,
+        "The Life Path compass — a direction of destiny. The answers come from within.") +
+      keyCard("Personal Year · " + r.nowYear, r.personalYear, NUMBERS[r.personalYear].lantern + " year",
+        "Universal Year " + r.universalYear + " + Attitude " + r.attitude + " → " + r.personalYear,
+        PERSONAL_YEAR[r.personalYear]) +
+    '</div>' +
+    '<div class="genesis"><div class="k-label" style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)">Genesis Code</div>' +
+      '<div class="g-code">' + r.genesis.join("-") + '</div>' +
+      '<p>Month, day, and year — each reduced. ' + reduce(month) + ' · ' + reduce(day) + ' · ' +
+      reduce(digitSum(year)) + ': the three numbers you were handed at the door of time.</p>' +
+      '<div class="swatches">' + swatches + '</div>' +
+      '<p style="margin-top:14px">Your colours — the good colours of ' + r.lifepath + ', now lighting this page.</p></div>';
+  $("reading").classList.remove("reveal"); void $("reading").offsetWidth;
+  $("reading").classList.add("reveal");
+
+  /* sections re-title + re-order around the visitor */
+  $("philTitle").textContent = "The philosophy, for " + firstRaw;
+  $("philSub").textContent = "The same words, read through Lantern " + r.lifepath +
+    " — the " + lp.lantern + ". “" + lp.directive + "” is where they land for you.";
+  $("lawsTitle").textContent = "The 12 Laws through your lantern";
+  $("lawsSub").textContent = "Law " + r.lifepath + " is lit for you — it carries your Life Path number. " +
+    "Start there, then walk the other eleven.";
+  document.querySelectorAll(".law").forEach(function(el){
+    var n = +el.getAttribute("data-law");
+    el.classList.toggle("spotlight", n === r.lifepath);
+    if(n === r.lifepath) $("spot-" + n).textContent = "Lit for " + firstRaw + " · Life Path " + r.lifepath;
+  });
+  var main = $("page");
+  main.insertBefore($("reading"), $("philosophy"));
+  $("reading").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function reset(){
+  document.body.classList.remove("morphed");
+  warned = false;
+  var root = document.documentElement.style;
+  ["--accent","--accent2","--bg","--bg2","--glow","--line"].forEach(function(p){ root.removeProperty(p); });
+  $("greeting").innerHTML = 'Welcome, <span class="morph-name">visitor</span>';
+  $("kicker").textContent = "Ask Morpheus";
+  $("heroQuote").textContent = "“Time is master and genesis is cosmic potential.”";
+  $("heroWelcome").innerHTML = "You don’t need to know anything about numbers to be here. " +
+    "This is a place for <b>philosophy first</b> — how time moves, how a life begins, " +
+    "and what a day is asking of you. Choose how you want to come in.";
+  $("philTitle").textContent = "The philosophy";
+  $("philSub").textContent = "Before any system, there is a way of seeing. " +
+    "These are Master Paul’s own words — the ground everything else stands on.";
+  $("lawsTitle").textContent = "The 12 Universal Laws";
+  $("lawsSub").textContent = "The house stands on these twelve. Read them slowly — " +
+    "they are philosophy you can use on an ordinary Tuesday.";
+  document.querySelectorAll(".law.spotlight").forEach(function(el){ el.classList.remove("spotlight"); });
+  $("reading").innerHTML = "";
+  $("nameInput").value = ""; $("dobInput").value = ""; $("emailInput").value = "";
+  $("mantraInput").value = "";
+  $("formError").style.display = "none";
+  showStage("doors", false);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("morphForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("nameInput").value.trim();
+  var dob = $("dobInput").value;
+  var email = $("emailInput").value.trim();
+  var err = $("formError");
+  if(!name || !/[A-Za-zÀ-ÿ]/.test(name)){
+    err.textContent = "Please enter your name — the first letter carries your Cornerstone.";
+    err.style.display = "block"; $("nameInput").focus(); return;
+  }
+  var parts = dob.split("-").map(Number);
+  if(parts.length !== 3 || !parts[0] || parts[0] < 1900 || parts[0] > 2100){
+    err.textContent = "Please enter your birthday — month, day, and year.";
+    err.style.display = "block"; $("dobInput").focus(); return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    err.textContent = "Please enter your email — name, birthday, and email: the three the school asks for.";
+    err.style.display = "block"; $("emailInput").focus(); return;
+  }
+  err.style.display = "none";
+  morph(name, parts[0], parts[1], parts[2], email, $("mantraInput").value.trim());
+});
+
+$("deanBtn").addEventListener("click", function(){
+  $("nameInput").value = "Dean";
+  $("dobInput").value = "1967-11-01";
+  $("emailInput").value = "dean@example.com";
+  $("formError").style.display = "none";
+  morph("Dean", 1967, 11, 1, "dean@example.com", $("mantraInput").value.trim());
+});
+$("resetBtn").addEventListener("click", reset);
+</script>
+</body>
+</html>

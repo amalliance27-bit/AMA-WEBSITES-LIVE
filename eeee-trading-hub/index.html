@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>The Trading Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --night: #08122b;
+        --night-deep: #050b1d;
+        --panel: #0e1d40;
+        --panel-soft: #12234a;
+        --line: rgba(238, 194, 94, 0.28);
+        --gold: #eec25e;
+        --gold-soft: #f6d98c;
+        --gold-deep: #b9822e;
+        --sakura: #f6a9bc;
+        --sakura-deep: #ef7d9b;
+        --cream: #faf3df;
+        --body-text: #e8e2cf;
+        --muted: #b7c1da;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Baloo 2", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        color: var(--body-text);
+        background:
+          radial-gradient(1.5px 1.5px at 12% 8%, rgba(250, 243, 223, 0.85) 50%, transparent 51%),
+          radial-gradient(1px 1px at 32% 4%, rgba(250, 243, 223, 0.6) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 58% 12%, rgba(246, 217, 140, 0.8) 50%, transparent 51%),
+          radial-gradient(1px 1px at 76% 6%, rgba(250, 243, 223, 0.55) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 91% 15%, rgba(250, 243, 223, 0.7) 50%, transparent 51%),
+          radial-gradient(1px 1px at 44% 18%, rgba(250, 243, 223, 0.45) 50%, transparent 51%),
+          linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+        background-attachment: fixed;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: var(--gold-soft); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 30px; position: relative; overflow: hidden; }
+      .hero-grid { display: grid; gap: 34px; align-items: center; }
+      @media (min-width: 920px) {
+        .hero { padding: 64px 0 44px; }
+        .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
+      }
+      .hub-name {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+        font-size: 0.82rem; color: var(--gold);
+        margin: 0 0 14px;
+      }
+      .hub-name svg { flex: none; }
+      h1 {
+        font-family: "Luckiest Guy", "Baloo 2", sans-serif;
+        font-weight: 400;
+        font-size: clamp(2.9rem, 9vw, 5.2rem);
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: var(--cream);
+        margin: 0 0 16px;
+        text-shadow: 0 3px 0 rgba(185, 130, 46, 0.45);
+      }
+      h1 .pink { color: var(--sakura); }
+      .lineage {
+        font-size: 1.13rem; font-weight: 700; line-height: 1.5;
+        color: var(--gold-soft);
+        margin: 0 0 16px;
+      }
+      .hero-lede { margin: 0 0 14px; max-width: 34rem; }
+      .hero-lede strong { color: var(--cream); }
+      .hero-note {
+        margin: 0 0 26px; max-width: 34rem; color: var(--muted); font-size: 0.98rem;
+      }
+      .hero-note strong { color: var(--sakura); font-weight: 700; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 22px;
+        border-radius: 999px; border: 1px solid transparent;
+        font-family: inherit; font-size: 1rem; font-weight: 800;
+        text-decoration: none; cursor: pointer;
+      }
+      .btn-gold { background: var(--gold); color: #23180a; }
+      .btn-gold:hover { background: var(--gold-soft); }
+      .btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+      .hero-figure { position: relative; margin: 0; }
+      .hero-figure img {
+        width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+        border-radius: 22px;
+        box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .hero-figure figcaption {
+        margin-top: 10px; font-size: 0.9rem; color: var(--muted); text-align: center;
+      }
+      .petal { position: absolute; pointer-events: none; opacity: 0.75; }
+      @media (prefers-reduced-motion: no-preference) {
+        .petal { animation: drift 9s ease-in-out infinite alternate; }
+        .petal.p2 { animation-duration: 12s; animation-delay: -4s; }
+        @keyframes drift {
+          from { transform: translateY(0) rotate(0deg); }
+          to { transform: translateY(16px) rotate(24deg); }
+        }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 38px 0; }
+      .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+      .section-head svg { flex: none; }
+      h2 {
+        font-family: "Luckiest Guy", "Baloo 2", sans-serif; font-weight: 400;
+        font-size: clamp(1.7rem, 5.4vw, 2.5rem); line-height: 1.1;
+        color: var(--cream); margin: 0; letter-spacing: 0.01em;
+      }
+      .section-intro { color: var(--muted); max-width: 44rem; margin: 0 0 24px; }
+      .section-intro strong { color: var(--body-text); }
+
+      /* ---------- Filter ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+      .chip {
+        min-height: 44px; padding: 8px 20px; border-radius: 999px;
+        background: var(--panel); color: var(--body-text);
+        border: 1px solid rgba(183, 193, 218, 0.3);
+        font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      }
+      .chip:hover { border-color: var(--gold); }
+      .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #23180a; }
+
+      /* ---------- Shelf cards ---------- */
+      .shelf { display: grid; gap: 22px; }
+      @media (min-width: 700px) { .shelf { grid-template-columns: 1fr 1fr; } }
+      .card {
+        background: linear-gradient(180deg, var(--panel-soft), var(--panel));
+        border: 1px solid rgba(183, 193, 218, 0.16);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      }
+      .card[hidden] { display: none; }
+      .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .card-kind { margin: 0; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sakura); }
+      .card h3 { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--cream); }
+      .card p { margin: 0; }
+      .card .desc { color: var(--body-text); }
+      .card-foot {
+        margin-top: auto; padding-top: 14px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+        border-top: 1px dashed rgba(183, 193, 218, 0.25);
+      }
+      .status {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 6px 13px; border-radius: 999px;
+        font-size: 0.88rem; font-weight: 800; line-height: 1.25;
+      }
+      .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+      .status-live { background: rgba(238, 194, 94, 0.16); color: var(--gold-soft); border: 1px solid rgba(238, 194, 94, 0.55); }
+      .status-watch { background: rgba(246, 169, 188, 0.14); color: var(--sakura); border: 1px solid rgba(246, 169, 188, 0.55); }
+      .status-soon { background: rgba(183, 193, 218, 0.1); color: var(--muted); border: 1px solid rgba(183, 193, 218, 0.4); }
+      .price { margin-left: auto; font-weight: 800; color: var(--cream); white-space: nowrap; }
+      .price small { display: block; font-weight: 600; color: var(--muted); font-size: 0.8rem; text-align: right; }
+
+      /* ---------- Earn the shelf ---------- */
+      .gates { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: gate; }
+      @media (min-width: 860px) { .gates { grid-template-columns: 1fr 1fr; } .gates li:last-child { grid-column: 1 / -1; } }
+      .gates li {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--panel);
+        border: 1px solid rgba(183, 193, 218, 0.16);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .gate-num {
+        flex: none; width: 44px; height: 44px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--gold); color: #23180a;
+        font-family: "Luckiest Guy", sans-serif; font-size: 1.25rem; padding-top: 3px;
+      }
+      .gates h3 { margin: 2px 0 4px; font-size: 1.18rem; font-weight: 800; color: var(--cream); }
+      .gates p { margin: 0; color: var(--body-text); }
+
+      /* ---------- Closing band ---------- */
+      .closing {
+        text-align: center; padding: 46px 20px 10px;
+      }
+      .closing svg { margin: 0 auto 14px; }
+      .closing .big {
+        font-family: "Luckiest Guy", sans-serif;
+        font-size: clamp(1.8rem, 6vw, 2.9rem); line-height: 1.15;
+        color: var(--cream); margin: 0 0 10px;
+      }
+      .closing p { color: var(--muted); max-width: 36rem; margin: 0 auto; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 44px;
+        border-top: 1px solid var(--line);
+        padding: 26px 0 34px;
+        text-align: center;
+      }
+      .credit { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); margin: 0 0 6px; }
+      .foot-note { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ===== Hero: Luna's 3D World, the first shelf ===== -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hub-name">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#eec25e" d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z"/></svg>
+              The Trading Hub
+            </p>
+            <h1>Luna&rsquo;s <span class="pink">3D World</span></h1>
+            <p class="lineage">Luna's 3D World — a little moon guardian's adventures in numbers, kindness, and song. Designed by Master Paul · Spawned by Mama Avatar (Gina Lee).</p>
+            <p class="hero-lede">This is the house&rsquo;s trading hub — the marketplace that <strong>markets whatever succeeds</strong>. Nothing arrives here on a promise: a product earns its shelf first, and only then does the hub carry it. And everything on its shelves is made the EEEE way: <strong>Educational Enlightenment Empowerment through Entertainment</strong>. The first world on the shelf is Luna&rsquo;s — home of <strong>Mini Gina</strong>, known to everyone simply as <strong>Luna</strong>.</p>
+            <p class="hero-note">Every card below carries its <strong>true status</strong>, plainly marked. If something is not for sale, the card says so. If a price is not set yet, the card says <strong>&ldquo;Price to come.&rdquo;</strong></p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#shelf">See the shelf</a>
+              <a class="btn btn-ghost" href="#earn">How a product earns its shelf</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <svg class="petal" style="top:-14px; left:6%;" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6a9bc" d="M12 2C7 7 4 11 4 15a8 8 0 0 0 16 0c0-4-3-8-8-13Z" transform="rotate(35 12 12) scale(0.8) translate(3 3)"/></svg>
+            <svg class="petal p2" style="top:38%; right:-8px;" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ef7d9b" d="M12 2C7 7 4 11 4 15a8 8 0 0 0 16 0c0-4-3-8-8-13Z" transform="rotate(-30 12 12) scale(0.8) translate(3 3)"/></svg>
+            <img src="assets/hero.webp" alt="Luna's 3D World at night: rolling green hills and pink sakura trees under a big gold crescent moon, with Luna in her pink sakura kimono walking the path toward a warm-lit cottage" />
+            <figcaption>Luna&rsquo;s 3D World — the first shelf of the hub.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== The shelf ===== -->
+      <section id="shelf" aria-labelledby="shelf-title">
+        <div class="wrap">
+          <div class="section-head">
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#eec25e" d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z"/></svg>
+            <h2 id="shelf-title">On the shelf</h2>
+          </div>
+          <p class="section-intro">Four things live at the hub today — the book series, the daily pieces, the colouring line, and Count with Luna. <strong>Read the status on each card:</strong> that is exactly where each one stands.</p>
+
+          <div class="filters" role="group" aria-label="Filter the shelf by status">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="chip" type="button" data-filter="live" aria-pressed="false">Live now</button>
+            <button class="chip" type="button" data-filter="soon" aria-pressed="false">Coming soon</button>
+          </div>
+
+          <div class="shelf">
+            <article class="card" data-group="live">
+              <img src="assets/books.webp" alt="A stack of nine storybooks with crescent moon, sakura and green-hill covers, beside a lantern and a small gold crescent charm" />
+              <div class="card-body">
+                <p class="card-kind">Book series · 9 books</p>
+                <h3>Luna the Moon Light — Luna&rsquo;s 3D World Series</h3>
+                <p class="desc">The nine-book series at the heart of Luna&rsquo;s world. The teaser campaign is live now — the books themselves are <strong>not yet for sale</strong>.</p>
+                <div class="card-foot">
+                  <span class="status status-live">Teaser campaign live</span>
+                  <span class="price">Price to come<small>Not yet for sale</small></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-group="live">
+              <img src="assets/diary.webp" alt="Luna's diary desk by lantern light: an open diary, a sakura branch in a vase, and a gold crescent moon through the round window" />
+              <div class="card-body">
+                <p class="card-kind">Daily video series</p>
+                <h3>Luna&rsquo;s Diary — Daily Pieces</h3>
+                <p class="desc">A new piece every day: the world alive, day by day. This is the living face of Luna&rsquo;s 3D World — here to watch, <strong>not a product for sale</strong>.</p>
+                <div class="card-foot">
+                  <span class="status status-watch">Watch now — new piece every day</span>
+                  <span class="price">Not for sale<small>Here to watch</small></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-group="soon">
+              <img src="assets/coloring.webp" alt="Colouring pages from Luna's world — a crescent moon outline and a sakura branch half coloured in pink and gold, with crayons beside them" />
+              <div class="card-body">
+                <p class="card-kind">Colouring line</p>
+                <h3>Luna&rsquo;s World Colouring Line</h3>
+                <p class="desc">Pages from Luna&rsquo;s world to colour in — crescent moons, sakura blossoms, and the hills of home, waiting for crayons.</p>
+                <div class="card-foot">
+                  <span class="status status-soon">Coming soon</span>
+                  <span class="price">Price to come</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-group="soon">
+              <img src="assets/count.webp" alt="A wooden counting frame with ten pink and gold beads under a starry midnight sky, with glowing gold stars rising above it" />
+              <div class="card-body">
+                <p class="card-kind">Counting with Luna</p>
+                <h3>Count with Luna</h3>
+                <p class="desc">Counting the Luna way — beads, stars and first numbers under the crescent moon, one by one.</p>
+                <div class="card-foot">
+                  <span class="status status-soon">Coming soon</span>
+                  <span class="price">Price to come</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== How a product earns its shelf ===== -->
+      <section id="earn" aria-labelledby="earn-title">
+        <div class="wrap">
+          <div class="section-head">
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#eec25e" d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z"/></svg>
+            <h2 id="earn-title">How a product earns its shelf</h2>
+          </div>
+          <p class="section-intro">The hub markets whatever succeeds — and &ldquo;succeeds&rdquo; has a meaning here. Before anything is listed, it passes all five gates:</p>
+
+          <ol class="gates">
+            <li>
+              <span class="gate-num" aria-hidden="true">1</span>
+              <div>
+                <h3>Finished and gated</h3>
+                <p>It exists, finished, and has passed its quality gates. No sketches and no promises take a shelf.</p>
+              </div>
+            </li>
+            <li>
+              <span class="gate-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Shown to its audience</h3>
+                <p>Real people beyond the house that made it have seen it, watched it, or read it.</p>
+              </div>
+            </li>
+            <li>
+              <span class="gate-num" aria-hidden="true">3</span>
+              <div>
+                <h3>Measured evidence of success</h3>
+                <p>Its success is measured, not felt. The evidence is what carries it to the shelf.</p>
+              </div>
+            </li>
+            <li>
+              <span class="gate-num" aria-hidden="true">4</span>
+              <div>
+                <h3>Exactly true facts</h3>
+                <p>Every word on its card is exactly true — its status, what it is, and its price. Nothing dressed up, nothing invented.</p>
+              </div>
+            </li>
+            <li>
+              <span class="gate-num" aria-hidden="true">5</span>
+              <div>
+                <h3>Listed on Master Paul&rsquo;s word</h3>
+                <p>The final say is his. A product is listed only on Master Paul&rsquo;s word — and not before all four gates above it have been passed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== Closing ===== -->
+      <div class="closing wrap">
+        <svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><path fill="#eec25e" d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z"/></svg>
+        <p class="big">We market whatever succeeds.</p>
+        <p>When the next product earns its shelf, it will stand here beside Luna&rsquo;s 3D World — with its true status on its card, like everything else at the hub.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="credit">Designed by Master Paul · Spawned by Mama Avatar</p>
+        <p class="foot-note">The Trading Hub · Demo storefront · Home of Luna&rsquo;s 3D World and Mini Gina (Luna)</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var filter = chip.getAttribute("data-filter");
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+            });
+            cards.forEach(function (card) {
+              var show = filter === "all" || card.getAttribute("data-group") === filter;
+              card.hidden = !show;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

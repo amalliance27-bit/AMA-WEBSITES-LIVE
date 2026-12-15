@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Why Instagram Disabled the Accounts</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface2:#efece4; --ink:#1a1d21; --muted:#5b6068; --line:#ddd8cc;
+  --accent:#9a3b26; --accent-soft:#fbeee9; --good:#1f6b4a; --good-soft:#e6f3ec; --warn:#7a5a12; --warn-soft:#fdf3d7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --surface:#1e2126; --surface2:#262a30; --ink:#eef0f2; --muted:#a8adb5; --line:#343941; --accent:#e88a6e; --accent-soft:#2e211d; --good:#6fd3a3; --good-soft:#1d2f27; --warn:#e8c96a; --warn-soft:#2e2a1a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}
+header{padding:36px 0 8px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.lede{font-size:19px;color:var(--muted);max-width:680px;margin:0}
+.verdict{margin:28px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px}
+.verdict strong.label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.verdict p{margin:0;font-size:19px;line-height:1.55}
+.verdict p b{color:var(--ink)}
+.meta{font-size:14px;color:var(--muted);margin-top:12px}
+h2{font-family:Georgia,serif;font-size:28px;line-height:1.2;margin:44px 0 6px;letter-spacing:-.01em}
+h2+p.sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0 4px}
+@media(min-width:640px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact .k{font-weight:700;font-size:15px;margin-bottom:4px}
+.fact p{font-size:15px;color:var(--muted);margin:0;line-height:1.5}
+.timeline{border-left:3px solid var(--line);margin:18px 0 0 6px;padding-left:22px;display:grid;gap:20px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-date{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tl-item p{margin:2px 0 0;font-size:16px}
+.rank{display:grid;gap:12px;margin-top:16px}
+.rank-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.rank-top{display:flex;gap:12px;align-items:flex-start}
+.rank-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:16px}
+.rank-card h3{margin:2px 0 4px;font-size:17px;line-height:1.3}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;margin-top:2px}
+.badge-high{background:var(--accent-soft);color:var(--accent)}
+.badge-mid{background:var(--warn-soft);color:var(--warn)}
+.badge-low{background:var(--good-soft);color:var(--good)}
+.rank-card p{font-size:15.5px;color:var(--muted);margin:8px 0 0}
+.callout{border-radius:12px;padding:18px 20px;margin:18px 0}
+.callout.good{background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 25%,transparent)}
+.callout.warn{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent)}
+.callout p:last-child{margin-bottom:0}
+ol.steps{padding-left:22px;margin:12px 0}
+ol.steps li{margin-bottom:14px;padding-left:4px}
+ol.steps li::marker{font-weight:800;color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.do,.dont{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--surface)}
+.do h3{color:var(--good);margin-top:0}.dont h3{color:var(--accent);margin-top:0}
+.do ul,.dont ul{margin:0;padding-left:18px}
+.do li,.dont li{margin-bottom:8px;font-size:15.5px}
+.sources{font-size:14.5px;color:var(--muted)}
+.sources li{margin-bottom:8px;word-break:break-word}
+.sources a{display:inline-block;min-height:36px;padding:6px 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.small{font-size:14.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Why Instagram disabled the accounts</h1>
+<p class="lede">What Meta's own rules actually say about AI content — and what most likely caused the disables. Researched 3 December 2026 from Meta's pages and dated reporting.</p>
+</header>
+
+<section class="verdict" aria-label="Verdict">
+<strong class="label">The short answer</strong>
+<p>Posting AI-generated content — <b>even an AI face or character — does not by itself get an account disabled</b> under Meta's published rules. The penalty for unlabelled realistic AI content is loss of recommendations (reach), not a ban. Clearly stylised cartoons and animation are expressly exempt from the label requirement. The disables here most likely came from <b>making replacement accounts after a disable</b> and <b>posting ~25 posts in one day on a fresh account</b> — not from Luna being AI.</p>
+<p class="meta">No Meta page was found that says AI-generated content by itself disables an account. Meta's own wording: “We will keep this content on our platforms so we can add informational labels and context, unless the content otherwise violates our policies.”</p>
+</section>
+
+<div class="grid3">
+  <div class="fact"><div class="k">AI penalty = reach, not ban</div><p>From 2 Dec 2026, unlabelled realistic AI content can be made ineligible for recommendations on Instagram and Facebook. Creators are notified and can regain eligibility by disclosing AI use or requesting a review.</p></div>
+  <div class="fact"><div class="k">Cartoons are exempt</div><p>“Content that is clearly stylised, such as cartoons and animations… do not require disclosure.” If Luna reads as a visible 3D cartoon, the per-post AI label is not required — though adding it voluntarily is still safest.</p></div>
+  <div class="fact"><div class="k">Timing matters</div><p>The first disable was 29 Nov 2026 — before the 2 Dec AI-label update — so that update cannot explain it. The update's penalty is reach in any case, not disablement.</p></div>
+</div>
+
+<h2>What happened — timeline</h2>
+<p class="sub">As recorded in the research, with the most likely cause for each event. The exact reason for any single disable cannot be confirmed without the wording on the login notice — Meta rarely names the specific post.</p>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">29 Nov 2026 — Account 1</div><p><strong>Permanently disabled.</strong> Cannot be pinned down from sources alone. Candidates: an identity / child-safety classifier flag on the AI child character, an Account Integrity flag (no visible human owner), or accumulated spam / inauthenticity signals. AI content <em>per se</em> is the least likely explanation. Check the exact notice wording and Account Status before concluding.</p></div>
+  <div class="tl-item"><div class="tl-date">3 Dec 2026 — Account 2</div><p><strong>Disabled after ~25 posts in one day.</strong> Most likely: evasion linkage + bulk / repetitive posting combined — a same-owner, same-content rebuild shortly after a permanent disable, posted in a single-day burst. That matches Meta's evasion and Spam wording almost verbatim.</p></div>
+  <div class="tl-item"><div class="tl-date">Account 3</div><p><strong>Stuck in selfie / identity verification loop.</strong> Consistent with Meta asking for proof of a real human owner after automation / evasion signals — and with repeated retries resetting the cooldown. One clean attempt, then wait (see appeal steps below).</p></div>
+  <div class="tl-item"><div class="tl-date">3 Dec 2026 — New account</div><p><strong>Posting ≤3×/day, spaced out, no bulk.</strong> The <em>pace</em> is safe. The <em>linkage</em> is not: if Meta links it by device, email, phone, name or content to the disabled accounts, its Account Integrity policy allows it to be disabled as evasion regardless of pace.</p></div>
+</div>
+
+<h2>Most likely causes, ranked</h2>
+<p class="sub">Ranked by how directly Meta's own wording links each signal to a disable. Meta publishes no numeric posts-per-day limit — any number quoted elsewhere is practitioner lore, not Meta policy.</p>
+<div class="rank">
+  <article class="rank-card"><div class="rank-top"><div class="rank-num">1</div><div><h3>Creating a replacement account after a disable</h3><span class="badge badge-high">Strongest — direct, named policy</span></div></div><p>Meta's Account Integrity policy says it may disable accounts “owned by the same person or entity as an account that has been disabled” and accounts “created or repurposed to evade a previous account or entity removal, including those assessed to have common ownership and content as previously removed accounts.” Terms of Use §4.1 also makes it a condition that Meta “must not have previously disabled your account.” A new account with the same owner, name, photo and re-uploaded content is the textbook case — and the only signal that explains repeat disables within days even when posting is restrained.</p></article>
+  <article class="rank-card"><div class="rank-top"><div class="rank-num">2</div><div><h3>Bulk posting — 25 posts in one day on a brand-new account</h3><span class="badge badge-high">Direct — Spam policy</span></div></div><p>Meta's Spam Community Standard bans posting “at very high frequencies,” manually or automatically, and allows restrictions at lower frequencies when repetitive content or other inauthenticity signals are present. 25 in a day is far above the 1–3/day practitioners treat as normal, and an hourly cadence looks machine-like. New accounts have lower trust in practice.</p></article>
+  <article class="rank-card"><div class="rank-top"><div class="rank-num">3</div><div><h3>Identical / near-identical re-uploads</h3><span class="badge badge-mid">Strong amplifier, weaker alone</span></div></div><p>Same character, same template, same captions, and re-uploads of the old account's videos count as the “repetitive content” indicator that lowers the Spam threshold. On its own this usually costs recommendations; combined with ranks 1 and 2 it makes the account look like a spam / evasion operation. Re-uploading your own old videos to a new account is treated as unoriginal.</p></article>
+  <article class="rank-card"><div class="rank-top"><div class="rank-num">4</div><div><h3>Posting through a browser — only if it was automated</h3><span class="badge badge-mid">Decisive if scripted; weak if manual</span></div></div><p>Scripting, Selenium / Playwright, extensions, or any tool that logs in with the password and drives instagram.com is banned (Terms §4.2; Account Integrity scripting clause). <strong>Manual posting in a desktop browser is not prohibited</strong> — instagram.com offers posting. The research could not verify which happened here; if a script or tool posted, move this to rank 2. The permitted route is Meta's official Content Publishing API / scheduler on a professional account.</p></article>
+  <article class="rank-card"><div class="rank-top"><div class="rank-num">5</div><div><h3>AI-generated face / character as the content</h3><span class="badge badge-low">Weakest — no disable rule</span></div></div><p>There is no rule against AI personas. The risk is indirect: no human face on the account makes identity checks harder to pass, and a child character can attract extra classifier scrutiny. A labelled, stylised AI character posted slowly by a human on a verified account is the low-risk end of the spectrum.</p></article>
+</div>
+
+<h2>What Meta's AI policy actually requires</h2>
+<h3>The label rule — realistic content only</h3>
+<p>Meta requires disclosure (the “AI info” tool) for organic content with photorealistic video or realistic-sounding audio that was digitally created or altered — including a reel narrated with a realistic AI voiceover. The test is: <em>“If someone could reasonably mistake AI-generated content for a real photo, video, or audio recording, it needs a label.”</em> From 2 Dec 2026 this extends to photorealistic images, alongside a new “Captured with a camera” label for verified camera captures. Until 2 Dec 2026 the requirement did not apply to still images, though Meta could auto-label a detected image.</p>
+<h3>The “AI-generated profile” label (31 Aug 2026)</h3>
+<p>Instagram renamed the old “AI creator” label to <strong>“AI-generated profile”</strong> for profiles that feature an AI-generated person. Accounts featuring such a person without the label “may soon see limits to their reach” — ineligibility for recommendations (Reels / Explore / suggested accounts), appealable via Account Status. Creators who use the label “won't be penalized simply for having an AI-generated person as their profile subject.” People who only use AI to edit photos, polish captions or make graphics do not need it. Profiles that add it proactively see no change to reach.</p>
+<div class="callout warn"><p><strong>The child-character wrinkle — flag it, don't assume it.</strong> Meta can disable after a single occurrence for child sexual exploitation content, and 2025–2026 reporting documents a wave of false positives in that category. A non-sexualised, clearly stylised 3D child character does not, on its face, violate the child-safety policy, and no source found says AI child characters are banned. But it is the one content feature that <em>could</em> produce a single-strike disable if a classifier misreads a video — and it makes a faceless identity check harder to defend. The only way to know is the exact wording on the login notice / Account Status.</p></div>
+<p class="small">A cautionary case from the research: a labelled AI character (“Madam Karman,” ~151k followers) was disabled on 23 Oct 2026 with no prior warning. The suspected trigger was a newly created, barely used Facebook account linked to the fast-growing Instagram account — not being AI. Facebook and Threads were later restored; Instagram was not. The guide's conclusion: “a character with no visible human behind it is exposed, because when something breaks, the platform wants to check the real author.”</p>
+
+<h2>How Instagram disables accounts generally</h2>
+<p>Per Meta's Transparency Center “Disabling accounts” page (updated 17 Jul 2025, as quoted across multiple guides):</p>
+<ul>
+<li><strong>Accumulated strikes:</strong> content breaking Community Standards is removed and may earn a strike. After 5 strikes, “you may receive additional 30-day restrictions from creating content, or we may remove your account, depending on the severity and frequency.” Strikes expire after 1 year. (A separate “Restricting accounts” ladder runs to 10 strikes — the two pages do not reconcile, so don't count on a safe number.)</li>
+<li><strong>Single severe violation:</strong> some violations disable after one occurrence — Meta's example is child sexual exploitation content. Dangerous individuals / organisations and convicted sex-offender accounts are also disabled as soon as Meta becomes aware of them.</li>
+<li><strong>Account integrity / evasion:</strong> accounts created to get around restrictions, and accounts where people misrepresent their identity, are disabled as soon as Meta becomes aware of them.</li>
+</ul>
+<p>Also banned: buying / selling / exchanging engagement, impersonation, and under Terms §4.2 creating accounts or collecting information “in an automated way without our express permission,” buying / selling / transferring any aspect of an account, and using others' login credentials.</p>
+
+<h2>What to do now — appeal first</h2>
+<p class="sub">The single most protective step is to appeal the original account(s) and stop creating replacements while appeals are open. Under Meta's own rules, a new account during an appeal is ban evasion and can kill the new account and harm the original appeal.</p>
+<ol class="steps">
+<li><strong>Log in on the official app or instagram.com and read the whole notice.</strong> Instagram's Help Center: “If you think your account was disabled by mistake, you may be able to ask us to review the decision by logging into Instagram and following the on-screen instructions.” Screenshot the message, reason, review button and any deadline shown. Never use “appeal links” sent by DM or email, and never give a password or login code to anyone promising recovery.</li>
+<li><strong>Follow the on-screen review flow immediately.</strong> Instagram publishes no universal appeal deadline — do not rely on “30 days” or “180 days” (the 180-day figure is from Facebook's help page and varies by region). The date on your own screen is the one that counts. If the screen says no further review is possible, Meta's internal process is over; EU users may still try Appeals Centre Europe (no fee; decision within the last 6 months; it cannot review a suspension based only on linkage to another suspended account).</li>
+<li><strong>Write a short, factual appeal.</strong> Identify the account; state you are the owner / operator (a family brand, real adults behind it); that the content is original AI-generated 3D animation of a fictional child character; that it carries / will carry the AI labels; and that you believe the decision was a mistake. Do not exaggerate — Meta's Terms ban “fraudulent or groundless reports or appeals.” Keep a log: date, account, what was submitted, replies.</li>
+<li><strong>Appeal every linked account separately,</strong> starting with the one that fell first. Linked Facebook / Threads / Instagram accounts can fall together and be restored separately.</li>
+<li><strong>Do identity checks once, cleanly — then wait.</strong> A video selfie (turn your head in different directions) confirms a real person; it is never posted and is deleted within 30 days. Do not hammer retry: rapid re-submissions can reset the cooldown and keep the account in a loop. One clean attempt in good front light, whole face visible, no glasses or hat, same trusted device, stable connection, no VPN — then wait. If offered, an ID upload is the alternative (cover non-essential details; unaltered documents only). Review timing is not published for disabled-account appeals; content reviews “may take up to 90 days”; a video-selfie review is reported as up to ~2 business days to 1–2 weeks.</li>
+<li><strong>If you can still log in, check Account Status</strong> (profile menu → Settings → Account Status) for removed content, features you can't use, and recommendation eligibility — and use “Request a review” there.</li>
+</ol>
+
+<h2>Protecting the new account</h2>
+<div class="callout good"><p><strong>Your current pace is fine.</strong> ≤3 posts/day, spaced out, is within the 1–3/day range practitioners treat as normal and far below any “very high frequency” reading. Pace alone does not cure evasion linkage, though — the appeal above is what protects this account.</p></div>
+<div class="two">
+<div class="do"><h3>Do</h3><ul>
+<li>Turn on the <strong>“AI-generated profile”</strong> label in profile settings — it costs nothing in reach.</li>
+<li>Use the per-post AI label / a clear caption disclosure (“AI-generated 3D animation”) on any video with a realistic AI voiceover or photorealistic element. Meta says adding a label does not itself reduce distribution.</li>
+<li>Post manually in the official app, or via Meta's official API / scheduler on a professional account.</li>
+<li>Vary captions, visuals and posting times. Make meaningfully new edits — don't re-upload the old accounts' videos verbatim.</li>
+<li>Run the account from one consistent device and connection; complete the profile (bio, picture, category); convert to Creator / Business once stable.</li>
+<li>Be ready to complete a video selfie / ID check as the adult owner. If Facebook is wanted, use a Page run from a real person's profile — not a profile in the character's name.</li>
+<li>Keep original project files, scripts, character references and voice IDs off Instagram, plus an email list / second channel.</li>
+</ul></div>
+<div class="dont"><h3>Avoid</h3><ul>
+<li>Creating any further replacement account while an appeal is open.</li>
+<li>Bulk rebuilds — never 25 in a day again. Drip-feed new versions over weeks.</li>
+<li>Posting every hour on the clock; identical captions / hashtags on every post.</li>
+<li>Reusing the disabled accounts' exact handle, photo and video files.</li>
+<li>Linking the new account in the same Accounts Center as a disabled one.</li>
+<li>Any browser script / extension or scheduler that logs in with the password; never give the password to a third-party tool.</li>
+<li>Paying anyone who promises to “unban” the account.</li>
+</ul></div>
+</div>
+<p class="small" style="margin-top:14px"><strong>Warm-up note:</strong> practitioner consensus (not Meta policy — Meta publishes no warm-up schedule) is to build normal use before scaling: browse / watch / save in the niche for several days, a few genuine likes / follows a day, first posts after a few days, then ramp over 2–4 weeks. Don't add a bio link, mass-follow, or bulk-post on day one. No interaction at all is not a violation — the current “no interaction” stance is a fine precaution, not a requirement.</p>
+
+<h2>What we still don't know</h2>
+<ul>
+<li><strong>The exact reason for any of the three disables.</strong> The ranking above is a reasoned inference from Meta's published rules plus the timeline — not a confirmed diagnosis. The notice wording (screenshot it) and Account Status are the only authoritative clues.</li>
+<li><strong>Whether “using a browser to post” meant manual posting or a script / tool.</strong> Manual is not banned; scripted automation is. This changes that signal's rank from last to near-first.</li>
+<li><strong>Any Meta-published daily / hourly post limit, warm-up schedule, appeal success rate, or universal appeal deadline.</strong> None exists on Instagram's own pages; all numbers in circulation are practitioner estimates.</li>
+<li><strong>Whether the Luna videos are photorealistic enough to require a per-post label.</strong> Clearly stylised 3D animation is exempt per the sources; if the footage looks near-photorealistic, the 2 Dec rule would require a label. This is a judgement call on the actual footage, which was not reviewed.</li>
+<li>Two key Meta pages (the “AI info” Help Center page and the Transparency Center “Disabling accounts” page) could not be opened directly in the research session; their wording is taken from multiple independent guides quoting them verbatim and agreeing with each other, plus Meta's newsroom blog, which was verified live.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li>Meta newsroom — Meta's approach to labelling AI-generated content (verified live 3 Dec 2026): <a href="https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/">about.fb.com</a></li>
+<li>TechCrunch, 31 Aug 2026 — Instagram puts new limits on undisclosed AI profiles (verified live): <a href="https://www.techcrunch.com/2026/08/31/instagram-puts-new-limits-on-undisclosed-ai-profiles/">techcrunch.com</a></li>
+<li>PetaPixel, 3 Dec 2026 — AI photos that look real now require a label: <a href="https://petapixel.com/2026/12/03/ai-generated-photos-that-look-real-now-require-a-label-on-instagram/">petapixel.com</a></li>
+<li>MediaNama, 3 Dec 2026 — Meta to limit unlabelled AI content: <a href="https://www.medianama.com/2026/12/223-meta-limit-unlabelled-ai-content-instagram-facebook/">medianama.com</a></li>
+<li>Digital Trends, 2 Dec 2026: <a href="https://www.digitaltrends.com/social-media/instagram-unlabeled-ai-posts-recommendations/">digitaltrends.com</a></li>
+<li>Engadget, 31 Aug 2026: <a href="https://www.engadget.com/2246914/instagram-will-demote-ai-generated-influencers-if-they-dont-clearly-label-their-account/">engadget.com</a></li>
+<li>Oakgen — AI influencer account disabled (verified live; Meta pages read 4 Nov 2026): <a href="https://oakgen.ai/blog/ai-influencer-instagram-account-disabled">oakgen.ai</a></li>
+<li>Meta Spam policy, quoted verbatim: <a href="https://noobclaw.com/blog/meta-high-frequency-posting-rule-2026/">noobclaw.com</a></li>
+<li>Account Integrity / linked disables: <a href="https://saidmediagency.com/blog/instagram-linked-accounts-disabled-together/">saidmediagency.com</a> · <a href="https://saidmediagency.com/blog/why-does-instagram-keep-suspending-my-account/">why accounts keep suspending</a></li>
+<li>Spam / automation tools: <a href="https://saidmediagency.com/blog/instagram-disabled-spam-automation-tools/">saidmediagency.com</a></li>
+<li>Disabling / strikes: <a href="https://www.eff.org/pages/meta-removing-abortion-advocates-accounts-without-warning">eff.org</a> · <a href="https://saidmediagency.com/blog/how-many-reports-instagram-ban/">saidmediagency.com</a> · <a href="https://essentras.com/guides/facebook-account-disabled">essentras.com</a></li>
+<li>Appeals: <a href="https://sucmedia.com/blog/why-was-my-instagram-account-disabled-how-can-i-get-it-back">sucmedia.com</a> · <a href="https://suevu.com/instagram-account-suspended/">suevu.com</a> · <a href="https://aliremote.com/blog/instagram-account-disabled">aliremote.com</a> · <a href="https://essentras.com/guides/instagram-account-disabled-appeal">essentras.com</a></li>
+<li>Video selfie / identity: <a href="https://www.vecosys.com/instagram-video-selfie-verification-not-working/">vecosys.com</a> · <a href="https://delvia.org/instagram/recovery/video-selfie">delvia.org</a> · <a href="https://www.adsspeed.com/en/guides/instagram-confirm-your-identity-id-upload-video-selfie/">adsspeed.com</a></li>
+<li>Automation vs official API: <a href="https://autoadify.com/blog/can-ai-agents-post-without-approval">autoadify.com</a> · <a href="https://www.blurstudio.ai/knowledge/platform-rules-on-automation-what-instagram-linkedin-and-x-say">blurstudio.ai</a></li>
+<li>AI label rules summary: <a href="https://www.getcartsignal.com/instagram-ai-label-rules">getcartsignal.com</a></li>
+<li>Warm-up (practitioner, not Meta): <a href="https://viralis.space/articles/how-to-warm-up-instagram-account">viralis.space</a> · <a href="https://www.tokportal.com/learn/instagram-tiktok-account-warming-strategy-mvtcg22n">tokportal.com</a></li>
+</ul>
+
+<footer>Research snapshot: 3 December 2026. This page summarises Meta's published rules and dated reporting; it is not a confirmed diagnosis of any individual account — only the notice on the account itself can confirm that.</footer>
+</div>
+</body>
+</html>

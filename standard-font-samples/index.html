@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Standard Font Samples</title>
+<style>
+  @font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson.ttf) format("truetype");font-weight:400 700;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url(assets/fonts/fredoka.ttf) format("truetype");font-weight:500 700;font-display:swap}
+  @font-face{font-family:"Lexend";src:url(assets/fonts/lexend.ttf) format("truetype");font-weight:500 800;font-display:swap}
+  @font-face{font-family:"Merriweather";src:url(assets/fonts/merriweather.ttf) format("truetype");font-weight:700 900;font-display:swap}
+  @font-face{font-family:"Nunito";src:url(assets/fonts/nunito.ttf) format("truetype");font-weight:700 900;font-display:swap}
+  @font-face{font-family:"Poppins";src:url(assets/fonts/poppins.ttf) format("truetype");font-weight:600 800;font-display:swap}
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#050505; --panel:#111111; --panel2:#181818;
+    --gold:#f2c14e; --gold-dim:#9a741f;
+    --text:#ffffff; --blue:#7cc4ff; --blue-deep:#0057d9;
+    --line:#3a3a3a;
+    --preview-scale:1;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Atkinson Hyperlegible", Verdana, sans-serif;
+    font-weight:700; line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{ max-width:1180px; margin:0 auto; padding:28px 18px 56px; }
+  h1{
+    font-family:"Fredoka","Atkinson Hyperlegible",sans-serif;
+    font-size:clamp(40px,7vw,64px); line-height:1.05; margin:0 0 14px; color:var(--gold);
+    letter-spacing:.01em;
+  }
+  .intro{ font-size:clamp(22px,3.4vw,28px); margin:0 0 10px; max-width:46ch; }
+  .blue-note{ color:var(--blue); font-size:20px; margin:0 0 26px; max-width:52ch; }
+
+  /* Controls */
+  .controls{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:stretch;
+    margin:0 0 22px;
+  }
+  .control-group{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:10px;
+  }
+  .control-label{ color:var(--blue); font-size:20px; padding:0 6px; }
+  button{
+    min-height:52px; min-width:52px; padding:10px 18px;
+    font:inherit; font-size:20px; font-weight:800;
+    color:var(--text); background:#222; border:2px solid #555; border-radius:12px;
+    cursor:pointer;
+  }
+  button:hover{ border-color:var(--gold); }
+  button:focus-visible{ outline:4px solid var(--blue); outline-offset:2px; }
+  button[aria-pressed="true"]{ background:var(--gold); color:#111; border-color:var(--gold); }
+
+  /* Preview = the third page: profile / reading / teaching */
+  .preview-wrap{ margin:0 0 34px; }
+  .now-showing{ font-size:21px; margin:0 0 10px; }
+  .now-showing strong{ color:var(--gold); }
+  .preview{
+    border:3px solid var(--gold); outline:1px solid var(--gold-dim); outline-offset:6px;
+    border-radius:10px; padding:clamp(22px,4.5vw,44px);
+    background:#000; color:#fff;
+    font-family:"Atkinson Hyperlegible", Verdana, sans-serif;
+  }
+  .preview.light{ background:#fff; color:#111; }
+  .preview .p-kicker{
+    color:var(--blue); font-size:calc(20px * var(--preview-scale));
+    margin:0 0 6px; letter-spacing:.06em;
+  }
+  .preview.light .p-kicker{ color:var(--blue-deep); }
+  .preview h2{
+    font-size:calc(clamp(36px,6vw,54px) * var(--preview-scale));
+    line-height:1.08; margin:0 0 14px; color:var(--gold);
+  }
+  .preview.light h2{ color:#7a5200; }
+  .preview .p-body{ font-size:calc(24px * var(--preview-scale)); margin:0 0 16px; max-width:58ch; }
+  .preview .p-small{ color:var(--blue); font-size:calc(20px * var(--preview-scale)); margin:0 0 22px; max-width:58ch; }
+  .preview.light .p-small{ color:var(--blue-deep); }
+  .preview h3{ font-size:calc(29px * var(--preview-scale)); margin:0 0 10px; }
+  .preview ol{ margin:0; padding-left:1.4em; font-size:calc(23px * var(--preview-scale)); }
+  .preview li{ margin:0 0 8px; }
+  .preview li::marker{ color:var(--gold); }
+  .preview.light li::marker{ color:#7a5200; }
+  .preview .p-foot{
+    margin:24px 0 0; padding-top:16px; border-top:2px solid var(--line);
+    color:var(--blue); font-size:calc(20px * var(--preview-scale));
+  }
+  .preview.light .p-foot{ color:var(--blue-deep); border-top-color:#bbb; }
+
+  /* Size scale */
+  .scale{
+    background:var(--panel); border:2px solid var(--line); border-radius:16px;
+    padding:22px; margin:0 0 34px;
+  }
+  .scale h2{ font-family:"Fredoka",sans-serif; color:var(--gold); font-size:34px; margin:0 0 16px; }
+  .scale p{ margin:0 0 12px; }
+  .s-head{ font-size:40px; line-height:1.15; }
+  .s-sub{ font-size:29px; }
+  .s-body{ font-size:24px; }
+  .s-small{ font-size:20px; color:var(--blue); }
+  .scale .tag{ color:var(--blue); font-size:20px; }
+
+  /* Font cards */
+  .cards-title{ font-family:"Fredoka",sans-serif; color:var(--gold); font-size:clamp(32px,5vw,44px); margin:0 0 8px; }
+  .cards-note{ color:var(--blue); font-size:20px; margin:0 0 20px; }
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:820px){ .grid{ grid-template-columns:1fr 1fr; } }
+  .card{
+    background:var(--panel); border:3px solid var(--line); border-radius:18px; padding:22px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .card.selected{ border-color:var(--gold); background:var(--panel2); }
+  .card .name{ font-size:30px; line-height:1.15; margin:0; }
+  .card .use{ color:var(--blue); font-size:20px; margin:0; }
+  .card .sample-head{ font-size:34px; line-height:1.15; margin:0; color:var(--gold); }
+  .card .sample-body{ font-size:23px; margin:0; }
+  .card .sample-small{ font-size:20px; color:var(--blue); margin:0; }
+  .card .chars{ font-size:22px; margin:0; overflow-wrap:anywhere; }
+  .card button{ margin-top:auto; align-self:flex-start; }
+  .badge{
+    display:none; align-self:flex-start; background:var(--gold); color:#111;
+    font-size:20px; padding:6px 14px; border-radius:999px;
+  }
+  .card.selected .badge{ display:inline-block; }
+
+  .f-atkinson{ font-family:"Atkinson Hyperlegible", Verdana, sans-serif; }
+  .f-lexend{ font-family:"Lexend", Verdana, sans-serif; }
+  .f-fredoka{ font-family:"Fredoka", Verdana, sans-serif; }
+  .f-nunito{ font-family:"Nunito", Verdana, sans-serif; }
+  .f-poppins{ font-family:"Poppins", Verdana, sans-serif; }
+  .f-merriweather{ font-family:"Merriweather", Georgia, serif; }
+
+  .recommend{
+    margin:34px 0 0; border:3px solid var(--gold); border-radius:18px; padding:24px;
+    background:#141005;
+  }
+  .recommend h2{ font-family:"Fredoka",sans-serif; color:var(--gold); font-size:34px; margin:0 0 12px; }
+  .recommend p{ font-size:23px; margin:0 0 12px; max-width:62ch; }
+  .recommend .blue-line{ color:var(--blue); font-size:20px; margin:0; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pick the standard font</h1>
+  <p class="intro">One font for profiles, readings, and teaching pages. Big. Bold. Easy to read.</p>
+  <p class="blue-note">The smaller writing sits in blue, like this line — never smaller than this size.</p>
+
+  <div class="controls" aria-label="Preview controls">
+    <div class="control-group" role="group" aria-label="Text size">
+      <span class="control-label">Size</span>
+      <button type="button" data-size="1" aria-pressed="true">Big</button>
+      <button type="button" data-size="1.18" aria-pressed="false">Bigger</button>
+      <button type="button" data-size="1.38" aria-pressed="false">Biggest</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Page background">
+      <span class="control-label">Page</span>
+      <button type="button" data-bg="dark" aria-pressed="true">Black</button>
+      <button type="button" data-bg="light" aria-pressed="false">White</button>
+    </div>
+  </div>
+
+  <section class="preview-wrap" aria-label="Sample page preview">
+    <p class="now-showing">Now showing: <strong id="nowShowing">Atkinson Hyperlegible</strong></p>
+    <div class="preview" id="preview">
+      <p class="p-kicker">PROFILE &middot; READING &middot; LESSON</p>
+      <h2>The Reading Page</h2>
+      <p class="p-body">We learn one step at a time. Read the big words first. Then read the blue line underneath.</p>
+      <p class="p-small">This blue line holds the smaller writing — a date, a note, or where the reading comes from.</p>
+      <h3>How to use this page</h3>
+      <ol>
+        <li>Look at the name at the top.</li>
+        <li>Read the big words out loud.</li>
+        <li>Finish with the blue line.</li>
+      </ol>
+      <p class="p-foot">Numbers and look-alike letters: 0123456789 &nbsp; I l 1 &nbsp; O 0</p>
+    </div>
+  </section>
+
+  <section class="scale" aria-label="Standard sizes">
+    <h2>The standard sizes</h2>
+    <p class="s-head">Heading — 40 <span class="tag">names and titles</span></p>
+    <p class="s-sub">Sub-heading — 29 <span class="tag">lesson steps</span></p>
+    <p class="s-body">Body words — 24 <span class="tag">the reading itself</span></p>
+    <p class="s-small">Smaller writing in blue — 20. This is the smallest size on the page. Nothing goes under it.</p>
+  </section>
+
+  <h2 class="cards-title">The fonts to choose from</h2>
+  <p class="cards-note">Tap “Use this font” and the sample page above changes to that font.</p>
+
+  <div class="grid" id="fontGrid"></div>
+
+  <section class="recommend">
+    <h2>My pick for the standard</h2>
+    <p><strong>Atkinson Hyperlegible Bold</strong> for the reading and the blue lines. Its letters are shaped so look-alikes never mix up — I, l, and 1 all read differently.</p>
+    <p><strong>Fredoka SemiBold</strong> for headings. It is the house caption font, friendly and strong at big sizes.</p>
+    <p class="blue-line">Say the word and this pair becomes the standard for every profile, reading, and teaching page.</p>
+  </section>
+</main>
+
+<script>
+  var FONTS = [
+    { id:"atkinson", name:"Atkinson Hyperlegible", cls:"f-atkinson",
+      use:"Best for readings and teaching. Made for low-vision readers.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" },
+    { id:"lexend", name:"Lexend", cls:"f-lexend",
+      use:"Wide, open letters. Easy to scan a profile fast.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" },
+    { id:"fredoka", name:"Fredoka SemiBold", cls:"f-fredoka",
+      use:"The house caption font. Strong for headings and names.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" },
+    { id:"nunito", name:"Nunito ExtraBold", cls:"f-nunito",
+      use:"Warm and rounded. Friendly for profiles.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" },
+    { id:"poppins", name:"Poppins Bold", cls:"f-poppins",
+      use:"Clean and modern. Best kept to headings.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" },
+    { id:"merriweather", name:"Merriweather Bold", cls:"f-merriweather",
+      use:"A book font. Good when a reading should feel like a book.",
+      head:"Young Hearts Run Free",
+      body:"We learn one step at a time, and every letter stays clear.",
+      small:"Smaller writing in blue — dates and notes.",
+      chars:"ABCDEFGHIJKLM abcdefghijklm 0123456789 I l 1 O 0" }
+  ];
+
+  var grid = document.getElementById("fontGrid");
+  var preview = document.getElementById("preview");
+  var nowShowing = document.getElementById("nowShowing");
+
+  FONTS.forEach(function(f, i){
+    var card = document.createElement("article");
+    card.className = "card" + (i === 0 ? " selected" : "");
+    card.innerHTML =
+      '<span class="badge">Showing above</span>' +
+      '<h3 class="name ' + f.cls + '">' + f.name + '</h3>' +
+      '<p class="use">' + f.use + '</p>' +
+      '<p class="sample-head ' + f.cls + '">' + f.head + '</p>' +
+      '<p class="sample-body ' + f.cls + '">' + f.body + '</p>' +
+      '<p class="sample-small ' + f.cls + '">' + f.small + '</p>' +
+      '<p class="chars ' + f.cls + '">' + f.chars + '</p>' +
+      '<button type="button" aria-pressed="' + (i === 0 ? "true" : "false") + '">Use this font</button>';
+    var btn = card.querySelector("button");
+    btn.addEventListener("click", function(){
+      grid.querySelectorAll(".card").forEach(function(c){
+        c.classList.remove("selected");
+        c.querySelector("button").setAttribute("aria-pressed","false");
+      });
+      card.classList.add("selected");
+      btn.setAttribute("aria-pressed","true");
+      preview.style.fontFamily = getComputedStyle(card.querySelector(".name")).fontFamily;
+      nowShowing.textContent = f.name;
+      preview.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+    grid.appendChild(card);
+  });
+
+  document.querySelectorAll("[data-size]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-size]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      document.documentElement.style.setProperty("--preview-scale", btn.getAttribute("data-size"));
+    });
+  });
+
+  document.querySelectorAll("[data-bg]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-bg]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      preview.classList.toggle("light", btn.getAttribute("data-bg") === "light");
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Prophete Universal LLC — Your welfare is our concern</title>
+<meta name="description" content="Prophete Universal LLC, Miami, FL. Financial, tax, home, auto and life insurance. Building wealth, protecting families, securing your tomorrow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#06182e; --navy2:#0a2547; --blue:#0b4ea2; --sky:#5b9bd5;
+  --red:#c1272d; --gold:#d9a441;
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#10233c; --muted:#54687f;
+  --line:#dbe3ec; --soft:#eaf0f7;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#050f1d; --surface:#0a1c33; --ink:#eef4fb; --muted:#a9bdd2; --line:#1d3552; --soft:#0d2440; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+button,input,select,textarea{font:inherit}
+button,[role=button],select,summary,input,textarea{min-height:40px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(6,24,46,.96);color:#fff;border-bottom:3px solid var(--red)}
+.bar{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.mark{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid var(--red);background:radial-gradient(circle at 50% 42%,#1456a8,#071f3d 72%);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.04em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.brand b{display:block;font-size:16px;letter-spacing:.13em;line-height:1.1}
+.brand>span:last-child{display:block}
+.brand>span:last-child span{display:block;font-size:11px;letter-spacing:.32em;color:#bcd2ea;margin-top:3px}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;color:#dbe8f6}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.call{background:var(--red);color:#fff!important;padding:11px 16px!important;border-radius:999px;font-weight:800!important;white-space:nowrap}
+@media(max-width:760px){nav a:not(.call){display:none}.brand b{font-size:14px}}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,36,.92) 0%,rgba(4,18,36,.78) 46%,rgba(4,18,36,.18) 78%),linear-gradient(0deg,rgba(4,18,36,.75),transparent 45%)}
+.hero-in{position:relative;z-index:2;padding:84px 0 0}
+.stars{color:#fff;letter-spacing:.55em;font-size:13px}
+.stars i{color:var(--gold);font-style:normal}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.025em;margin:18px 0 0;max-width:11ch;font-weight:900}
+h1 em{font-family:Newsreader,serif;font-weight:600;letter-spacing:-.01em;color:#ffd98a}
+.lede{font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:#e3edf8;max-width:34em;margin:22px 0 0}
+.lede b{color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 64px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px;border:1px solid transparent;min-height:48px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#a81f24}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(6,24,46,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.25);background:rgba(4,18,36,.55);backdrop-filter:blur(6px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 0;padding:16px 0}
+.strip span{font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;padding-right:18px;margin-right:18px;border-right:1px solid rgba(255,255,255,.35)}
+.strip span:last-child{border:0}
+.strip span::before{content:"★ ";color:var(--gold);font-size:11px}
+
+/* sections */
+section{padding:76px 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:900;max-width:18ch}
+h2 em{font-family:Newsreader,serif;font-weight:600;color:var(--blue)}
+@media(prefers-color-scheme:dark){h2 em{color:var(--sky)}}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:42em;margin:16px 0 0}
+
+/* services */
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:36px 0 0}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 19px;font-weight:800;font-size:15px;cursor:pointer;min-height:46px}
+.tab:hover{border-color:var(--blue)}
+.tab[aria-selected=true]{background:var(--navy2);border-color:var(--navy2);color:#fff;box-shadow:inset 0 -3px 0 var(--red)}
+.panel{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px)}
+.panel h3{font-size:clamp(24px,3vw,34px);margin:0 0 12px;letter-spacing:-.015em}
+.panel p{color:var(--muted);line-height:1.65;font-size:16.5px;margin:0}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;gap:12px;align-items:baseline}
+.panel li:last-child{border:0}
+.panel li::before{content:"★";color:var(--gold);font-size:12px;flex:none}
+.panel .ask{margin-top:24px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.split figure{margin:0}
+.split figure img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.split figcaption{color:var(--muted);font-size:13.5px;margin-top:10px}
+.principles{margin-top:30px}
+.principle{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.principle:last-child{border-bottom:1px solid var(--line)}
+.principle .n{font-family:Newsreader,serif;font-style:italic;font-size:26px;color:var(--red)}
+.principle h3{margin:2px 0 6px;font-size:18px}
+.principle p{margin:0;color:var(--muted);line-height:1.6}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* process */
+.dark{background:var(--navy);color:#fff}
+.dark .sub{color:#b9cde2}
+.dark h2 em{color:#ffd98a}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.22)}
+.step{padding:26px 24px 6px 0}
+.step+.step{border-left:1px solid rgba(255,255,255,.22);padding-left:24px}
+.step .n{font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--gold)}
+.step h3{margin:12px 0 8px;font-size:19px}
+.step p{margin:0;color:#b9cde2;line-height:1.6;font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step{border-left:0!important;padding-left:0!important}}
+
+/* faq */
+.faq{max-width:820px;margin-top:34px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:20px 36px 20px 0;position:relative;list-style:none;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;font-size:24px;color:var(--red);font-weight:600}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--muted);line-height:1.65;max-width:44em}
+
+/* contact */
+.contact{background:linear-gradient(135deg,var(--navy2),var(--navy) 65%);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.contact h2{color:#fff}
+.contact .sub{color:#b9cde2}
+.ways{margin-top:30px;display:grid;gap:4px}
+.ways a{display:flex;justify-content:space-between;gap:16px;text-decoration:none;padding:15px 0;border-top:1px solid rgba(255,255,255,.2);font-weight:700;min-height:48px;align-items:center}
+.ways a span{color:#9fb8d2;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.ways a:hover{color:#ffd98a}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9cde2;display:grid;gap:8px}
+input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:13px 15px;font-size:16px;text-transform:none;letter-spacing:normal;font-weight:500}
+select option{color:#10233c}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#8fa9c4}
+form .btn{justify-content:center;border:0;cursor:pointer;width:100%}
+.fine{font-size:13px;color:#8fa9c4;line-height:1.55;margin:0}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#9fb8d2;padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between;font-size:14px}
+.foot b{color:#fff;letter-spacing:.12em}
+.foot a{color:#dbe8f6;text-decoration:none;padding:8px 0;display:inline-block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Prophete Universal LLC — home">
+      <span class="mark" aria-hidden="true">PU</span>
+      <span><b>PROPHETE</b><span>UNIVERSAL LLC</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">Questions</a>
+      <a class="call" href="tel:+17868777635">(786) 877-7635</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img class="bg" src="assets/miami.webp" alt="The Miami skyline at dusk across Biscayne Bay">
+  <div class="wrap hero-in">
+    <p class="stars" aria-hidden="true">★ ★ <i>★</i> ★ ★</p>
+    <h1>Your welfare is <em>our concern.</em></h1>
+    <p class="lede"><b>Building wealth. Protecting families. Securing your tomorrow.</b>
+      One Miami team for your financial, tax, home, auto and life insurance needs — so nothing important falls between the cracks.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="https://wa.me/17868777635?text=Hello%20Prophete%20Universal%2C%20I%27d%20like%20to%20talk%20about%20my%20coverage." target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a class="btn btn-ghost" href="#services">Explore services ↓</a>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap" aria-label="Services">
+    <span>Financial</span><span>Tax</span><span>Home</span><span>Auto</span><span>Life Insurance</span>
+  </div></div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2>Five services. <em>One roof.</em></h2>
+    <p class="sub">Pick a service to see what it covers. Bring one need or bring them all — we look at the whole picture, because your taxes, your home, your car and your family&rsquo;s future all touch each other.</p>
+
+    <div class="tabs" role="tablist" aria-label="Services" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap split">
+    <figure>
+      <img src="assets/family.webp" alt="A family standing on the lawn of their new Florida home, keys in hand">
+      <figcaption>Home is where the plan starts — and what the plan protects.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Why Prophete Universal</p>
+      <h2>Protection that starts with <em>your family,</em> not a policy.</h2>
+      <div class="principles">
+        <div class="principle"><span class="n">01</span><div>
+          <h3>Everything under one roof</h3>
+          <p>Financial guidance, tax services and insurance in one place means one conversation covers the whole household — no repeating your story to five different offices.</p></div></div>
+        <div class="principle"><span class="n">02</span><div>
+          <h3>Plain language, honest answers</h3>
+          <p>What a policy covers, what it doesn&rsquo;t, and what it costs — explained clearly before you sign anything.</p></div></div>
+        <div class="principle"><span class="n">03</span><div>
+          <h3>Miami roots</h3>
+          <p>Based in Miami, Florida, serving the families and drivers of our own community — people we expect to see again.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="process">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold)">How it works</p>
+    <h2>From first call to <em>covered,</em> in four steps.</h2>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><h3>Tell us where you stand</h3>
+        <p>Call or message on WhatsApp. Tell us what you have today — and what keeps you up at night.</p></div>
+      <div class="step"><span class="n">STEP 2</span><h3>We review the whole picture</h3>
+        <p>Home, auto, life, taxes and finances together, so gaps and overlaps show up before they cost you.</p></div>
+      <div class="step"><span class="n">STEP 3</span><h3>You choose, with clear numbers</h3>
+        <p>Options laid out side by side — coverage, limits and cost — with no pressure to decide on the spot.</p></div>
+      <div class="step"><span class="n">STEP 4</span><h3>We stay in your corner</h3>
+        <p>Renewals, tax season, a new car, a new baby — when life changes, your plan changes with it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Your first visit</p>
+      <h2>Bring what you have. <em>We&rsquo;ll sort it out together.</em></h2>
+      <p class="sub">You don&rsquo;t need a perfect file to start. Whatever of these you can find helps us give you exact answers instead of estimates:</p>
+      <div class="principles">
+        <div class="principle"><span class="n">★</span><div><h3>Current policies</h3>
+          <p>Home, auto or life declarations pages — even a photo of them works.</p></div></div>
+        <div class="principle"><span class="n">★</span><div><h3>Last year&rsquo;s tax return</h3>
+          <p>So tax planning and financial guidance start from your real numbers.</p></div></div>
+        <div class="principle"><span class="n">★</span><div><h3>Your questions</h3>
+          <p>The things you&rsquo;ve always meant to ask about coverage. That list is the agenda.</p></div></div>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/advisor.jpg" alt="A couple reviewing documents with an advisor at a table">
+      <figcaption>Every plan starts with a conversation, not a form.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>Asked often, <em>answered plainly.</em></h2>
+    <div class="faq">
+      <details><summary>Can I really handle insurance and taxes in one place?</summary>
+        <p>Yes — that&rsquo;s the point of Prophete Universal. Financial, tax, home, auto and life insurance sit under one roof, so each decision is made with the others in view.</p></details>
+      <details><summary>I already have coverage. Is a review still worth it?</summary>
+        <p>Usually, yes. A review checks whether your limits still match your home&rsquo;s value, your car, and your family&rsquo;s needs — and whether you&rsquo;re paying for overlap you don&rsquo;t need. Bring your current policies and we&rsquo;ll go through them line by line.</p></details>
+      <details><summary>How do I get started?</summary>
+        <p>Call or WhatsApp <a href="tel:+17868777635">(786) 877-7635</a>, or send the form below. Tell us which service you need and we&rsquo;ll set up a time to talk.</p></details>
+      <details><summary>Where are you located?</summary>
+        <p>We&rsquo;re based in Miami, Florida, and serve clients across the community. Reach us at <a href="mailto:propheteuniversal@gmail.com">propheteuniversal@gmail.com</a> or through <a href="https://www.propheteuniversal.com" target="_blank" rel="noopener">www.propheteuniversal.com</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="kicker" style="color:var(--gold)">Get in touch</p>
+        <h2>Your welfare is <em style="color:#ffd98a">our concern.</em></h2>
+        <p class="sub">Tell us what you need protected. We&rsquo;ll take it from there.</p>
+        <div class="ways">
+          <a href="tel:+17868777635">(786) 877-7635 <span>Call</span></a>
+          <a href="https://wa.me/17868777635" target="_blank" rel="noopener">(786) 877-7635 <span>WhatsApp</span></a>
+          <a href="mailto:propheteuniversal@gmail.com">propheteuniversal@gmail.com <span>Email</span></a>
+          <a href="https://www.propheteuniversal.com" target="_blank" rel="noopener">www.propheteuniversal.com <span>Web</span></a>
+        </div>
+      </div>
+      <form id="quote">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" placeholder="Full name" required>
+        </label>
+        <label>I need help with
+          <select name="service" id="serviceSelect">
+            <option>Financial services</option>
+            <option>Tax services</option>
+            <option>Home insurance</option>
+            <option>Auto insurance</option>
+            <option>Life insurance</option>
+            <option>A bit of everything</option>
+          </select>
+        </label>
+        <label>Anything we should know?
+          <textarea name="message" placeholder="e.g. Just bought a home in Miami and need coverage before closing."></textarea>
+        </label>
+        <button class="btn btn-red" type="submit">Send via WhatsApp →</button>
+        <p class="fine">This opens WhatsApp with your message ready to send to (786) 877-7635. Prefer email? <a href="mailto:propheteuniversal@gmail.com" style="color:#ffd98a">propheteuniversal@gmail.com</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>PROPHETE UNIVERSAL LLC</b> &nbsp;·&nbsp; Miami, FL</span>
+    <span>Financial · Tax · Home · Auto · Life Insurance</span>
+    <span><a href="https://www.propheteuniversal.com" target="_blank" rel="noopener">www.propheteuniversal.com</a></span>
+  </div>
+</footer>
+
+<script>
+var SERVICES = [
+  { id:'financial', label:'Financial', title:'Financial services',
+    body:'A plan for where your money is going — built around your family, your goals and your timeline. We look at the whole household picture so saving, protection and taxes pull in the same direction.',
+    points:['Household financial planning','Saving toward goals that matter','Retirement readiness conversations','Guidance in plain language'] },
+  { id:'tax', label:'Tax', title:'Tax services',
+    body:'Tax season handled with care, and planning that runs all year — not just in April. Because your taxes touch your insurance and your finances, we prepare them with the full picture in view.',
+    points:['Individual tax preparation','Year-round tax planning','Help understanding your return','Records organized before deadlines'] },
+  { id:'home', label:'Home', title:'Home insurance',
+    body:'Your home is likely the biggest thing you own. We help you cover the structure, your belongings and your liability — with limits matched to what rebuilding in South Florida really costs.',
+    points:['Dwelling and belongings coverage','Liability protection','Storm and water damage options','Reviews when you renovate or refinance'] },
+  { id:'auto', label:'Auto', title:'Auto insurance',
+    body:'Coverage for the car that gets your family everywhere. We match liability, collision and comprehensive protection to how you actually drive — and review it when life changes.',
+    points:['Liability, collision and comprehensive','Coverage for every driver in the home','Help after an accident, start to finish','Reviews at renewal, not surprises'] },
+  { id:'life', label:'Life', title:'Life insurance',
+    body:'The policy that protects the people, not the property. We help you choose coverage that keeps your family housed, fed and moving forward if the worst happens.',
+    points:['Term and permanent options explained','Coverage sized to your family\u2019s needs','Protection for mortgage and debts','A plan your loved ones can actually use'] }
+];
+
+var tabsEl = document.getElementById('tabs');
+var panelEl = document.getElementById('panel');
+var selectEl = document.getElementById('serviceSelect');
+
+function showService(i){
+  var s = SERVICES[i];
+  Array.prototype.forEach.call(tabsEl.children, function(t, j){
+    t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+  });
+  panelEl.innerHTML =
+    '<div><h3>' + s.title + '</h3><p>' + s.body + '</p>' +
+    '<p class="ask"><a class="btn btn-red" href="#contact" data-service="' + s.title + '">Ask about ' + s.label.toLowerCase() + ' →</a></p></div>' +
+    '<ul>' + s.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>';
+  var ask = panelEl.querySelector('[data-service]');
+  ask.addEventListener('click', function(){
+    selectEl.value = s.title === 'Financial services' ? 'Financial services' : s.title;
+  });
+}
+
+SERVICES.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.className = 'tab'; b.type = 'button'; b.setAttribute('role','tab');
+  b.textContent = s.label;
+  b.addEventListener('click', function(){ showService(i); });
+  tabsEl.appendChild(b);
+});
+showService(0);
+
+document.getElementById('quote').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target;
+  var text = 'Hello Prophete Universal, my name is ' + f.name.value.trim() +
+    '. I need help with: ' + f.service.value + '.' +
+    (f.message.value.trim() ? ' ' + f.message.value.trim() : '');
+  window.open('https://wa.me/17868777635?text=' + encodeURIComponent(text), '_blank');
+});
+</script>
+</body>
+</html>

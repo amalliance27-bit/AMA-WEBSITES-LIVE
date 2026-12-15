@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Ask Morpheus Alliance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #14100d;
+        --bg2: #1e1712;
+        --ink: #fdf6ee;
+        --muted: #d8c9b8;
+        --orange: #f5a83d;
+        --pink: #f2707a;
+        --blue: #3d9be9;
+        --gold: #d4af37;
+        --grad: linear-gradient(92deg, var(--orange), var(--pink) 52%, var(--blue));
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17.5px;
+        line-height: 1.55;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      body.locked { overflow: hidden; }
+      img { max-width: 100%; display: block; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+      #splash, .stage { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; }
+
+      /* ---------- SPLASH COVER ---------- */
+      #splash {
+        position: fixed; inset: 0; z-index: 50;
+        display: grid; place-items: center;
+        overflow: hidden;
+        background: #000;
+      }
+      #splash .door {
+        position: absolute; top: 0; bottom: 0; width: 50.5%;
+        background-image: url("assets/backdrop.jpg");
+        background-size: cover;
+        transition: transform 1.05s cubic-bezier(.7,0,.2,1) .38s;
+      }
+      #splash .door::after {
+        content: ""; position: absolute; inset: 0;
+        background: radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,.42), rgba(0,0,0,.96) 78%);
+      }
+      #splash .door.left { left: 0; background-position: right center; border-right: 2px solid rgba(212,175,55,.55); }
+      #splash .door.right { right: 0; background-position: left center; border-left: 2px solid rgba(212,175,55,.55); }
+      #splash.opening .door.left { transform: translateX(-102%); }
+      #splash.opening .door.right { transform: translateX(102%); }
+      #splash.gone { display: none; }
+
+      .splash-center {
+        position: relative; z-index: 2;
+        width: 100%; max-width: 100vw; min-width: 0;
+        display: flex; flex-direction: column; align-items: center;
+        gap: clamp(14px, 3vh, 26px);
+        padding: 24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        text-align: center;
+        transition: opacity .45s ease, transform .45s ease;
+      }
+      #splash.opening .splash-center { opacity: 0; transform: scale(1.14); pointer-events: none; }
+
+      .slogan {
+        margin: 0;
+        font-size: clamp(12px, 3.4vw, 19px);
+        font-weight: 600;
+        letter-spacing: .2em;
+        max-width: 94vw;
+        text-transform: uppercase;
+        background: var(--grad);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        text-indent: .2em;
+      }
+      .logo-btn {
+        border: 0; padding: 0; background: none; border-radius: 50%;
+        width: min(78vw, 400px, 52vh);
+        aspect-ratio: 1;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .logo-btn::before {
+        content: ""; position: absolute; inset: -7px; border-radius: 50%;
+        background: var(--grad);
+        animation: ringPulse 2.6s ease-in-out infinite;
+      }
+      .logo-btn img {
+        position: relative; width: 100%; height: 100%;
+        border-radius: 50%;
+        box-shadow: 0 24px 70px rgba(0,0,0,.65);
+      }
+      .logo-btn:active img { transform: scale(.985); }
+      @keyframes ringPulse {
+        0%, 100% { opacity: .75; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.018); }
+      }
+      .enter-btn {
+        min-height: 54px;
+        padding: 11px 36px;
+        border: 0; border-radius: 999px;
+        background: var(--grad);
+        color: #1a120a;
+        font-size: 19px; font-weight: 700; letter-spacing: .02em;
+        box-shadow: 0 14px 38px rgba(242,112,122,.35);
+      }
+      .enter-btn:active { transform: scale(.97); }
+      .splash-hint { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- BLACK CHAMBER & BLUE ROOM ---------- */
+      .stage {
+        position: fixed; inset: 0; z-index: 40;
+        display: none;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .stage.show { display: block; animation: stageIn .7s ease both; }
+      .stage.leaving { animation: stageOut .55s ease both; }
+      @keyframes stageIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes stageOut { from { opacity: 1; } to { opacity: 0; } }
+      #chamber {
+        background:
+          radial-gradient(60% 42% at 50% 30%, rgba(212,175,55,.14), transparent 70%),
+          radial-gradient(90% 60% at 50% 108%, rgba(120,120,140,.13), transparent 65%),
+          #000;
+      }
+      #blueRoom {
+        background:
+          radial-gradient(65% 45% at 50% 26%, rgba(61,155,233,.34), transparent 72%),
+          radial-gradient(90% 60% at 50% 112%, rgba(20,80,180,.28), transparent 65%),
+          linear-gradient(180deg, #041a3d 0%, #020b1f 55%, #01040d 100%);
+      }
+      .stage-inner {
+        min-height: 100%;
+        max-width: 640px; margin: 0 auto;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: clamp(16px, 3vh, 26px);
+        padding: 66px 18px calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        text-align: center;
+      }
+      .gothic { font-family: "Pirata One", "Fredoka", serif; font-weight: 400; }
+      .question {
+        margin: 0;
+        font-size: clamp(38px, 10vw, 59px);
+        line-height: 1.12;
+        color: #f3e5c3;
+        text-shadow: 0 0 26px rgba(212,175,55,.45), 0 4px 18px rgba(0,0,0,.9);
+      }
+      #blueRoom .question { color: #d6ecff; text-shadow: 0 0 26px rgba(61,155,233,.65), 0 4px 18px rgba(0,0,0,.9); }
+      .stage-hint { margin: 0; color: var(--muted); font-size: 17px; }
+      #blueRoom .stage-hint { color: #a9cbe8; }
+      .hear-again {
+        min-height: 34px; padding: 5px 14px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(253,246,238,.4);
+        background: rgba(0,0,0,.35);
+        color: var(--ink); font-size: 13px; font-weight: 600;
+      }
+      .name-display {
+        min-width: min(88vw, 440px); min-height: 54px;
+        padding: 6px 14px;
+        border-bottom: 2.5px solid rgba(212,175,55,.8);
+        font-size: clamp(27px, 7.4vw, 38px); font-weight: 600; line-height: 1.25;
+        color: #fff; word-break: break-word;
+      }
+      .name-display .placeholder { color: rgba(253,246,238,.34); font-weight: 500; }
+      .name-display .caret {
+        display: inline-block; width: 3px; height: .95em;
+        margin-left: 3px; vertical-align: -0.12em;
+        background: var(--gold);
+        animation: caretBlink 1.1s steps(1) infinite;
+      }
+      @keyframes caretBlink { 50% { opacity: 0; } }
+      .shake { animation: shakeX .45s ease; }
+      @keyframes shakeX {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-9px); } 40% { transform: translateX(9px); }
+        60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
+      }
+      /* Keyboard looser and brought up, so the yin yang stays in sight */
+      #chamber .stage-inner { justify-content: flex-start; padding-top: 26px; padding-left: 10px; padding-right: 10px; gap: clamp(12px, 2.2vh, 20px); }
+      #chamber .question { font-size: clamp(37px, 9.9vw, 54px); }
+      #chamber .yinyang-btn { width: 100px; height: 100px; }
+      .keyboard { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; }
+      .krow { display: flex; gap: 7px; justify-content: center; }
+      .key {
+        flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 2px;
+        border-radius: 12px;
+        border: 1px solid rgba(212,175,55,.38);
+        background: rgba(255,255,255,.06);
+        color: #fdf6ee; font-size: 18.5px; font-weight: 600;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .key:active { background: rgba(212,175,55,.42); }
+      /* Q W E and O P get wider keys and a little air on both sides */
+      .key[data-letter="Q"], .key[data-letter="W"], .key[data-letter="E"],
+      .key[data-letter="O"], .key[data-letter="P"] { flex: 1.22 1 0; }
+      .key[data-letter="W"] { margin-left: 3px; margin-right: 3px; }
+      .key[data-letter="E"] { position: relative; left: -2px; margin-left: 4px; margin-right: 4px; }
+      .key[data-letter="P"] { margin-left: 5px; }
+      .key.wide { flex: 1.7 1 0; font-size: 18px; }
+      .key.space { flex: 4.2 1 0; font-size: 16px; letter-spacing: .14em; }
+      #blueRoom .key { border-color: rgba(130,195,255,.45); background: rgba(61,155,233,.1); }
+      #blueRoom .key:active { background: rgba(61,155,233,.45); }
+
+      .yinyang-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .yinyang-btn {
+        width: 116px; height: 116px;
+        border: 0; padding: 0; background: none; border-radius: 50%;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .yinyang-btn svg {
+        width: 100%; height: 100%; display: block;
+        animation: yyTurn 16s linear infinite;
+        filter: drop-shadow(0 0 16px rgba(212,175,55,.55));
+      }
+      #blueRoom .yinyang-btn svg { filter: drop-shadow(0 0 16px rgba(61,155,233,.8)); }
+      .yinyang-btn.burst svg { animation: yyBurst 1s cubic-bezier(.2,.7,.3,1) both; }
+      @keyframes yyTurn { to { transform: rotate(360deg); } }
+      @keyframes yyBurst { to { transform: rotate(720deg) scale(1.12); } }
+      .yinyang-btn:active { transform: scale(.96); }
+      .press-label { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .08em; color: #f3e5c3; }
+      #blueRoom .press-label { color: #d6ecff; }
+
+      .welcome-line {
+        margin: 0;
+        font-family: "Pirata One", "Fredoka", serif; font-weight: 400;
+        font-size: clamp(40px, 10.6vw, 62px);
+        line-height: 1.14; color: #fff;
+        text-shadow: 0 0 30px rgba(61,155,233,.75);
+      }
+      .welcome-line .wname, .question .wname { color: #8fd0ff; }
+      /* Sung welcome: "Welcome" pulses out, the name fades in pulsing
+         right behind it as it is spoken — no long gap. */
+      .w-first, .w-second { display: inline-block; }
+      .w-second { opacity: 0; }
+      .welcome-sing .w-first { animation: welcomePulse .6s ease both; }
+      .welcome-sing .w-second { animation: nameFadePulse .65s ease .32s both; }
+      @keyframes welcomePulse {
+        0% { opacity: .45; transform: scale(.95); }
+        45% { opacity: 1; transform: scale(1.11); text-shadow: 0 0 42px rgba(61,155,233,.95); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes nameFadePulse {
+        0% { opacity: 0; transform: scale(.92) translateY(7px); }
+        55% { opacity: 1; transform: scale(1.13); text-shadow: 0 0 42px rgba(143,208,255,.95); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .w-second { opacity: 1; }
+        .welcome-sing .w-first, .welcome-sing .w-second { animation: none; }
+      }
+      .birth-block {
+        display: flex; flex-direction: column; align-items: center;
+        gap: clamp(16px, 3vh, 24px); width: 100%;
+        opacity: 0; transform: translateY(14px);
+        transition: opacity .8s ease, transform .8s ease;
+        pointer-events: none;
+      }
+      .birth-block.reveal { opacity: 1; transform: none; pointer-events: auto; }
+      .choice-row { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+      .choice-btn {
+        min-height: 50px; padding: 10px 32px;
+        border-radius: 999px; font-size: 19px; font-weight: 700;
+      }
+      .choice-yes { border: 0; background: linear-gradient(92deg, #3d9be9, #7cc4ff); color: #02101f; box-shadow: 0 12px 32px rgba(61,155,233,.4); }
+      .choice-no { border: 2px solid rgba(214,236,255,.55); background: none; color: #d6ecff; }
+      .date-entry { display: none; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
+      .date-entry.show { display: flex; animation: stageIn .6s ease both; }
+      .date-boxes { display: flex; align-items: flex-end; gap: 10px; justify-content: center; }
+      .dbox-wrap { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+      .dbox-wrap label { font-size: 14px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #a9cbe8; }
+      .dbox {
+        min-width: 84px; min-height: 68px;
+        display: grid; place-items: center;
+        padding: 6px 10px;
+        border: 2px solid rgba(130,195,255,.4); border-radius: 16px;
+        background: rgba(2,16,38,.65);
+        font-size: 32px; font-weight: 700; color: #fff; letter-spacing: .06em;
+      }
+      .dbox.year { min-width: 128px; }
+      .dbox.active { border-color: #7cc4ff; box-shadow: 0 0 0 3px rgba(61,155,233,.35), 0 0 22px rgba(61,155,233,.45); }
+      .dbox .dplaceholder { color: rgba(214,236,255,.32); }
+      .date-sep { font-size: 32px; font-weight: 700; color: #7cc4ff; padding-bottom: 12px; }
+      .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; width: 100%; max-width: 340px; }
+      .numpad .key { min-height: 60px; font-size: 24px; }
+
+
+      /* ---------- STEPPED BIRTH JOURNEY (month / day / attitude / year / zodiac / moon) ---------- */
+      .panel { display: none; flex-direction: column; align-items: center; gap: clamp(11px, 2vh, 18px); width: 100%; }
+      .panel .question { font-size: clamp(31px, 8.4vw, 46px); }
+      .panel .yinyang-btn { width: 94px; height: 94px; }
+      .panel .numpad .key { min-height: 52px; }
+      #blueRoom .stage-inner { padding-top: 32px; }
+      .panel.show { display: flex; animation: stageIn .6s ease both; }
+      /* Birth month / day / year: leave the top and the square alone.
+         The touch-numbers line sits on one line, shrunk a bit, and the
+         keyboard and yin yang come all the way up under it, stretched
+         to use all the space below. */
+      #blueRoom .stage-inner:has(> #panelMonth.show, > #panelDay.show, > #panelYear.show) {
+        justify-content: flex-start; gap: 0;
+        padding-bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #panelMonth, #panelDay, #panelYear { flex: 1 1 auto; gap: 5px; }
+      #panelMonth .yinyang-btn, #panelDay .yinyang-btn, #panelYear .yinyang-btn { width: 84px; height: 84px; }
+      #panelMonth .stage-hint, #panelDay .stage-hint, #panelYear .stage-hint {
+        font-size: clamp(13.5px, 4.3vw, 15.5px); line-height: 1.3; white-space: nowrap;
+      }
+      #panelMonth .slot-word, #panelDay .slot-word, #panelYear .slot-word { min-height: 17px; font-size: 18px; }
+      /* Tight and nice like the name keyboard, using all the space
+         below the touch line, so the yin yang stays in sight. */
+      #panelMonth .numpad, #panelDay .numpad, #panelYear .numpad {
+        flex: 1 1 auto; width: 100%; max-width: 600px; gap: 7px;
+        min-height: 229px; grid-auto-rows: 1fr;
+      }
+      #panelMonth .yinyang-wrap, #panelDay .yinyang-wrap, #panelYear .yinyang-wrap { gap: 6px; margin-top: 4px; }
+      /* One layout for all the journey pages: everything brought up,
+         tight, using the space, fitting one page with the yin yang
+         seen — top, dots, and gothic headings kept as they are. */
+      #blueRoom .stage-inner {
+        justify-content: flex-start; gap: 10px; padding-top: 18px;
+        padding-bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .panel { flex: 1 1 auto; gap: 8px; }
+      .panel .yinyang-btn { width: 84px; height: 84px; }
+      .panel .yinyang-wrap { gap: 6px; margin-top: auto; padding-top: 4px; }
+      .birth-block { gap: 14px; }
+      .answer-grid { flex: 1 1 auto; align-content: stretch; }
+      .answer-btn { flex: 1 1 42%; }
+      #chamber .stage-inner { gap: 9px; padding-top: 18px; }
+      #chamber .keyboard { gap: 7px; }
+      #chamber .yinyang-btn { width: 90px; height: 90px; }
+      #chamber .yinyang-wrap { gap: 6px; }
+      /* Birth month only: top and square untouched. The touch-numbers
+         line stays on one line under the square. The bottom was
+         over-shrunk and pulled too high, so it eases back down a
+         little: taller number keys, and the yin yang and its Press
+         label sit a little lower under them. */
+      #panelMonth .slot-word { min-height: 20px; line-height: 1.15; margin-top: -2px; }
+      #panelMonth .stage-hint { white-space: nowrap; max-width: 100%; margin-top: -2px; }
+      #panelMonth .numpad {
+        flex: 0 0 auto; min-height: 0; max-width: 440px;
+        gap: 7px; grid-auto-rows: 53px; margin-top: 4px;
+      }
+      #panelMonth .numpad .key { min-height: 0; font-size: 24px; }
+      #panelMonth .yinyang-wrap { margin-top: 8px; }
+      /* Welcome / birth-date block: the raise is reversed. The whole
+         block sits lower on the page again, centred as before, with
+         the wider space restored between Welcome and the question.
+         The journey panels keep their brought-up layout. */
+      #blueRoom .stage-inner:not(:has(> .panel.show)) {
+        justify-content: center;
+        padding-top: 66px;
+        gap: clamp(24px, 4.5vh, 38px);
+      }
+      #birthBlock { gap: clamp(18px, 3.2vh, 26px); }
+      .slot {
+        min-width: 124px; min-height: 56px;
+        display: grid; place-items: center;
+        padding: 5px 16px;
+        border: 2.5px solid #7cc4ff; border-radius: 17px;
+        background: rgba(2,16,38,.7);
+        font-size: 31px; font-weight: 700; color: #fff; letter-spacing: .14em;
+        box-shadow: 0 0 0 3px rgba(61,155,233,.3), 0 0 26px rgba(61,155,233,.5);
+      }
+      .slot.year-slot { min-width: 180px; letter-spacing: .1em; }
+      .slot .dplaceholder { color: rgba(214,236,255,.32); }
+      .slot-word { margin: 0; min-height: 26px; font-size: 20.5px; font-weight: 700; color: #8fd0ff; letter-spacing: .04em; }
+      .step-dots { display: flex; gap: 9px; justify-content: center; }
+      .step-dots span { width: 11px; height: 11px; border-radius: 50%; background: rgba(214,236,255,.28); }
+      .step-dots span.on { background: #7cc4ff; box-shadow: 0 0 12px rgba(61,155,233,.9); }
+      .big-number {
+        margin: 0; font-size: clamp(72px, 20.5vw, 110px); line-height: 1; font-weight: 700; color: #fff;
+        text-shadow: 0 0 38px rgba(61,155,233,.85), 0 4px 18px rgba(0,0,0,.9);
+      }
+      /* Triangle: the one adjective on top, the nouns underneath */
+      .attitude-words {
+        margin: 0; font-size: clamp(26px, 7vw, 38px); font-weight: 700; line-height: 1.25; color: #d6ecff;
+        display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+      }
+      .attitude-words .aw-bottom, .summary-card .aw-bottom {
+        display: flex; flex-wrap: wrap; justify-content: center; column-gap: .35em;
+      }
+      .aw1 { color: #8fd0ff; } .aw2 { color: #f5a83d; } .aw3 { color: #f2707a; }
+      .sum-line { margin: 0; color: #a9cbe8; font-size: 18px; }
+      .zodiac-name { margin: 0; font-size: clamp(40px, 10.4vw, 61px); line-height: 1.1; font-weight: 700; color: #fff; text-shadow: 0 0 34px rgba(212,175,55,.75); }
+      .zodiac-spirit { margin: 0; font-size: clamp(24px, 6.5vw, 35px); font-weight: 600; color: #f3e5c3; }
+      /* Dark moon room: night sky, moon, flying stars */
+      #blueRoom { transition: background 1.2s ease; }
+      #blueRoom.night {
+        background:
+          radial-gradient(55% 38% at 82% 12%, rgba(243,229,195,.20), transparent 70%),
+          radial-gradient(80% 55% at 50% 110%, rgba(30,50,110,.35), transparent 65%),
+          linear-gradient(180deg, #02030a 0%, #04061a 55%, #010208 100%);
+      }
+      .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+      #blueRoom.night .sky { opacity: 1; }
+      .moon {
+        position: absolute; top: 5%; right: 9%; width: 92px; height: 92px; border-radius: 50%;
+        background: radial-gradient(circle at 38% 36%, #fffbe9, #f3e5c3 58%, #d9c48f);
+        box-shadow: 0 0 44px 14px rgba(243,229,195,.45), 0 0 110px 40px rgba(243,229,195,.18);
+      }
+      .moon::after {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: radial-gradient(circle at 68% 62%, rgba(180,155,95,.35) 0 9px, transparent 10px),
+                    radial-gradient(circle at 42% 74%, rgba(180,155,95,.3) 0 6px, transparent 7px),
+                    radial-gradient(circle at 58% 30%, rgba(180,155,95,.28) 0 5px, transparent 6px);
+      }
+      .star { position: absolute; border-radius: 50%; background: #fff; animation: starFly linear infinite, starTwinkle ease-in-out infinite alternate; }
+      @keyframes starFly { from { transform: translate(0,0); } to { transform: translate(-46vw, 30vh); } }
+      @keyframes starTwinkle { from { opacity: .25; } to { opacity: 1; } }
+      #blueRoom .stage-inner { position: relative; z-index: 2; }
+      .answer-grid { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; width: 100%; max-width: 540px; }
+      .answer-btn {
+        min-height: 50px; padding: 10px 22px; border-radius: 999px;
+        border: 2px solid rgba(214,236,255,.5); background: rgba(4,10,34,.55);
+        color: #eaf5ff; font-size: 19px; font-weight: 700;
+      }
+      .answer-btn:active, .answer-btn.picked { background: linear-gradient(92deg, #3d9be9, #7cc4ff); color: #02101f; border-color: transparent; }
+      .summary-card {
+        width: 100%; max-width: 540px; text-align: center;
+        border: 2px solid rgba(212,175,55,.75); border-radius: 24px;
+        background: rgba(2,6,24,.72); padding: 16px 18px;
+        box-shadow: 0 0 34px rgba(212,175,55,.25);
+      }
+      .summary-card p { margin: 0 0 12px; font-size: 18.5px; color: #eaf5ff; }
+      .summary-card p:last-child { margin-bottom: 0; }
+      .summary-card .born-line { white-space: nowrap; }
+      .summary-card .sum-big { font-size: 26px; font-weight: 700; color: #fff; }
+      .summary-card .sum-gold { color: #f3e5c3; font-weight: 700; }
+      .summary-card .sum-words {
+        display: flex; flex-direction: column; align-items: center; gap: 1px;
+        font-weight: 700; text-align: center;
+      }
+      @media (prefers-reduced-motion: reduce) { .star { animation: none; } .panel.show { animation: none; } }
+
+      /* ---------- SITE ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 18px;
+        background: rgba(20,16,13,.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(212,175,55,.35);
+      }
+      .topbar img { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+      /* Touch the logo / header name to go right back to the front cover */
+      .brand-home {
+        display: flex; align-items: center; gap: 12px;
+        min-height: 48px; margin-right: auto; padding: 2px 6px 2px 0;
+        background: none; border: 0; border-radius: 999px;
+        color: inherit; text-align: left;
+        -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      }
+      .brand-home:active img { transform: scale(.94); }
+      .brand-home:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .topbar .name { font-weight: 700; font-size: 18px; line-height: 1.15; }
+      .topbar .name small { display: block; font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--orange); }
+      .topbar nav { display: flex; gap: 8px; align-items: center; }
+      .topbar nav a, .cover-btn {
+        display: inline-flex; align-items: center;
+        min-height: 44px; padding: 8px 13px;
+        border-radius: 999px; text-decoration: none;
+        font-size: 16px; font-weight: 600; color: var(--ink);
+        background: none; border: 0;
+      }
+      .topbar nav a:hover, .cover-btn:hover { background: rgba(253,246,238,.1); }
+      section[id] { scroll-margin-top: 88px; }
+      @media (max-width: 560px) {
+        .topbar { flex-wrap: wrap; gap: 4px 10px; padding: 10px 14px 6px; }
+        .topbar img { width: 44px; height: 44px; }
+        .brand-home { flex: 1 1 auto; min-width: 0; gap: 10px; }
+        .topbar .name { font-size: 17px; min-width: 0; overflow-wrap: normal; word-break: normal; line-height: 1.2; }
+        .topbar .name small { font-size: 11.5px; letter-spacing: .14em; }
+        .topbar nav { order: 3; width: 100%; gap: 6px; }
+        .topbar nav a, .cover-btn {
+          flex: 1 1 0; justify-content: center; white-space: nowrap;
+          min-height: 44px; padding: 8px 2px; font-size: 14.5px; min-width: 0;
+        }
+        section[id] { scroll-margin-top: 132px; }
+      }
+
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+      .hero {
+        text-align: center;
+        padding: clamp(44px, 9vh, 84px) 20px clamp(36px, 6vh, 60px);
+        background:
+          radial-gradient(70% 55% at 50% 0%, rgba(245,168,61,.20), transparent 70%),
+          radial-gradient(55% 45% at 85% 30%, rgba(61,155,233,.16), transparent 70%),
+          radial-gradient(55% 45% at 12% 35%, rgba(242,112,122,.15), transparent 70%);
+      }
+      .hero img {
+        width: min(46vw, 210px); aspect-ratio: 1; border-radius: 50%;
+        margin: 0 auto 26px;
+        box-shadow: 0 0 0 5px rgba(212,175,55,.65), 0 20px 55px rgba(0,0,0,.6);
+      }
+      .hero h1 {
+        margin: 0 0 16px;
+        font-size: clamp(35px, 7.9vw, 62px);
+        line-height: 1.05; font-weight: 700;
+      }
+      .hero h1 .grad {
+        background: var(--grad);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .hero p { max-width: 640px; margin: 0 auto 30px; font-size: clamp(18px, 4.3vw, 21.5px); color: var(--muted); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 58px; padding: 13px 34px;
+        border-radius: 999px; text-decoration: none;
+        font-size: 19px; font-weight: 700;
+      }
+      .btn-primary { background: var(--grad); color: #1a120a; box-shadow: 0 12px 32px rgba(242,112,122,.3); }
+      .btn-ghost { border: 2px solid rgba(253,246,238,.5); color: var(--ink); }
+
+      section { padding: clamp(40px, 7vh, 68px) 0; }
+      section h2 { font-size: clamp(28px, 6.1vw, 40px); margin: 0 0 10px; line-height: 1.12; }
+      section .lead { color: var(--muted); font-size: 19px; max-width: 660px; margin: 0 0 30px; }
+
+      .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 760px) { .rooms { grid-template-columns: 1fr; } }
+      .room {
+        display: block; text-decoration: none;
+        background: var(--bg2);
+        border: 1.5px solid rgba(253,246,238,.14);
+        border-radius: 22px;
+        padding: 28px 26px;
+      }
+      .room .tag {
+        display: inline-block; margin-bottom: 14px;
+        font-size: 14px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      }
+      .room h3 { margin: 0 0 10px; font-size: 25px; line-height: 1.15; }
+      .room p { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
+      .room .go { font-weight: 700; font-size: 17px; }
+      .room.ask .tag, .room.ask .go { color: var(--orange); }
+      .room.brand .tag, .room.brand .go { color: var(--pink); }
+      .room.ama { border-color: rgba(212,175,55,.75); background: linear-gradient(160deg, #2a1f10, var(--bg2) 65%); }
+      .room.ama .tag, .room.ama .go { color: var(--gold); }
+
+      /* AMA ROOM — the reserved room in every AMA-built site */
+      #ama-room .ama-frame {
+        position: relative;
+        border: 3px solid var(--gold);
+        outline: 1.5px solid rgba(212,175,55,.5);
+        outline-offset: 7px;
+        border-radius: 26px;
+        padding: clamp(34px, 6vw, 58px) clamp(22px, 6vw, 58px);
+        text-align: center;
+        background:
+          radial-gradient(80% 60% at 50% 0%, rgba(212,175,55,.16), transparent 70%),
+          var(--bg2);
+        overflow: hidden;
+      }
+      #ama-room .ama-frame::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px;
+        background: linear-gradient(90deg, #c8102e 0 33.3%, #f5a83d 33.3% 66.6%, #1e9e57 66.6% 100%);
+      }
+      #ama-room img { width: 120px; height: 120px; border-radius: 50%; margin: 8px auto 20px; box-shadow: 0 0 0 4px rgba(212,175,55,.7); }
+      #ama-room .ama-kicker { letter-spacing: .3em; text-transform: uppercase; font-weight: 700; font-size: 15px; color: var(--gold); margin: 0 0 8px; text-indent: .3em; }
+      #ama-room h2 { margin-bottom: 20px; }
+      #ama-room .make { font-size: clamp(22px, 5.6vw, 32px); font-weight: 600; line-height: 1.35; margin: 0 0 22px; }
+      #ama-room .make .w1 { color: var(--orange); }
+      #ama-room .make .w2 { color: var(--pink); }
+      #ama-room .make .w3 { color: var(--blue); }
+      #ama-room .reserved { color: var(--muted); font-size: 19px; max-width: 600px; margin: 0 auto 24px; }
+      #ama-room .so-be-it { font-size: 22.5px; font-weight: 700; letter-spacing: .06em; margin: 0 0 6px; }
+      #ama-room .ama-sign { color: var(--gold); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 16px; margin: 0; }
+
+      .contact-card {
+        background: var(--bg2);
+        border: 1.5px solid rgba(253,246,238,.14);
+        border-radius: 22px;
+        padding: clamp(28px, 5vw, 44px);
+        text-align: center;
+      }
+      .contact-card .who { font-size: 25px; font-weight: 700; margin: 0 0 6px; }
+      .contact-card p { color: var(--muted); margin: 0 0 24px; font-size: 18px; }
+      .contact-card .number { display: block; font-size: clamp(18px, 5vw, 27px); font-weight: 700; text-decoration: none; margin-bottom: 24px; letter-spacing: 0; white-space: nowrap; }
+
+      footer {
+        border-top: 1px solid rgba(253,246,238,.14);
+        padding: 30px 20px 44px;
+        text-align: center; color: var(--muted); font-size: 16px;
+      }
+      footer img { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; }
+      footer .foot-name { color: var(--ink); font-weight: 700; font-size: 18px; margin: 0 0 4px; }
+      footer p { margin: 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        #splash .door, .splash-center { transition: none; }
+        .logo-btn::before { animation: none; }
+        .stage.show, .stage.leaving, .date-entry.show { animation: none; }
+        .yinyang-btn svg, .yinyang-btn.burst svg, .name-display .caret, .shake { animation: none; }
+        .birth-block { transition: none; }
+      }
+    </style>
+  </head>
+  <body class="locked">
+
+    <!-- SPLASH COVER — touch to open -->
+    <div id="splash" role="dialog" aria-label="Ask Morpheus Alliance cover">
+      <div class="door left" aria-hidden="true"></div>
+      <div class="door right" aria-hidden="true"></div>
+      <div class="splash-center">
+        <p class="slogan">Ask Morpheus Anything</p>
+        <button class="logo-btn" id="logoBtn" type="button" aria-label="Touch the Ask Morpheus Alliance logo to enter">
+          <img src="assets/ama-logo.png" alt="Ask Morpheus Alliance logo" />
+        </button>
+        <button class="enter-btn" id="enterBtn" type="button">Touch to Enter</button>
+        <p class="splash-hint">Touch the picture. It opens.</p>
+      </div>
+    </div>
+
+    <!-- BLACK CHAMBER — What is your name? -->
+    <div id="chamber" class="stage" role="dialog" aria-label="What is your name?">
+      <div class="stage-inner">
+        <h2 class="question gothic">What is your name?</h2>
+        <button class="hear-again" id="hearName" type="button">&#128266; Hear it again</button>
+        <div class="name-display" id="nameDisplay" aria-live="polite"><span class="placeholder">Your name</span><span class="caret" aria-hidden="true"></span></div>
+        <div class="keyboard" id="nameKeyboard" aria-label="Name keyboard"></div>
+        <div class="yinyang-wrap">
+          <button class="yinyang-btn" id="nameYinYang" type="button" aria-label="Press the yin yang to enter">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#d4af37" stroke-width="2.5"/>
+              <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+              <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+              <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+            </svg>
+          </button>
+          <p class="press-label">Press the Yin Yang</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLUE ROOM — Welcome. Do you have a birth date? Then, step by step:
+         month, day, Attitude welcome, year, zodiac welcome, dark moon questions. -->
+    <div id="blueRoom" class="stage" role="dialog" aria-label="Welcome">
+      <div class="sky" id="sky" aria-hidden="true"><div class="moon"></div></div>
+      <div class="stage-inner">
+        <h2 class="welcome-line" id="welcomeLine">Welcome</h2>
+
+        <div class="birth-block" id="birthBlock">
+          <h3 class="question gothic">Do you have a birth date?</h3>
+          <button class="hear-again" id="hearBirth" type="button">&#128266; Hear it again</button>
+          <div class="choice-row" id="birthChoices">
+            <button class="choice-btn choice-yes" id="birthYes" type="button">Yes, I do</button>
+            <button class="choice-btn choice-no" id="birthNo" type="button">Not now</button>
+          </div>
+        </div>
+
+        <!-- MONTH -->
+        <div class="panel" id="panelMonth">
+          <div class="step-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+          <h3 class="question gothic">What month were you born?</h3>
+          <div class="slot" id="slotMonth" aria-live="polite"><span class="dplaceholder">MM</span></div>
+          <p class="slot-word" id="monthWord"></p>
+          <p class="stage-hint" id="monthHint">Touch numbers for birth month.</p>
+          <div class="numpad" id="padMonth" aria-label="Birth month number pad"></div>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="monthYinYang" type="button" aria-label="Press the yin yang to go to your birth day">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+
+        <!-- DAY -->
+        <div class="panel" id="panelDay">
+          <div class="step-dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+          <h3 class="question gothic">What day were you born?</h3>
+          <div class="slot" id="slotDay" aria-live="polite"><span class="dplaceholder">DD</span></div>
+          <p class="slot-word" id="dayWord"></p>
+          <p class="stage-hint" id="dayHint">Touch numbers for birth day.</p>
+          <div class="numpad" id="padDay" aria-label="Birth day number pad"></div>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="dayYinYang" type="button" aria-label="Press the yin yang to meet your Attitude">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+
+        <!-- ATTITUDE WELCOME -->
+        <div class="panel" id="panelAttitude">
+          <h3 class="question gothic" id="attitudeWelcome">Welcome</h3>
+          <p class="stage-hint">Your Attitude number is</p>
+          <p class="big-number" id="attitudeNumber">3</p>
+          <p class="attitude-words" id="attitudeWords"></p>
+          <p class="sum-line" id="attitudeSum"></p>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="attitudeYinYang" type="button" aria-label="Press the yin yang to go to your birth year">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+
+        <!-- YEAR -->
+        <div class="panel" id="panelYear">
+          <div class="step-dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          <h3 class="question gothic">What year were you born?</h3>
+          <div class="slot year-slot" id="slotYear" aria-live="polite"><span class="dplaceholder">YYYY</span></div>
+          <p class="slot-word" id="yearWord"></p>
+          <p class="stage-hint" id="yearHint">Touch numbers for birth year.</p>
+          <div class="numpad" id="padYear" aria-label="Birth year number pad"></div>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="yearYinYang" type="button" aria-label="Press the yin yang to meet your birth sign">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+
+        <!-- ZODIAC WELCOME -->
+        <div class="panel" id="panelZodiac">
+          <h3 class="question gothic" id="zodiacWelcome">Welcome</h3>
+          <p class="zodiac-name" id="zodiacName">Fire Goat</p>
+          <p class="zodiac-spirit" id="zodiacSpirit">Strong spirit.</p>
+          <p class="sum-line" id="zodiacLine"></p>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="zodiacYinYang" type="button" aria-label="Press the yin yang to step under the moon">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+
+        <!-- DARK MOON — more birth questions -->
+        <div class="panel" id="panelMoon">
+          <div class="step-dots" id="moonDots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+          <h3 class="question gothic" id="moonQuestion">What time of day were you born?</h3>
+          <p class="stage-hint">The moon was watching. Touch your answer.</p>
+          <div class="answer-grid" id="moonAnswers"></div>
+        </div>
+
+        <!-- FINAL WELCOME -->
+        <div class="panel" id="panelFinal">
+          <h3 class="question gothic" id="finalWelcome">Welcome</h3>
+          <div class="summary-card" id="summaryCard"></div>
+          <div class="yinyang-wrap">
+              <button class="yinyang-btn" id="finalYinYang" type="button" aria-label="Press the yin yang to enter the house">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#f7f2e7" stroke="#3d9be9" stroke-width="2.5"/>
+                  <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#0a0a0a"/>
+                  <circle cx="50" cy="26" r="7.5" fill="#0a0a0a"/>
+                  <circle cx="50" cy="74" r="7.5" fill="#f7f2e7"/>
+                </svg>
+              </button>
+              <p class="press-label">Press the Yin Yang</p>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SITE -->
+    <header class="topbar">
+      <button class="brand-home" id="brandHome" type="button" aria-label="Touch the logo to go back to the front cover">
+        <img src="assets/ama-logo.png" alt="" />
+        <span class="name">Ask Morpheus Alliance<small>Ask Morpheus Anything</small></span>
+      </button>
+      <nav aria-label="Rooms">
+        <a class="rooms-link" href="#rooms">Rooms</a>
+        <a href="#ama-room">AMA Room</a>
+        <a href="#contact">Contact</a>
+        <button class="cover-btn" id="coverBtn" type="button">Cover</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <img src="assets/ama-logo.png" alt="Ask Morpheus Alliance logo" />
+        <h1 id="heroTitle" tabindex="-1">Ask Morpheus <span class="grad">Anything.</span></h1>
+        <p id="heroLead">Welcome to the home of Ask Morpheus Alliance. Come in, look around the rooms, and ask. That is what this house is for.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rooms">Enter the Rooms</a>
+          <a class="btn btn-ghost" href="#ama-room">The AMA Room</a>
+        </div>
+      </div>
+
+      <section id="rooms">
+        <div class="wrap">
+          <h2>The Rooms</h2>
+          <p class="lead">Every door in this house opens. Pick a room and step inside.</p>
+          <div class="rooms">
+            <a class="room ask" href="#contact">
+              <span class="tag">Room One</span>
+              <h3>The Ask Room</h3>
+              <p>Questions about your path, your numbers, your next move. Ask Morpheus anything — and get a straight answer.</p>
+              <span class="go">Ask now &rarr;</span>
+            </a>
+            <a class="room brand" href="#ama-room">
+              <span class="tag">Room Two</span>
+              <h3>The Brand Room</h3>
+              <p>Websites, mockups, and brands, built with care and made to be seen. See what AMA can build for you.</p>
+              <span class="go">See the work &rarr;</span>
+            </a>
+            <a class="room ama" href="#ama-room">
+              <span class="tag">Room Three</span>
+              <h3>The AMA Room</h3>
+              <p>One room in every house AMA builds belongs to AMA itself. This is that room.</p>
+              <span class="go">Step inside &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ama-room">
+        <div class="wrap">
+          <div class="ama-frame">
+            <img src="assets/ama-logo.png" alt="Ask Morpheus Alliance logo" />
+            <p class="ama-kicker">Ask Morpheus Anything</p>
+            <h2>The AMA Room</h2>
+            <p class="make">We make <span class="w1">websites.</span><br />We make <span class="w2">mockups.</span><br />We make <span class="w3">brands.</span></p>
+            <p class="reserved">Every website AMA creates keeps one room of its own — this room — to show and advertise that AMA made this site.</p>
+            <p class="so-be-it">So be it.</p>
+            <p class="ama-sign">Ask Morpheus Alliance</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <h2>Talk to Us</h2>
+          <p class="lead">One call, one message. Ask Morpheus anything.</p>
+          <div class="contact-card">
+            <p class="who">Master Paul</p>
+            <p>Ask Morpheus Alliance — call or WhatsApp</p>
+            <a class="number" href="tel:+17789535496">+1 (778) 953-5496</a>
+            <a class="btn btn-primary" href="tel:+17789535496">Call Now</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="assets/ama-logo.png" alt="" />
+      <p class="foot-name">Ask Morpheus Alliance</p>
+      <p>Ask Morpheus Anything. So be it.</p>
+      <p>&copy; 2026 Ask Morpheus Alliance. All rights reserved.</p>
+    </footer>
+
+    <!-- House sound library: Asian Gong (Master Paul's pick), CC0 -->
+    <audio id="gong" src="assets/asian-gong.mp3" preload="auto"></audio>
+    <!-- The gothic voice of the house -->
+    <audio id="voiceName" src="assets/voice-what-is-your-name.mp3" preload="auto"></audio>
+    <audio id="voiceBirth" src="assets/voice-birth-date.mp3" preload="auto"></audio>
+
+    <script>
+      (function () {
+        var splash = document.getElementById("splash");
+        var chamber = document.getElementById("chamber");
+        var blueRoom = document.getElementById("blueRoom");
+        var gong = document.getElementById("gong");
+        var voiceName = document.getElementById("voiceName");
+        var voiceBirth = document.getElementById("voiceBirth");
+        var nameDisplay = document.getElementById("nameDisplay");
+        var welcomeLine = document.getElementById("welcomeLine");
+        var birthBlock = document.getElementById("birthBlock");
+        var birthChoices = document.getElementById("birthChoices");
+        var heroTitle = document.getElementById("heroTitle");
+        var heroLead = document.getElementById("heroLead");
+        var defaultTitle = heroTitle.innerHTML;
+        var defaultLead = heroLead.textContent;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var stage = "cover"; // cover -> chamber (black) -> blue room -> site
+        var visitorName = "";
+        var monthStr = "", dayStr = "", yearStr = "";
+        var birthDate = null;
+        var attitude = null, zodiac = null;
+        var moonAnswersGiven = [];
+        var currentPanel = "";
+        var birthRevealed = false;
+
+        function escapeHtml(s) {
+          return s.replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function prettyName(raw) {
+          return raw.trim().toLowerCase().replace(/(^|[\s'-])([a-z])/g, function (m, sep, ch) {
+            return sep + ch.toUpperCase();
+          });
+        }
+
+        /* ---------- sound ---------- */
+        function strikeGong(volume) {
+          // Big, strong Asian Gong from the house sound library.
+          try {
+            gong.pause();
+            gong.currentTime = 0;
+            gong.volume = volume;
+            var played = gong.play();
+            if (played && played.catch) played.catch(function () { chime(); });
+          } catch (e) { chime(); }
+        }
+        function chime() {
+          try {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            var ctx = new Ctx();
+            [523.25, 783.99, 1046.5].forEach(function (freq, i) {
+              var osc = ctx.createOscillator();
+              var gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = freq;
+              var t = ctx.currentTime + i * 0.16;
+              gain.gain.setValueAtTime(0.0001, t);
+              gain.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 1);
+            });
+          } catch (e) { /* chime is a nicety, never a blocker */ }
+        }
+        function playVoice(el) {
+          try {
+            [voiceName, voiceBirth].forEach(function (v) { if (v !== el) v.pause(); });
+            el.pause();
+            el.currentTime = 0;
+            el.volume = 1;
+            // The birthday voice sits low and gothic, never high:
+            // slower playback with pitch preservation off drops it down.
+            if (el === voiceBirth) {
+              el.preservesPitch = false;
+              el.webkitPreservesPitch = false;
+              el.mozPreservesPitch = false;
+              el.playbackRate = 0.82;
+            } else {
+              el.playbackRate = 1;
+            }
+            var played = el.play();
+            if (played && played.catch) played.catch(function () { /* the words are on screen too */ });
+          } catch (e) { /* the words are on screen too */ }
+        }
+        var cachedVoice = null;
+        function pickVoice() {
+          if (cachedVoice) return cachedVoice;
+          var voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+          var prefs = ["Google UK English Male", "Daniel", "Arthur", "Google US English",
+            "Samantha", "Karen", "Moira", "Alex"];
+          for (var p = 0; p < prefs.length; p++) {
+            for (var i = 0; i < voices.length; i++) {
+              if (voices[i].name.indexOf(prefs[p]) !== -1) { cachedVoice = voices[i]; return cachedVoice; }
+            }
+          }
+          for (var j = 0; j < voices.length; j++) {
+            if (/^en[-_]GB/i.test(voices[j].lang)) { cachedVoice = voices[j]; return cachedVoice; }
+          }
+          for (var k = 0; k < voices.length; k++) {
+            if (/^en/i.test(voices[k].lang)) { cachedVoice = voices[k]; return cachedVoice; }
+          }
+          return null;
+        }
+        if ("speechSynthesis" in window && window.speechSynthesis.addEventListener) {
+          window.speechSynthesis.addEventListener("voiceschanged", function () { cachedVoice = null; pickVoice(); });
+        }
+        // Speak in parts with real pauses between them, low and gothic —
+        // the birthday voice was too high, so the pitch sits well down.
+        function speakParts(parts, done) {
+          done = done || function () {};
+          var finished = false;
+          function finish() { if (!finished) { finished = true; done(); } }
+          try {
+            if (!("speechSynthesis" in window)) { window.setTimeout(finish, 900); return; }
+            window.speechSynthesis.cancel();
+            var idx = 0;
+            function next() {
+              if (idx >= parts.length) { finish(); return; }
+              var part = parts[idx++];
+              var utter = new SpeechSynthesisUtterance(part.text);
+              utter.rate = part.rate || 0.8;
+              utter.pitch = 0.52;
+              utter.volume = 1;
+              var voice = pickVoice();
+              if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+              var advanced = false;
+              function advance() {
+                if (advanced) return; advanced = true;
+                window.setTimeout(next, part.pause || 0);
+              }
+              utter.onend = advance;
+              utter.onerror = advance;
+              window.speechSynthesis.speak(utter);
+              window.setTimeout(advance, 6000);
+            }
+            next();
+          } catch (e) { window.setTimeout(finish, 900); }
+        }
+        function speakLine(text, done) { speakParts([{ text: text, rate: 0.84 }], done); }
+        // Just "Welcome Dean" — one short phrase, no long stretch.
+        function speakWelcome(name, done) {
+          speakParts([
+            { text: "Welcome " + name, rate: 0.92 }
+          ], done);
+        }
+        function speakWelcomeThen(name, rest, done) {
+          speakParts([
+            { text: "Welcome " + name, rate: 0.92, pause: 150 },
+            { text: rest, rate: 0.84 }
+          ], done);
+        }
+        function speakWelcomeHome(name, rest, done) {
+          speakParts([
+            { text: "Welcome " + name, rate: 0.92, pause: 150 },
+            { text: rest, rate: 0.84 }
+          ], done);
+        }
+        // Two words on screen, sung in step with the voice:
+        // "Welcome" pulses out, the name fades in pulsing behind it.
+        function setWelcome(el, name) {
+          el.classList.remove("welcome-sing");
+          el.innerHTML = '<span class="w-first">Welcome</span> ' +
+            '<span class="w-second wname">' + escapeHtml(name) + "</span>";
+        }
+        function singWelcome(el) {
+          el.classList.remove("welcome-sing");
+          void el.offsetWidth;
+          el.classList.add("welcome-sing");
+        }
+
+
+        /* ---------- button sounds: a soft gothic tick and pop ---------- */
+        var audioCtx = null;
+        function ensureAudio() {
+          try {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            return audioCtx;
+          } catch (e) { return null; }
+        }
+        function buttonSound(kind, label) {
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          // If the context is still waking up, wait for it — scheduling
+          // into a suspended context is why the keys sounded silent.
+          if (ctx.state === "suspended" && ctx.resume) {
+            ctx.resume().then(function () { playButtonSound(ctx, kind, label); }, function () {});
+            return;
+          }
+          playButtonSound(ctx, kind, label);
+        }
+        function playButtonSound(ctx, kind, label) {
+          try {
+            var t = ctx.currentTime;
+            // Every key, the same sound, all the way through: one fixed
+            // wooden thock — same note, same tick, every single touch,
+            // whatever letter or number the key carries.
+            var base = 174.61;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(base * 3, t);
+            osc.frequency.exponentialRampToValueAtTime(base * 1.1, t + 0.09);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.30, t + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.24);
+            // the tick itself: a clear filtered click on top, built from
+            // the same fixed pattern each time so it never varies
+            var len = Math.floor(ctx.sampleRate * 0.045);
+            var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+            var data = buffer.getChannelData(0);
+            var seed = 27;
+            for (var i = 0; i < len; i++) {
+              seed = (seed * 1103515245 + 12345) % 2147483648;
+              data[i] = ((seed / 1073741824) - 1) * (1 - i / len);
+            }
+            var noise = ctx.createBufferSource(); noise.buffer = buffer;
+            var filter = ctx.createBiquadFilter();
+            filter.type = "bandpass"; filter.frequency.value = 2400; filter.Q.value = 0.9;
+            var nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.5, t);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+            noise.connect(filter).connect(nGain).connect(ctx.destination);
+            noise.start(t);
+          } catch (e) { /* sound is a nicety, never a blocker */ }
+        }
+        document.addEventListener("pointerdown", function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest("button, a.btn, a.room, .topbar nav a") : null;
+          if (!btn) return;
+          // the yin yang, logo and enter button already strike the gong
+          if (btn.classList.contains("yinyang-btn") || btn.id === "logoBtn" || btn.id === "enterBtn") return;
+          buttonSound(btn.classList.contains("key") ? "tick" : "pop", (btn.textContent || "").trim());
+        }, true);
+
+        /* ---------- name keyboard (the house's own big keys) ---------- */
+        function renderName() {
+          var shown = prettyName(visitorName);
+          nameDisplay.innerHTML =
+            (shown ? escapeHtml(shown) : '<span class="placeholder">Your name</span>') +
+            '<span class="caret" aria-hidden="true"></span>';
+        }
+        function typeNameChar(ch) {
+          if (visitorName.length >= 24) return;
+          if (ch === " " && (!visitorName || visitorName.slice(-1) === " ")) return;
+          if ((ch === "'" || ch === "-") && !visitorName) return;
+          visitorName += ch;
+          renderName();
+        }
+        function buildNameKeyboard() {
+          var rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+          var kb = document.getElementById("nameKeyboard");
+          rows.forEach(function (rowText, rowIdx) {
+            var row = document.createElement("div");
+            row.className = "krow";
+            rowText.split("").forEach(function (ch) {
+              var key = document.createElement("button");
+              key.type = "button";
+              key.className = "key";
+              key.setAttribute("data-letter", ch);
+              key.textContent = ch;
+              key.setAttribute("aria-label", "Letter " + ch);
+              key.addEventListener("click", function () { typeNameChar(ch); });
+              row.appendChild(key);
+            });
+            if (rowIdx === 2) {
+              var del = document.createElement("button");
+              del.type = "button";
+              del.className = "key wide";
+              del.innerHTML = "&#9003;";
+              del.setAttribute("aria-label", "Delete last letter");
+              del.addEventListener("click", function () {
+                visitorName = visitorName.slice(0, -1);
+                renderName();
+              });
+              row.appendChild(del);
+            }
+            kb.appendChild(row);
+          });
+          var bottom = document.createElement("div");
+          bottom.className = "krow";
+          [["'", "Apostrophe"], ["-", "Hyphen"]].forEach(function (pair) {
+            var key = document.createElement("button");
+            key.type = "button";
+            key.className = "key wide";
+            key.textContent = pair[0];
+            key.setAttribute("aria-label", pair[1]);
+            key.addEventListener("click", function () { typeNameChar(pair[0]); });
+            bottom.appendChild(key);
+          });
+          var space = document.createElement("button");
+          space.type = "button";
+          space.className = "key space";
+          space.textContent = "SPACE";
+          space.setAttribute("aria-label", "Space");
+          space.addEventListener("click", function () { typeNameChar(" "); });
+          bottom.appendChild(space);
+          kb.appendChild(bottom);
+        }
+
+        /* ---------- stepped birth journey ---------- */
+        var MONTHS = ["January","February","March","April","May","June",
+          "July","August","September","October","November","December"];
+        var ATTITUDES = {
+          1: ["Leader", "Pioneer", "Independent spirit"],
+          2: ["Diplomat", "Peacemaker", "Gentle heart"],
+          3: ["Charismatic", "Joker", "Comedian"],
+          4: ["Builder", "Steady hand", "Strong foundation"],
+          5: ["Free spirit", "Explorer", "Change maker"],
+          6: ["Nurturer", "Guardian", "Warm heart"],
+          7: ["Seeker", "Thinker", "Mystic mind"],
+          8: ["Manifestor", "Influencer", "Longevity"],
+          9: ["Humanitarian", "Old soul", "Wise heart"],
+          11: ["Illuminator", "Intuitive", "Inspired messenger"],
+          22: ["Master builder", "Visionary", "Dream made real"]
+        };
+        var ANIMALS = [
+          ["Rat","Clever spirit"],["Ox","Steady spirit"],["Tiger","Brave spirit"],
+          ["Rabbit","Gentle spirit"],["Dragon","Mighty spirit"],["Snake","Wise spirit"],
+          ["Horse","Free spirit"],["Goat","Strong spirit"],["Monkey","Bright spirit"],
+          ["Rooster","Proud spirit"],["Dog","Loyal spirit"],["Pig","Generous spirit"]
+        ];
+        var ELEMENTS = ["Wood","Fire","Earth","Metal","Water"];
+        var MOON_QUESTIONS = [
+          { q: "What time of day were you born?",
+            a: ["Sunrise","Morning","Midday","Afternoon","Sunset","Night","I don't know"] },
+          { q: "How did you arrive?",
+            a: ["Early","Right on time","Late","I don't know"] },
+          { q: "Where do you stand in your family?",
+            a: ["First born","In the middle","Youngest","Only child"] }
+        ];
+        var PANELS = ["panelMonth","panelDay","panelAttitude","panelYear","panelZodiac","panelMoon","panelFinal"];
+
+        function showPanel(id) {
+          currentPanel = id;
+          welcomeLine.style.display = "none";
+          birthBlock.style.display = "none";
+          PANELS.forEach(function (pid) {
+            document.getElementById(pid).classList.toggle("show", pid === id);
+          });
+          blueRoom.classList.toggle("night", id === "panelMoon" || id === "panelFinal");
+          blueRoom.scrollTop = 0;
+        }
+        function makeStars() {
+          var sky = document.getElementById("sky");
+          for (var i = 0; i < 80; i++) {
+            var star = document.createElement("span");
+            star.className = "star";
+            var size = (Math.random() * 2.4 + 1).toFixed(1);
+            star.style.width = size + "px"; star.style.height = size + "px";
+            star.style.left = (Math.random() * 115) + "%";
+            star.style.top = (Math.random() * 80 - 12) + "%";
+            star.style.animationDuration = (14 + Math.random() * 22) + "s, " + (1.2 + Math.random() * 2.4) + "s";
+            star.style.animationDelay = (-Math.random() * 30) + "s, " + (-Math.random() * 3) + "s";
+            sky.appendChild(star);
+          }
+        }
+        function ordinal(n) {
+          var sfx = ["th","st","nd","rd"], v = n % 100;
+          return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]);
+        }
+        function renderSlots() {
+          var m = parseInt(monthStr, 10), d = parseInt(dayStr, 10);
+          document.getElementById("slotMonth").innerHTML =
+            monthStr ? escapeHtml(monthStr) : '<span class="dplaceholder">MM</span>';
+          document.getElementById("monthWord").textContent =
+            (m >= 1 && m <= 12) ? MONTHS[m - 1] : "";
+          document.getElementById("slotDay").innerHTML =
+            dayStr ? escapeHtml(dayStr) : '<span class="dplaceholder">DD</span>';
+          document.getElementById("dayWord").textContent =
+            (d >= 1 && d <= 31 && m >= 1 && m <= 12) ? MONTHS[m - 1] + " " + ordinal(d) : "";
+          document.getElementById("slotYear").innerHTML =
+            yearStr ? escapeHtml(yearStr) : '<span class="dplaceholder">YYYY</span>';
+          document.getElementById("yearWord").textContent =
+            (yearStr.length === 4 && m >= 1 && m <= 12 && d >= 1)
+              ? MONTHS[m - 1] + " " + d + ", " + yearStr : "";
+        }
+        function buildPad(padId, get, set, maxLen) {
+          var pad = document.getElementById(padId);
+          ["1","2","3","4","5","6","7","8","9","clear","0","del"].forEach(function (item) {
+            var key = document.createElement("button");
+            key.type = "button"; key.className = "key";
+            if (item === "clear") {
+              key.textContent = "Clear"; key.style.fontSize = "19px";
+              key.setAttribute("aria-label", "Clear");
+              key.addEventListener("click", function () { set(""); renderSlots(); });
+            } else if (item === "del") {
+              key.innerHTML = "&#9003;"; key.setAttribute("aria-label", "Delete last number");
+              key.addEventListener("click", function () { set(get().slice(0, -1)); renderSlots(); });
+            } else {
+              key.textContent = item; key.setAttribute("aria-label", "Number " + item);
+              key.addEventListener("click", function () {
+                if (get().length < maxLen) { set(get() + item); renderSlots(); }
+              });
+            }
+            pad.appendChild(key);
+          });
+        }
+        function buildPads() {
+          buildPad("padMonth", function(){return monthStr;}, function(v){monthStr=v;}, 2);
+          buildPad("padDay", function(){return dayStr;}, function(v){dayStr=v;}, 2);
+          buildPad("padYear", function(){return yearStr;}, function(v){yearStr=v;}, 4);
+        }
+        function pressYY(btnId, next) {
+          var btn = document.getElementById(btnId);
+          btn.classList.add("burst");
+          strikeGong(0.55);
+          window.setTimeout(function () { btn.classList.remove("burst"); next(); }, reduced ? 60 : 650);
+        }
+        function attitudeOf(m, d) {
+          var sum = m + d, n = sum, steps = [];
+          while (n > 9 && n !== 11 && n !== 22) {
+            var digits = String(n).split("").map(Number);
+            steps.push(digits.join(" + "));
+            n = digits.reduce(function (a, b) { return a + b; }, 0);
+          }
+          return { number: n, sum: sum, steps: steps };
+        }
+        function zodiacOf(y) {
+          var animal = ANIMALS[((y - 4) % 12 + 12) % 12];
+          var element = ELEMENTS[Math.floor((((y - 4) % 10) + 10) % 10 / 2)];
+          return { element: element, animal: animal[0], spirit: animal[1],
+                   name: element + " " + animal[0] };
+        }
+        function pressMonthYinYang() {
+          var m = parseInt(monthStr, 10);
+          if (!(m >= 1 && m <= 12)) {
+            shake(document.getElementById("slotMonth"));
+            document.getElementById("monthHint").textContent = "Months run 1 to 12.";
+            return;
+          }
+          pressYY("monthYinYang", function () {
+            showPanel("panelDay"); renderSlots();
+            speakLine("What day were you born?");
+          });
+        }
+        function pressDayYinYang() {
+          var m = parseInt(monthStr, 10), d = parseInt(dayStr, 10);
+          var maxDay = [31,29,31,30,31,30,31,31,30,31,30,31][m - 1];
+          if (!(d >= 1 && d <= maxDay)) {
+            shake(document.getElementById("slotDay"));
+            document.getElementById("dayHint").textContent =
+              MONTHS[m - 1] + " runs 1 to " + maxDay + ".";
+            return;
+          }
+          attitude = attitudeOf(m, d);
+          var name = prettyName(visitorName);
+          var words = ATTITUDES[attitude.number];
+          setWelcome(document.getElementById("attitudeWelcome"), name);
+          document.getElementById("attitudeNumber").textContent = attitude.number;
+          // Triangle: adjective (words[0]) on top, nouns (words[1], words[2]) below.
+          document.getElementById("attitudeWords").innerHTML =
+            '<span class="aw1">' + escapeHtml(words[0]) + '.</span>' +
+            '<span class="aw-bottom">' +
+              '<span class="aw2">' + escapeHtml(words[1]) + '.</span>' +
+              '<span class="aw3">' + escapeHtml(words[2]) + '.</span>' +
+            '</span>';
+          document.getElementById("attitudeSum").textContent =
+            "Month " + m + " + Day " + d + " = " + attitude.sum +
+            (attitude.steps.length ? "  ·  " + attitude.steps.join("  ·  ") + " = " + attitude.number : "") +
+            ((attitude.number === 11 || attitude.number === 22) ? "  ·  a master number" : "");
+          pressYY("dayYinYang", function () {
+            showPanel("panelAttitude");
+            singWelcome(document.getElementById("attitudeWelcome"));
+            speakWelcomeThen(name, "Your Attitude number is " + attitude.number +
+              ". " + words.join(". ") + ".");
+          });
+        }
+        function pressYearYinYang() {
+          var m = parseInt(monthStr, 10), d = parseInt(dayStr, 10), y = parseInt(yearStr, 10);
+          var now = new Date(), check = new Date(y, m - 1, d);
+          var valid = yearStr.length === 4 && y >= 1920 && y <= now.getFullYear() &&
+            check.getFullYear() === y && check.getMonth() === m - 1 && check.getDate() === d && check <= now;
+          if (!valid) {
+            shake(document.getElementById("slotYear"));
+            document.getElementById("yearHint").textContent = "Check the year.";
+            return;
+          }
+          birthDate = { month: m, day: d, year: y };
+          zodiac = zodiacOf(y);
+          var name = prettyName(visitorName);
+          setWelcome(document.getElementById("zodiacWelcome"), name);
+          document.getElementById("zodiacName").textContent = zodiac.name;
+          document.getElementById("zodiacSpirit").textContent = zodiac.spirit + ".";
+          document.getElementById("zodiacLine").textContent =
+            "Born " + MONTHS[m - 1] + " " + d + ", " + y + " — the year of the " + zodiac.name + ".";
+          pressYY("yearYinYang", function () {
+            showPanel("panelZodiac");
+            singWelcome(document.getElementById("zodiacWelcome"));
+            speakWelcomeThen(name, zodiac.name + ". " + zodiac.spirit + ".");
+          });
+        }
+        function askMoonQuestion(idx) {
+          showPanel("panelMoon");
+          var item = MOON_QUESTIONS[idx];
+          document.getElementById("moonQuestion").textContent = item.q;
+          var dots = document.getElementById("moonDots").children;
+          for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i <= idx);
+          var grid = document.getElementById("moonAnswers");
+          grid.innerHTML = "";
+          item.a.forEach(function (answer) {
+            var btn = document.createElement("button");
+            btn.type = "button"; btn.className = "answer-btn"; btn.textContent = answer;
+            btn.addEventListener("click", function () {
+              btn.classList.add("picked");
+              moonAnswersGiven[idx] = answer;
+              window.setTimeout(function () {
+                if (idx + 1 < MOON_QUESTIONS.length) askMoonQuestion(idx + 1);
+                else showFinal();
+              }, reduced ? 60 : 380);
+            });
+            grid.appendChild(btn);
+          });
+          speakLine(item.q);
+        }
+        function showFinal() {
+          var name = prettyName(visitorName);
+          var words = ATTITUDES[attitude.number];
+          setWelcome(document.getElementById("finalWelcome"), name);
+          document.getElementById("summaryCard").innerHTML =
+            '<p class="sum-big">' + escapeHtml(name) + '</p>' +
+            '<p class="born-line">Born ' + MONTHS[birthDate.month - 1] + ' ' + birthDate.day + ', ' + birthDate.year + '</p>' +
+            '<p>Attitude <span class="sum-gold">' + attitude.number + '</span></p>' +
+            '<p class="sum-words">' +
+              '<span class="aw1">' + escapeHtml(words[0]) + '.</span>' +
+              '<span class="aw-bottom">' +
+                '<span class="aw2">' + escapeHtml(words[1]) + '.</span>' +
+                '<span class="aw3">' + escapeHtml(words[2]) + '.</span>' +
+              '</span>' +
+            '</p>' +
+            '<p><span class="sum-gold">' + escapeHtml(zodiac.name) + '</span> — ' +
+              escapeHtml(zodiac.spirit.toLowerCase()) + '</p>' +
+            '<p>' + moonAnswersGiven.map(escapeHtml).join("  ·  ") + '</p>';
+          showPanel("panelFinal");
+          singWelcome(document.getElementById("finalWelcome"));
+          speakWelcomeHome(name, "The house knows you now.");
+        }
+
+        /* ---------- the journey ---------- */
+        function shake(el) {
+          el.classList.remove("shake");
+          void el.offsetWidth;
+          el.classList.add("shake");
+        }
+        function openCover() {
+          if (stage !== "cover") return;
+          ensureAudio(); // wake the keyboard sound on this first touch
+          stage = "chamber";
+          lastActivity = 0; noteActivity();
+          strikeGong(1);
+          chamber.classList.add("show"); // the black chamber waits behind the doors
+          if (reduced) {
+            splash.classList.add("gone");
+            window.setTimeout(function () { playVoice(voiceName); }, 450);
+            return;
+          }
+          splash.classList.add("opening");
+          window.setTimeout(function () { splash.classList.add("gone"); }, 1550);
+          window.setTimeout(function () { playVoice(voiceName); }, 1950);
+        }
+        function pressNameYinYang() {
+          var name = prettyName(visitorName);
+          if (!name) {
+            shake(nameDisplay);
+            playVoice(voiceName);
+            return;
+          }
+          var btn = document.getElementById("nameYinYang");
+          btn.classList.add("burst");
+          strikeGong(0.55);
+          stage = "blue";
+          setWelcome(welcomeLine, name);
+          window.setTimeout(function () {
+            chamber.classList.add("leaving");
+            blueRoom.classList.add("show");
+            window.setTimeout(function () {
+              chamber.classList.remove("show", "leaving");
+              btn.classList.remove("burst");
+            }, 600);
+            window.setTimeout(function () {
+              singWelcome(welcomeLine);
+              speakWelcome(name, revealBirthQuestion);
+            }, 750);
+          }, reduced ? 60 : 650);
+        }
+        function revealBirthQuestion() {
+          if (birthRevealed || stage !== "blue") return;
+          birthRevealed = true;
+          birthBlock.classList.add("reveal");
+          window.setTimeout(function () { playVoice(voiceBirth); }, 350);
+        }
+        function enterHouse() {
+          var name = prettyName(visitorName);
+          if (name) {
+            heroTitle.innerHTML = 'Welcome <span class="grad">' + escapeHtml(name) + "</span>";
+            if (birthDate) {
+              var months = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+              heroLead.innerHTML = "Born " + months[birthDate.month - 1] + " " + birthDate.day + ", " +
+                birthDate.year + "<br />Attitude " + attitude.number + " — " + zodiac.name +
+                "<br />" + escapeHtml(name) + " the house knows you now." +
+                " Come in, look around the rooms, and ask. That is what this house is for.";
+            } else {
+              heroLead.textContent = "Come in " + name +
+                ". Look around the rooms, and ask. That is what this house is for.";
+            }
+          }
+          stage = "site";
+          splash.classList.add("gone");
+          [chamber, blueRoom].forEach(function (el) {
+            if (el.classList.contains("show")) {
+              el.classList.add("leaving");
+              window.setTimeout(function () { el.classList.remove("show", "leaving"); }, 600);
+            }
+          });
+          document.body.classList.remove("locked");
+          window.scrollTo(0, 0);
+          lastActivity = 0; noteActivity();
+          heroTitle.focus({ preventScroll: true });
+        }
+        function resetToCover() {
+          stage = "cover";
+          visitorName = "";
+          monthStr = ""; dayStr = ""; yearStr = "";
+          birthDate = null; attitude = null; zodiac = null;
+          moonAnswersGiven = []; currentPanel = "";
+          birthRevealed = false;
+          renderName();
+          renderSlots();
+          document.getElementById("monthHint").textContent = "Touch numbers for birth month.";
+          document.getElementById("dayHint").textContent = "Touch numbers for birth day.";
+          document.getElementById("yearHint").textContent = "Touch numbers for birth year.";
+          birthBlock.classList.remove("reveal");
+          birthBlock.style.display = "";
+          welcomeLine.style.display = "";
+          birthChoices.style.display = "";
+          PANELS.forEach(function (pid) { document.getElementById(pid).classList.remove("show"); });
+          blueRoom.classList.remove("night");
+          [chamber, blueRoom].forEach(function (el) { el.classList.remove("show", "leaving"); });
+          heroTitle.innerHTML = defaultTitle;
+          heroLead.textContent = defaultLead;
+          try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+          [gong, voiceName, voiceBirth].forEach(function (a) { try { a.pause(); } catch (e) {} });
+          window.clearTimeout(idleTimer);
+          splash.classList.remove("gone", "opening");
+          document.body.classList.add("locked");
+          window.scrollTo(0, 0);
+        }
+
+
+        /* ---------- idle return + copy deterrents ---------- */
+        var IDLE_MS = 60000;
+        var idleTimer = null;
+        var lastActivity = Date.now();
+        function armIdle() {
+          window.clearTimeout(idleTimer);
+          if (stage === "cover") return;
+          idleTimer = window.setTimeout(function () {
+            if (stage !== "cover") resetToCover();
+          }, IDLE_MS);
+        }
+        function noteActivity() {
+          var now = Date.now();
+          if (now - lastActivity < 800) return;
+          lastActivity = now;
+          armIdle();
+        }
+        ["pointerdown", "pointermove", "touchstart", "touchmove", "keydown", "wheel"].forEach(function (evt) {
+          document.addEventListener(evt, noteActivity, { passive: true, capture: true });
+        });
+        document.addEventListener("scroll", noteActivity, { passive: true, capture: true });
+        var hiddenAt = 0;
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) { hiddenAt = Date.now(); return; }
+          if (hiddenAt && Date.now() - hiddenAt >= IDLE_MS && stage !== "cover") resetToCover();
+          else { lastActivity = 0; noteActivity(); }
+        });
+        // Deterrents only: no web page can be made impossible to copy,
+        // but right-click save, drag-out and copy are closed off.
+        ["contextmenu", "dragstart", "copy", "cut"].forEach(function (evt) {
+          document.addEventListener(evt, function (e) { e.preventDefault(); });
+        });
+
+        /* ---------- wiring ---------- */
+        buildNameKeyboard();
+        buildPads();
+        makeStars();
+        renderName();
+        renderSlots();
+
+        document.getElementById("logoBtn").addEventListener("click", openCover);
+        document.getElementById("enterBtn").addEventListener("click", openCover);
+        document.getElementById("hearName").addEventListener("click", function () { playVoice(voiceName); });
+        document.getElementById("hearBirth").addEventListener("click", function () { playVoice(voiceBirth); });
+        document.getElementById("nameYinYang").addEventListener("click", pressNameYinYang);
+        document.getElementById("monthYinYang").addEventListener("click", pressMonthYinYang);
+        document.getElementById("dayYinYang").addEventListener("click", pressDayYinYang);
+        document.getElementById("attitudeYinYang").addEventListener("click", function () {
+          pressYY("attitudeYinYang", function () {
+            showPanel("panelYear"); renderSlots();
+            speakLine("What year were you born?");
+          });
+        });
+        document.getElementById("yearYinYang").addEventListener("click", pressYearYinYang);
+        document.getElementById("zodiacYinYang").addEventListener("click", function () {
+          pressYY("zodiacYinYang", function () { askMoonQuestion(0); });
+        });
+        document.getElementById("finalYinYang").addEventListener("click", function () {
+          pressYY("finalYinYang", enterHouse);
+        });
+        document.getElementById("birthYes").addEventListener("click", function () {
+          showPanel("panelMonth");
+          renderSlots();
+          speakLine("What month were you born?");
+        });
+        document.getElementById("birthNo").addEventListener("click", enterHouse);
+        document.getElementById("coverBtn").addEventListener("click", resetToCover);
+        // Punch the header logo (or the name beside it) to go right back to the front.
+        document.getElementById("brandHome").addEventListener("click", resetToCover);
+
+        document.addEventListener("keydown", function (e) {
+          if (stage === "chamber") {
+            if (e.key === "Backspace") { e.preventDefault(); visitorName = visitorName.slice(0, -1); renderName(); }
+            else if (e.key === "Enter") { e.preventDefault(); pressNameYinYang(); }
+            else if (/^[a-zA-Z' -]$/.test(e.key)) { e.preventDefault(); buttonSound("tick", e.key.toUpperCase()); typeNameChar(e.key.toUpperCase()); }
+          } else if (stage === "blue" && (currentPanel === "panelMonth" || currentPanel === "panelDay" || currentPanel === "panelYear")) {
+            var getSet = currentPanel === "panelMonth"
+              ? [function(){return monthStr;}, function(v){monthStr=v;}, 2, pressMonthYinYang]
+              : currentPanel === "panelDay"
+              ? [function(){return dayStr;}, function(v){dayStr=v;}, 2, pressDayYinYang]
+              : [function(){return yearStr;}, function(v){yearStr=v;}, 4, pressYearYinYang];
+            if (e.key === "Backspace") { e.preventDefault(); getSet[1](getSet[0]().slice(0, -1)); renderSlots(); }
+            else if (e.key === "Enter") { e.preventDefault(); getSet[3](); }
+            else if (/^[0-9]$/.test(e.key) && getSet[0]().length < getSet[2]) { buttonSound("tick", e.key); getSet[1](getSet[0]() + e.key); renderSlots(); }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

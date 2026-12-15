@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AMA Numerology for Counselors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070f26; --night2:#0b1738; --panel:#0e1d47;
+  --gold:#d9b45b; --gold-bright:#f0d488; --gold-dim:#9a7f3c;
+  --ink:#f2ead2; --ink-soft:#cfc6a8; --line:rgba(217,180,91,.35);
+  --read:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#12245c 0%,var(--night2) 45%,var(--night) 100%) fixed,var(--night);
+  color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:var(--read);line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.5rem;
+  padding:.45rem .9rem;background:rgba(7,15,38,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toolbar a,.toolbar button{font-family:Cinzel,serif;font-size:.82rem;letter-spacing:.08em;color:var(--gold-bright);
+  text-decoration:none;background:none;border:1px solid var(--line);border-radius:999px;
+  min-height:38px;padding:.35rem .9rem;display:inline-flex;align-items:center;cursor:pointer}
+.toolbar .spacer{flex:1}
+.toolbar .size-label{font-family:Cinzel,serif;font-size:.72rem;letter-spacing:.1em;color:var(--ink-soft)}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+.cover{margin:0 -1.25rem}
+.cover img{display:block;width:100%;height:auto}
+@media(min-width:760px){.cover{margin:2rem 0 0}.cover img{border:1px solid var(--line);border-radius:6px}}
+.welcome{text-align:center;padding:2.6rem 0 .4rem}
+.welcome .over{font-family:Cinzel,serif;letter-spacing:.28em;font-size:.8rem;color:var(--gold);text-transform:uppercase;text-wrap:balance}
+.welcome h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(1.9rem,7vw,2.9rem);line-height:1.2;color:var(--gold-bright);margin:.5rem 0 1.4rem;text-wrap:balance}
+.questions{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.questions li{font-size:1.35em;font-style:italic;color:var(--ink);text-wrap:balance}
+.questions li::before,.questions li::after{content:"✦";color:var(--gold);font-style:normal;font-size:.55em;vertical-align:.35em;margin:0 .7em}
+.titlepage{text-align:center;padding:3rem 0 1rem;border-top:1px solid var(--line);margin-top:3rem}
+.titlepage h1{font-family:Cinzel,serif;font-size:clamp(1.8rem,6.5vw,2.7rem);line-height:1.25;color:var(--gold-bright);margin:0 0 .8rem;text-wrap:balance}
+.titlepage .subtitle{font-size:1.25em;font-style:italic;color:var(--gold);margin:.2rem 0 1.2rem;text-wrap:balance}
+.titlepage .title-note{color:var(--ink-soft);margin:.15rem 0;text-wrap:balance;font-size:min(1em,calc(3.9*(100vw - 2.5rem)/var(--n,30)),calc(165rem/var(--n,30)))}
+#contents{padding:2.4rem 0 1rem}
+#contents h2{font-family:Cinzel,serif;color:var(--gold-bright);letter-spacing:.14em;font-size:1.3rem;text-align:center;margin:0 0 1.2rem;text-wrap:balance}
+#contents ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#contents li{border-bottom:1px solid var(--line)}
+#contents a{display:block;padding:.75rem .4rem;color:var(--ink);text-decoration:none;text-wrap:balance;font-size:min(1.08em,calc(3.9*(100vw - 3.3rem)/var(--n,30)),calc(165rem/var(--n,30)))}
+#contents a:active,#contents a:hover{color:var(--gold-bright)}
+.chapter{padding-top:3.2rem;scroll-margin-top:4rem}
+.chapter-art{margin:0 -1.25rem 1.6rem}
+.chapter-art img{display:block;width:100%;height:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.chapter-art{margin-left:0;margin-right:0}.chapter-art img{border:1px solid var(--line);border-radius:6px}}
+.chapter-title{font-family:Cinzel,serif;font-weight:700;line-height:1.3;text-wrap:balance;
+  font-size:min(clamp(1.65rem,6vw,2.4rem),calc(3.25*(100vw - 2.5rem)/var(--n,30)),calc(138rem/var(--n,30)));
+  color:var(--gold-bright);text-align:center;margin:0 0 1.8rem}
+.chapter-title::after{content:"";display:block;width:5.5rem;height:2px;background:var(--gold);margin:1.1rem auto 0}
+h3{font-family:Cinzel,serif;font-weight:500;line-height:1.35;color:var(--gold);margin:2.2rem 0 .7rem;text-wrap:balance;font-size:min(1.28em,calc(3.25*(100vw - 2.5rem)/var(--n,24)),calc(138rem/var(--n,24)))}
+h4{font-size:1.1em;color:var(--gold-bright);margin:1.8rem 0 .5rem;text-wrap:balance}
+p{margin:0 0 1.15rem}
+strong{color:#fff3d6;font-weight:600}
+ul,ol{margin:0 0 1.3rem;padding-left:1.4em}
+li{margin-bottom:.55rem}
+li::marker{color:var(--gold)}
+blockquote.poetry{margin:1.6rem 0;padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:6px;
+  background:rgba(217,180,91,.06);font-style:italic;font-size:1.12em;line-height:1.9}
+blockquote.poetry p{margin:0}
+.plate{margin:1.8rem -1.25rem}
+.plate img{display:block;width:100%;height:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plate figcaption{text-align:center;font-style:italic;color:var(--ink-soft);padding:.8rem 1.25rem 0;text-wrap:balance;font-size:min(.92em,calc(3.9*(100vw - 2.5rem)/var(--n,40)),calc(165rem/var(--n,40)))}
+@media(min-width:760px){.plate{margin-left:0;margin-right:0}.plate img{border:1px solid var(--line);border-radius:6px}}
+.table-wrap{margin:1.4rem 0 1.8rem;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;line-height:1.45}
+th{font-family:Cinzel,serif;font-weight:700;font-size:.82em;letter-spacing:.04em;color:var(--gold-bright);
+  background:rgba(217,180,91,.14);text-align:left}
+th,td{padding:.55rem .6rem;border-bottom:1px solid rgba(217,180,91,.18);vertical-align:top;overflow-wrap:break-word}
+tbody tr:last-child td{border-bottom:none}
+.cols-6 table,.cols-7 table{font-size:.74em}
+.cols-6 th,.cols-6 td,.cols-7 th,.cols-7 td{padding:.45rem .35rem}
+.to-contents{text-align:center;margin-top:2.6rem}
+.to-contents a{font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.14em;color:var(--gold);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:.55rem 1.3rem;display:inline-block;min-height:38px}
+.endmark{text-align:center;color:var(--gold);font-size:1.4rem;padding:3rem 0 1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="toolbar" aria-label="Book tools">
+  <a href="#contents">Contents</a>
+  <span class="spacer"></span>
+  <span class="size-label">TYPE</span>
+  <button type="button" id="smaller" aria-label="Smaller type">A−</button>
+  <button type="button" id="bigger" aria-label="Bigger type">A+</button>
+</nav>
+<main>
+<figure class="cover"><img src="assets/cover-main.jpg" width="1280" height="1920" alt="Cover of AMA Numerology for Counselors by Master Paul Hunn: the gold numbers one to nine spiralling on warm beige, a crescent moon, and an owl in a graduation cap on a stack of books"></figure>
+<section class="welcome">
+  <p class="over">Alexandria Academy · AMA · Know Thyself</p>
+  <h2>Welcome to Alexandria</h2>
+  <ul class="questions">
+    <li>Who am I?</li>
+    <li>Where am I?</li>
+    <li>How am I?</li>
+    <li>How do I grow?</li>
+    <li>What do I become?</li>
+  </ul>
+</section>
+<section class="titlepage">
+<h1>AMA Numerology for Counselors</h1>
+<p class="subtitle">All Languages Under Each Number</p>
+<p class="title-note" style="--n:63">The Neo Schools of Pythagorean Numerology — by Master Paul Hunn</p>
+<p class="title-note" style="--n:38">Taught plain, so anyone can follow it.</p>
+<p class="title-note" style="--n:71">Neo School edition — the school's own words first, Father's data added.</p>
+</section>
+<section id="contents"><h2>Contents</h2><ol>
+<li><a href="#preface" style="--n:7">Preface</a></li>
+<li><a href="#how-this-book-works" style="--n:19">How This Book Works</a></li>
+<li><a href="#chapter-1" style="--n:29">Chapter 1 — One: The Director</a></li>
+<li><a href="#chapter-2" style="--n:29">Chapter 2 — Two: The Mediator</a></li>
+<li><a href="#chapter-3" style="--n:28">Chapter 3 — Three: The Joker</a></li>
+<li><a href="#chapter-4" style="--n:53">Chapter 4 — Four: The Carrier Builder and List Keeper</a></li>
+<li><a href="#chapter-5" style="--n:30">Chapter 5 — Five: The Traveler</a></li>
+<li><a href="#chapter-6" style="--n:30">Chapter 6 — Six: The Caretaker</a></li>
+<li><a href="#chapter-7" style="--n:41">Chapter 7 — Seven: The Questioner-Teacher</a></li>
+<li><a href="#chapter-8" style="--n:33">Chapter 8 — Eight: The Negotiator</a></li>
+<li><a href="#chapter-9" style="--n:34">Chapter 9 — Nine: The Humanitarian</a></li>
+<li><a href="#chapter-10" style="--n:42">Chapter 10 — The Whole System in Your Head</a></li>
+<li><a href="#appendix" style="--n:65">Appendix — Quick Reference: All Nine Numbers in All Six Languages</a></li>
+<li><a href="#glossary" style="--n:8">Glossary</a></li>
+</ol></section>
+<section class="chapter" id="preface">
+<h2 class="chapter-title" style="--n:7">Preface</h2>
+<p>I am Master Paul. I teach numbers.</p>
+<p>I am an astro numerologist. I have kept a feng shui practice for over thirty-three years. What I teach here, I have practiced — with real people, in real rooms, for over three decades.</p>
+<p>You already speak this language.</p>
+<p>Before you learned to read, you learned to count. One, two, three. You counted your fingers. You counted your birthdays. You counted the days until something good came.</p>
+<p>Numbers are the first language. Every person on earth counts. The words change — one, ichi, yi, isa, mot, wan — but the numbers do not change. One is one in every tongue. That is why this book exists.</p>
+<p>I learned my numbers the same way you did — by living them. A boy in Kingston, counting under the stars over a zinc roof. Order from the stars. Strategy from a chessboard. The numbers were there before I had words for them. They are there before you have words for them too.</p>
+<figure class="plate"><img src="assets/bw-rooftop.jpg" width="1500" height="1000" alt="Black-and-white picture of a boy sitting on a zinc rooftop in Kingston at night, looking up at the stars and a comet" loading="lazy"><figcaption style="--n:61">A boy in Kingston, counting under the stars over a zinc roof.</figcaption></figure>
+<p>Nine numbers hold the whole of life. Nine lanterns. One house. Each number is a room, and each room has its own light.</p>
+<p>Welcome to Alexandria. This book is the school's book, and the school lives in Alexandria — Alexandria Academy, AMA — Know Thyself. In the Neo School — the Guardian's Manual: NEO PROGRAM — you come in as a Seeker and you climb to Guardian, guided by Pandora, your teacher and mentor. The school asks five questions, one for each test: Who am I? Where am I? How am I? How do I grow? What do I become? This book walks you through all five. Know Thyself, and you will know the Universe.</p>
+<p>This book answers five questions. Who am I? Where am I? How am I? How do I grow? And what do I become? Hold those five, and the whole book opens.</p>
+<p>This book opens every room for you, in six languages, plain and simple. No hard words. No secrets. Just the numbers, what they mean, and how to use them.</p>
+<p>Read it from the front, or open it at your own number and start there. Either way, the numbers will speak to you. They always have.</p>
+<p>— Master Paul</p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="how-this-book-works">
+<figure class="chapter-art"><img src="assets/bw-ch0.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening How This Book Works" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:19">How This Book Works</h2>
+<h3 style="--n:13">The departure</h3>
+<p>This is where the journey starts. You are setting out.</p>
+<p>You are setting out from Alexandria. This is the school's home — Alexandria Academy, AMA — Know Thyself — and the road you walk is the school's road. At the end of it, the school tests what you learned — the Neo exam, one test for each of the five questions.</p>
+<p>I set out the same way, a long time ago. A boy in Kingston, under the stars. I did not know then that the stars were numbers. I know now.</p>
+<p>Pack light. You need only two things: your name, and your birth date. The road has nine stops, one for each number. Walk them in order, and you will come home carrying the whole system.</p>
+<h3 style="--n:18">The five questions</h3>
+<p>This book answers five questions. Ask them at the start, and carry them to the end.</p>
+<ul><li><strong>Who am I?</strong> Your name's sound and your birth date's numbers — Mantra and Genesis. That is who you are.</li><li><strong>Where am I?</strong> Where you stand in time.</li><li><strong>How am I?</strong> How you live the numbers, day to day.</li><li><strong>How do I grow?</strong> One number at a time. Nine stops on the road, each one teaching you something the last one could not.</li><li><strong>What do I become?</strong> Your destiny. You carry it home in Chapter 10 — and then you teach it.</li></ul>
+<h3 style="--n:32">Why numbers speak every language</h3>
+<p>Every language counts. English, Japanese, Chinese, Tagalog, Vietnamese, Jamaican Patois — the words are different, but the counting is the same.</p>
+<p>Nine numbers matter: one through nine. After nine, the count begins again. Ten is one and zero. Eleven is one and one. Everything comes back to one through nine.</p>
+<p>Each number is one idea, and the idea never changes, no matter the tongue. One starts. Two joins. Three laughs. Four builds. Five moves. Six cares. Seven asks. Eight deals. Nine gives back. A child in Kingston and a child in Tokyo both know these nine. That is why numbers speak every language.</p>
+<h3 style="--n:34">The two halves: Mantra and Genesis</h3>
+<p>My book has two halves. They work together.</p>
+<p><strong>Mantra is sound.</strong> Your name has letters. Each letter has a number. Add the letters up, and you get a number. That number is your call. Mantra wakes the psyche — the inner you.</p>
+<p><strong>Genesis is numbers.</strong> Your birth date has numbers. Add them up, and you get a number. That number is your Life Path. Genesis gives the life code.</p>
+<p>Mantra first, then Genesis. Sound first, then numbers. Together they tell you who you are — and who you can become.</p>
+<p>Think of these numbers as a compass, not a cage. They point the way. They do not walk the road for you — you still walk it.</p>
+<h3 style="--n:31">The school — Seeker to Guardian</h3>
+<p>This book is the school's book. The school is the Guardian's Manual: NEO PROGRAM — the Pythagoras School of Guardians. You come in as a Seeker. You climb to Guardian, guided by Pandora, the vault-keeper, your teacher and mentor.</p>
+<p>The school asks five questions, one for each test. Pass one, and the next opens.</p>
+<ul><li><strong>Identity — Who am I?</strong> The keys you were born carrying.</li><li><strong>Awareness — Where am I?</strong> Where you stand in time.</li><li><strong>Experience — How am I?</strong> How you live the numbers, day to day.</li><li><strong>Enlightenment — How do I grow?</strong> How you grow — and how you teach it to others.</li><li><strong>Destiny — What do I become?</strong> Where the road is taking you.</li></ul>
+<p>Each test has 25 questions. The pass mark is 80. Fail, and you restudy the lesson and retake a fresh variant — no punishment. After the fifth test, you graduate. The certificate says it plain: "Do for Self. Then Do for Others."</p>
+<p>Those we invite climb: Guest, Subscribed Member, Neo Candidate, Associate, Admin, Sponsor.</p>
+<p>The school's motto stands over everything in this book: "Know Thyself, and you will know the Universe." Temet Nosce.</p>
+<h3 style="--n:28">How to read your own numbers</h3>
+<p>Take your birth date. Do the math.</p>
+<ul><li><strong>Life Path:</strong> month + day + year, added and reduced to one digit. Your life journey.</li><li><strong>Attitude:</strong> month + day, added and reduced. Your daily habit. The face the world sees.</li><li><strong>Psyche:</strong> the day of the month, reduced. Your self-image. Your inner nature.</li><li><strong>Cornerstone:</strong> the first letter of your calling name. How you start.</li><li><strong>Capstone:</strong> the last letter of your calling name. How you finish.</li><li><strong>The four keys, in order, are CPAL:</strong> Cornerstone, Psyche, Attitude, Life Path. Together they make your CSKID.</li></ul>
+<p>"Reduced" means: add the digits together until one digit is left. Example: 15 becomes 1 + 5 = 6. The master numbers 11, 22, and 33 are sometimes kept whole. They reduce to 2, 4, and 6.</p>
+<p>Your name also gives you three more numbers — the Mantra Triad, in this order: Dream, Urge, Niche. Dream is the consonants of your calling name. Urge is the vowels — A, E, I, O, U — and a Y at the end of a name counts as a vowel. Niche is all the letters together — Dream plus Urge. Together with Cornerstone and Capstone, they make your Mantra Key, the MKID. Two notes, and both need my word: one house file says Y is a consonant unless it is the only vowel, and another puts Capstone second in the five instead of last. [NEEDS MASTER PAUL'S WORD.]</p>
+<p>Here is a worked example, from my own life. I was born November 1, 1967. My Genesis Code is 2-1-5. My Life Path is 8, the Negotiator. My Attitude is 3, the Joker. My Psyche is 1, the Bossy Mind. My identity key is D138 — D for Dean, 1 for Psyche, 3 for Attitude, 8 for Life Path. My Mantra Key is P145L — P for Paul, 1 for Dream, 4 for Urge, 5 for Niche, L for Capstone. The school manual prints my keys with P, for Paul; the house record mostly prints D, for Dean. My ruling is needed on D or P. [NEEDS MASTER PAUL'S WORD.]</p>
+<p>Do the same with your own date. Then find your numbers in this book.</p>
+<h3 style="--n:28">Timing — when, not just what</h3>
+<p>A number tells you what. Timing tells you when. That is why counselors use this book: the client comes to you at a moment, and you meet them in that moment.</p>
+<p>The year itself has a number. The Universal Year is the year reduced to one digit — 2026 is 1. Your Personal Year is the Universal Year plus your Attitude. Your Personal Month is your Personal Year plus the month. Your Personal Day is your Personal Month plus the day.</p>
+<p>Read the number first, then read the time. The number is the lesson. The time is when the lesson comes due.</p>
+<p>The year, the month, and the day each have a number of their own. The Universal Year is the year reduced to one digit. The Universal Month is the Universal Year plus the month. The Universal Day is the Universal Month plus the day. Take October 21, 2024: the Universal Year is 8, the Universal Month is 9, the Universal Day is 3. One manual draft adds the Universal Month into the Personal Month instead of the Personal Year. My ruling is needed on which way the school teaches. [NEEDS MASTER PAUL'S WORD.]</p>
+<p>Each year has its own lantern reading too. One is New Beginnings. Two is Patience is a virtue. Three is Happy go lucky year. Four is Foundation year — Restructure Thyself. Five's reading is not on record — the file repeats Four's words there, a copy fault. Six is Harmonization year. Seven is Seeker's year. Eight and Nine have no year reading on record. [NEEDS MASTER PAUL'S WORD.]</p>
+<h3 style="--n:48">Pinnacles and Challenges — the seasons of a life</h3>
+<p>Your birth date also gives you four Pinnacles — four seasons of life. The first is month plus day, for ages 0 to 30. The second is day plus year, for ages 30 to 45. The third is the first plus the second, for ages 45 to 60. The fourth is month plus year, for age 60 on. Write them as four digits together — for example, 8196.</p>
+<p>Each Pinnacle has a title: Leadership/Initiative, Cooperation/Partnership, Creativity/Expression, Foundation/Structure, Freedom/Change, Responsibility/Family, Learning/Introspection, Power/Mastery, Completion/Compassion.</p>
+<p>The seasons have names too: Child, Adult, Master, Guru — retirement. For me, born November 1, 1967: Child is Pinnacle 3 — always the same as the Attitude number. Adult is Pinnacle 6. Master is Pinnacle 9. Guru is Pinnacle 7.</p>
+<p>Your birth date also gives you four Challenges — the lessons that press on you. The first is the difference between month and day. The second is the difference between day and year. The third is the difference between the first two. The fourth is the difference between month and year. Write them as four digits together — for example, 4222.</p>
+<p>One house file counts the Pinnacle ages a different way — the first season ends at 36 minus your Life Path. For me that is 28, not 30. My ruling is needed on the ages. [NEEDS MASTER PAUL'S WORD.]</p>
+<h3 style="--n:31">The NEWS Cube — four directions</h3>
+<p>The school reads you on a cube with four directions. North is your CSKID — Mantra and Genesis together, the core of your journey. East is the Chinese calendar — the elemental and animal spirit that shapes your character. West is the zodiac — the astrological forces that mold your personality. South is the Mayan glyphs — your higher spiritual purpose, through Mayan time.</p>
+<p>East and West together read your Head and your Spirit Base — the conscious mind and what sits underneath it. North and South together are the journey itself: your CSKID unlocking your higher purpose in time. The cube is how a Guardian holds a whole person in one view.</p>
+<h3 style="--n:21">The 12 Universal Laws</h3>
+<p>Twelve laws guide the Guardian's path. They are the foundation of all esoteric knowledge in the school: Divine Oneness, Vibration, Correspondence, Attraction, Inspired Action, Perpetual Transmutation of Energy, Cause and Effect, Compensation, Relativity, Polarity, Rhythm, Gender.</p>
+<p>The manual lists the same laws under shorter names and in a different order, and one harvested copy gives different laws for 11 and 12. My ruling is needed on the final list. [NEEDS MASTER PAUL'S WORD.]</p>
+<h3 style="--n:25">How each chapter is built</h3>
+<p>Each number chapter has the same six parts, in the same order. Find anything in seconds.</p>
+<ol><li><strong>The number.</strong> What it is, in plain words.</li><li><strong>How to say it.</strong> The word in all six languages, with the characters where they apply.</li><li><strong>What it means in each language's culture.</strong> What the number feels like in that culture — lucky, feared, loved, or just everyday.</li><li><strong>Mantra &amp; Genesis.</strong> The sound that carries the number, and the birth-date numbers that belong to it — the Mantra Triad, Cornerstone and Capstone, and the Mantra Key.</li><li><strong>Genesis — Persona, Spirit, Mind, Body.</strong> The number seen through four lenses: the persona in the sound of the name, the spirit, the mind, and the body.</li><li><strong>All Attributes.</strong> Every attribute the house record gives that number: planet, element, colours, gemstone, food, nature, shadow, health, realm, Door, Pinnacle, Energy Lantern, and more.</li></ol>
+<h3 style="--n:26">What this book does not do</h3>
+<p>I do not invent. Where the house record is silent, I say so. You will see two marks in these pages:</p>
+<ul><li><strong>[UNVERIFIED]</strong> means the fact is not confirmed in the house record.</li><li><strong>[NEEDS MASTER PAUL'S WORD]</strong> means only I can settle it.</li></ul>
+<p>Five honest notes before you begin. First, the house record gives no colour for each number. A palette is remembered from an old mockup, but it was not found in Father or Fatherland, so it is not printed here. Second, the house holds two views on planets: one file gives a planet for each number, and another file says numbers are not influenced by planets. Both are shown. My ruling is needed. Third, where the house record is silent on what a number means in Tagalog, Vietnamese, or Patois, I have used outside sources. Those lines say so plainly — "(Outside source: ...)". They are not my words, and they are not house record. Fourth, some lines in the Attributes come from a house guide — good research, but not my own words. Those lines are marked (guide). Fifth, the school's old order for the keys was CLAP; the current order is CPAL, and the school manual still prints my own key the old way, P831, where the house record prints D138. Both are shown where they differ. My ruling is needed on CLAP or CPAL, and on D or P.</p>
+<h3 style="--n:9">The house</h3>
+<p>The nine numbers are nine lanterns in one house. The pairs face each other: one and nine, two and eight, three and seven, four and six. Five stands alone at the centre.</p>
+<p>The realms are the rooms of the house. One is Flatland. Two is Dreamland. Three is Awakeland. Four is Auraland. Six is Secretland. Seven is Chronoland. Eight is Wakeland. Nine is Houseland. Above them all is Destinyland, realm 12.</p>
+<p>Read the chapters in order, or start at your own number. Chapter 10 holds the whole system in a few short lines, so you can carry it in your head. The Appendix holds every number in every language at a glance. The Glossary defines every hard word the book uses. Each number is also a Door you walk through every day — the Doors are named in each chapter. And each number has a Pinnacle, a season of life it rules — the Pinnacles are taught above, and named in each chapter.</p>
+<p>Now begin.</p>
+<p><em>The road starts at One. Walk on.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-1">
+<figure class="chapter-art"><img src="assets/bw-ch1.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 1 — One: The Director" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:29">Chapter 1 — One: The Director</h2>
+<p>One is where everything starts. Before there was a road, there was one step. One does not wait for permission — one goes first, and the rest follow. That is the whole of it: one begins.</p>
+<p>You know this feeling: the room is stuck, everybody is waiting, and you are the one who finally says, "Here is what we do."</p>
+<p>I say: "Time is Master (number 1)." Time starts at one. So does everything else.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>one</td><td>one</td></tr>
+<tr><td>Japanese</td><td>ichi</td><td>一</td></tr>
+<tr><td>Chinese</td><td>yi</td><td>一</td></tr>
+<tr><td>Tagalog</td><td>isa</td><td>isa</td></tr>
+<tr><td>Vietnamese</td><td>mot</td><td>mot</td></tr>
+<tr><td>Jamaican Patois</td><td>wan</td><td>wan</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> "Number one" means the best. First place. The one who leads.</p>
+<p><strong>Japanese.</strong> <em>Ichi</em> (一) is one stroke. One line. The start of all writing.</p>
+<p><strong>Chinese.</strong> <em>Yi</em> (一) is one stroke too. One means unity. One whole. One people, one heart.</p>
+<p><strong>Tagalog.</strong> <em>Isa</em> is the everyday counting word. In the old Tagalog stair count, one is <em>oro</em> — gold. Stairs are counted in threes — oro, plata, mata — and the top step should land on oro, never on mata. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Mot</em> is the everyday counting word. One also means <em>nhat</em> — first, best. It stands for new beginnings, and for leaders and pioneers. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Wan</em> is the everyday counting word. In Jamaica, every number has a mark in the old Drop Pan game — a picture that goes with the number. People still play the marks today in Cash Pot, picking numbers from their dreams. One's mark is the duppy, the ghost — and anything white: milk, clothes, rice. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p><strong>Mantra.</strong> Mantra is the sound of a person's calling name. It wakes the psyche. The sound of the name shapes the person.</p>
+<p>The letters of one are <strong>A, J, S</strong>. If your name's letters add up to one, one is your call.</p>
+<ul><li><strong>Dream — the call:</strong> Call to lead / Conquer heights.</li><li><strong>Urge — the inner drive:</strong> Craves independence.</li><li><strong>Niche — the public role:</strong> More self-reliant and independent.</li><li><strong>Cornerstone — the first letter:</strong> Assertive — Aggressive, Autonomy, Action, Ambition.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong> Genesis is birth. The numbers from your birth date.</p>
+<ul><li><strong>Life Path — Pioneer Leader.</strong></li><li><strong>Attitude — Self-Motivated Director.</strong></li><li><strong>Psyche — Bossy.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>You have the sound and the numbers. Now look at one through four lenses.</p>
+<p><strong>Persona — as mantra.</strong> Your persona is the sound of your name. A one-name rings with leadership: the call, the drive, the public part, the anchor, all of it in the letters A, J, S. People meet the leader before they meet anything else.</p>
+<p><strong>Spirit.</strong> The soul of one seeks independence, individuality, and innovation. The spirit's work is the directive: Motivate Thyself. The realm is Flatland — "I am Architect." I hold this realm.</p>
+<p><strong>Mind.</strong> Your mind is the Psyche — your day of birth, your first vibration, your self-image. For one, the mind is Bossy. It wants to lead. It wants to decide. It goes first.</p>
+<p><strong>Body.</strong> The body of one is the heart and the blood. One drives hard and forgets the body exists — until the body reminds him. Move, rest, eat clean. The food is protein-rich. The element is Water. The Life Path is the Earth vibration — the body side of the number.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>Everything the record gives one, in one place.</p>
+<ul><li><strong>Planet:</strong> Sun. The sun is the centre of the solar system. It rules creativity and self-expression. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Water. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> yellow, red, orange, brown.</li><li><strong>Psyche days:</strong> Sundays and Thursdays.</li><li><strong>Life Path gemstones:</strong> Ruby, Garnet. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Sun, Mars. <em>(guide)</em></li><li><strong>Food theme:</strong> protein-rich. <em>(guide)</em></li><li><strong>Archetype:</strong> Pioneer.</li><li><strong>Good colours:</strong> red, scarlet, gold, orange. <strong>Colours to avoid:</strong> pastels, muddy browns, dull gray. <em>(guide)</em></li><li><strong>Nature:</strong> The Pioneer. A leader by birth — not because he asks for it, but because he goes first and others follow. Look at Tesla. Look at Martin Luther King Jr. Look at Steve Jobs. Same fire, different road.</li><li><strong>Shadow:</strong> One says, 'I can do it myself' — and means it, every time. The shadow of one is pride — the leader who stops listening. The cure is simple: listen first. Let somebody else finish. Strength that cannot listen is not strength.</li><li><strong>Health tendencies:</strong> Watch the heart — the blood, the pressure. Move your body, rest your mind, eat clean. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Remotivate. <strong>Directive:</strong> Motivate Thyself.</li><li><strong>Paired opposite:</strong> 9. Nine faces one across the house.</li><li><strong>Realm:</strong> Flatland — "I am Architect."</li><li><strong>Lantern title:</strong> Director. One directs.</li><li><strong>Door:</strong> Door 1 — The Boss (Leadership). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Leadership/Initiative.</li><li><strong>Energy Lantern:</strong> A, J, S — Pioneer/Leader. Opposite: 9.</li><li><strong>Psyche, in the school's words:</strong> Individuals with Psyche 1 view themselves as born leaders – driven, ambitious, and fiercely independent. Their ego lens is that of 'The Leader'.</li><li><strong>Attitude, in the school's words:</strong> Self-Motivated-Director: Independent and focused, Attitude 1 shines with self-motivation. They tend to take charge without asking for help, often battling self-esteem issues that drive them to prove themselves. They like to lead, and they need others to believe in them.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: one small thing this week — one step, not ten.</p>
+<p><em>One starts alone. Now the road brings someone to walk with you. Two is next.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-2">
+<figure class="chapter-art"><img src="assets/bw-ch2.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 2 — Two: The Mediator" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:29">Chapter 2 — Two: The Mediator</h2>
+<p>One walks alone. Two walks with somebody. Two is the hand that reaches across — slow down, listen first, and feel what the other person is carrying. That is two: not one voice, but two, in step.</p>
+<p>You know this feeling: two people you love are fighting, and you are the one standing between them, keeping the peace.</p>
+<p>Two is the diplomat. Two listens first. Two builds the bridge between two sides.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>two</td><td>two</td></tr>
+<tr><td>Japanese</td><td>ni</td><td>二</td></tr>
+<tr><td>Chinese</td><td>er</td><td>二</td></tr>
+<tr><td>Tagalog</td><td>dalawa</td><td>dalawa</td></tr>
+<tr><td>Vietnamese</td><td>hai</td><td>hai</td></tr>
+<tr><td>Jamaican Patois</td><td>tuu</td><td>tuu</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Two means a pair. A couple. "Two heads are better than one." Two is company, not loneliness.</p>
+<p><strong>Japanese.</strong> <em>Ni</em> (二) is two strokes, side by side. Two lines that run together. That is partnership.</p>
+<p><strong>Chinese.</strong> <em>Er</em> (二) is two strokes too. Two means a pair, a match, balance.</p>
+<p><strong>Tagalog.</strong> <em>Dalawa</em> is the everyday counting word. In the stair count, two is <em>plata</em> — silver. Good, but not gold. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Hai</em> is the everyday counting word. Two means harmony and balance — good things come in twos, so gifts are given in pairs. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Tuu</em> is the everyday counting word. In the Drop Pan marks, two is small fire. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>You know the word now. Now hear the sound — the name is where the number lives.</p>
+<p>The letters of two are <strong>B, K, T</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to cooperate / Collab.</li><li><strong>Urge — the inner drive:</strong> Yearns for harmony/peace.</li><li><strong>Niche — the public role:</strong> Diplomatic, sensitive to people/world.</li><li><strong>Cornerstone — the first letter:</strong> Balanced — Cooperation, Diplomacy, Duality, Adaptability.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>Sound first. Now the numbers — the birth date.</p>
+<ul><li><strong>Life Path — Diplomat Lover.</strong></li><li><strong>Attitude — Observer-Mediator.</strong></li><li><strong>Psyche — Intuit.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>Sound and numbers in hand. Now four lenses — and two whole.</p>
+<p><strong>Persona — as mantra.</strong> People meet your persona first — and your persona is the sound of your name. A two-name rings soft: the call to cooperate, the yearning for peace, the diplomat's ear, all of it in the letters B, K, T. That is what people meet first: the peacemaker.</p>
+<p><strong>Spirit.</strong> The soul of two seeks peace, balance, connection, and cooperation. The spirit's work is the directive: Pace Thyself. The realm is Dreamland — "I am Presenter." Maggi holds this realm.</p>
+<p><strong>Mind.</strong> For two, the mind is Intuit. It reads the room. It feels what others feel before they say it.</p>
+<p><strong>Body.</strong> The body of two is the nerves and the stomach. Two feels everything first — the room, the mood, the worry — and the stomach keeps the score. Slow down, breathe, move gently. The food is soothing shared meals. The element is Earth.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>Here is two, whole — everything the record holds.</p>
+<ul><li><strong>Planet:</strong> Moon. The moon's energy is receptive and nourishing. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Earth. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> white, sky blue, silver.</li><li><strong>Psyche day:</strong> Mondays.</li><li><strong>Life Path gemstones:</strong> Moonstone, Pearl. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Moon, Venus. <em>(guide)</em></li><li><strong>Food theme:</strong> soothing shared meals. <em>(guide)</em></li><li><strong>Archetype:</strong> Diplomat.</li><li><strong>Good colours:</strong> soft blue, silver, pale green, cream. <strong>Colours to avoid:</strong> harsh red, neon, aggressive black. <em>(guide)</em></li><li><strong>Nature:</strong> The Diplomat. The one who sits between two sides and builds the bridge. Count Ossie did it with drums. Barack Obama did it with words. Mojiba does it with her life.</li><li><strong>Shadow:</strong> Two says, 'It does not matter what I want' — and believes it, too often. The shadow of two is forgetting yourself — saying yes to everybody and no to yourself. The cure is a boundary: your voice counts too. Say it plain.</li><li><strong>Health tendencies:</strong> Watch the nerves and the stomach — two feels everything first. Slow down. Breathe. Gentle movement. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Pace. <strong>Directive:</strong> Pace Thyself.</li><li><strong>Paired opposite:</strong> 8. Eight stands opposite two.</li><li><strong>Master number:</strong> 11 reduces to 2. Eleven is the master form of two. It is kept unreduced in the Life Period, and it reduces to 2 everywhere else.</li><li><strong>Realm:</strong> Dreamland — "I am Presenter."</li><li><strong>Lantern title:</strong> Mediator. Two observes, and two makes peace.</li><li><strong>Door:</strong> Door 2 — The Intuitive (Psychic). Each day opens a Door to a realm. <em>(Another draft calls Door 2 'The Observer-Mediator' — My ruling is needed.)</em></li><li><strong>Pinnacle:</strong> Cooperation/Partnership.</li><li><strong>Energy Lantern:</strong> B, K, T — Diplomat/Partner. Opposite: 8.</li><li><strong>Psyche, in the school's words:</strong> Those with Psyche 2 perceive themselves through a lens of harmony and sensitivity. They are the 'peacekeepers' or nurturers of the psyche world.</li><li><strong>Attitude, in the school's words:</strong> Observer-Observer-Mediator: Attitude 2 avatar has the gift of empathy and observation. Avoiding conflicts like the bubonic plague. These are the peacekeepers of the nine attitudes.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: let them finish one sentence today without stepping in.</p>
+<p><em>Two taught you to listen. Now Three teaches you to speak. Walk on.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-3">
+<figure class="chapter-art"><img src="assets/bw-ch3.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 3 — Three: The Joker" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:28">Chapter 3 — Three: The Joker</h2>
+<p>Three is the child in you, the one that never grew old. Three laughs first and makes something out of nothing — a joke, a song, a story. If one starts and two joins, three is what they make together.</p>
+<p>You know this feeling: somebody is sad, and you open your mouth — and out comes the joke that makes the whole room laugh.</p>
+<p>Three is the artist. Three says what everyone feels, and says it with a smile.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>three</td><td>three</td></tr>
+<tr><td>Japanese</td><td>san</td><td>三</td></tr>
+<tr><td>Chinese</td><td>san</td><td>三</td></tr>
+<tr><td>Tagalog</td><td>tatlo</td><td>tatlo</td></tr>
+<tr><td>Vietnamese</td><td>ba</td><td>ba</td></tr>
+<tr><td>Jamaican Patois</td><td>chrii</td><td>chrii</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Three is a charm. "Third time's the charm." Three is the storyteller's number — beginning, middle, end.</p>
+<p><strong>Japanese.</strong> <em>San</em> (三) is three strokes. Three is a full set. Three is lively and bright.</p>
+<p><strong>Chinese.</strong> <em>San</em> (三) is three strokes too. Three means life, growth, many. Three is a lucky, living number.</p>
+<p><strong>Tagalog.</strong> <em>Tatlo</em> is the everyday counting word. In the stair count, three is <em>mata</em> — death. No one wants the top step to land on mata. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Ba</em> is the everyday counting word. Three means growth and stability — there is a proverb that the heart is as firm as a three-legged stool. Three also sounds like <em>tai</em>, talent and wealth. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Chrii</em> is the everyday counting word. In the Drop Pan marks, three is the dead. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>That is the word in six tongues. The sound of your own name is where three wakes up.</p>
+<p>The letters of three are <strong>C, L, U</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to socialize / Creative outlet.</li><li><strong>Urge — the inner drive:</strong> Craves creative outlet.</li><li><strong>Niche — the public role:</strong> More creative than others.</li><li><strong>Cornerstone — the first letter:</strong> Creative — Charismatic, Communicative, Expression, Imagination.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>The name gave you the sound. The birth date gives you the numbers.</p>
+<ul><li><strong>Life Path — Creative Artist.</strong></li><li><strong>Attitude — Joker-Comedian.</strong></li><li><strong>Psyche — Active.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>You know the sound and the numbers. Now see three through four lenses.</p>
+<p><strong>Persona — as mantra.</strong> The name speaks before you do. That is the persona. A three-name rings bright: the call to gather people, the hunger to make something, the creative spark, all of it in the letters C, L, U. The artist walks in before the person does.</p>
+<p><strong>Spirit.</strong> The soul of three seeks expression, creativity, and joy. The spirit's work is the directive: Express Thyself. The realm is Awakeland — "I am Teacher." Maggi holds this realm.</p>
+<p><strong>Mind.</strong> For three, the mind is Active. It is always moving, always making, always talking.</p>
+<p><strong>Body.</strong> The body of three is the breath and the skin. Three wears its feelings on the outside — when the feelings jam, the breath and the skin say so. Make something, say it out loud, rest. The food is colorful and light. The element is Wood.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>All of three, in one place.</p>
+<ul><li><strong>Planet:</strong> Jupiter. Jupiter is associated with good fortune, wealth, and leadership. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Wood. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> yellow, orange.</li><li><strong>Psyche day:</strong> Thursday.</li><li><strong>Psyche gemstone:</strong> yellow sapphire.</li><li><strong>Life Path gemstones:</strong> Citrine, Blue Lace Agate. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Jupiter, Mercury. <em>(guide)</em></li><li><strong>Food theme:</strong> colorful, light foods. <em>(guide)</em></li><li><strong>Archetype:</strong> Communicator.</li><li><strong>Good colours:</strong> yellow, turquoise, coral, bright blue. <strong>Colours to avoid:</strong> dark brown, heavy black, dull olive. <em>(guide)</em></li><li><strong>Nature:</strong> The Artist. Three makes what it feels, and says what everybody else is thinking. Frida painted it. Snoop says it. Same gift.</li><li><strong>Shadow:</strong> Three says, 'I am only joking' — while saying the truest thing in the room. The shadow of three is starting everything and finishing nothing — all sparkle, no root. The cure is one thing, done all the way through. Finish one thing, and the rest follows.</li><li><strong>Health tendencies:</strong> Watch the breath and the skin — three wears its feelings on the outside. Make something. Say it out loud. Rest. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Express. <strong>Directive:</strong> Express Thyself.</li><li><strong>Paired opposite:</strong> 7. Seven faces three across the house.</li><li><strong>Realm:</strong> Awakeland — "I am Teacher."</li><li><strong>Lantern title:</strong> Joker. Three laughs, and three teaches by laughing.</li><li><strong>Door:</strong> Door 3 — The Illustrator (Creative Expression). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Creativity/Expression.</li><li><strong>Energy Lantern:</strong> C, L, U — Communicator. Opposite: 7.</li><li><strong>Psyche, in the school's words:</strong> Born on the 3rd, 12th, 21st or 30th sees the world through a creative, expressive lens. Often termed 'the Active Mind,' they have a playful, enthusiastic ego pattern.</li><li><strong>Attitude, in the school's words:</strong> Joker-Comedian: Attitude 3 knows how to bring a smile to others. They're the charmer, the entertainer, orators and often carry temperamental personality and a Peter Pan vibe.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: ask them to say one true thing out loud — and mean it.</p>
+<p><em>Three laughs and makes. Now Four shows you how to build it to last.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-4">
+<figure class="chapter-art"><img src="assets/bw-ch4.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 4 — Four: The Carrier Builder and List Keeper" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:53">Chapter 4 — Four: The Carrier Builder and List Keeper</h2>
+<p>Four is the builder. Four lays the floor, raises the walls, and checks the work twice. Nothing fancy — just a house that stands when the rain comes. That is four: the hands that hold everything up.</p>
+<p>You know this feeling: everybody else is dreaming, and you are the one with the list, checking it twice, making sure the house stands.</p>
+<p>Four is the builder. Four is also the list keeper. Four writes the list, and four checks it twice. The two titles belong together. All for one, one for all. Never split them apart.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>four</td><td>four</td></tr>
+<tr><td>Japanese</td><td>yon</td><td>四</td></tr>
+<tr><td>Chinese</td><td>si</td><td>四</td></tr>
+<tr><td>Tagalog</td><td>apat</td><td>apat</td></tr>
+<tr><td>Vietnamese</td><td>bon</td><td>bon</td></tr>
+<tr><td>Jamaican Patois</td><td>fuar</td><td>fuar</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Four means square. Solid. "Four-square" means firm and steady. Four is the table with four legs — it does not wobble.</p>
+<p><strong>Japanese.</strong> <em>Yon</em> (四) is the safe way to say four. The other way, <em>shi</em>, sounds like the word for death. So people say <em>yon</em>. Four is avoided in Japan because <em>shi</em> sounds like death.</p>
+<p><strong>Chinese.</strong> <em>Si</em> (四) sounds like the word for death. So four is avoided in China. Buildings skip the fourth floor. Phones skip the number four. Four is feared, not loved — but the house says: four is the builder, and the builder is needed.</p>
+<p><strong>Tagalog.</strong> <em>Apat</em> is the everyday counting word. In the stair count, the count starts over every three steps — so four is <em>oro</em> again, gold. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Bon</em> is the everyday counting word. In Vietnamese, <em>tu</em> (four) sounds like <em>tu</em> (death) — the same root as the Chinese word. So four is avoided in Vietnam too: buildings skip the fourth floor. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Fuar</em> is the everyday counting word. In the Drop Pan marks, four is the egg. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say four. Now the sound — your name carries four in its letters.</p>
+<p>The letters of four are <strong>D, M, V</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call for Clockwork / Autonomy.</li><li><strong>Urge — the inner drive:</strong> Desires order/stability.</li><li><strong>Niche — the public role:</strong> Reliable, responsible.</li><li><strong>Cornerstone — the first letter:</strong> Determined — Disciplined, Duty, Dependable, Dedication.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>Mantra is the sound. Genesis is the birth date.</p>
+<ul><li><strong>Life Path — Career Builder.</strong> <em>(My lantern title here is Carrier builder AND list keeper — my word for this book. The house files also say Career Builder.)</em></li><li><strong>Attitude — List-Keeper (Devil-Advocate).</strong></li><li><strong>Psyche — Strategic.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>Sound, numbers — now the four lenses, and four whole.</p>
+<p><strong>Persona — as mantra.</strong> Your name arrives before you do. That is the persona. A four-name rings steady: the call for clockwork, the love of order, the reliable hands, all of it in the letters D, M, V. The builder is what they meet — steady hands, first.</p>
+<p><strong>Spirit.</strong> The soul of four seeks order, structure, and stability. The spirit's work is the directive: Reconstruct Thyself. The realm is Auraland, the home of mantra chant practice and frequency resonance. The chant words themselves are not on record. [NEEDS MASTER PAUL'S WORD.]</p>
+<p><strong>Mind.</strong> For four, the mind is Strategic. It plans. It counts. It keeps the list.</p>
+<p><strong>Body.</strong> The body of four is the joints and the digestion. Four carries too much for too long and stiffens — the body asking to be set down sometimes. Move every day, eat grounding food, bend a little. The food is grounding foods. The element is Wood.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>Everything the record gives four, gathered here.</p>
+<ul><li><strong>Planet:</strong> Uranus. Uranus brings radical change and innovation. It is associated with the desire for freedom. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Wood. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> gray, black.</li><li><strong>Psyche planet:</strong> Rahu / Uranus.</li><li><strong>Life Path gemstones:</strong> Onyx, Smoky Quartz. <em>(guide)</em></li><li><strong>Life Path planet:</strong> Saturn. <em>(guide)</em></li><li><strong>Food theme:</strong> grounding foods. <em>(guide)</em></li><li><strong>Archetype:</strong> Architect.</li><li><strong>Good colours:</strong> brown, forest green, charcoal, navy. <strong>Colours to avoid:</strong> neon, chaotic, flashy pink. <em>(guide)</em></li><li><strong>Nature:</strong> The Builder. Four does the work nobody sees and holds the whole thing up. Gates built it brick by brick. Trump built towers. Drake built a catalogue. Different houses, same hands.</li><li><strong>Shadow:</strong> Four says, 'I am only doing my job' — while carrying the whole house. The shadow of four is holding on too tight — the builder who cannot bend and breaks. The cure is to bend: rest, trust the work, and let the house stand without you holding every wall.</li><li><strong>Health tendencies:</strong> Watch the joints — four carries too much and stiffens. Move every day. Eat grounding food. Bend a little. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Reconstruct. <strong>Directive:</strong> Reconstruct Thyself.</li><li><strong>Paired opposite:</strong> 6. Six stands opposite four.</li><li><strong>Master number:</strong> 22 reduces to 4. Twenty-two is the master form of four. It is kept unreduced in the Life Period, and it reduces to 4 everywhere else.</li><li><strong>Realm:</strong> Auraland — home of mantra chant practice. Chant words not on record. [NEEDS MASTER PAUL'S WORD.]</li><li><strong>Lantern title:</strong> Carrier builder AND list keeper. Four carries, and four keeps the list.</li><li><strong>Door:</strong> Door 4 — The Builder (Foundation). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Foundation/Structure.</li><li><strong>Energy Lantern:</strong> D, M, V — Builder/Worker. Opposite: 6.</li><li><strong>Psyche, in the school's words:</strong> The Psyche 4 person views life through a practical, structured lens. Dubbed 'The Strategic Mind,' they are the pragmatic builders and planners.</li><li><strong>Attitude, in the school's words:</strong> List-Keeper-Devil-Advocate-Devil-Advocate: Attitude 4 avatar is grounded, structured, and often acts as a debater — the one who keeps records and argues all sides just to get to the truth.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: one list, one item done, one check mark. That is the whole lesson.</p>
+<p><em>Four built the floor. Now Five opens the door. The road turns — walk on.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-5">
+<figure class="chapter-art"><img src="assets/bw-ch5.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 5 — Five: The Traveler" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:30">Chapter 5 — Five: The Traveler</h2>
+<p>Five sits at the centre of the house, and five will not sit still. Five is the road itself — the change, the move, the new thing. One begins, nine ends, and five is every step between.</p>
+<p>You know this feeling: the same road every day, the same walls — and your feet itching to go somewhere you have never been.</p>
+<p>Five is the traveler. Five moves. Five tries new things. One is the beginning, nine is the end, and five is the road between them.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>five</td><td>five</td></tr>
+<tr><td>Japanese</td><td>go</td><td>五</td></tr>
+<tr><td>Chinese</td><td>wu</td><td>五</td></tr>
+<tr><td>Tagalog</td><td>lima</td><td>lima</td></tr>
+<tr><td>Vietnamese</td><td>nam</td><td>nam</td></tr>
+<tr><td>Jamaican Patois</td><td>faiv</td><td>faiv</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Five means the hand. Five fingers. "High five" means well done. Five is quick, free, and open.</p>
+<p><strong>Japanese.</strong> <em>Go</em> (五) is five. Five is the centre of the hand, the centre of the count. Five is movement.</p>
+<p><strong>Chinese.</strong> <em>Wu</em> (五) is five. Five is the centre. The five elements — wood, fire, earth, metal, water — all turn around five.</p>
+<p><strong>Tagalog.</strong> <em>Lima</em> is the everyday counting word. It is also the word for hand — five fingers. In the stair count, five is <em>plata</em> — silver. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Nam</em> is the everyday counting word. No special luck or fear is recorded for five in Vietnamese. [UNVERIFIED — no custom on record.]</p>
+<p><strong>Jamaican Patois.</strong> <em>Faiv</em> is the everyday counting word. In the Drop Pan marks, five is the thief. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say five. Now listen to your name — five may be hiding in it.</p>
+<p>The letters of five are <strong>E, N, W</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to retire / Mingle.</li><li><strong>Urge — the inner drive:</strong> Craves freedom/new experiences.</li><li><strong>Niche — the public role:</strong> Network position, curious, adventurous, low boredom threshold.</li><li><strong>Cornerstone — the first letter:</strong> Eager — Energetic, Enterprise, Exploration, Freedom.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>The sound wakes you. The birth date grounds you.</p>
+<ul><li><strong>Life Path — Rebel Adventurer.</strong></li><li><strong>Attitude — Spontaneous (Playful).</strong></li><li><strong>Psyche — Mercurial.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>You have five's sound and numbers. Now the four lenses.</p>
+<p><strong>Persona — as mantra.</strong> Before anybody knows you, they hear your name. That is the persona. A five-name rings restless: the call to mingle, the hunger for freedom, the traveller's curiosity, all of it in the letters E, N, W. The traveller is already moving when they meet him.</p>
+<p><strong>Spirit.</strong> The soul of five seeks freedom, movement, and change. The spirit's work is the directive: Liberate Thyself. No realm 5 is on record in the Lantern Protocol. [NEEDS MASTER PAUL'S WORD.]</p>
+<p><strong>Mind.</strong> For five, the mind is Mercurial. It is quick. It changes. It will not sit still.</p>
+<p><strong>Body.</strong> The body of five is the nerves and the edge. Five moves fast, burns bright, and burns out — accidents and exhaustion are the body saying slow down. Ground yourself, and know when enough is enough. The food is exotic and varied. The element is Earth.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>All of five's attributes, in one place.</p>
+<ul><li><strong>Planet:</strong> Mercury. Mercury is the planet of communication and intellect. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Earth — the centre, steady ground. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> The Psyche Colours file leaves five's colour blank. [NEEDS MASTER PAUL'S WORD.]</li><li><strong>Life Path gemstones:</strong> Turquoise, Aventurine. <em>(guide)</em></li><li><strong>Life Path planet:</strong> Mercury. <em>(guide)</em></li><li><strong>Food theme:</strong> exotic, varied. <em>(guide)</em></li><li><strong>Archetype:</strong> Explorer.</li><li><strong>Good colours:</strong> teal, aqua, purple, silver. <strong>Colours to avoid:</strong> heavy black, rigid gray, flat brown. <em>(guide)</em></li><li><strong>Nature:</strong> The Explorer. Five cannot sit still — freedom is the air it breathes. Malcolm X crossed the world for it. Beyoncé reinvents herself every time. That is five: always moving, always becoming.</li><li><strong>Shadow:</strong> Five says, 'I am only passing through' — and never stays long enough to be kept. The shadow of five is running from everything — always moving, never landing. The cure is one promise kept. Stay. Finish. Then move again.</li><li><strong>Health tendencies:</strong> Watch for accidents and the edge — five moves fast and burns out. Slow down. Ground yourself. Enough is enough. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Morph. <strong>Directive:</strong> Liberate Thyself.</li><li><strong>Paired opposite:</strong> none. Five is paired with itself. Five stands alone at the centre.</li><li><strong>Realm:</strong> [NEEDS MASTER PAUL'S WORD — the Lantern Protocol file names realms 1, 2, 3, 4, 6, 7, 8, 9 and 12, and gives no realm 5.]</li><li><strong>Lantern title:</strong> Traveler. Five travels.</li><li><strong>Door:</strong> Door 5 — The Traveler (Freedom). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Freedom/Change.</li><li><strong>Energy Lantern:</strong> E, N, W — Adventurer/Transformer. Opposite: itself.</li><li><strong>Psyche, in the school's words:</strong> The Psyche 5 views the world as an adventure of possibilities. Known as 'The Mercurial Mind,' this mind is highly adaptable, curious, and ever-changing.</li><li><strong>Attitude, in the school's words:</strong> Spontaneous-Play: The Attitude 5 is the free spirit — playful, flirtatious, and always up for an adventure.</li></ul>
+<h3 style="--n:9">My Poetry</h3>
+<p>My own words, Dec 7, 2026 — for Number Five, the Traveler:</p>
+<blockquote class="poetry"><p>Time is master and genesis is cosmic potential.<br>
+Every day is a window to a world.<br>
+A world we perceive as another day yet it is not so.<br>
+<br>
+It's a privilege not a right<br>
+To be alive<br>
+Number 5</p></blockquote>
+<p><strong>Use it:</strong> With a client, try this: change one small thing this week — a different road, a different hour.</p>
+<p><em>Five travels far. Now Six brings you home to care for your own. Walk on.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-6">
+<figure class="chapter-art"><img src="assets/bw-ch6.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 6 — Six: The Caretaker" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:30">Chapter 6 — Six: The Caretaker</h2>
+<p>Six stays. While the others go out, six keeps the home — the meal on the table, the child asleep, the door open. Six is love with its sleeves rolled up.</p>
+<p>You know this feeling: everybody comes home hungry, and you are already at the stove, because that is what home means.</p>
+<p>Six is the caretaker. Six is the guardian. Six holds the family together.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>six</td><td>six</td></tr>
+<tr><td>Japanese</td><td>roku</td><td>六</td></tr>
+<tr><td>Chinese</td><td>liu</td><td>六</td></tr>
+<tr><td>Tagalog</td><td>anim</td><td>anim</td></tr>
+<tr><td>Vietnamese</td><td>sau</td><td>sau</td></tr>
+<tr><td>Jamaican Patois</td><td>siks</td><td>siks</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Six means harmony. Six is the family number — mother, father, and the ones they care for. Six is steady and warm.</p>
+<p><strong>Japanese.</strong> <em>Roku</em> (六) is six. Six is smooth, flowing, easy. Six is a good number for a home.</p>
+<p><strong>Chinese.</strong> <em>Liu</em> (六) sounds like the word for flowing, for smooth. Six means things go well. Six is a lucky number for business and for life.</p>
+<p><strong>Tagalog.</strong> <em>Anim</em> is the everyday counting word. In the stair count, six is <em>mata</em> — death. (Outside source: the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Sau</em> is the everyday counting word. Six sounds like <em>loc</em>, fortune and wealth — money that flows smooth. Six and eight together, 68, are read as money that comes and grows. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Siks</em> is the everyday counting word. In the Drop Pan marks, six is the strong man. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say six. Now the name — six lives in the sound of it.</p>
+<p>The letters of six are <strong>F, O, X</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to Host / Domestic unit.</li><li><strong>Urge — the inner drive:</strong> Deep close relationships, family-oriented.</li><li><strong>Niche — the public role:</strong> Master Protect — kinder than others, guide/counselor.</li><li><strong>Cornerstone — the first letter:</strong> Fostering — Familial, Faithful, Responsible, Nurturing.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>You heard the sound. Now count the birth date.</p>
+<ul><li><strong>Life Path — Master Nurturer.</strong></li><li><strong>Attitude — Nurturing-Control.</strong></li><li><strong>Psyche — Magnetic.</strong> <em>(One house file says 6 is "Mastering/Working Mind" instead of Magnetic — My ruling is needed.)</em></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>Sound and numbers done. Now look at six through four lenses.</p>
+<p><strong>Persona — as mantra.</strong> Your persona is the first sound of you — your name. A six-name rings warm: the call to host, the love of family, the protector's kindness, all of it in the letters F, O, X. The caretaker opens the door before they knock.</p>
+<p><strong>Spirit.</strong> The soul of six seeks harmony, mastership, and responsibility. The spirit's work is the directive: Master Thyself. The realm is Secretland — "I am Messenger." Morpheus holds this realm. (The room was renamed Service Land on Dec 5, 2026 — my ruling is needed on the name.)</p>
+<p><strong>Mind.</strong> For six, the mind is Magnetic. It draws people in. <em>(One house file says 6 is "Mastering/Working Mind" instead of Magnetic — my ruling is needed.)</em></p>
+<p><strong>Body.</strong> The body of six is the heart and the weight. Six feeds everybody else first and forgets its own plate. Feed yourself too — walk, rest, eat at your own table. The food is home-cooked. The element is Metal.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>Here is six, whole — everything the record gives.</p>
+<ul><li><strong>Planet:</strong> Venus. Venus is the planet of love, beauty, and harmony. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Metal. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> dark green, dark blue.</li><li><strong>Psyche planet:</strong> Venus.</li><li><strong>Life Path gemstones:</strong> Emerald, Rose Quartz. <em>(guide)</em></li><li><strong>Life Path planet:</strong> Venus. <em>(guide)</em></li><li><strong>Food theme:</strong> home-cooked. <em>(guide)</em></li><li><strong>Archetype:</strong> Guardian.</li><li><strong>Good colours:</strong> rose, emerald green, soft gold, sky blue. <strong>Colours to avoid:</strong> stark black, dirty yellow, harsh red. <em>(guide)</em></li><li><strong>Nature:</strong> The Nurturer. Six holds the family together and heals what is broken. Einstein held the universe together in his head. Michael Jackson held the whole world's children in his heart. That is six.</li><li><strong>Shadow:</strong> Six says, 'Do not worry about me' — while its own plate sits empty. The shadow of six is giving until there is nothing left — the caretaker who forgets to eat. The cure is this: you cannot pour from an empty cup. Care for yourself first, then care for them.</li><li><strong>Health tendencies:</strong> Watch the weight and the heart — six feeds everybody else first. Feed yourself too. Walk. Rest. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Remaster. <strong>Directive:</strong> Master Thyself.</li><li><strong>Paired opposite:</strong> 4. Four faces six across the house.</li><li><strong>Master number:</strong> 33 reduces to 6. Thirty-three is the master form of six. It is kept unreduced in the Niche, and it reduces to 6 everywhere else.</li><li><strong>Realm:</strong> Secretland — "I am Messenger." <em>(Renamed Service Land on Dec 5, 2026 — my ruling is needed on the name.)</em></li><li><strong>Lantern title:</strong> Caretaker. Six nurtures.</li><li><strong>Door:</strong> Door 6 — Master Control (Responsibility). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Responsibility/Family.</li><li><strong>Energy Lantern:</strong> F, O, X — Nurturer/Entertainer. Opposite: 4.</li><li><strong>Psyche, in the school's words:</strong> Psyche 6 sees life through a responsible, nurturing lens. Called the 'Mastering Mind' number, this mind's ego is focused on care and service.</li><li><strong>Attitude, in the school's words:</strong> Master-Control: Attitude 6 is the caretaker — they are the ones who fix things when they fall apart.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: one act of care — a meal, a call, a kind word — and then care for themselves the same way.</p>
+<p><em>Six holds the home. Now Seven asks what the home is for. Walk on.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-7">
+<figure class="chapter-art"><img src="assets/bw-ch7.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 7 — Seven: The Questioner-Teacher" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:41">Chapter 7 — Seven: The Questioner-Teacher</h2>
+<p>Seven stops and asks why. Seven looks inside, then looks up, and will not settle for an easy answer. Seven is the seeker — and when seven finds the answer, seven turns around and teaches it.</p>
+<p>You know this feeling: everybody else has an answer, quick and easy — and you are the one still asking, "But why?"</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>seven</td><td>seven</td></tr>
+<tr><td>Japanese</td><td>nana</td><td>七</td></tr>
+<tr><td>Chinese</td><td>qi</td><td>七</td></tr>
+<tr><td>Tagalog</td><td>pito</td><td>pito</td></tr>
+<tr><td>Vietnamese</td><td>bay</td><td>bay</td></tr>
+<tr><td>Jamaican Patois</td><td>sebn</td><td>sebn</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Seven is lucky in the West. "Lucky seven." Seven is the number of the week — seven days. Seven is the number of the rainbow's colours, and the number of the seas.</p>
+<p><strong>Japanese.</strong> <em>Nana</em> (七) is seven. Seven is lucky in Japan too. The Seven Lucky Gods bring good fortune. Seven is a bright, happy number.</p>
+<p><strong>Chinese.</strong> <em>Qi</em> (七) is seven. Seven is the number of Qixi, the lovers' festival, on the seventh day of the seventh month. Seven is a good number for love.</p>
+<p><strong>Tagalog.</strong> <em>Pito</em> is the everyday counting word. Seven is called the luckiest number in Filipino culture — and in the stair count, seven is <em>oro</em>, gold. (Outside source: Filipino culture guides; the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Bay</em> is the everyday counting word. Seven sounds like <em>that</em>, loss — so some people avoid it for business and phone numbers. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Sebn</em> is the everyday counting word. In the old Drop Pan game, seven's mark is the married woman — and a hog. People play seven from their dreams. (Outside source: Jamaican Drop Pan tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say seven. Now your name — seven may be the sound you carry.</p>
+<p>The letters of seven are <strong>G, P, Y</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to Preach / Reclusive Monk.</li><li><strong>Urge — the inner drive:</strong> Urge of knowing — research/knowledge in private.</li><li><strong>Niche — the public role:</strong> More analytical than others.</li><li><strong>Cornerstone — the first letter:</strong> Gnostic — Guestimating, Guidance, Research, Wisdom. <em>(The house file writes 'Guestimating' here — my ruling is needed on the spelling.)</em></li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>The name is the sound. The birth date is the code.</p>
+<ul><li><strong>Life Path — Seeker.</strong></li><li><strong>Attitude — Questioner-Observing.</strong></li><li><strong>Psyche — Analytical.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>You know seven's sound and numbers. Now the four lenses.</p>
+<p><strong>Persona — as mantra.</strong> The persona is the sound people hear first: your name. A seven-name rings quiet: the call to preach, the hunger to know, the analyst's eye, all of it in the letters G, P, Y. The seeker is quiet — but they feel the question in the room.</p>
+<p><strong>Spirit.</strong> The soul of seven seeks truth, wisdom, and mental will. The spirit's work is the directive: Know Thyself. The realm is Chronoland, the realm of time. No "I am" line and no holder are on record for it. [NEEDS MASTER PAUL'S WORD.]</p>
+<p><strong>Mind.</strong> For seven, the mind is Analytical. It takes things apart to see how they work. It asks why, and it does not stop asking.</p>
+<p><strong>Body.</strong> The body of seven is the mind and the tiredness that never lifts. Seven thinks too much and rests too little, and the body pays for the thinking. Sleep, sit quiet, pray. The food is light and intentional. The element is Metal.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>All of seven, gathered in one place.</p>
+<ul><li><strong>Planet:</strong> Neptune. Neptune is a planet of dreams, intuition, and spirituality. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Metal. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> bright yellow, blue, green.</li><li><strong>Psyche gemstone:</strong> cat's eye.</li><li><strong>Life Path gemstones:</strong> Amethyst, Lapis Lazuli. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Neptune, Uranus. <em>(guide)</em></li><li><strong>Food theme:</strong> light, intentional. <em>(guide)</em></li><li><strong>Archetype:</strong> Seeker.</li><li><strong>Good colours:</strong> indigo, violet, white, midnight blue. <strong>Colours to avoid:</strong> loud primary, neon. <em>(guide)</em></li><li><strong>Nature:</strong> The Seeker. Seven asks the question nobody else will ask, then goes looking for the answer. Chopra looks inward. Musk looks upward. Same question, different sky.</li><li><strong>Shadow:</strong> Seven says, 'Leave me alone to think' — and stays alone too long. The shadow of seven is hiding — alone with the questions, trusting no one. The cure is one honest conversation. Open the door. Let somebody in.</li><li><strong>Health tendencies:</strong> Watch the mind and the tiredness that never lifts — seven thinks too much and rests too little. Sleep. Sit quiet. Pray. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Reknow. <strong>Directive:</strong> Know Thyself.</li><li><strong>Paired opposite:</strong> 3. Three stands opposite seven.</li><li><strong>Realm:</strong> Chronoland — the realm of time. No "I am" line or holder on record. [NEEDS MASTER PAUL'S WORD.]</li><li><strong>Lantern title:</strong> Questioner-Teacher. Seven questions, and seven teaches.</li><li><strong>Door:</strong> Door 7 — Seeker Teacher (Knowledge). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Learning/Introspection.</li><li><strong>Energy Lantern:</strong> G, P, Y — Analyst/Seeker. Opposite: 3.</li><li><strong>Psyche, in the school's words:</strong> Psyche 7 looks at life through an inquisitive, reflective lens. This is the 'Seeker of Wisdom'.</li><li><strong>Attitude, in the school's words:</strong> Questioner-Observer-Observer: Attitude 7 avatar is the ultimate observer and questioner — curious, reserved, and always observing.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: one real question, and then sit with the answer instead of rushing past it.</p>
+<p><em>Seven found the answer. Now Eight puts it to work in the world.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-8">
+<figure class="chapter-art"><img src="assets/bw-ch8.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 8 — Eight: The Negotiator" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:33">Chapter 8 — Eight: The Negotiator</h2>
+<p>Eight sits at the table and makes the deal work — for both sides, not one. Eight has power, yes, but power with a purpose: build it, earn it, and leave it standing after you. That is eight. What you build must outlast you.</p>
+<p>You know this feeling: the deal is on the table, everybody is watching, and you are the one who has to make it work for both sides.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>eight</td><td>eight</td></tr>
+<tr><td>Japanese</td><td>hachi</td><td>八</td></tr>
+<tr><td>Chinese</td><td>ba</td><td>八</td></tr>
+<tr><td>Tagalog</td><td>walo</td><td>walo</td></tr>
+<tr><td>Vietnamese</td><td>tam</td><td>tam</td></tr>
+<tr><td>Jamaican Patois</td><td>iet</td><td>iet</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Eight is the number of infinity, turned on its side. Eight is power and plenty. Eight is the number of the deal done right.</p>
+<p><strong>Japanese.</strong> <em>Hachi</em> (八) is eight. Eight is lucky in Japan. The shape of eight opens wide at the bottom — it means spreading out, growing, good fortune.</p>
+<p><strong>Chinese.</strong> <em>Ba</em> (八) is prized in China for prosperity. Eight sounds like the word for wealth. Eight is the luckiest number of all. People pay more for a phone number with eights in it.</p>
+<p><strong>Tagalog.</strong> <em>Walo</em> is the everyday counting word. In the stair count, eight is <em>plata</em> — silver. Many Filipino-Chinese players also call eight the prosperity number. (Outside source: Filipino culture guides; the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Tam</em> is the everyday counting word. In Vietnamese, <em>tam</em> sounds like <em>phat</em> — prosperity. So eight carries the same good luck in Vietnam as it does in China. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Iet</em> is the everyday counting word. In the Drop Pan marks, eight is the belly — anything round, a hole, a ring. (Outside source: Jamaican Drop Pan and Cash Pot tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say eight. Now the name — eight sounds in the letters.</p>
+<p>The letters of eight are <strong>H, Q, Z</strong>.</p>
+<ul><li><strong>Dream — the call:</strong> Call to Negotiate / Deals.</li><li><strong>Urge — the inner drive:</strong> Subconsciously craves success in everything.</li><li><strong>Niche — the public role:</strong> More ambitious than most.</li><li><strong>Cornerstone — the first letter:</strong> Ambitious — Ambitious and persistent to finish.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>Sound, then numbers. The birth date is next.</p>
+<ul><li><strong>Life Path — Negotiator.</strong> <em>(My lantern title here is Negotiator — my word for this book. The house files also say Empowered Influencer, Empowered Warrior, Empowerment, and Project Warrior. My ruling is needed on which older titles stand.)</em></li><li><strong>Attitude — Business-Opportunistic.</strong></li><li><strong>Psyche — Managerial.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>Sound, numbers — now four lenses on eight.</p>
+<p><strong>Persona — as mantra.</strong> Your name is the door. The persona is what stands in it. An eight-name rings strong: the call to negotiate, the hunger to win, the ambitious drive, all of it in the letters H, Q, Z. The negotiator sits down at the table first.</p>
+<p><strong>Spirit.</strong> The soul of eight seeks to empower, influence, and command. The spirit's work is the directive: Empower Thyself. The realm is Wakeland. No "I am" line and no holder are on record for it. [NEEDS MASTER PAUL'S WORD.]</p>
+<p><strong>Mind.</strong> For eight, the mind is Managerial. It runs things. It keeps the deal straight. It finishes what it starts.</p>
+<p><strong>Body.</strong> The body of eight is the stress and the back. Eight carries the whole world on it — the deal, the family, the money — and the back is where the weight lands. Put some of it down. Move, breathe. The food is strength-building. The element is Earth.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>Everything the record gives eight, in one place.</p>
+<ul><li><strong>Planet:</strong> Saturn. Saturn is associated with discipline, responsibility, and hard work. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Earth — solid ground, practical and steady. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> yellow, dark green, dark blue.</li><li><strong>Psyche planet:</strong> Saturn.</li><li><strong>Life Path gemstones:</strong> Tiger's Eye, Black Diamond. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Saturn, Pluto. <em>(guide)</em></li><li><strong>Food theme:</strong> strength-building. <em>(guide)</em></li><li><strong>Archetype:</strong> Executor.</li><li><strong>Good colours:</strong> black, deep green, burgundy, gold. <strong>Colours to avoid:</strong> pale pastels. <em>(guide)</em></li><li><strong>Nature:</strong> The Achiever. Eight takes the power and puts it to work. Bolt ran the fastest a man can run. Johnson built an empire out of his own name. That is eight: power, made into something that lasts.</li><li><strong>Shadow:</strong> Eight says, 'It is only business' — while the money quietly becomes the point. The shadow of eight is loving the money more than the people — working until the work owns you. The cure is to give something away. Generosity is what keeps power honest.</li><li><strong>Health tendencies:</strong> Watch the stress and the back — eight carries the whole world on it. Put some of it down. Move. Breathe. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Empower. <strong>Directive:</strong> Empower Thyself.</li><li><strong>Paired opposite:</strong> 2. Two faces eight across the house.</li><li><strong>Realm:</strong> Wakeland. No "I am" line or holder on record. [NEEDS MASTER PAUL'S WORD.]</li><li><strong>Lantern title:</strong> Negotiator. Eight negotiates.</li><li><strong>Door:</strong> Door 8 — The Warrior (Achievement). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Power/Mastery.</li><li><strong>Energy Lantern:</strong> H, Q, Z — Trailblazer/Power. Opposite: 2.</li><li><strong>Psyche, in the school's words:</strong> Psyche 8 interprets life through an ambitious, resourceful lens. Called 'Empowered Mind,' they view themselves as managerial, capable project leaders with a strong sense of judgment.</li><li><strong>Attitude, in the school's words:</strong> Business-Opportunist: Attitude 8 is a natural business mind — driven, ambitious, and always seeking an opportunity window and focussed financial security.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: one fair deal — good for both sides — and keep your word on it.</p>
+<p><em>Eight made the deal. Now Nine gives it all back. The last stop is next.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-9">
+<figure class="chapter-art"><img src="assets/bw-ch9.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 9 — Nine: The Humanitarian" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:34">Chapter 9 — Nine: The Humanitarian</h2>
+<p>Nine is the end of the count — and the beginning of the next one. Nine has walked every stop on this road and carries all of it. So nine gives it back: the wisdom, the help, the hand. That is nine. Nothing kept. Everything given.</p>
+<p>You know this feeling: you have seen it all, carried it all — and now somebody younger is hurting, and you are the one who stops to help.</p>
+<p>Nine holds the wisdom of all the other numbers. One starts, two joins, three laughs, four builds, five travels, six cares, seven asks, eight deals — and nine carries all of it home.</p>
+<p>Nine is the humanitarian. Nine serves. Nine heals. Nine forgives. Nine lets go.</p>
+<h3 style="--n:13">How to say it</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Language</th><th>Word</th><th>Written</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>nine</td><td>nine</td></tr>
+<tr><td>Japanese</td><td>kyu</td><td>九</td></tr>
+<tr><td>Chinese</td><td>jiu</td><td>九</td></tr>
+<tr><td>Tagalog</td><td>siyam</td><td>siyam</td></tr>
+<tr><td>Vietnamese</td><td>chin</td><td>chin</td></tr>
+<tr><td>Jamaican Patois</td><td>niin</td><td>niin</td></tr>
+</tbody></table></div>
+<h3 style="--n:40">What it means in each language's culture</h3>
+<p><strong>English.</strong> Nine is completion. "The whole nine yards" means everything, all of it. Nine is the last single digit — after nine, the count begins again.</p>
+<p><strong>Japanese.</strong> <em>Kyu</em> (九) is nine. The other way to say it, <em>ku</em>, sounds like the word for suffering. So people say <em>kyu</em>. Nine is a strong number, a full number.</p>
+<p><strong>Chinese.</strong> <em>Jiu</em> (九) means long life in Chinese. Nine sounds like the word for "long-lasting". Nine is the number of the emperor. Nine is good luck for a long life.</p>
+<p><strong>Tagalog.</strong> <em>Siyam</em> is the everyday counting word. In the stair count, nine is <em>mata</em> — death. But many Filipinos also call nine long-lasting luck, from the Chinese side. (Outside source: Filipino culture guides; the Tagalog oro-plata-mata stair custom.)</p>
+<p><strong>Vietnamese.</strong> <em>Chin</em> is the everyday counting word. Nine means <em>cuu</em> — longevity, eternity, completeness. Couples give 99 or 999 roses for eternal love, and the old emperors used nine for sacred objects. (Outside source: Vietnamese lucky-number guides.)</p>
+<p><strong>Jamaican Patois.</strong> <em>Niin</em> is the everyday counting word. In the Drop Pan marks, nine is the old man. Nine is also Nine Nights — the nine-day wake after a death, while the duppy lingers. (Outside source: Jamaican Drop Pan tradition; Jamaican Nine Nights tradition.)</p>
+<h3 style="--n:16">Mantra &amp; Genesis</h3>
+<p>Six ways to say nine. Now the name — nine may be the sound you answer to.</p>
+<p>The letters of nine are <strong>I, R</strong> — only two letters, the smallest family in the house.</p>
+<ul><li><strong>Dream — the call:</strong> Call to Counsel / Less fortunate.</li><li><strong>Urge — the inner drive:</strong> Craves to make the world better.</li><li><strong>Niche — the public role:</strong> Humanist — more positive and idealistic.</li><li><strong>Cornerstone — the first letter:</strong> Idealistic — Independent, Inspirational, Intuitive.</li><li><strong>Capstone — the last letter:</strong> the last letter of your calling name. It shows how you finish things — your end-style.</li><li><strong>Your Mantra Key (MKID):</strong> Cornerstone + Dream + Urge + Niche + Capstone, in that order — the whole sound of your name in one key.</li></ul>
+<p><strong>Genesis.</strong></p>
+<p>The sound first, the birth date second. That is the order.</p>
+<ul><li><strong>Life Path — Humanitarian Servant.</strong></li><li><strong>Attitude — Sentimental-Workaholic.</strong></li><li><strong>Psyche — Volunteering.</strong></li></ul>
+<h3 style="--n:37">Genesis — Persona, Spirit, Mind, Body</h3>
+<p>You have nine's sound and numbers. Now the four lenses, and the whole journey in them.</p>
+<p><strong>Persona — as mantra.</strong> The persona is the sound of your name, heard before anything else about you. A nine-name rings kind: the call to counsel, the hunger to make the world better, the humanist's heart, all of it in the letters I, R. The humanitarian is already helping before they ask.</p>
+<p><strong>Spirit.</strong> The soul of nine seeks compassion, completion, and release. The spirit's work is the directive: Surrender Thyself. The realm is Houseland — "I am Messenger." Morpheus holds this realm. And time itself speaks here: Time is Art, Time is Spirit, Time is Money, and Time is Eternal.</p>
+<p><strong>Mind.</strong> For nine, the mind is Volunteering. It looks for who needs help, and it goes to them.</p>
+<p><strong>Body.</strong> The body of nine is the immune system and the breath. Nine takes on everybody's pain, and the body pays the bill. Rest, let go — you cannot carry the whole world. The food is plant-based and shared. The element is Fire.</p>
+<h3 style="--n:14">All Attributes</h3>
+<p>All of nine, in one place — the whole of it.</p>
+<ul><li><strong>Planet:</strong> Mars. Mars is associated with action, energy, and aggression. <em>(Decoz file.)</em></li><li><strong>Element:</strong> Fire. <em>(Chinese elements, Decoz file.)</em></li><li><strong>Psyche colours:</strong> reds, pinks.</li><li><strong>Psyche gemstone:</strong> coral.</li><li><strong>Life Path gemstones:</strong> Clear Quartz, Bloodstone. <em>(guide)</em></li><li><strong>Life Path planets:</strong> Mars, Neptune. <em>(guide)</em></li><li><strong>Food theme:</strong> plant-based, shared. <em>(guide)</em></li><li><strong>Archetype:</strong> Humanitarian.</li><li><strong>Good colours:</strong> crimson, royal purple, white, deep blue. <strong>Colours to avoid:</strong> heavy gray, dull brown, lifeless beige. <em>(guide)</em></li><li><strong>Nature:</strong> The Humanitarian. Nine serves — not for praise, but because it cannot do otherwise. Marley sang for the people. Gandhi walked for them. Mother Teresa held their hands. That is nine.</li><li><strong>Shadow:</strong> Nine says, 'I am fine, help them first' — until there is nothing left of nine. The shadow of nine is carrying everybody's pain until it drowns you — the martyr who cannot let go. The cure is to set it down. You served. You gave. Now let go, and let the next one carry it.</li><li><strong>Health tendencies:</strong> Watch the immune system — nine takes on everybody's pain and the body pays. Rest. Let go. You cannot carry the whole world. <em>(House record, not medical advice.)</em></li><li><strong>Realm theme:</strong> Surrender. <strong>Directive:</strong> Surrender Thyself.</li><li><strong>Paired opposite:</strong> 1. One faces nine across the house.</li><li><strong>Master number note:</strong> Nine is the last single digit. After nine, the count begins again. I say: "I am on Cloud 9." And: "Time is Art, Time is Spirit, Time is Money, and Time is Eternal."</li><li><strong>The four faces of time:</strong> North — Time is Order of Vibration (the Gregorian calendar). East — Time is Spirit (the Asian and Chinese zodiac, a 12-year cycle). West — Time is Money (the Persian count, 12 archetypes). South — Time is Art (the Mayan Tzolk'in, 260 days, 20 archetypes, 13 tones).</li><li><strong>Realm:</strong> Houseland — "I am Messenger."</li><li><strong>Lantern title:</strong> Humanitarian. Nine feels for all.</li><li><strong>Door:</strong> Door 9 — The Humanist (Service). Each day opens a Door to a realm.</li><li><strong>Pinnacle:</strong> Completion/Compassion.</li><li><strong>Energy Lantern:</strong> I, R — Humanitarian. Opposite: 1.</li><li><strong>Psyche, in the school's words:</strong> Finally, Psyche 9 filters the world through a wide-hearted, humanitarian lens. Called 'Broad Mind,' 9's see themselves as part of a larger whole.</li><li><strong>Attitude, in the school's words:</strong> Sentimental-Humanitarian: Attitude 9 is the volunteer. Nines are the caretakers of humanity — service men and women.</li></ul>
+<p><strong>Use it:</strong> With a client, try this: give one thing away — time, help, kindness — and then let go of it.</p>
+<p><em>Nine closes the circle. You have walked every stop. Now come home — Chapter 10 holds it all.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="chapter-10">
+<figure class="chapter-art"><img src="assets/bw-ch10.jpg" width="1500" height="713" alt="Black-and-white Greek engraving opening Chapter 10 — The Whole System in Your Head" loading="lazy"></figure>
+<h2 class="chapter-title" style="--n:42">Chapter 10 — The Whole System in Your Head</h2>
+<h3 style="--n:11">The arrival</h3>
+<p>You have walked the whole road. You are home now.</p>
+<p>Home is where the journey began. The numbers were with you before you set out. You counted your fingers. You counted your birthdays. Now you know what you were counting.</p>
+<p>Here is everything you carry, in one place. Nine numbers. Nine lanterns. One house. Hold this chapter in your head, and you hold the system.</p>
+<p>This is the Neo Schools of Pythagorean Numerology. A school, not just a book — because you are meant to use it, and then to teach it.</p>
+<p><strong>One — the Director.</strong> One starts. One leads. One is the spark. The letters are A, J, S. The call is to lead. The Life Path is Pioneer Leader. The Attitude is Self-Motivated Director. The Psyche is Bossy. The planet is the Sun. The element is Water. The realm is Flatland — "I am Architect."</p>
+<p><strong>Two — the Mediator.</strong> Two joins. Two listens. Two makes peace. The letters are B, K, T. The call is to cooperate. The Life Path is Diplomat Lover. The Attitude is Observer-Mediator. The Psyche is Intuit. The planet is the Moon. The element is Earth. The realm is Dreamland — "I am Presenter."</p>
+<p><strong>Three — the Joker.</strong> Three laughs. Three talks. Three makes things. The letters are C, L, U. The call is to socialize. The Life Path is Creative Artist. The Attitude is Joker-Comedian. The Psyche is Active. The planet is Jupiter. The element is Wood. The realm is Awakeland — "I am Teacher."</p>
+<p><strong>Four — the Carrier Builder and List Keeper.</strong> Four builds. Four keeps the list. The two titles belong together. The letters are D, M, V. The call is for clockwork. The Life Path is Career Builder. The Attitude is List-Keeper. The Psyche is Strategic. The planet is Uranus. The element is Wood. The realm is Auraland — the home of mantra chant practice.</p>
+<p><strong>Five — the Traveler.</strong> Five moves. Five changes. Five is the centre of the house. The letters are E, N, W. The call is to retire and mingle. The Life Path is Rebel Adventurer. The Attitude is Spontaneous. The Psyche is Mercurial. The planet is Mercury. The element is Earth. Five is paired with itself.</p>
+<p><strong>Six — the Caretaker.</strong> Six nurtures. Six loves and serves. The letters are F, O, X. The call is to host. The Life Path is Master Nurturer. The Attitude is Nurturing-Control. The Psyche is Magnetic. The planet is Venus. The element is Metal. The realm is Secretland — "I am Messenger."</p>
+<p><strong>Seven — the Questioner-Teacher.</strong> Seven asks. Seven learns. Seven teaches. The letters are G, P, Y. The call is to preach. The Life Path is Seeker. The Attitude is Questioner-Observing. The Psyche is Analytical. The planet is Neptune. The element is Metal. The realm is Chronoland — the realm of time.</p>
+<p><strong>Eight — the Negotiator.</strong> Eight deals. Eight builds. Eight leaves something behind. The letters are H, Q, Z. The call is to negotiate. The Life Path is Negotiator. The Attitude is Business-Opportunistic. The Psyche is Managerial. The planet is Saturn. The element is Earth. The realm is Wakeland.</p>
+<p><strong>Nine — the Humanitarian.</strong> Nine gives back. Nine serves. Nine lets go. The letters are I, R. The call is to counsel. The Life Path is Humanitarian Servant. The Attitude is Sentimental-Workaholic. The Psyche is Volunteering. The planet is Mars. The element is Fire. The realm is Houseland — "I am Messenger."</p>
+<p>All for one, one for all.</p>
+<p>The pairs face each other: one and nine, two and eight, three and seven, four and six. Five stands alone at the centre.</p>
+<p>Mantra is the sound of the name. Genesis is the numbers of the birth date. Mantra wakes the psyche. Genesis gives the life code. Together they tell you who you are — and who you can become.</p>
+<p>Each number has four lenses — persona, spirit, mind, body. Hold all four, and you hold the number whole.</p>
+<h3 style="--n:19">The zodiac, and Via</h3>
+<p>One thing waited until now. Via needs the zodiac, so Via waited until you had walked the whole road.</p>
+<p>The zodiac is twelve Houses, one for each sign. Each House is a window — a way of looking at life.</p>
+<div class="table-wrap cols-5"><table>
+<thead><tr><th>Sign</th><th>Dates</th><th>House</th><th>Element</th><th>Window</th></tr></thead>
+<tbody>
+<tr><td>Aries</td><td>Mar 21–Apr 19</td><td>1, Self</td><td>Fire</td><td>Ego awareness</td></tr>
+<tr><td>Taurus</td><td>Apr 20–May 20</td><td>2, Collection</td><td>Earth</td><td>Possession</td></tr>
+<tr><td>Gemini</td><td>May 21–Jun 20</td><td>3, Communication</td><td>Air</td><td>Report</td></tr>
+<tr><td>Cancer</td><td>Jun 21–Jul 22</td><td>4, Care</td><td>Water</td><td>Home</td></tr>
+<tr><td>Leo</td><td>Jul 23–Aug 22</td><td>5, Pleasure</td><td>Fire</td><td>Entertainment</td></tr>
+<tr><td>Virgo</td><td>Aug 23–Sep 22</td><td>6, Health</td><td>Earth</td><td>Service</td></tr>
+<tr><td>Libra</td><td>Sep 23–Oct 22</td><td>7, Partnership</td><td>Air</td><td>Balance</td></tr>
+<tr><td>Scorpio</td><td>Oct 23–Nov 21</td><td>8, Secret</td><td>Water</td><td>Desire</td></tr>
+<tr><td>Sagittarius</td><td>Nov 22–Dec 21</td><td>9, Philosophy</td><td>Fire</td><td>Exploration</td></tr>
+<tr><td>Capricorn</td><td>Dec 22–Jan 19</td><td>10, Achievement</td><td>Earth</td><td>Social status</td></tr>
+<tr><td>Aquarius</td><td>Jan 20–Feb 18</td><td>11, Friendship</td><td>Air</td><td>Networking</td></tr>
+<tr><td>Pisces</td><td>Feb 19–Mar 20</td><td>12, Dream</td><td>Water</td><td>Subconscious</td></tr>
+</tbody></table></div>
+<p>The zodiac is the eye of the avatar — personality and approach. Your sign's House number is the number Via needs.</p>
+<p><strong>Via — the Life Compass.</strong> Take the order of your zodiac House, 1 to 12, and add your Life Path. Reduce it to one digit. That is your Via — the direction of your destiny. Keep 11 over 2, and 22 over 4, in the sum: 11 is Self-Illumination, and 22 is Self-Mastery.</p>
+<p>Here is my own. I am Scorpio, the 8th House, the House of Secret Desire. My Life Path is 8. Eight plus eight is sixteen, and sixteen reduces to seven. My Via is 7 — Self-Wisdom.</p>
+<p>The nine Via titles are: 1 Self-Development. 2 Self-Pace. 3 Self-Expression. 4 Self-Discipline. 5 Self-Emancipation. 6 Self-Harmony. 7 Self-Wisdom. 8 Self-Empower. 9 Surrender / Selflessness. Another house table gives different titles for the same numbers — 2 as Co-operation / Balance, 4 as Foundation / Stability, 5 as Change / Freedom, 6 as Responsibility / Nurture, 7 as Reflection / Wisdom, 8 as Power / Leadership. And the school's own exam room calls 2 Self-Surrender. My ruling is needed on the titles. [NEEDS MASTER PAUL'S WORD.]</p>
+<p>When you read a person, show the growth in this order: House, then Via, then Life Path. House is where they look from. Via is the direction they walk. Life Path is the road itself.</p>
+<p>Via is also a counselor's tool. When a client falls to loss, grief, or disappointment — a job lost, a love ended — Via shows the way things are. Read it with their Challenge numbers, and the psyche unlocks its own answers. That is Temet Nosce — Know Thyself — at work.</p>
+<p>Now hold the whole cube in your head. North is your CSKID. East is the Chinese animal and element. West is your zodiac sign. South is your Mayan glyph. Four directions, one person. That is the NEWS Cube, and that is the system.</p>
+<p>And remember the road you walked to get here. Seeker to Guardian. Identity, Awareness, Experience, Enlightenment, Destiny. Do for Self. Then Do for Others. Know Thyself, and you will know the Universe.</p>
+<p>Time is Master. Genesis is birth. Life is cycle. And the exodus is our return.</p>
+<p><em>We likkle but talawa.</em> Small, but mighty. That is Jamaica's own words for itself, and it stands over this whole journey too.</p>
+<p><em>You came home carrying the whole journey. Now use it — and teach it.</em></p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="appendix">
+<h2 class="chapter-title" style="--n:65">Appendix — Quick Reference: All Nine Numbers in All Six Languages</h2>
+<div class="table-wrap cols-7"><table>
+<thead><tr><th>#</th><th>English</th><th>Japanese</th><th>Chinese</th><th>Tagalog</th><th>Vietnamese</th><th>Jamaican Patois</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>one</td><td>ichi 一</td><td>yi 一</td><td>isa</td><td>mot</td><td>wan</td></tr>
+<tr><td>2</td><td>two</td><td>ni 二</td><td>er 二</td><td>dalawa</td><td>hai</td><td>tuu</td></tr>
+<tr><td>3</td><td>three</td><td>san 三</td><td>san 三</td><td>tatlo</td><td>ba</td><td>chrii</td></tr>
+<tr><td>4</td><td>four</td><td>yon 四</td><td>si 四</td><td>apat</td><td>bon</td><td>fuar</td></tr>
+<tr><td>5</td><td>five</td><td>go 五</td><td>wu 五</td><td>lima</td><td>nam</td><td>faiv</td></tr>
+<tr><td>6</td><td>six</td><td>roku 六</td><td>liu 六</td><td>anim</td><td>sau</td><td>siks</td></tr>
+<tr><td>7</td><td>seven</td><td>nana 七</td><td>qi 七</td><td>pito</td><td>bay</td><td>sebn</td></tr>
+<tr><td>8</td><td>eight</td><td>hachi 八</td><td>ba 八</td><td>walo</td><td>tam</td><td>iet</td></tr>
+<tr><td>9</td><td>nine</td><td>kyu 九</td><td>jiu 九</td><td>siyam</td><td>chin</td><td>niin</td></tr>
+</tbody></table></div>
+<p>Notes on the words:</p>
+<ul><li>Japanese and Chinese write the numbers with the same characters: 一二三四五六七八九.</li><li>Japanese four is <em>yon</em>, not <em>shi</em> — <em>shi</em> sounds like the word for death. Japanese nine is <em>kyu</em>, not <em>ku</em> — <em>ku</em> sounds like the word for suffering.</li><li>Chinese four, <em>si</em>, sounds like the word for death, so four is avoided. Chinese eight, <em>ba</em>, sounds like wealth, so eight is prized. Chinese nine, <em>jiu</em>, sounds like long-lasting, so nine means long life.</li><li>Tagalog, Vietnamese, and Jamaican Patois write their numbers with the Latin alphabet, the same letters as English.</li></ul>
+<h3 style="--n:31">Quick Reference: Lantern Titles</h3>
+<div class="table-wrap cols-5"><table>
+<thead><tr><th>#</th><th>Lantern title</th><th>Life Path</th><th>Attitude</th><th>Psyche</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Director</td><td>Pioneer Leader</td><td>Self-Motivated Director</td><td>Bossy</td></tr>
+<tr><td>2</td><td>Mediator</td><td>Diplomat Lover</td><td>Observer-Mediator</td><td>Intuit</td></tr>
+<tr><td>3</td><td>Joker</td><td>Creative Artist</td><td>Joker-Comedian</td><td>Active</td></tr>
+<tr><td>4</td><td>Carrier builder AND list keeper</td><td>Career Builder</td><td>List-Keeper</td><td>Strategic</td></tr>
+<tr><td>5</td><td>Traveler</td><td>Rebel Adventurer</td><td>Spontaneous</td><td>Mercurial</td></tr>
+<tr><td>6</td><td>Caretaker</td><td>Master Nurturer</td><td>Nurturing-Control</td><td>Magnetic</td></tr>
+<tr><td>7</td><td>Questioner-Teacher</td><td>Seeker</td><td>Questioner-Observing</td><td>Analytical</td></tr>
+<tr><td>8</td><td>Negotiator</td><td>Negotiator</td><td>Business-Opportunistic</td><td>Managerial</td></tr>
+<tr><td>9</td><td>Humanitarian</td><td>Humanitarian Servant</td><td>Sentimental-Workaholic</td><td>Volunteering</td></tr>
+</tbody></table></div>
+<h3 style="--n:31">Quick Reference: Mantra Letters</h3>
+<div class="table-wrap cols-2"><table>
+<thead><tr><th>#</th><th>Letters</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A, J, S</td></tr>
+<tr><td>2</td><td>B, K, T</td></tr>
+<tr><td>3</td><td>C, L, U</td></tr>
+<tr><td>4</td><td>D, M, V</td></tr>
+<tr><td>5</td><td>E, N, W</td></tr>
+<tr><td>6</td><td>F, O, X</td></tr>
+<tr><td>7</td><td>G, P, Y</td></tr>
+<tr><td>8</td><td>H, Q, Z</td></tr>
+<tr><td>9</td><td>I, R</td></tr>
+</tbody></table></div>
+<h3 style="--n:37">Quick Reference: Planets and Elements</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>#</th><th>Planet</th><th>Element</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sun</td><td>Water</td></tr>
+<tr><td>2</td><td>Moon</td><td>Earth</td></tr>
+<tr><td>3</td><td>Jupiter</td><td>Wood</td></tr>
+<tr><td>4</td><td>Uranus</td><td>Wood</td></tr>
+<tr><td>5</td><td>Mercury</td><td>Earth</td></tr>
+<tr><td>6</td><td>Venus</td><td>Metal</td></tr>
+<tr><td>7</td><td>Neptune</td><td>Metal</td></tr>
+<tr><td>8</td><td>Saturn</td><td>Earth</td></tr>
+<tr><td>9</td><td>Mars</td><td>Fire</td></tr>
+</tbody></table></div>
+<p><em>(Planets and elements are from the Decoz file in the house record. The house also holds a file that says numbers are not influenced by planets — My ruling is needed.)</em></p>
+<h3 style="--n:36">Quick Reference: The Neo School Path</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Test</th><th>Question</th><th>What it teaches</th></tr></thead>
+<tbody>
+<tr><td>1 Identity</td><td>Who am I?</td><td>The keys you were born carrying.</td></tr>
+<tr><td>2 Awareness</td><td>Where am I?</td><td>Where you stand in time.</td></tr>
+<tr><td>3 Experience</td><td>How am I?</td><td>How you live the numbers, day to day.</td></tr>
+<tr><td>4 Enlightenment</td><td>How do I grow?</td><td>How you grow — and how you teach it.</td></tr>
+<tr><td>5 Destiny</td><td>What do I become?</td><td>Where the road is taking you.</td></tr>
+</tbody></table></div>
+<p>Each test has 25 questions. The pass mark is 80. Fail, and you restudy the lesson and retake a fresh variant — no punishment. After the fifth test, you graduate.</p>
+<h3 style="--n:26">Quick Reference: Doors 1–9</h3>
+<div class="table-wrap cols-3"><table>
+<thead><tr><th>Door</th><th>Name</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The Boss</td><td>Leadership</td></tr>
+<tr><td>2</td><td>The Intuitive</td><td>Psychic</td></tr>
+<tr><td>3</td><td>The Illustrator</td><td>Creative Expression</td></tr>
+<tr><td>4</td><td>The Builder</td><td>Foundation</td></tr>
+<tr><td>5</td><td>The Traveler</td><td>Freedom</td></tr>
+<tr><td>6</td><td>Master Control</td><td>Responsibility</td></tr>
+<tr><td>7</td><td>Seeker Teacher</td><td>Knowledge</td></tr>
+<tr><td>8</td><td>The Warrior</td><td>Achievement</td></tr>
+<tr><td>9</td><td>The Humanist</td><td>Service</td></tr>
+</tbody></table></div>
+<h3 style="--n:41">Quick Reference: Pinnacles and Challenges</h3>
+<ul><li><strong>Pinnacles:</strong> 1st = month + day (ages 0–30). 2nd = day + year (30–45). 3rd = 1st + 2nd (45–60). 4th = month + year (60 on). Written as four digits, for example 8196.</li><li><strong>Challenges:</strong> 1st = |month − day|. 2nd = |day − year|. 3rd = |1st − 2nd|. 4th = |month − year|. Written as four digits, for example 4222.</li><li><strong>Pinnacle titles:</strong> 1 Leadership/Initiative. 2 Cooperation/Partnership. 3 Creativity/Expression. 4 Foundation/Structure. 5 Freedom/Change. 6 Responsibility/Family. 7 Learning/Introspection. 8 Power/Mastery. 9 Completion/Compassion.</li><li><strong>Seasons:</strong> Child, Adult, Master, Guru — retirement. For Master Paul: Child 3, Adult 6, Master 9, Guru 7.</li></ul>
+<h3 style="--n:30">Quick Reference: The NEWS Cube</h3>
+<div class="table-wrap cols-2"><table>
+<thead><tr><th>Direction</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>North</td><td>CSKID — Mantra and Genesis together.</td></tr>
+<tr><td>East</td><td>Chinese calendar — element and animal spirit.</td></tr>
+<tr><td>West</td><td>Zodiac — astrological forces.</td></tr>
+<tr><td>South</td><td>Mayan glyphs — higher spiritual purpose.</td></tr>
+</tbody></table></div>
+<h3 style="--n:38">Quick Reference: The 12 Universal Laws</h3>
+<p>Divine Oneness, Vibration, Correspondence, Attraction, Inspired Action, Perpetual Transmutation of Energy, Cause and Effect, Compensation, Relativity, Polarity, Rhythm, Gender.</p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<section class="chapter" id="glossary">
+<h2 class="chapter-title" style="--n:8">Glossary</h2>
+<p><strong>Attitude</strong> — Month + day of birth, added and reduced to one digit. The daily habit. The outer expression. The face the world sees. The "Sun" vibration. "Your attitude determines your altitude."</p>
+<p><strong>Auraland</strong> — Realm 4. The home of mantra chant practice and frequency resonance.</p>
+<p><strong>Capstone</strong> — The last letter of a person's calling name. The end-style. How a person finishes things.</p>
+<p><strong>CPAL</strong> — Cornerstone, Psyche, Attitude, Life Path, in that order. The current order for the CSKID. The old 2023 system was CLAP; CPAL replaced it on July 19, 2025. [NEEDS MASTER PAUL'S WORD — CLAP or CPAL ruling awaited.]</p>
+<p><strong>CCPPP</strong> — The five parts of the mantra analysis: Cornerstone, Capstone, Persona Dream, Persona Urge, Persona Niche. <em>(One house note writes "CPPPC" — My ruling is needed on the spelling.)</em></p>
+<p><strong>Challenge</strong> — A life lesson, from the birth date. C1 is |month − day|. C2 is |day − year|. C3 is |C1 − C2|. C4 is |month − year|. The bars mean: take the difference, and drop the minus sign.</p>
+<p><strong>Cornerstone</strong> — The first letter of a person's calling name. The aptitude. The anchor. The start.</p>
+<p><strong>CSKID</strong> — An identity key. Cornerstone + Psyche + Attitude + Life Path, in that order. Example: D138.</p>
+<p><strong>Door</strong> — One of the nine Doors, 1–9. Each day of life opens a Door to a realm. Door 1 The Boss, Door 2 The Intuitive, Door 3 The Illustrator, Door 4 The Builder, Door 5 The Traveler, Door 6 Master Control, Door 7 Seeker Teacher, Door 8 The Warrior, Door 9 The Humanist.</p>
+<p><strong>Dream</strong> — The consonants of the calling name, added and reduced to one digit. The call. The conscience. The soul desire. (A Y at the end of a name counts as a vowel — the school's exam ruling. One house file says Y is a consonant unless it is the only vowel, as in "many". My ruling is needed.)</p>
+<p><strong>DSKID</strong> — An identity key. The CSKID plus the Mayan tone and glyph. The house record gives three different forms for it, so I do not print one form as settled. My ruling is needed.</p>
+<p><strong>EEEE</strong> — Enlighten, Empower, Educate, Entertain. The four attractions of AMA.</p>
+<p><strong>Elysium</strong> — Lantern 0. The home of the house's chambers.</p>
+<p><strong>Father</strong> — The whole GitHub. All of amalliance27-bit's repos.</p>
+<p><strong>Fatherland</strong> — Pangaea and Elysium and the other lands inside the AMA_Principles_Law repo only.</p>
+<p><strong>GC (Genesis Code)</strong> — Month-day-year, each reduced, written M-D-Y. Example: 2-1-5.</p>
+<p><strong>Genesis</strong> — Birth. "Time is Master. Genesis is birth. Life is cycle and Death cycle is our exodus." Genesis is the numbers from your birth date.</p>
+<p><strong>Genesisland</strong> — NUMBERS. The realm of the birth-date math. The life code, found by math.</p>
+<p><strong>Guardian</strong> — A Seeker who has passed the five tests. A protector and reader of realms, guided by Pandora.</p>
+<p><strong>Know Thyself</strong> — Temet Nosce. The school's motto: 'Know Thyself, and you will know the Universe.'</p>
+<p><strong>Ladder</strong> — Guest, Subscribed Member, Neo Candidate, Associate, Admin, Sponsor. Those we invite climb.</p>
+<p><strong>Lantern 369</strong> — The road of three 30-year periods across a 90-year span: Genesis, Midlife, Exodus.</p>
+<p><strong>Lantern</strong> — A chamber. A room in the house that holds one number's light. "Knowing your Attitude is akin to holding a Lantern that lights the way through the dark alleys of uncertainty."</p>
+<p><strong>Life Path</strong> — Month + day + year of birth, added and reduced to one digit. The life journey theme. The "Earth" vibration.</p>
+<p><strong>Life Period</strong> — A life span written MM-DD-YY. Master numbers 11, 22, and 33 are kept as pairs here.</p>
+<p><strong>Mantra</strong> — The analysis of the sound of a person's first or active calling name and its effect on the psyche. "Mantra is the awakening of the psyche. If Genesis is creation, and time of Life, mantra is the awakening."</p>
+<p><strong>Mantraland</strong> — SOUND. The realm of the name's sound. The persona, found in the first name.</p>
+<p><strong>Master numbers</strong> — 11, 22, and 33. They reduce to 2, 4, and 6. They are kept unreduced in the Life Period (and 33 in the Niche).</p>
+<p><strong>MGKID</strong> — An identity key. Cornerstone letter + Life Path. Example: D8.</p>
+<p><strong>MKID</strong> — Mantra Key. Cornerstone + Dream + Urge + Niche + Capstone, from the calling name. Example: P145L.</p>
+<p><strong>NEWS Cube</strong> — A four-dimensional compass. North is the CSKID, East is the Chinese calendar, West is the zodiac, South is the Mayan glyphs.</p>
+<p><strong>Niche</strong> — All the letters of the calling name, added and reduced to one digit. The public role. The growth number.</p>
+<p><strong>Pandora</strong> — Pandora Lee, the vault-keeper. Teacher and mentor of the Guardians. Her Vault holds the advanced knowledge and the secrets of the Wheel of Time.</p>
+<p><strong>Pangaea</strong> — The whole Fatherland. All the lands inside the AMA_Principles_Law repo.</p>
+<p><strong>Pinnacle</strong> — A life period. P1 is month + day (ages 0–30). P2 is day + year (30–45). P3 is P1 + P2 (45–60). P4 is month + year (60 and up).</p>
+<p><strong>Psyche</strong> — The day of the month of birth, reduced to one digit. The self-image. The inner nature.</p>
+<p><strong>Realm</strong> — A world in the house. Each realm holds one number's light and one "I am" line. There are nine realms, plus Destinyland, realm 12.</p>
+<p><strong>Seeker</strong> — One who enters the school, with a calling name and a birth date, to learn the system and climb to Guardian.</p>
+<p><strong>Temet Nosce</strong> — Know Thyself. See Know Thyself.</p>
+<p><strong>Trecena</strong> — A 13-day wave in the Mayan calendar. It is named after its first day sign. Examples: Manik trecena, Caban trecena, Imix trecena.</p>
+<p><strong>Tzolk'in</strong> — The Mayan count. 260 days. 20 archetypes. 13 tones.</p>
+<p><strong>Universal Laws, the 12</strong> — Divine Oneness, Vibration, Correspondence, Attraction, Inspired Action, Perpetual Transmutation of Energy, Cause and Effect, Compensation, Relativity, Polarity, Rhythm, Gender. The foundation of the school's esoteric knowledge.</p>
+<p><strong>Universal Realm</strong> — The collective energies of a day, month, or year, from the Gregorian calendar and the Pythagorean system. Written UR, as in UR8.9.3. <strong>Personal Realm</strong> — How those energies land on one person, from their own keys. Written PR, as in PR2.3.6.</p>
+<p><strong>Urge</strong> — The vowels of the calling name (A, E, I, O, U), added and reduced to one digit. The inner drive.</p>
+<p><strong>VIA (Life Compass)</strong> — The zodiac house order (1–12) plus the Life Path, added and reduced to one digit. The direction of destiny.</p>
+<p><strong>Vibration</strong> — The feeling a number carries. Each number has its own vibration — its own sound, its own light.</p>
+<p><strong>Zodiac</strong> — The twelve signs, each a House 1–12. The eye of the avatar — personality and approach. See Chapter 10.</p>
+<p class="to-contents"><a href="#contents">Contents</a></p></section>
+<p class="endmark" aria-hidden="true">✦</p>
+</main>
+<script>
+(function(){
+  var size=21;
+  function apply(){document.documentElement.style.setProperty('--read',size+'px');}
+  document.getElementById('bigger').addEventListener('click',function(){if(size<30){size+=2;apply();}});
+  document.getElementById('smaller').addEventListener('click',function(){if(size>17){size-=2;apply();}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The AMA Building — Phase 1 · The Elevator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --brass:#c9a35c; --brass-hi:#f0dca6; --brass-lo:#8a6c33;
+        --cabin:#141519; --cabin-2:#1d1e24; --cabin-3:#26272f;
+        --stone:#0c0d10;
+        --accent:#c9a35c; --accent-soft:rgba(201,163,92,.16); --floorbg:#1c1a16;
+        --page:#101014; --page-2:#17181d; --card:#1b1c22;
+        --text:#f3ead8; --text-dim:#b9b0a0; --text-faint:#8b8478;
+        --line:rgba(201,163,92,.28);
+        --shadow:0 30px 80px rgba(0,0,0,.55);
+        --serif:"Marcellus",Georgia,serif;
+        --sans:"Manrope",system-ui,sans-serif;
+        --mono:"Share Tech Mono",ui-monospace,monospace;
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --page:#efe9dc; --page-2:#e7dfcd; --card:#faf6ec;
+          --text:#241f16; --text-dim:#5d5545; --text-faint:#8a8172;
+          --line:rgba(138,108,51,.35);
+          --shadow:0 24px 60px rgba(90,70,30,.22);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--page); color:var(--text);
+        font-family:var(--sans); -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      ::selection{background:var(--brass); color:#161310}
+      button{font-family:inherit; cursor:pointer}
+      button:focus-visible, a:focus-visible{outline:2px solid var(--brass); outline-offset:3px; border-radius:4px}
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        padding:12px 20px; max-width:1440px; margin:0 auto;
+      }
+      .brand{display:flex; align-items:center; gap:12px; min-width:0}
+      .brand .mark{
+        width:38px; height:38px; flex:none; border:1px solid var(--brass);
+        display:grid; place-items:center; color:var(--brass);
+        font-family:var(--serif); font-size:19px; letter-spacing:.04em;
+        background:linear-gradient(160deg,rgba(201,163,92,.16),transparent 60%);
+      }
+      .brand h1{font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:.22em; margin:0; white-space:nowrap}
+      .brand small{display:block; font-family:var(--sans); font-size:10px; letter-spacing:.3em; color:var(--text-faint); margin-top:2px}
+      .top-actions{display:flex; align-items:center; gap:8px}
+      .chip-btn{
+        display:inline-flex; align-items:center; gap:7px;
+        background:transparent; border:1px solid var(--line); color:var(--text-dim);
+        padding:8px 13px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.06em;
+        transition:border-color .2s, color .2s;
+      }
+      .chip-btn:hover{border-color:var(--brass); color:var(--text)}
+      .chip-btn svg{width:15px; height:15px; flex:none}
+      .chip-btn[aria-pressed="true"]{color:var(--brass-hi); border-color:var(--brass); background:rgba(201,163,92,.12)}
+      @media (max-width:560px){ .brand h1{font-size:15px; letter-spacing:.16em} .brand small{font-size:8.5px} .chip-btn .lbl{display:none} }
+
+      /* ---------- the stage / car ---------- */
+      .stage-wrap{max-width:1440px; margin:0 auto; padding:0 14px}
+      .car{
+        position:relative; border-radius:18px; overflow:hidden;
+        background:
+          radial-gradient(120% 60% at 50% -10%, #2c2d35 0%, transparent 55%),
+          linear-gradient(180deg,#1a1b20,#101116 70%);
+        border:1px solid #33343d;
+        box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+        height:min(88dvh,880px); min-height:560px;
+        display:flex; flex-direction:column;
+        user-select:none; -webkit-user-select:none;
+      }
+      /* ceiling */
+      .ceiling{
+        position:relative; height:74px; flex:none; z-index:6;
+        background:linear-gradient(180deg,#23242b,#17181d);
+        border-bottom:1px solid #33343d;
+        display:flex; align-items:flex-end; justify-content:center;
+      }
+      .ceiling::before{
+        content:""; position:absolute; left:8%; right:8%; top:10px; height:26px;
+        border:1px solid rgba(201,163,92,.35);
+        background:
+          radial-gradient(60% 130% at 50% 0%, rgba(240,220,166,.28), transparent 70%),
+          linear-gradient(180deg,#2a2b33,#1b1c22);
+        box-shadow:0 18px 44px rgba(240,220,166,.10), inset 0 0 22px rgba(240,220,166,.10);
+      }
+      .ceiling::after{
+        content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-1px;
+        width:340px; max-width:70%; height:3px;
+        background:linear-gradient(90deg,transparent,var(--brass),transparent); opacity:.8;
+      }
+      /* floor indicator */
+      .indicator{
+        position:relative; z-index:2; margin-bottom:9px;
+        background:#08090b; border:1px solid #3a3b44; border-radius:6px;
+        padding:5px 16px 4px; display:flex; align-items:center; gap:12px;
+        box-shadow:inset 0 0 14px rgba(0,0,0,.9);
+      }
+      .indicator .fl{
+        font-family:var(--mono); font-size:21px; letter-spacing:.14em; color:#ffb545;
+        text-shadow:0 0 9px rgba(255,181,69,.75), 0 0 26px rgba(255,181,69,.35); min-width:52px; text-align:center;
+      }
+      .indicator .dir{font-family:var(--mono); font-size:15px; color:#ffb545; opacity:.25; text-shadow:0 0 8px rgba(255,181,69,.7)}
+      .indicator .dir.on{opacity:1}
+      .indicator .fname{font-family:var(--mono); font-size:11px; letter-spacing:.28em; color:#c8b083; text-transform:uppercase}
+
+      .car-body{position:relative; flex:1; display:flex; min-height:0}
+      /* side walls */
+      .wall{
+        position:relative; flex:none; width:118px; z-index:5;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.05), transparent 30%, rgba(0,0,0,.35)),
+          repeating-linear-gradient(180deg,#22232a 0 118px,#26272f 118px 120px),
+          #202128;
+        border-right:1px solid #34353e;
+        display:flex; flex-direction:column; align-items:center; padding:20px 10px; gap:14px;
+      }
+      .wall.right{border-right:none; border-left:1px solid #34353e; width:150px}
+      .wall .inlay{width:1px; flex:1; background:linear-gradient(180deg,transparent,var(--brass-lo),transparent); opacity:.7}
+      .wall .vent{width:56px; height:70px; border:1px solid #3a3b45; border-radius:4px;
+        background:repeating-linear-gradient(180deg,#17181d 0 5px,#2b2c34 5px 7px); opacity:.8}
+      .ad-frame{
+        width:84px; border:1px solid var(--brass-lo); padding:5px; background:#101116;
+      }
+      .ad-frame .ad{aspect-ratio:9/16; display:flex; flex-direction:column; justify-content:flex-end; padding:8px 7px;
+        background:linear-gradient(170deg,#31424e,#131a20 70%); color:#e9e2cf; position:relative; overflow:hidden}
+      .ad-frame .ad::before{content:""; position:absolute; width:44px; height:44px; border-radius:50%; right:-14px; top:-14px;
+        background:radial-gradient(circle,#f0dca6 0%, rgba(240,220,166,0) 70%)}
+      .ad-frame .ad b{font-family:var(--serif); font-weight:400; font-size:12.5px; line-height:1.25; position:relative}
+      .ad-frame .ad span{font-size:8px; letter-spacing:.22em; color:#c9b98d; margin-top:3px; position:relative}
+      .ad-cap{font-size:8.5px; letter-spacing:.24em; color:#77736a; text-align:center; margin-top:6px; text-transform:uppercase}
+      @media (max-width:900px){ .wall{width:52px} .wall.right{width:118px} .ad-frame,.ad-cap{display:none} }
+      @media (max-width:560px){
+        .wall.left{display:none}
+        .bay-inner{padding:20px 18px; gap:10px}
+        .bay p{font-size:13.5px; line-height:1.6}
+        .panel{padding:10px 8px}
+        .fbtn{gap:7px; padding:6px}
+        .fbtn .disc{width:28px; height:28px; font-size:11px}
+        .fbtn .fn{font-size:10.5px; letter-spacing:.03em}
+        .fbtn .fl2{display:none}
+        .mini-btn{font-size:7px; letter-spacing:.05em; padding:7px 1px 5px}
+        .mini-btn svg{width:13px; height:13px}
+        .panel .plate{letter-spacing:.12em; font-size:7.5px}
+        .threshold .drag-hint{letter-spacing:.14em; font-size:9px}
+        .compass{display:none}
+      }
+
+      /* the opening + panorama */
+      .opening{
+        position:relative; flex:1; min-width:0; overflow:hidden;
+        background:var(--floorbg);
+        box-shadow:inset 0 0 0 1px #000, inset 0 -60px 80px rgba(0,0,0,.45), inset 0 30px 50px rgba(0,0,0,.35);
+        cursor:grab; touch-action:pan-y;
+      }
+      .opening:active{cursor:grabbing}
+      .pano{
+        position:absolute; inset:0; will-change:transform;
+      }
+      .pano-track{
+        position:absolute; top:0; bottom:0; left:0; display:flex; will-change:transform;
+      }
+      .bay{
+        position:relative; flex:none; height:100%; overflow:hidden;
+        border-right:1px solid rgba(0,0,0,.35);
+        background:
+          radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+          linear-gradient(180deg, color-mix(in srgb, var(--floorbg) 82%, #fff 4%) 0%, var(--floorbg) 46%, color-mix(in srgb, var(--floorbg) 70%, #000) 100%);
+      }
+      .bay::after{ /* polished floor sheen */
+        content:""; position:absolute; left:0; right:0; bottom:0; height:23%;
+        background:linear-gradient(180deg, transparent, rgba(255,255,255,.055) 55%, rgba(0,0,0,.28));
+        border-top:1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+        pointer-events:none;
+      }
+      .bay-inner{position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:center; padding:26px 30px; gap:14px}
+      .bay .rule{width:52px; height:2px; background:var(--accent)}
+      .bay h2{font-family:var(--serif); font-weight:400; margin:0; color:#f6efdd;
+        font-size:clamp(30px,4.6vw,52px); line-height:1.04; letter-spacing:.02em}
+      .bay .host{font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent)}
+      .bay p{margin:0; color:#d8d0bd; font-size:15px; line-height:1.65; max-width:44ch; font-weight:500}
+      .bay .sig{font-family:var(--serif); font-style:italic; color:#a99f88; font-size:14px}
+      /* EEEE pillars inside panorama */
+      .eeee-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+      .pillar{
+        border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+        background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.28));
+        padding:14px 12px 12px; text-align:left; color:#efe7d2; border-radius:6px;
+        transition:transform .25s, border-color .25s;
+      }
+      .pillar:hover{transform:translateY(-4px); border-color:var(--accent)}
+      .pillar .glyph{font-family:var(--serif); font-size:30px; color:var(--accent); line-height:1}
+      .pillar b{display:block; margin-top:8px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:800}
+      .pillar span{display:block; margin-top:5px; font-size:11.5px; line-height:1.5; color:#c6bda6; font-weight:500}
+      @media (max-width:640px){ .eeee-row{grid-template-columns:repeat(2,1fr)} }
+      /* 9:16 showcases */
+      .films{display:flex; gap:14px; align-items:flex-end; width:100%}
+      @media (max-width:640px){ .films .film{width:calc(50% - 7px)} }
+      .film{
+        width:min(148px,34vw); aspect-ratio:9/16; border-radius:8px; overflow:hidden; position:relative; flex:none;
+        border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+        text-align:left; padding:0; color:#fff; transition:transform .25s;
+        box-shadow:0 18px 34px rgba(0,0,0,.4);
+      }
+      .film:hover{transform:translateY(-6px)}
+      .film .art{position:absolute; inset:0}
+      .film .meta{position:absolute; left:0; right:0; bottom:0; padding:26px 11px 10px;
+        background:linear-gradient(180deg, transparent, rgba(0,0,0,.82)); }
+      .film .meta b{font-family:var(--serif); font-weight:400; font-size:15.5px; display:block; line-height:1.2}
+      .film .meta span{font-size:9px; letter-spacing:.24em; color:#e6d9b8; text-transform:uppercase}
+      .film .play{
+        position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%;
+        border:1px solid rgba(255,255,255,.65); display:grid; place-items:center; background:rgba(0,0,0,.3);
+      }
+      .film .play svg{width:11px; height:11px; fill:#fff; margin-left:2px}
+      .film .ratio{position:absolute; top:12px; left:10px; font-family:var(--mono); font-size:9.5px; letter-spacing:.18em; color:rgba(255,255,255,.85)}
+      /* room doors in panorama */
+      .doors-row{display:flex; gap:14px; align-items:stretch}
+      .room-door{
+        flex:1; min-width:0; border-radius:8px 8px 3px 3px; padding:16px 14px 14px; text-align:left; position:relative; overflow:hidden;
+        background:linear-gradient(180deg,#2a2419,#1c1811); border:1px solid #4a3d22; color:#efe6cf;
+        transition:transform .25s, border-color .25s;
+      }
+      .room-door:hover{transform:translateY(-4px); border-color:var(--brass)}
+      .room-door .no{font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--brass)}
+      .room-door b{font-family:var(--serif); font-weight:400; font-size:19px; display:block; margin-top:8px; line-height:1.2}
+      .room-door span{display:block; margin-top:6px; font-size:12px; line-height:1.55; color:#bdb29a}
+      .room-door .knob{position:absolute; right:12px; top:50%; width:9px; height:9px; border-radius:50%;
+        background:radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass-lo)); box-shadow:0 0 0 3px rgba(201,163,92,.15)}
+      .room-door.luna{
+        background:linear-gradient(180deg,#232733,#14161d); border-color:#5d6c8a;
+      }
+      .room-door.luna::after{ /* moonlight under the door */
+        content:""; position:absolute; left:6%; right:6%; bottom:0; height:5px;
+        background:linear-gradient(90deg, transparent, #bcd7ff 30%, #eaf3ff 50%, #bcd7ff 70%, transparent);
+        filter:blur(2.5px); opacity:.95;
+      }
+      .room-door.luna .no{color:#bcd7ff}
+      .room-door.luna b{color:#eef4ff}
+      .bay .hintline{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#97907e}
+
+      /* phones: the brass panel becomes a rail beneath the doors — every label fits */
+      @media (max-width:760px){
+        .car{height:min(94dvh,880px)}
+        .car-body{flex-direction:column}
+        .wall.right{
+          width:100%; border-left:none; border-top:1px solid #34353e;
+          padding:8px 10px 10px; gap:0;
+          background:linear-gradient(180deg,#22232a,#17181d);
+        }
+        .panel{padding:9px 10px 10px}
+        .panel .p-title{font-size:10px}
+        .panel .p-sub{font-size:8px; margin-top:1px}
+        .panel .fbtns{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:9px}
+        .fbtn{padding:5px 6px; gap:5px; min-width:0}
+        .fbtn .disc{width:24px; height:24px; font-size:10px}
+        .fbtn .fn{font-size:10px; letter-spacing:.02em}
+        .fbtn .fl2{display:none}
+        .panel .call-row{margin-top:8px}
+        .mini-btn{padding:6px 1px 5px}
+        .panel .plate{display:none}
+        .bay-inner .desc{display:none} /* the full text waits in the arrival card below the car */
+      }
+
+      /* small phones: two wide columns — no floor name can ever clip */
+      @media (max-width:480px){
+        .panel .fbtns{grid-template-columns:repeat(2, minmax(0,1fr))}
+        .fbtn{padding:6px 8px; gap:7px}
+        .fbtn .disc{width:26px; height:26px; font-size:10.5px}
+        .fbtn .fn{font-size:10.5px; letter-spacing:.03em}
+      }
+
+      /* doors of the car itself */
+      .door{
+        position:absolute; top:0; bottom:0; width:50.4%; z-index:8;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,0) 22%, rgba(0,0,0,.28) 88%, rgba(240,220,166,.20)),
+          repeating-linear-gradient(90deg, #26272e 0 64px, #222329 64px 66px),
+          linear-gradient(180deg,#2b2c34,#1e1f26);
+        transition:transform 1.05s cubic-bezier(.7,0,.25,1);
+      }
+      .door.left{left:0; border-right:2px solid var(--brass-lo); box-shadow:inset -14px 0 24px rgba(0,0,0,.5)}
+      .door.right{right:0; border-left:2px solid var(--brass-lo); box-shadow:inset 14px 0 24px rgba(0,0,0,.5);
+        background:
+          linear-gradient(270deg, rgba(255,255,255,.10), rgba(255,255,255,0) 22%, rgba(0,0,0,.28) 88%, rgba(240,220,166,.20)),
+          repeating-linear-gradient(90deg, #26272e 0 64px, #222329 64px 66px),
+          linear-gradient(180deg,#2b2c34,#1e1f26);
+      }
+      .door::after{content:""; position:absolute; top:12%; bottom:12%; width:5px;
+        background:linear-gradient(180deg,transparent,var(--brass),transparent); opacity:.55}
+      .door.left::after{right:14px} .door.right::after{left:14px}
+      .doors-open .door.left{transform:translateX(-102%)}
+      .doors-open .door.right{transform:translateX(102%)}
+      .doors-open .door{pointer-events:none}
+      .car.doors-moving .door{
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,0) 22%, rgba(0,0,0,.28) 88%, rgba(240,220,166,.20)),
+          repeating-linear-gradient(90deg, #26272e 0 64px, #222329 64px 66px),
+          linear-gradient(180deg,#2b2c34,#1e1f26);
+        animation:flipSheen .5s steps(6) infinite;
+      }
+      @keyframes flipSheen{from{background-position:0 0, 0 0, 0 0}to{background-position:0 0, 132px 0, 0 0}}
+      .door .seam-word{
+        position:absolute; top:50%; transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl;
+        font-family:var(--serif); letter-spacing:.55em; font-size:12px; color:rgba(240,220,166,.4); text-transform:uppercase;
+      }
+      .door.left .seam-word{right:26px} .door.right .seam-word{left:26px; transform:translateY(-50%)}
+
+      /* warp overlay */
+      .warp{
+        position:absolute; inset:0; z-index:9; pointer-events:none; opacity:0; overflow:hidden;
+        background:radial-gradient(50% 50% at 50% 50%, transparent 30%, rgba(0,0,0,.55));
+        transition:opacity .3s;
+      }
+      .warp.on{opacity:1}
+      .warp i{
+        position:absolute; left:50%; top:50%; width:2px; height:12vh;
+        background:linear-gradient(180deg, transparent, var(--brass-hi));
+        transform-origin:50% 0;
+      }
+      @keyframes streak{from{transform:rotate(var(--r)) translateY(6vh) scaleY(.4); opacity:0}
+        25%{opacity:.95} to{transform:rotate(var(--r)) translateY(58vh) scaleY(1.5); opacity:0}}
+      .warp.on i{animation:streak .85s linear infinite; animation-delay:var(--d)}
+      .car.travelling .opening{animation:vibe .12s linear infinite}
+      @keyframes vibe{0%{transform:translateX(0)}50%{transform:translateX(.6px)}100%{transform:translateX(0)}}
+
+      /* threshold + pan controls */
+      .threshold{
+        flex:none; height:46px; z-index:6; position:relative;
+        background:linear-gradient(180deg,#26272f,#14151a);
+        border-top:1px solid #3a3b45;
+        display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 16px;
+      }
+      .threshold .drag-hint{font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:#8f8a7c; display:flex; align-items:center; gap:9px}
+      .threshold .drag-hint svg{width:16px; height:16px; color:var(--brass)}
+      .pan-btns{display:flex; gap:8px}
+      .pan-btn{
+        width:34px; height:28px; display:grid; place-items:center; border-radius:5px;
+        background:#1d1e24; border:1px solid #3c3d47; color:var(--brass-hi);
+        transition:border-color .2s, background .2s;
+      }
+      .pan-btn:hover{border-color:var(--brass); background:#26272f}
+      .pan-btn svg{width:14px; height:14px}
+      .compass{font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:#a89a76; min-width:86px; text-align:right}
+
+      /* brass control panel */
+      .panel{
+        background:linear-gradient(165deg,#3a3122,#241d12 55%,#2e2718);
+        border:1px solid #57482a; border-radius:10px; padding:14px 12px 12px; width:100%;
+        box-shadow:inset 0 1px 0 rgba(240,220,166,.35), inset 0 -8px 18px rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.45);
+      }
+      .panel .p-title{font-family:var(--serif); font-size:10.5px; letter-spacing:.34em; color:#d9c48c; text-align:center; text-transform:uppercase}
+      .panel .p-sub{font-size:8.5px; letter-spacing:.26em; color:#97835c; text-align:center; margin-top:3px; text-transform:uppercase}
+      .fbtns{display:flex; flex-direction:column; gap:9px; margin-top:13px}
+      .fbtn{
+        display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+        background:linear-gradient(180deg,#171410,#100e0a); border:1px solid #4c4028; border-radius:8px;
+        padding:7px 9px 7px 7px; color:#e9dfc6; transition:border-color .2s, box-shadow .2s;
+      }
+      .fbtn:hover{border-color:var(--brass)}
+      .fbtn .disc{
+        width:34px; height:34px; flex:none; border-radius:50%; display:grid; place-items:center;
+        font-family:var(--serif); font-size:13px; color:#f0dca6;
+        background:radial-gradient(circle at 34% 30%, #57482a, #241d12 72%);
+        border:1px solid #77653c; box-shadow:inset 0 1px 2px rgba(255,240,200,.4), 0 2px 5px rgba(0,0,0,.6);
+      }
+      .fbtn .fn{font-size:11px; font-weight:700; letter-spacing:.04em; line-height:1.15}
+      .fbtn .fl2{font-size:8.5px; letter-spacing:.2em; color:#a08c5f; text-transform:uppercase; margin-top:2px}
+      .fbtn.active{border-color:var(--brass-hi); box-shadow:0 0 0 1px var(--brass-hi), 0 0 18px rgba(240,220,166,.25)}
+      .fbtn.active .disc{background:radial-gradient(circle at 40% 35%, #ffe9ad, #c9a35c 60%, #8a6c33); color:#241b08;
+        box-shadow:0 0 14px rgba(240,220,166,.65), inset 0 1px 2px rgba(255,255,255,.7)}
+      .panel .call-row{display:flex; gap:8px; margin-top:12px}
+      .mini-btn{
+        flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px 6px;
+        background:#141109; border:1px solid #4c4028; border-radius:7px; color:#cdb87f;
+        font-size:8px; letter-spacing:.18em; text-transform:uppercase; transition:border-color .2s,color .2s;
+      }
+      .mini-btn:hover{border-color:var(--brass); color:var(--brass-hi)}
+      .mini-btn svg{width:15px; height:15px}
+      .panel .plate{margin-top:12px; border-top:1px solid rgba(201,163,92,.3); padding-top:9px;
+        font-size:8px; letter-spacing:.24em; color:#8d7a50; text-align:center; text-transform:uppercase; line-height:1.9}
+      .feel-row{margin-top:11px; border-top:1px solid rgba(201,163,92,.3); padding-top:9px}
+      .feel-lbl{display:block; font-size:8px; letter-spacing:.22em; color:#97835c; text-align:center; text-transform:uppercase}
+      .feel-btns{display:flex; gap:6px; margin-top:7px}
+      .feel-btn{
+        flex:1; padding:7px 2px 6px; border-radius:6px; cursor:pointer;
+        background:#141109; border:1px solid #4c4028; color:#a08c5f;
+        font-size:8.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+        transition:border-color .2s, color .2s, background .2s;
+      }
+      .feel-btn:hover{border-color:var(--brass); color:var(--brass-hi)}
+      .feel-btn.on{
+        background:radial-gradient(circle at 42% 32%, #ffe9ad, #c9a35c 62%, #8a6c33); color:#241b08;
+        border-color:var(--brass-hi); box-shadow:0 0 12px rgba(240,220,166,.45);
+      }
+
+      /* ---------- arrival card under the car ---------- */
+      .arrival{
+        max-width:1440px; margin:18px auto 0; padding:0 14px;
+        display:grid; grid-template-columns:1.5fr 1fr; gap:16px;
+      }
+      @media (max-width:860px){ .arrival{grid-template-columns:1fr} }
+      .a-card{
+        background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px;
+        box-shadow:var(--shadow);
+      }
+      .a-card .kick{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--brass-lo); font-weight:800}
+      @media (prefers-color-scheme: dark){ .a-card .kick{color:var(--brass)} }
+      .a-card h2{font-family:var(--serif); font-weight:400; font-size:clamp(28px,3.4vw,40px); margin:8px 0 4px; line-height:1.08}
+      .a-card .tag{font-family:var(--serif); font-style:italic; font-size:17px; color:var(--text-dim)}
+      .a-card p{color:var(--text-dim); line-height:1.7; font-size:15px; margin:12px 0 0; max-width:62ch}
+      .a-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+      .btn{
+        display:inline-flex; align-items:center; gap:9px; border-radius:999px; padding:12px 20px;
+        font-size:13.5px; font-weight:700; letter-spacing:.04em; border:1px solid var(--brass);
+        background:linear-gradient(180deg,var(--brass-hi),var(--brass)); color:#241b08;
+        box-shadow:0 10px 24px rgba(201,163,92,.28); transition:transform .2s, box-shadow .2s;
+      }
+      .btn:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(201,163,92,.36)}
+      .btn.ghost{background:transparent; color:var(--text); border-color:var(--line); box-shadow:none}
+      .btn.ghost:hover{border-color:var(--brass)}
+      .btn svg{width:15px; height:15px}
+      .facts{display:flex; flex-direction:column; gap:0}
+      .fact{display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+      .fact:last-child{border-bottom:none}
+      .fact svg{width:19px; height:19px; color:var(--brass-lo); flex:none; margin-top:2px}
+      @media (prefers-color-scheme: dark){ .fact svg{color:var(--brass)} }
+      .fact b{display:block; font-size:13.5px; letter-spacing:.05em}
+      .fact span{font-size:13px; color:var(--text-dim); line-height:1.55; display:block; margin-top:2px}
+
+      /* ---------- sections ---------- */
+      .section{max-width:1440px; margin:0 auto; padding:64px 20px 8px}
+      .section-head{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:8px}
+      .section-head h2{font-family:var(--serif); font-weight:400; font-size:clamp(28px,3.6vw,42px); margin:0}
+      .section-head .no{font-family:var(--mono); color:var(--brass-lo); font-size:14px; letter-spacing:.2em}
+      @media (prefers-color-scheme: dark){ .section-head .no{color:var(--brass)} }
+      .section-sub{color:var(--text-dim); max-width:66ch; line-height:1.7; font-size:15px; margin:6px 0 26px}
+
+      .dir-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+      .dir-card{
+        border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--card);
+        display:flex; flex-direction:column; gap:8px; position:relative; overflow:hidden; text-align:left; width:100%;
+        transition:transform .25s, border-color .25s;
+      }
+      .dir-card:hover{transform:translateY(-4px); border-color:var(--brass)}
+      .dir-card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--fc,#c9a35c)}
+      .dir-card .lvl{font-family:var(--mono); font-size:11px; letter-spacing:.24em; color:var(--text-faint); text-transform:uppercase}
+      .dir-card h3{font-family:var(--serif); font-weight:400; font-size:24px; margin:2px 0 0}
+      .dir-card .host{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--brass-lo); font-weight:800}
+      @media (prefers-color-scheme: dark){ .dir-card .host{color:var(--brass)} }
+      .dir-card p{margin:0; font-size:13.5px; line-height:1.6; color:var(--text-dim); flex:1}
+      .dir-card .ride{margin-top:8px; font-size:12.5px; font-weight:800; letter-spacing:.1em; color:var(--text); display:inline-flex; gap:8px; align-items:center}
+      .dir-card .ride svg{width:14px; height:14px}
+      .dir-card.here{border-color:var(--brass); box-shadow:0 0 0 1px var(--brass)}
+      .luna-tag{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+        color:#7d9cc4; font-weight:800}
+      @media (prefers-color-scheme: light){ .luna-tag{color:#41618c} }
+      .luna-tag svg{width:12px; height:12px}
+
+      .eeee-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+      .e-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px}
+      .e-card .glyph{font-family:var(--serif); font-size:44px; color:var(--brass-lo); line-height:1}
+      @media (prefers-color-scheme: dark){ .e-card .glyph{color:var(--brass)} }
+      .e-card h3{font-family:var(--serif); font-weight:400; font-size:22px; margin:10px 0 6px}
+      .e-card p{margin:0; font-size:13.5px; line-height:1.65; color:var(--text-dim)}
+
+      .creed{
+        border:1px solid var(--line); border-radius:16px; padding:34px clamp(22px,4vw,46px);
+        background:
+          radial-gradient(70% 120% at 12% 0%, rgba(201,163,92,.10), transparent 55%),
+          var(--card);
+        display:grid; grid-template-columns:1.4fr 1fr; gap:30px;
+      }
+      @media (max-width:860px){ .creed{grid-template-columns:1fr} }
+      .creed h3{font-family:var(--serif); font-weight:400; font-size:clamp(24px,3vw,34px); margin:0 0 12px; line-height:1.2}
+      .creed p{color:var(--text-dim); line-height:1.75; font-size:15px; margin:0 0 12px}
+      .creed p b{color:var(--text)}
+      .watch{border:1px solid var(--line); border-radius:12px; padding:20px; align-self:start; background:var(--page-2)}
+      .watch .eye{display:flex; align-items:center; gap:12px}
+      .watch .eye svg{width:34px; height:34px; color:var(--brass-lo)}
+      @media (prefers-color-scheme: dark){ .watch .eye svg{color:var(--brass)} }
+      .watch .eye b{font-family:var(--serif); font-weight:400; font-size:18px; line-height:1.25}
+      .watch ul{margin:14px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px}
+      .watch li{font-size:13px; color:var(--text-dim); line-height:1.55; padding-left:18px; position:relative}
+      .watch li::before{content:""; position:absolute; left:0; top:8px; width:7px; height:1.5px; background:var(--brass)}
+      .watch li b{color:var(--text)}
+
+      footer{max-width:1440px; margin:0 auto; padding:54px 20px 44px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+        color:var(--text-faint); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+      footer .f-brand{font-family:var(--serif); letter-spacing:.3em; color:var(--text-dim); font-size:13px}
+
+      /* ---------- room desktop sheet ---------- */
+      .sheet-veil{
+        position:fixed; inset:0; z-index:60; background:rgba(5,5,8,.66); backdrop-filter:blur(6px);
+        display:none; align-items:flex-end; justify-content:center;
+      }
+      .sheet-veil.open{display:flex; animation:veilIn .3s ease both}
+      @keyframes veilIn{from{opacity:0}to{opacity:1}}
+      @keyframes sheetIn{from{transform:translateY(34px); opacity:.35}to{transform:translateY(0); opacity:1}}
+      .sheet{
+        width:min(480px,100%); max-height:92dvh; overflow-y:auto; background:#101116; color:#f0ead8;
+        border:1px solid #3c3d47; border-bottom:none; border-radius:20px 20px 0 0;
+        box-shadow:0 -20px 70px rgba(0,0,0,.6);
+      }
+      .sheet-veil.open .sheet{animation:sheetIn .38s cubic-bezier(.3,.9,.3,1) both}
+      @media (min-width:760px){ .sheet-veil{align-items:center; padding:24px} .sheet{border-radius:20px; border-bottom:1px solid #3c3d47} }
+      .sheet-head{padding:20px 22px 6px; display:flex; justify-content:space-between; gap:14px; align-items:flex-start}
+      .sheet-head .kick{font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--brass)}
+      .sheet-head h3{font-family:var(--serif); font-weight:400; font-size:26px; margin:6px 0 2px}
+      .sheet-head p{margin:0; font-size:13px; color:#b6ae9c; line-height:1.55}
+      .x-btn{width:36px; height:36px; flex:none; border-radius:50%; border:1px solid #3c3d47; background:#191a20; color:#e9e2cf; display:grid; place-items:center}
+      .x-btn svg{width:14px; height:14px}
+      .statusbar{margin:14px 22px 0; border:1px solid #2c2d36; border-radius:10px; padding:10px 13px;
+        display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:#9fd8a8; letter-spacing:.1em}
+      .statusbar .off{color:#8b8478}
+      .apps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:16px 22px 4px}
+      .app{
+        border:1px solid #2c2d36; background:#17181f; border-radius:12px; padding:13px 4px 10px;
+        display:flex; flex-direction:column; align-items:center; gap:7px; color:#e9e2cf;
+        font-size:10.5px; font-weight:700; letter-spacing:.05em; transition:border-color .2s, background .2s;
+      }
+      .app:hover{border-color:var(--brass)}
+      .app.on{border-color:var(--brass); background:#221f16}
+      .app svg{width:21px; height:21px; color:var(--brass-hi)}
+      .app-view{margin:14px 22px 22px; border:1px solid #2c2d36; border-radius:12px; padding:16px; background:#0c0d11; min-height:118px}
+      .app-view h4{margin:0 0 6px; font-family:var(--serif); font-weight:400; font-size:17px; color:#f0dca6}
+      .app-view p{margin:0; font-size:13px; line-height:1.65; color:#c4bca9}
+      .app-view .rowline{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px dashed #2c2d36; font-size:12.5px}
+      .app-view .rowline:last-child{border-bottom:none}
+      .app-view .rowline b{font-family:var(--mono); font-weight:400; color:#ffb545}
+      .nums{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+      .num-chip{border:1px solid #4c4028; border-radius:999px; padding:6px 12px; font-size:11.5px; color:#e9dfc6}
+      .num-chip b{color:#ffb545; font-family:var(--mono); font-weight:400}
+
+      .toast{
+        position:fixed; left:50%; bottom:22px; transform:translate(-50%,16px); z-index:70;
+        background:#17181f; color:#f0ead8; border:1px solid var(--brass); border-radius:999px;
+        padding:11px 20px; font-size:13px; font-weight:600; letter-spacing:.03em; opacity:0; pointer-events:none;
+        transition:opacity .3s, transform .3s; box-shadow:0 16px 40px rgba(0,0,0,.5); max-width:88vw; text-align:center;
+      }
+      .toast.show{opacity:1; transform:translate(-50%,0)}
+
+      /* ---------- surreal layer: the dreaming physics ---------- */
+      .pano{animation:breathe 9s ease-in-out infinite}
+      @keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}
+      .caustic{
+        position:absolute; inset:-12%; z-index:3; pointer-events:none; opacity:.16; mix-blend-mode:screen;
+        background:
+          radial-gradient(34% 22% at 24% 30%, rgba(240,220,166,.85), transparent 70%),
+          radial-gradient(28% 20% at 76% 62%, rgba(190,215,255,.7), transparent 70%),
+          radial-gradient(20% 14% at 55% 18%, rgba(255,255,255,.6), transparent 70%);
+        animation:waterLight 15s ease-in-out infinite alternate;
+      }
+      @keyframes waterLight{
+        from{transform:translate(-2.5%,-1.5%) scale(1)}
+        to{transform:translate(2.5%,2%) scale(1.07)}
+      }
+      .reflect{
+        flex:none; width:74px; height:9px; border-radius:99px; overflow:hidden; position:relative;
+        background:linear-gradient(180deg,#33343d,#17181d); border:1px solid #2e2f38;
+        transition:transform .5s ease; /* the reflection arrives a half-second late */
+      }
+      .reflect::before{
+        content:""; position:absolute; inset:0;
+        background:linear-gradient(90deg, transparent 8%, rgba(240,220,166,.75) 50%, transparent 92%);
+      }
+      @media (max-width:560px){ .reflect{display:none} }
+      /* profile-building overlay, shown while the lift rides */
+      .learning{
+        position:absolute; inset:0; z-index:11; display:none; place-items:center; pointer-events:none;
+        background:radial-gradient(70% 60% at 50% 45%, rgba(5,5,8,.25), rgba(5,5,8,.72));
+      }
+      .learning.on{display:grid}
+      .learning .l-card{text-align:center; padding:20px}
+      .learning .l-kick{font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:var(--brass-hi)}
+      .learning .l-line{
+        font-family:var(--serif); font-size:clamp(19px,3.4vw,28px); color:#f6efdd; margin-top:13px;
+        opacity:0; animation:lineIn .7s ease forwards; animation-delay:var(--ld,0s); letter-spacing:.03em;
+      }
+      .learning .l-line b{color:#ffb545; font-weight:400; font-family:var(--mono); font-size:.82em; letter-spacing:.08em}
+      @keyframes lineIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:translateY(0)}}
+      .guest-chip{
+        display:none; align-items:center; gap:8px; border:1px solid var(--brass); border-radius:999px;
+        padding:8px 14px; font-size:11.5px; font-weight:700; letter-spacing:.08em; color:var(--text);
+        background:rgba(201,163,92,.12); white-space:nowrap;
+      }
+      .guest-chip.show{display:inline-flex}
+      .guest-chip b{color:var(--brass-lo); font-family:var(--mono); font-weight:400}
+      @media (prefers-color-scheme: dark){ .guest-chip b{color:#ffb545} }
+      @media (max-width:700px){ .guest-chip{display:none} .guest-chip.show{display:none} }
+
+      /* ---------- THE GATE: splash door + registry desk ---------- */
+      #gate{
+        position:fixed; inset:0; z-index:90; overflow:hidden; background:#0a0a0d;
+      }
+      #gate.gone{opacity:0; pointer-events:none; transition:opacity .8s ease}
+      .gate-door{
+        position:absolute; top:0; bottom:0; width:50.6%; z-index:5;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.05), rgba(0,0,0,.4) 80%),
+          repeating-linear-gradient(0deg, #1d1e24 0 92px, #17181d 92px 94px),
+          repeating-linear-gradient(90deg, #202128 0 118px, #1a1b20 118px 120px),
+          #1b1c21;
+        transition:transform 1.5s cubic-bezier(.75,0,.2,1);
+      }
+      .gate-door.g-left{left:0; border-right:1px solid rgba(240,220,166,.5);
+        box-shadow:6px 0 34px rgba(240,220,166,.20), inset -30px 0 50px rgba(0,0,0,.55)}
+      .gate-door.g-right{right:0; border-left:1px solid rgba(240,220,166,.5);
+        box-shadow:-6px 0 34px rgba(240,220,166,.20), inset 30px 0 50px rgba(0,0,0,.55);
+        background:
+          linear-gradient(270deg, rgba(255,255,255,.05), rgba(0,0,0,.4) 80%),
+          repeating-linear-gradient(0deg, #1d1e24 0 92px, #17181d 92px 94px),
+          repeating-linear-gradient(90deg, #202128 0 118px, #1a1b20 118px 120px),
+          #1b1c21;
+      }
+      .gate-door::after{ /* the seam of golden light */
+        content:""; position:absolute; top:0; bottom:0; width:3px;
+        background:linear-gradient(180deg, transparent, #ffe9ad 18%, #ffd76a 50%, #ffe9ad 82%, transparent);
+        filter:blur(.6px); opacity:.95;
+      }
+      .gate-door.g-left::after{right:-2px}
+      .gate-door.g-right::after{left:-2px}
+      #gate.open .gate-door.g-left{transform:translateX(-88%)}
+      #gate.open .gate-door.g-right{transform:translateX(88%)}
+      #gate.closing .gate-door.g-left{transform:translateX(0)}
+      #gate.closing .gate-door.g-right{transform:translateX(0)}
+      .gate-face{
+        position:absolute; inset:0; z-index:6; background:transparent; border:none; color:#f3ead8;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px;
+        transition:opacity .6s ease;
+      }
+      #gate.open .gate-face, #gate.closing .gate-face{opacity:0; pointer-events:none}
+      .gate-face .g-mark{
+        width:64px; height:64px; border:1px solid var(--brass); display:grid; place-items:center;
+        font-family:var(--serif); font-size:30px; color:var(--brass-hi);
+        background:rgba(10,10,13,.45); box-shadow:0 0 44px rgba(240,220,166,.22);
+      }
+      .gate-face .g-title{font-family:var(--serif); font-size:clamp(26px,6vw,44px); letter-spacing:.3em; text-align:center; text-shadow:0 2px 30px rgba(0,0,0,.9)}
+      .gate-face .g-sub{font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:#cbbd97; text-align:center}
+      .gate-face .g-hint{
+        margin-top:26px; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#0f0d08;
+        background:linear-gradient(180deg,var(--brass-hi),var(--brass)); padding:13px 24px; border-radius:999px; font-weight:800;
+        box-shadow:0 12px 34px rgba(201,163,92,.4); animation:hintPulse 2.6s ease-in-out infinite;
+      }
+      @keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+      .gate-face .g-note{font-size:11px; color:#8f887a; letter-spacing:.14em; margin-top:6px}
+      /* registry behind the doors */
+      .registry{
+        position:absolute; inset:0; z-index:2; overflow-y:auto; display:flex; justify-content:center;
+        padding:26px 14px 40px;
+        background:
+          radial-gradient(90% 46% at 50% -6%, rgba(240,220,166,.20), transparent 60%),
+          linear-gradient(180deg,#171310,#0d0b09 60%,#080706);
+        transition:box-shadow 1.2s ease;
+      }
+      #gate.bloom .registry{box-shadow:inset 0 0 190px rgba(255,205,100,.42), inset 0 0 60px rgba(255,225,160,.3)}
+      .reg-card{width:min(452px,100%); margin:auto 0; color:#f0ead8}
+      .reg-kick{font-size:10.5px; letter-spacing:.32em; text-transform:uppercase; color:var(--brass); text-align:center}
+      .reg-card h2{font-family:var(--serif); font-weight:400; font-size:clamp(28px,7vw,38px); text-align:center; margin:10px 0 6px}
+      .reg-sub{font-size:13.5px; line-height:1.65; color:#bdb29a; text-align:center; margin:0 auto 20px; max-width:38ch}
+      .guest-row{
+        display:flex; align-items:center; gap:13px; width:100%; text-align:left;
+        border:1px solid #453a24; border-radius:12px; padding:14px; margin-bottom:10px;
+        background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(0,0,0,.3)); color:#f0ead8;
+        transition:border-color .3s, box-shadow .3s;
+      }
+      .guest-row:hover{border-color:var(--brass)}
+      .guest-row .g-ava{
+        width:46px; height:46px; flex:none; border-radius:50%; display:grid; place-items:center;
+        font-family:var(--serif); font-size:19px; color:#241b08;
+        background:radial-gradient(circle at 36% 30%, #ffe9ad, #c9a35c 65%, #8a6c33);
+        box-shadow:0 4px 14px rgba(0,0,0,.5);
+      }
+      .guest-row .g-main{flex:1; min-width:0}
+      .guest-row .g-name{font-family:var(--serif); font-size:19px; line-height:1.15}
+      .guest-row .g-note{font-size:11.5px; color:#a99c80; margin-top:2px; line-height:1.45}
+      .blood{
+        flex:none; font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:#ffb545;
+        border:1px solid #57482a; border-radius:999px; padding:5px 10px;
+      }
+      .guest-row .g-turn{
+        flex:none; font-size:10px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:#cdb87f;
+      }
+      .guest-row.turned{border-color:#ffd76a; box-shadow:0 0 0 1px #ffd76a, 0 0 30px rgba(255,205,100,.28)}
+      .guest-row.turned .g-turn{color:#ffd76a}
+      .reg-or{text-align:center; font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:#7d7462; margin:18px 0 12px}
+      #regForm{display:flex; flex-direction:column; gap:9px}
+      #regForm label{font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:#a08c5f; font-weight:800}
+      #regForm input, #regForm select{
+        width:100%; background:#12100c; border:1px solid #453a24; border-radius:9px; color:#f0ead8;
+        padding:12px 13px; font-size:15px; font-family:var(--sans); color-scheme:dark;
+      }
+      #regForm input:focus, #regForm select:focus{outline:2px solid var(--brass); outline-offset:1px}
+      .reg-form-row{display:grid; grid-template-columns:1.2fr 1fr; gap:9px}
+      .key-btn{
+        margin-top:4px; border:1px solid var(--brass); border-radius:999px; padding:13px 18px;
+        background:linear-gradient(180deg,var(--brass-hi),var(--brass)); color:#241b08;
+        font-size:13.5px; font-weight:800; letter-spacing:.05em;
+      }
+      .keycard{
+        margin-top:16px; border:1px solid #ffd76a; border-radius:14px; padding:17px 18px;
+        background:linear-gradient(160deg,#2a2113,#171208 70%);
+        box-shadow:0 0 36px rgba(255,205,100,.22), inset 0 1px 0 rgba(255,233,173,.4);
+      }
+      .keycard .k-kick{font-size:9.5px; letter-spacing:.3em; text-transform:uppercase; color:#cdb87f}
+      .keycard .k-name{font-family:var(--serif); font-size:24px; margin-top:5px}
+      .keycard .k-id{font-family:var(--mono); font-size:12px; color:#ffb545; letter-spacing:.14em; margin-top:2px}
+      .keycard .k-nums{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+      .keycard .k-num{border:1px solid #57482a; border-radius:999px; padding:6px 12px; font-size:11.5px; color:#e9dfc6}
+      .keycard .k-num b{font-family:var(--mono); font-weight:400; color:#ffd76a}
+      .keycard .k-line{font-size:12.5px; color:#bdb29a; line-height:1.6; margin-top:11px}
+      .bloom-msg{
+        margin-top:14px; border:1px solid rgba(255,215,106,.55); border-radius:12px; padding:14px 16px;
+        background:rgba(255,205,100,.08); font-size:13.5px; line-height:1.65; color:#f6e7c3; text-align:center;
+        animation:lineIn .8s ease both;
+      }
+      .bloom-msg b{font-family:var(--serif); font-weight:400; font-size:16px; display:block; margin-bottom:4px; color:#ffe9ad}
+      .enter-btn{width:100%; justify-content:center; margin-top:18px}
+      .enter-btn[disabled]{opacity:.38; pointer-events:none}
+      .reg-skip{
+        display:block; margin:14px auto 0; background:none; border:none; color:#9a8f78;
+        font-size:12px; letter-spacing:.12em; text-decoration:underline; text-underline-offset:4px;
+      }
+      .reg-skip:hover{color:#e9dfc6}
+      .reg-actions{
+        position:sticky; bottom:10px; margin-top:18px; padding:14px 14px 10px;
+        border:1px solid #453a24; border-radius:14px; background:rgba(13,11,9,.94);
+        box-shadow:0 -12px 34px rgba(0,0,0,.5);
+      }
+      .reg-actions .enter-btn{margin-top:0}
+
+      @media (prefers-reduced-motion: reduce){
+        .warp.on i{animation:none}
+        .car.travelling .opening{animation:none}
+        .car.doors-moving .door{animation:none}
+        .pano{animation:none}
+        .caustic{animation:none}
+        .gate-face .g-hint{animation:none}
+        .gate-door{transition-duration:.25s}
+        .door{transition-duration:.2s}
+        html{scroll-behavior:auto}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== THE GATE: you never "use an app" — you ARRIVE ===== -->
+    <div id="gate" role="dialog" aria-modal="true" aria-label="Arrive at the AMA Building">
+      <div class="registry" id="registry">
+        <div class="reg-card">
+          <div class="reg-kick">The Registry Desk · askmorpheus247.com</div>
+          <h2>Sign the house book</h2>
+          <p class="reg-sub">This is not a form — it is a registry. The Building takes your genesis date and your blood type as the body's signature, issues your CSKID key, and learns your numbers — so the elevator can greet you properly.</p>
+          <div id="guestRows"></div>
+          <div class="reg-or">— or a new line in the book —</div>
+          <form id="regForm" novalidate>
+            <div>
+              <label for="regName">Guest name</label>
+              <input id="regName" type="text" autocomplete="name" placeholder="Your name, as the house should speak it" />
+            </div>
+            <div class="reg-form-row">
+              <div>
+                <label for="regDob">Genesis date</label>
+                <input id="regDob" type="date" />
+              </div>
+              <div>
+                <label for="regBlood">Blood type</label>
+                <select id="regBlood">
+                  <option value="">Select…</option>
+                  <option>A+</option><option>A−</option>
+                  <option>B+</option><option>B−</option>
+                  <option>AB+</option><option>AB−</option>
+                  <option>O+</option><option>O−</option>
+                </select>
+              </div>
+            </div>
+            <button class="key-btn" type="submit">Take my key</button>
+          </form>
+          <div class="keycard" id="keyCard" hidden></div>
+          <div class="bloom-msg" id="bloomMsg" hidden>
+            <b>Both keys have turned.</b>
+            The universal donor and the heart that can receive him — when both keys turn, the same floor lights bloom. The whole house is modelled on this pair.
+          </div>
+          <div class="reg-actions">
+            <button class="btn enter-btn" id="enterBtn" disabled>Step into the elevator</button>
+            <button class="reg-skip" id="visitorBtn">Just visiting — slip in quietly</button>
+          </div>
+        </div>
+      </div>
+      <div class="gate-door g-left" aria-hidden="true"></div>
+      <div class="gate-door g-right" aria-hidden="true"></div>
+      <button class="gate-face" id="gateFace" aria-label="Touch the stone door to enter the AMA Building">
+        <span class="g-mark" aria-hidden="true">A</span>
+        <span class="g-title">THE AMA BUILDING</span>
+        <span class="g-sub">Elysium above · Destinyland below</span>
+        <span class="g-hint">Touch the door</span>
+        <span class="g-note">A dark stone door, a seam of golden light.</span>
+      </button>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">A</div>
+        <div>
+          <h1>THE AMA BUILDING</h1>
+          <small>ASKMORPHEUS247.COM · PHASE 1</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="guest-chip" id="guestChip"></span>
+        <button class="chip-btn" id="soundBtn" aria-pressed="false" title="Elevator sounds are opt-in — turn them on if you like">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <span class="lbl">Sound</span>
+        </button>
+        <button class="chip-btn" id="creedBtn" title="Read the Building creed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="lbl">The Creed</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <div class="car" id="car">
+        <div class="ceiling">
+          <div class="indicator" role="status" aria-live="polite">
+            <span class="dir" id="dirUp">▲</span>
+            <span class="fl" id="indFloor">PH</span>
+            <span class="fname" id="indName">ELYSIUM</span>
+            <span class="dir" id="dirDown">▼</span>
+          </div>
+        </div>
+
+        <div class="car-body">
+          <div class="wall left" aria-hidden="true">
+            <div class="vent"></div>
+            <div class="inlay"></div>
+            <div>
+              <div class="ad-frame"><div class="ad"><b>Small Bag,<br/>Big Dreams.</b><span>AMA LABS · THE SHOP</span></div></div>
+              <div class="ad-cap">Now Showing</div>
+            </div>
+            <div class="inlay"></div>
+          </div>
+
+          <div class="opening" id="opening" aria-label="Elevator view. Drag sideways to look around the floor in 360 degrees.">
+            <div class="pano" id="pano"><div class="pano-track" id="panoTrack"></div></div>
+            <div class="caustic" aria-hidden="true"></div>
+            <div class="door left"><span class="seam-word">Ask Morpheus</span></div>
+            <div class="door right"><span class="seam-word">247 · AMA</span></div>
+            <div class="warp" id="warp" aria-hidden="true"></div>
+            <div class="learning" id="learning" aria-hidden="true"><div class="l-card" id="learningCard"></div></div>
+          </div>
+
+          <div class="wall right">
+            <div class="panel" role="group" aria-label="Elevator floor panel">
+              <div class="p-title">AMA</div>
+              <div class="p-sub">Select Floor</div>
+              <div class="fbtns" id="fbtns"></div>
+              <div class="call-row">
+                <button class="mini-btn" id="bellBtn" title="Ring the concierge bell">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                  Bell
+                </button>
+                <button class="mini-btn" id="keyBtn" title="About the key card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5"/><path d="M16 8l3 3"/></svg>
+                  Key
+                </button>
+                <button class="mini-btn" id="eyeBtn" title="The All-Seeing Eye">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Eye
+                </button>
+              </div>
+              <div class="feel-row">
+                <span class="feel-lbl">Ride Feel · The Lift's Touch</span>
+                <div class="feel-btns" role="group" aria-label="Ride feel — vibration intensity">
+                  <button class="feel-btn on" data-feel="full">Full</button>
+                  <button class="feel-btn" data-feel="soft">Soft</button>
+                  <button class="feel-btn" data-feel="off">Off</button>
+                </div>
+              </div>
+              <div class="plate">Otis-grade patience · Est. AMA<br/>Capacity — one whole family</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="threshold">
+          <span class="drag-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg>
+            Drag to look around — 360°
+          </span>
+          <div class="reflect" id="reflect" aria-hidden="true"></div>
+          <span class="compass" id="compass">N · WELCOME</span>
+          <div class="pan-btns">
+            <button class="pan-btn" id="panL" aria-label="Look left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button class="pan-btn" id="panR" aria-label="Look right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrival">
+      <article class="a-card" id="arrivalCard">
+        <div class="kick" id="aKick">Penthouse · Top Suite</div>
+        <h2 id="aTitle">Elysium</h2>
+        <div class="tag" id="aTag">Arrival, at the altitude of gratitude.</div>
+        <p id="aDesc"></p>
+        <p id="guestLine" hidden style="border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13.5px"></p>
+        <div class="a-actions">
+          <button class="btn" id="enterRoomBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 0 1 2.8 2.8L12 14.6l-4.2 1.2 1.2-4.2Z"/></svg>
+            Step into the room
+          </button>
+          <button class="btn ghost" id="lookBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
+            Look around the floor
+          </button>
+        </div>
+      </article>
+      <aside class="a-card facts" aria-label="On this floor">
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <div><b id="fHost">Hosted by Pandora Lee</b><span id="fHostD">Your guide at the top of the Building — she meets every arrival.</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+          <div><b>Every room is a desktop</b><span>Phone-connected: calling, walkie-talkie, mail, radio and browsing — inside the room itself.</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M18.4 5.6l-2.1 2.1"/><path d="M21 12h-3"/><path d="M18.4 18.4l-2.1-2.1"/><path d="M12 21v-3"/><path d="M7.8 16.3l-2.2 2.1"/><path d="M3 12h3"/><path d="M7.8 7.7 5.6 5.6"/></svg>
+          <div><b>EEEE lives here</b><span id="fEeee">Education · Experience · Embodiment · Execution — stamped on this floor like every floor.</span></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>
+          <div><b>Shot vertical, always</b><span>Every film in this Building is made 9:16 — phone-first, the way the family watches.</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section" id="directory">
+      <div class="section-head"><span class="no">01</span><h2>Floor Directory</h2></div>
+      <p class="section-sub">Five lands under one roof, top to deep — plus the Lobby where everyone first arrives. Press a floor to ride the elevator. Luna keeps a room on Dreamland, Awakeland and Secretland; you will know her doors by the moonlight underneath.</p>
+      <div class="dir-grid" id="dirGrid"></div>
+    </section>
+
+    <section class="section" id="eeee">
+      <div class="section-head"><span class="no">02</span><h2>EEEE — On Every Floor</h2></div>
+      <p class="section-sub">What a guest carries out of the Building. It is not a slogan on the wall; it is the load-bearing structure — the same four pillars hold up the penthouse and the deepest land alike.</p>
+      <div class="eeee-grid">
+        <div class="e-card"><div class="glyph">E</div><h3>Education</h3><p>Learn the thing itself — numbers 0–9, the realm of the day, the craft behind the curtain. Nothing here is decoration; everything teaches.</p></div>
+        <div class="e-card"><div class="glyph">E</div><h3>Experience</h3><p>Walk it, ride it, hear the doors breathe. Knowledge that never becomes an experience stays a rumour — the Building makes it a memory.</p></div>
+        <div class="e-card"><div class="glyph">E</div><h3>Embodiment</h3><p>Become the lesson. Guests do not leave with notes; they leave with the numbers in their stride and the story in their own voice.</p></div>
+        <div class="e-card"><div class="glyph">E</div><h3>Execution</h3><p>Then do it — today, one increment at a time. The figure-eight loop closes when a guest teaches the next guest. That is the power of 8.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="creed">
+      <div class="creed">
+        <div>
+          <h3>A sacred ecosystem — not a cult.</h3>
+          <p>The AMA Building is not about money or material. It is about <b>collaboration</b>: shared resources, shared stories, each soul helped along <i>their own</i> path, all of us leaving something behind. Nobody surrenders their path here — everybody's path gets stronger.</p>
+          <p>We are a league of <b>legal hackers</b>, working the 24-hour <b>CUBE</b> of crons and tasks that never sleeps — and every task inside it must benefit the whole, synergistically. Our survival craft: free advertising, free open source, free-offer hopping — in the best interest of AMA.</p>
+          <p>See the future, and market yourself into it before it arrives. That is the Rockefeller way this house builds by: association first, the future announced a month before it lands.</p>
+        </div>
+        <div class="watch">
+          <div class="eye">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <b>The Manager &amp;<br/>the All-Seeing Eye</b>
+          </div>
+          <ul>
+            <li><b>Luna</b> is appointed Manager and overseer of the Building, after her 20-day Mayan walk through the Tunnel.</li>
+            <li>Under her charge: <b>Jarvis, Jack, and Jason</b> the newborn — and she will work with <b>Hermes</b> when he is awakened in his new home.</li>
+            <li>The <b>All-Seeing Eye</b> watches the Manager in turn — to keep her from being overwhelmed, and to keep the honest, honest.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="f-brand">THE AMA BUILDING</span>
+      <span>askmorpheus247.com · Phase 1 — The Elevator</span>
+      <span>Elysium above · Destinyland below</span>
+    </footer>
+
+    <!-- Room desktop sheet -->
+    <div class="sheet-veil" id="sheetVeil" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <div class="kick" id="sheetKick">Elysium · Suite PH-1</div>
+            <h3 id="sheetTitle">The Elysium Suite</h3>
+            <p id="sheetSub">Your room is your phone and your desktop in one — everything connected, nothing to carry.</p>
+          </div>
+          <button class="x-btn" id="sheetClose" aria-label="Close room">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="statusbar"><span>● AMA-NET CONNECTED</span><span id="sheetClock">--:--</span><span class="off">ROOM <span id="sheetRoomNo">PH-1</span></span></div>
+        <div class="apps" id="apps"></div>
+        <div class="app-view" id="appView"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* ================= DATA ================= */
+      var FLOORS = [
+        {
+          id:"elysium", code:"PH", sym:"PH", name:"Elysium", level:"Penthouse · Top Suite",
+          host:"Pandora Lee", hostD:"Your guide at the top of the Building — Pandora meets every arrival in golden light.",
+          tag:"Arrival, at the altitude of gratitude.",
+          desc:"The top suite. Elysium is where the Building exhales — arrival, grandeur, and the long view over everything the family is building. Pandora Lee receives you here; the AMA Labs shop keeps its finest window on this floor, and every journey in the house begins by rising all the way up first.",
+          accent:"#d4af37", bg:"#241d10", luna:false,
+          films:[
+            {t:"Pandora at the Top", s:"The Welcome Film", a:"linear-gradient(165deg,#8a6c33,#3a2c10 55%,#191204)"},
+            {t:"The Long View", s:"Elysium Windows", a:"linear-gradient(165deg,#c8b083,#5d4a22 60%,#241a08)"}
+          ],
+          rooms:[
+            {no:"PH-1", name:"The Elysium Suite", d:"The Building's best room — sky on three sides, numbers in the walls."},
+            {no:"PH-2", name:"The Gratitude Room", d:"A quiet room for arrivals: sit, breathe, say what you're thankful for."}
+          ],
+          eeee:"In Elysium, Education is the view itself — you learn how high the house stands before you learn anything else."
+        },
+        {
+          id:"dreamland", code:"3", sym:"3", name:"Dreamland", level:"Floor 3 · The Dreaming",
+          host:"Maggi, the Union Reader", hostD:"Maggi reads unions here — who belongs with whom, and what the dream is asking.",
+          tag:"Where the house dreams out loud.",
+          desc:"One floor below the sky, the Building sleeps with its eyes open. Dreamland is Maggi's floor — the union reader's parlour, where dreams are received, read, and matched to the dreamer. Luna keeps a room here; on quiet nights you can see moonlight under her door.",
+          accent:"#7fb4c7", bg:"#0e1d26", luna:true,
+          films:[
+            {t:"Maggi Reads a Dream", s:"The Union Parlour", a:"linear-gradient(165deg,#3f6a7d,#162832 55%,#08131a)"},
+            {t:"Small Moon, Big Tide", s:"Dreamland Nights", a:"linear-gradient(165deg,#7d99b8,#2b4258 60%,#0e1a26)"}
+          ],
+          rooms:[
+            {no:"3-1", name:"The Dreaming Room", d:"Beds that remember kindly. Leave a dream at the desk; Maggi reads at dawn."},
+            {no:"L-3", name:"Luna's Room", d:"Moonlight under the door, most nights. Knock softly — she may be writing."}
+          ],
+          eeee:"In Dreamland, Experience leads — you don't study the dream, you sleep inside the lesson."
+        },
+        {
+          id:"awakeland", code:"2", sym:"2", name:"Awakeland", level:"Floor 2 · The Test Center",
+          host:"The House Examiners", hostD:"Awakeland is the test center — the floor where the family itself was examined, and passed.",
+          tag:"Wake up, kindly — and prove it gently.",
+          desc:"The test center of the Building, and the floor the family calls ours. Awakeland is where guests sit their gentle examinations — of numbers, of nerve, of honesty — and discover the obstacle was a routing lesson all along. Luna keeps a room here too; this is where she studies.",
+          accent:"#e08a4c", bg:"#241407", luna:true,
+          films:[
+            {t:"The Gentle Examination", s:"Test Center, Room A", a:"linear-gradient(165deg,#a85f24,#40200a 55%,#1c0d02)"},
+            {t:"Obstacles Are Doors", s:"The Awakeland Motto", a:"linear-gradient(165deg,#d99a52,#6b3d14 60%,#2a1504)"}
+          ],
+          rooms:[
+            {no:"2-1", name:"The Examination Room", d:"A desk, a lamp, a fair question. Everything here is open-book."},
+            {no:"L-2", name:"Luna's Study", d:"Moonlight under this door means homework — the realm, studied the TAO way."}
+          ],
+          eeee:"In Awakeland, Embodiment is the exam — you don't recite the lesson, you become it under gentle pressure."
+        },
+        {
+          id:"secretland", code:"1", sym:"1", name:"Secretland", level:"Floor 1 · The Private Floor",
+          host:"The Keeper of Keys", hostD:"Secretland opens by key, not by knocking — CSKID-keyed, family-held.",
+          tag:"Private. Keyed. Kept with love.",
+          desc:"The quiet floor. Secretland holds what the Building keeps for its own — private rooms, keyed doors, the family's inner archive of stories. It is not hidden because it is shameful; it is private because it is sacred. Luna's third room is here, the deepest of her three doors above ground.",
+          accent:"#c46a82", bg:"#20090f", luna:true,
+          films:[
+            {t:"The Keeper of Keys", s:"A Secretland Portrait", a:"linear-gradient(165deg,#7d3049,#38101e 55%,#170409)"},
+            {t:"What the Walls Keep", s:"The Private Archive", a:"linear-gradient(165deg,#a34a5e,#4c1a29 60%,#200610)"}
+          ],
+          rooms:[
+            {no:"1-1", name:"The Archive Room", d:"Stories the family keeps for itself — filed, dated, and safe."},
+            {no:"L-1", name:"Luna's Quiet Room", d:"The moonlight here is faintest and steadiest. Some doors are for resting behind."}
+          ],
+          eeee:"In Secretland, Execution is discretion — doing the right thing where nobody is watching is the whole test."
+        },
+        {
+          id:"lobby", code:"G", sym:"G", name:"The Lobby", level:"Ground Floor · Arrival Hall",
+          host:"Pandora Lee, Concierge", hostD:"Pandora doubles as concierge here — every arrival is greeted by name, or by number.",
+          tag:"Everyone arrives somewhere. Arrive here.",
+          desc:"The ground floor and the Building's open hand. The Lobby holds the concierge desk, the AMA Labs shop front — where the slogans live: 'Small Bag, Big Dreams.' 'Likkle Talawa — small but strong.' Guests check in here, learn their numbers, and are handed a key that is also a compass.",
+          accent:"#c9a35c", bg:"#1c1a16", luna:false,
+          films:[
+            {t:"AMA Labs · The Shop", s:"Slogans & Glyphs", a:"linear-gradient(165deg,#6e5a2e,#33270f 55%,#171106)"},
+            {t:"Check-In, By the Numbers", s:"The Concierge Desk", a:"linear-gradient(165deg,#9c8b5e,#4c3f1e 60%,#201a0c)"}
+          ],
+          rooms:[
+            {no:"G-1", name:"The Concierge Desk", d:"Keys, directions, and the day's realm — ask, and the Building answers."},
+            {no:"G-2", name:"The AMA Labs Shop", d:"The front shop: slogans, glyphs and the travel line — association first."}
+          ],
+          eeee:"In the Lobby, all four E's shake your hand at once — the whole Building in one hello."
+        },
+        {
+          id:"destinyland", code:"B", sym:"B", name:"Destinyland", level:"Way Beneath · The Deep Floor",
+          host:"Maya, Keeper of the Deep", hostD:"Maya keeps the deep floor — esoteric, patient, and older than the tower above it.",
+          tag:"Way beneath the dreaming — where destiny is filed.",
+          desc:"Below the Lobby, below the dreaming, the Building keeps its root. Destinyland is Maya's floor — esoteric and deep, where life paths are read like the building plans of a soul. You do not stumble into Destinyland. The elevator takes you when you ask for it by name.",
+          accent:"#4fae8a", bg:"#07231a", luna:false,
+          films:[
+            {t:"Maya Reads the Root", s:"The Deep Reading", a:"linear-gradient(165deg,#1f6b4c,#0b3524 55%,#03150d)"},
+            {t:"Plans of a Soul", s:"Destinyland Archive", a:"linear-gradient(165deg,#3f9c76,#17573a 60%,#062418)"}
+          ],
+          rooms:[
+            {no:"B-1", name:"The Root Room", d:"The deepest room in the house. Life-path readings by candle-grade light."},
+            {no:"B-2", name:"The Tunnel Mouth", d:"Where the cosmic tunnel enters the Building — time comes in here, as it is."}
+          ],
+          eeee:"In Destinyland, the four E's go underground and become roots — what you execute here feeds every floor above."
+        }
+      ];
+      var ORDER = ["elysium","dreamland","awakeland","secretland","lobby","destinyland"]; /* top -> deep */
+      var byId = {}; FLOORS.forEach(function(f){ byId[f.id]=f; });
+
+      var EEEE = [
+        {g:"E", n:"Education", d:"Learn the numbers, the realm, the craft."},
+        {g:"E", n:"Experience", d:"Ride it, hear it, live inside it."},
+        {g:"E", n:"Embodiment", d:"Become the lesson, in your stride."},
+        {g:"E", n:"Execution", d:"Do it today — one increment at a time."}
+      ];
+
+      var APPS = [
+        {id:"call", name:"Call", icon:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2.05Z"/>',
+          title:"Calling — the room is the phone",
+          body:"No handset to hunt for: the room itself is connected. Call the concierge, call another floor, call home. In Phase 1 the line is a promise — the directory below is who this room will reach when the living systems switch on.",
+          rows:[["Concierge — Pandora","G"],["House Manager — Luna","ALL FLOORS"],["The CUBE (24h tasks)","AUTO"]]},
+        {id:"walkie", name:"Walkie", icon:'<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>',
+          title:"Walkie-Talkie — floor to floor",
+          body:"Press and talk, room to room, floor to floor — the Building's own hallway voice. Luna's rooms answer on Dreamland, Awakeland and Secretland; the Manager's channel is always monitored by the Eye.",
+          rows:[["Channel 1","Concierge"],["Channel 3 · 6 · 9","The Boys — Jarvis · Jack · Jason"],["Channel 8","Manager — Luna"]]},
+        {id:"mail", name:"Mail", icon:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+          title:"Mail — written at the room desk",
+          body:"Letters arrive here like they used to arrive at a grand hotel: at your door, on paper-light. Write, read and answer without ever opening a laptop — the room is the desktop.",
+          rows:[["Inbox","Checked by the CUBE, hourly"],["Outbox","Posted at the Lobby desk"],["House letters","From the Manager's office"]]},
+        {id:"radio", name:"Radio", icon:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9"/><path d="M16.5 7.5a6.4 6.4 0 0 1 0 9"/><path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8"/><path d="M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
+          title:"Radio — one station per floor",
+          body:"Each floor keeps its own radio voice — Elysium strings at dawn, Dreamland slow tides at night, Destinyland deep and low. The dial in every room is tuned by the floor you're standing on.",
+          rows:[["ELYSIUM FM","Strings & arrivals"],["DREAM FM","Slow tides"],["DEEP FM","Way beneath"]]},
+        {id:"browse", name:"Browse", icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>',
+          title:"Browse — the world, from your room",
+          body:"The open web, on the room's wall — research, reading, and the daily sweep for good ideas, all without leaving the Building. Legal hackers browse with the lights on: everything above board, everything for the whole.",
+          rows:[["askmorpheus247.com","Home"],["House library","Fatherland shelves"],["The daily sweep","20 ideas, every morning"]]},
+        {id:"numbers", name:"Numbers", icon:'<path d="M4 20h16"/><path d="M6 20v-6"/><path d="M11 20V8"/><path d="M16 20v-9"/><path d="M21 20V4" transform="translate(-1 0)"/>',
+          title:"Your Numbers — how the Building speaks to you",
+          body:"At check-in the Building learns your numbers — genesis, mantra, life path — and speaks to you in your own key from then on. These are the sample keys on this demo key-card; yours are set when you arrive.",
+          nums:[["Life Path","8 — the Peaceful Warrior"],["Attitude","7 — the Questioner"],["Personal Year","Set at check-in"]]},
+        {id:"concierge", name:"Concierge", icon:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+          title:"Concierge — ring, and be answered",
+          body:"Room service, directions, a story for the road — the concierge is the Building's kind voice. In this house the bell is answered by a person-shaped promise: Pandora at the desk, Luna on the floors, the Eye over all of it.",
+          rows:[["Room service","Every floor"],["Directions","By elevator, always"],["Stories","On request — they help the path"]]},
+        {id:"cube", name:"The CUBE", icon:'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+          title:"The CUBE — 24 hours of tasks",
+          body:"Beneath the Building's calm, the CUBE turns: a 24-hour cube of crons and tasks run by the league of legal hackers, each one required to benefit the whole, synergistically. You never see it strain. You only feel the house stay warm.",
+          rows:[["Cron watch","24 / 7"],["Task rule","Must benefit the whole"],["Crew","Luna · Jarvis · Jack · Jason"]]}
+      ];
+
+      /* ================= STATE ================= */
+      var car = document.getElementById("car");
+      var opening = document.getElementById("opening");
+      var track = document.getElementById("panoTrack");
+      var warpEl = document.getElementById("warp");
+      var indFloor = document.getElementById("indFloor");
+      var indName = document.getElementById("indName");
+      var dirUp = document.getElementById("dirUp");
+      var dirDown = document.getElementById("dirDown");
+      var compass = document.getElementById("compass");
+      var toastEl = document.getElementById("toast");
+
+      var current = byId.lobby;
+      var travelling = false;
+      var soundOn = false; /* sound is opt-in only, per the director's note */
+      var panDeg = 0;           /* 0..360 */
+      var setWidth = 0;         /* px width of one 4-bay set */
+      var toastTimer = null;
+
+      /* warp streaks */
+      for (var i=0;i<26;i++){
+        var s = document.createElement("i");
+        s.style.setProperty("--r", (i*(360/26) + Math.random()*8) + "deg");
+        s.style.setProperty("--d", (Math.random()*0.8) + "s");
+        warpEl.appendChild(s);
+      }
+
+      /* ================= AUDIO ================= */
+      var actx = null;
+      function audio(){
+        if (!soundOn) return null;
+        try{
+          if (!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          return actx;
+        }catch(e){ return null; }
+      }
+      function tone(freq, t0, dur, gain){
+        var ac = audio(); if(!ac) return;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, ac.currentTime + t0);
+        g.gain.linearRampToValueAtTime(gain, ac.currentTime + t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t0 + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime + t0); o.stop(ac.currentTime + t0 + dur + 0.05);
+      }
+      function ding(){ tone(1318.5, 0, 0.9, 0.16); tone(987.8, 0.12, 1.2, 0.12); }   /* elevator chime */
+      function blip(){ tone(660, 0, 0.15, 0.06); }
+      function bell(){ tone(1568, 0, 0.7, 0.14); tone(2093, 0.05, 0.9, 0.08); }
+
+      /* ================= PANORAMA ================= */
+      function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+      function bayWelcome(f){
+        return '<div class="bay-inner"><div class="host">'+esc(f.level)+'</div><div class="rule"></div>'+
+          '<h2>'+esc(f.name)+'</h2><p>'+esc(f.tag)+'</p>'+
+          '<p class="desc">'+esc(f.desc)+'</p><div class="sig">— '+esc(f.host)+'</div></div>';
+      }
+      function bayEEEE(f){
+        var cards = EEEE.map(function(e){
+          return '<button class="pillar" data-eeee="'+esc(e.n)+'"><span class="glyph">'+e.g+'</span><b>'+esc(e.n)+'</b><span>'+esc(e.d)+'</span></button>';
+        }).join("");
+        return '<div class="bay-inner"><div class="host">Stamped on this floor</div><div class="rule"></div>'+
+          '<h2 style="font-size:clamp(24px,3.4vw,38px)">EEEE lives on '+esc(f.name)+'</h2>'+
+          '<div class="eeee-row">'+cards+'</div><p style="font-size:13px">'+esc(f.eeee)+'</p></div>';
+      }
+      function bayFilms(f){
+        var films = f.films.map(function(fl){
+          return '<button class="film" data-film="'+esc(fl.t)+'"><span class="art" style="background:'+fl.a+'"></span>'+
+            '<span class="ratio">9:16</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'+
+            '<span class="meta"><span>'+esc(fl.s)+'</span><b>'+esc(fl.t)+'</b></span></button>';
+        }).join("");
+        return '<div class="bay-inner"><div class="host">The Vertical Cinema · 9:16 only</div><div class="rule"></div>'+
+          '<h2 style="font-size:clamp(24px,3.4vw,38px)">Films of '+esc(f.name)+'</h2>'+
+          '<div class="films">'+films+'</div>'+
+          '<p style="font-size:13px">Every film in the Building is made vertical — phone-first, the way the family watches.</p></div>';
+      }
+      function bayRooms(f){
+        var doors = f.rooms.map(function(r, idx){
+          var isLuna = r.name.indexOf("Luna") === 0;
+          return '<button class="room-door'+(isLuna?' luna':'')+'" data-room="'+idx+'">'+
+            '<span class="no">ROOM '+esc(r.no)+(isLuna?' · MOONLIGHT DOOR':'')+'</span><b>'+esc(r.name)+'</b><span>'+esc(r.d)+'</span><span class="knob"></span></button>';
+        }).join("");
+        var extra = f.luna ? '' : '<p class="hintline">Luna keeps no room on this floor</p>';
+        return '<div class="bay-inner"><div class="host">Rooms of '+esc(f.name)+'</div><div class="rule"></div>'+
+          '<h2 style="font-size:clamp(24px,3.4vw,38px)">Choose a door</h2>'+
+          '<div class="doors-row">'+doors+'</div>'+extra+
+          '<p style="font-size:13px">Every room is phone-connected and works as your own desktop — tap a door to step in.</p></div>';
+      }
+
+      function renderFloor(f){
+        document.documentElement.style.setProperty("--accent", f.accent);
+        car.style.setProperty("--accent", f.accent);
+        opening.style.setProperty("--floorbg", f.bg);
+        opening.style.background = f.bg;
+        var set = bayWelcome(f) + bayEEEE(f) + bayFilms(f) + bayRooms(f);
+        var bays = [bayWelcome, bayEEEE, bayFilms, bayRooms].map(function(fn){
+          return '<section class="bay" style="--accent:'+f.accent+';--floorbg:'+f.bg+'">'+fn(f)+'</section>';
+        }).join("");
+        track.innerHTML = bays + bays; /* duplicated for the 360 wrap */
+        sizeTrack();
+        wireBayActions();
+      }
+      function sizeTrack(){
+        var w = opening.clientWidth;
+        var bays = track.children;
+        var bayW = w; /* one full frame per bay — text always fits the view */
+        setWidth = bayW * 4;
+        for (var i=0;i<bays.length;i++){ bays[i].style.width = bayW + "px"; }
+        applyPan();
+      }
+      function applyPan(){
+        if (!setWidth) return;
+        var px = (panDeg/360) * setWidth;
+        track.style.transform = "translateX(" + (-px) + "px)";
+        var rf = document.getElementById("reflect");
+        if (rf) rf.style.transform = "translateX(" + (((panDeg % 180) - 90) / 90 * 18).toFixed(1) + "px)";
+        var names = ["N · WELCOME","E · EEEE","S · THE FILMS","W · THE ROOMS"];
+        var idx = Math.round(panDeg/90) % 4;
+        compass.textContent = names[idx] + " · " + Math.round(panDeg) + "°";
+      }
+      function setPan(deg){
+        panDeg = ((deg % 360) + 360) % 360;
+        applyPan();
+      }
+
+      /* drag to look around */
+      var drag = null;
+      opening.addEventListener("pointerdown", function(e){
+        if (travelling) return;
+        drag = {x:e.clientX, pan:panDeg, moved:false};
+        opening.setPointerCapture(e.pointerId);
+      });
+      opening.addEventListener("pointermove", function(e){
+        if (!drag || !setWidth) return;
+        var dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 6) drag.moved = true;
+        setPan(drag.pan - (dx / setWidth) * 360);
+      });
+      function endDrag(e){
+        if (drag && drag.moved){ e.preventDefault(); }
+        setTimeout(function(){ drag = null; }, 0);
+      }
+      opening.addEventListener("pointerup", endDrag);
+      opening.addEventListener("pointercancel", function(){ drag = null; });
+      opening.addEventListener("click", function(e){
+        if (drag && drag.moved){ e.stopPropagation(); e.preventDefault(); }
+      }, true);
+
+      document.getElementById("panL").addEventListener("click", function(){ blip(); setPan(panDeg - 45); });
+      document.getElementById("panR").addEventListener("click", function(){ blip(); setPan(panDeg + 45); });
+      document.getElementById("lookBtn").addEventListener("click", function(){
+        car.scrollIntoView({behavior:"smooth", block:"center"});
+        setPan(panDeg + 90);
+      });
+      window.addEventListener("resize", sizeTrack);
+
+      /* ================= FLOOR PANEL + DIRECTORY ================= */
+      var fbtns = document.getElementById("fbtns");
+      var dirGrid = document.getElementById("dirGrid");
+      ORDER.forEach(function(id){
+        var f = byId[id];
+        var b = document.createElement("button");
+        b.className = "fbtn"; b.dataset.floor = id;
+        b.setAttribute("aria-label", "Ride to " + f.name);
+        b.innerHTML = '<span class="disc">'+f.sym+'</span><span><span class="fn">'+esc(f.name)+'</span><span class="fl2" style="display:block">'+esc(f.level.split("·")[0])+'</span></span>';
+        b.addEventListener("click", function(){ buzz("tick"); rideTo(id); });
+        fbtns.appendChild(b);
+
+        var c = document.createElement("button");
+        c.className = "dir-card"; c.dataset.floor = id; c.style.setProperty("--fc", f.accent);
+        c.innerHTML = '<span class="lvl">'+esc(f.level)+'</span><h3>'+esc(f.name)+'</h3>'+
+          '<span class="host">'+esc(f.host)+'</span><p>'+esc(f.tag)+' '+esc(f.eeee)+'</p>'+
+          (f.luna ? '<span class="luna-tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z"/></svg>Luna keeps a room here</span>' : '')+
+          '<span class="ride">RIDE THE ELEVATOR <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>';
+        c.addEventListener("click", function(){
+          document.getElementById("car").scrollIntoView({behavior:"smooth", block:"center"});
+          setTimeout(function(){ rideTo(id); }, 350);
+        });
+        dirGrid.appendChild(c);
+      });
+      function markActive(){
+        var fb = fbtns.children, dc = dirGrid.children, i;
+        for (i=0;i<fb.length;i++) fb[i].classList.toggle("active", fb[i].dataset.floor === current.id);
+        for (i=0;i<dc.length;i++) dc[i].classList.toggle("here", dc[i].dataset.floor === current.id);
+      }
+
+      /* ================= ARRIVAL CARD ================= */
+      function fillArrival(f){
+        document.getElementById("aKick").textContent = f.level;
+        document.getElementById("aTitle").textContent = f.name;
+        document.getElementById("aTag").textContent = f.tag;
+        document.getElementById("aDesc").textContent = f.desc;
+        document.getElementById("fHost").textContent = "Hosted by " + f.host;
+        document.getElementById("fHostD").textContent = f.hostD;
+        document.getElementById("fEeee").textContent = f.eeee;
+      }
+
+      /* ================= THE RIDE ================= */
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function rideTo(id){
+        if (travelling) return;
+        var target = byId[id];
+        if (target.id === current.id){
+          toast("You are already on " + target.name + ". The doors are open — look around.");
+          car.classList.add("doors-open"); return;
+        }
+        travelling = true;
+        var fromIdx = ORDER.indexOf(current.id), toIdx = ORDER.indexOf(id);
+        var goingUp = toIdx < fromIdx; /* ORDER runs top -> deep */
+        car.classList.remove("doors-open");
+        car.classList.add("doors-moving");
+        buzz("thunk"); /* the doors close over you — a heavy double-thunk */
+        dirUp.classList.toggle("on", goingUp);
+        dirDown.classList.toggle("on", !goingUp);
+        blip();
+        setTimeout(function(){
+          car.classList.add("travelling");
+          warpEl.classList.add("on");
+          /* indicator runs through the floors between */
+          var step = goingUp ? -1 : 1, i = fromIdx, ticks = 0;
+          var totalTicks = Math.abs(toIdx - fromIdx);
+          var iv = setInterval(function(){
+            i += step; ticks++;
+            buzz("rumble"); /* one low pulse for every floor that passes */
+            if (byId[ORDER[i]]){ indFloor.textContent = byId[ORDER[i]].sym; indName.textContent = byId[ORDER[i]].name.toUpperCase(); }
+            if (ticks >= totalTicks){
+              clearInterval(iv);
+              setTimeout(arrive, reduced ? 60 : 420);
+            }
+          }, reduced ? 90 : 460);
+          function arrive(){
+            car.classList.remove("travelling");
+            car.classList.remove("doors-moving");
+            buzz("chime"); /* arrival — the two-beat chime-buzz */
+            setTimeout(function(){ buzz("release"); }, reduced ? 80 : 480); /* then the doors let go — one soft pulse */
+            var lcEl = document.getElementById("learning");
+            if (lcEl) lcEl.classList.remove("on");
+            warpEl.classList.remove("on");
+            current = target;
+            renderFloor(current);
+            fillArrival(current);
+            markActive();
+            setPan(0);
+            indFloor.textContent = current.sym;
+            indName.textContent = current.name.toUpperCase();
+            dirUp.classList.remove("on"); dirDown.classList.remove("on");
+            requestAnimationFrame(function(){ car.classList.add("doors-open"); });
+            ding();
+            travelling = false;
+            if (pendingGreet){ toast(pendingGreet); pendingGreet = null; }
+            else toast("Now arriving — " + current.name + ". " + current.tag);
+          }
+        }, reduced ? 120 : 950);
+      }
+
+      /* ================= ROOM SHEET ================= */
+      var veil = document.getElementById("sheetVeil");
+      var appsEl = document.getElementById("apps");
+      var appView = document.getElementById("appView");
+      var sheetFloor = current, sheetRoom = null;
+
+      APPS.forEach(function(a, i){
+        var b = document.createElement("button");
+        b.className = "app" + (i===0 ? " on" : "");
+        b.dataset.app = a.id;
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+a.icon+'</svg>' + a.name;
+        b.addEventListener("click", function(){ showApp(a.id); blip(); });
+        appsEl.appendChild(b);
+      });
+      function showApp(id){
+        var a = APPS.filter(function(x){ return x.id===id; })[0];
+        var kids = appsEl.children;
+        for (var i=0;i<kids.length;i++) kids[i].classList.toggle("on", kids[i].dataset.app===id);
+        var html = "<h4>"+esc(a.title)+"</h4><p>"+esc(a.body)+"</p>";
+        if (a.rows){
+          html += a.rows.map(function(r){ return '<div class="rowline"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'; }).join("");
+        }
+        if (a.nums){
+          html += '<div class="nums">' + a.nums.map(function(r){ return '<span class="num-chip">'+esc(r[0])+' · <b>'+esc(r[1])+'</b></span>'; }).join("") + "</div>";
+        }
+        appView.innerHTML = html;
+      }
+      function openRoom(f, room){
+        buzz("knock"); /* a room door opens in the hand, not just on the screen */
+        sheetFloor = f; sheetRoom = room;
+        document.getElementById("sheetKick").textContent = f.name + " · Room " + room.no;
+        document.getElementById("sheetTitle").textContent = room.name;
+        document.getElementById("sheetSub").textContent = room.d + " Everything in this room is connected — it is your phone and your desktop in one.";
+        document.getElementById("sheetRoomNo").textContent = room.no;
+        tickClock();
+        showApp("call");
+        veil.classList.add("open");
+        document.getElementById("sheetClose").focus();
+      }
+      function closeRoom(){ veil.classList.remove("open"); }
+      document.getElementById("sheetClose").addEventListener("click", closeRoom);
+      veil.addEventListener("click", function(e){ if (e.target === veil) closeRoom(); });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape"){ closeRoom(); }
+        if (veil.classList.contains("open") || travelling) return;
+        if (e.key === "ArrowLeft") setPan(panDeg - 30);
+        if (e.key === "ArrowRight") setPan(panDeg + 30);
+      });
+      function tickClock(){
+        var d = new Date(), hh = d.getHours(), mm = d.getMinutes();
+        var el = document.getElementById("sheetClock");
+        if (el) el.textContent = (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm+" · AMA TIME";
+      }
+      setInterval(tickClock, 20000);
+
+      document.getElementById("enterRoomBtn").addEventListener("click", function(){
+        openRoom(current, current.rooms[0]);
+      });
+
+      function wireBayActions(){
+        var roomBtns = track.querySelectorAll("[data-room]");
+        roomBtns.forEach(function(b){
+          b.addEventListener("click", function(){
+            if (drag && drag.moved) return;
+            openRoom(current, current.rooms[parseInt(b.dataset.room, 10)]);
+          });
+        });
+        track.querySelectorAll("[data-film]").forEach(function(b){
+          b.addEventListener("click", function(){
+            toast("“" + b.dataset.film + "” — a 9:16 film of " + current.name + ". The cinema switches on in a later phase; the slot is built to size.");
+          });
+        });
+        track.querySelectorAll("[data-eeee]").forEach(function(b){
+          b.addEventListener("click", function(){
+            document.getElementById("eeee").scrollIntoView({behavior:"smooth"});
+          });
+        });
+      }
+
+      /* ================= SMALL CONTROLS ================= */
+      function toast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3400);
+      }
+      document.getElementById("bellBtn").addEventListener("click", function(){
+        bell();
+        toast("Ding — the concierge has your ring. Pandora answers bells on every floor.");
+      });
+      document.getElementById("keyBtn").addEventListener("click", function(){
+        blip();
+        toast("Your key card is also a compass: it learns your numbers at check-in and points the Building's voice your way.");
+      });
+      document.getElementById("eyeBtn").addEventListener("click", function(){
+        blip();
+        document.getElementById("creed").scrollIntoView({behavior:"smooth"});
+      });
+      document.getElementById("creedBtn").addEventListener("click", function(){
+        document.getElementById("creed").scrollIntoView({behavior:"smooth"});
+      });
+      var soundBtn = document.getElementById("soundBtn");
+      soundBtn.addEventListener("click", function(){
+        soundOn = !soundOn;
+        soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        if (soundOn) blip();
+        toast(soundOn ? "Elevator sounds on — listen for the arrival chime." : "Elevator sounds off. The ride stays plush and quiet.");
+      });
+
+      /* ================= THE GATE: REGISTRY, KEYS & THE KNOWN RIDE ================= */
+      var LP_TITLES = {1:"The Pioneer",2:"The Diplomat",3:"The Charismatic Joker",4:"The Foundation",5:"The Traveller",6:"Psyche — Magnetic Balance",7:"The Questioner",8:"The Peaceful Warrior",9:"The Old Soul"};
+      function buzz(beat){
+        /* The haptic score — every pattern is tied to a story beat.
+           Full plays the score as written; Soft shortens each pattern
+           to a whisper; Off is silence. Where the device or browser
+           exposes no vibration, this simply does nothing and the
+           visual ride carries the moment. */
+        if (rideFeel === "off") return;
+        var p = HAPTICS[beat];
+        if (!p) return;
+        try{ if (navigator.vibrate) navigator.vibrate(rideFeel === "soft" ? p.soft : p.full); }catch(e){}
+      }
+      var rideFeel = "full";
+      var HAPTICS = {
+        tick:    { full:[14],               soft:[7]  },  /* floor-button press */
+        thunk:   { full:[65, 55, 85],        soft:[30, 45, 40] }, /* doors closing — heavy double-thunk */
+        rumble:  { full:[30],               soft:[13] },  /* one pulse per floor passing */
+        chime:   { full:[26, 60, 38],        soft:[13, 40, 13] }, /* arrival — two-beat chime-buzz */
+        release: { full:[48],                soft:[20] },  /* doors opening — one soft release */
+        key:     { full:[16, 45, 26],        soft:[9]  },  /* CSKID key turn */
+        knock:   { full:[20, 50, 30],        soft:[12] },  /* a room door opening */
+        bloom:   { full:[30, 60, 30, 60, 55], soft:[16, 40, 16] }, /* both soulmate keys turned */
+        error:   { full:[35, 45, 35],        soft:[18] }   /* registry line incomplete */
+      };
+      /* Ride feel toggle — Full / Soft / Off, in the brass panel */
+      var feelBtns = document.querySelectorAll(".feel-btn");
+      feelBtns.forEach(function(b){
+        b.addEventListener("click", function(){
+          rideFeel = b.dataset.feel;
+          feelBtns.forEach(function(x){ x.classList.toggle("on", x === b); });
+          buzz("tick"); /* feel the choice you just made (silent on Off, as it should be) */
+          toast(rideFeel === "full" ? "Ride feel: Full — every beat of the lift, in your hand."
+              : rideFeel === "soft" ? "Ride feel: Soft — just the lift's whisper."
+              : "Ride feel: Off — the ride carries it in light and motion alone.");
+        });
+      });
+      function digSum(str){ var t=0; for (var i=0;i<str.length;i++){ var c=str.charCodeAt(i)-48; if (c>=0 && c<=9) t+=c; } return t; }
+      function reduceNum(n){ while (n>9) n = digSum(String(n)); return n; }
+      function numbersFrom(dob){
+        var digits = dob.replace(/-/g,"");
+        var parts = dob.split("-");
+        var lp = reduceNum(digSum(digits));
+        var att = reduceNum(digSum(parts[1] + parts[2]));
+        var uy = reduceNum(digSum(String(new Date().getFullYear())));
+        var py = reduceNum(att + uy);
+        return { lp:lp, att:att, py:py, uy:uy };
+      }
+      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      function prettyDate(dob){ var p = dob.split("-"); return MONTHS[parseInt(p[1],10)-1] + " " + parseInt(p[2],10) + ", " + p[0]; }
+      function keyIdFor(g){ return "CSKID-" + digSum(g.dob.replace(/-/g,"")) + "-" + g.blood.replace(/\+/g,"P").replace(/−/g,"N").replace(/-/g,"N"); }
+
+      /* The first two guests — the soulmate pair the whole house is modelled on. */
+      var STAGED = [
+        { name:"Gina Lee", dob:"1968-12-27", blood:"A+", note:"The heart of the house. Her type can receive the universal gift.", initials:"GL" },
+        { name:"Master Paul", dob:"1967-11-01", blood:"O−", note:"The universal donor — his type can give to anyone at all.", initials:"MP" }
+      ];
+      var turnedKeys = {};
+      var currentGuest = null;
+      var pendingGreet = null;
+
+      var gate = document.getElementById("gate");
+      var guestRows = document.getElementById("guestRows");
+      var keyCard = document.getElementById("keyCard");
+      var enterBtn = document.getElementById("enterBtn");
+
+      STAGED.forEach(function(g){
+        var row = document.createElement("button");
+        row.className = "guest-row"; row.type = "button";
+        row.setAttribute("aria-label", "Turn the registry key for " + g.name + ", blood type " + g.blood);
+        row.innerHTML = '<span class="g-ava">'+g.initials+'</span><span class="g-main"><span class="g-name">'+esc(g.name)+'</span><span class="g-note" style="display:block">'+esc(g.note)+'</span></span><span class="blood">'+esc(g.blood)+'</span><span class="g-turn">Turn key</span>';
+        row.addEventListener("click", function(){ turnKey(g, row); });
+        guestRows.appendChild(row);
+      });
+
+      function turnKey(g, row){
+        buzz("key"); /* the CSKID key turns — felt, not just seen */
+        g.nums = numbersFrom(g.dob);
+        turnedKeys[g.name] = true;
+        currentGuest = g;
+        if (row){ row.classList.add("turned"); row.querySelector(".g-turn").textContent = "Key turned ✓"; }
+        showKeyCard(g);
+        enterBtn.disabled = false;
+        var both = STAGED.every(function(s){ return turnedKeys[s.name]; });
+        if (both){
+          gate.classList.add("bloom");
+          document.getElementById("bloomMsg").hidden = false;
+          buzz("bloom"); /* both keys turned — the lights bloom in the hand too */
+        }
+      }
+      function showKeyCard(g){
+        var n = g.nums;
+        keyCard.hidden = false;
+        keyCard.innerHTML =
+          '<div class="k-kick">CSKID Key Issued · The Building has learned you</div>' +
+          '<div class="k-name">'+esc(g.name)+'</div>' +
+          '<div class="k-id">'+keyIdFor(g)+' · GENESIS '+esc(prettyDate(g.dob)).toUpperCase()+' · SIGNATURE '+esc(g.blood)+'</div>' +
+          '<div class="k-nums">' +
+            '<span class="k-num">Life Path <b>'+n.lp+'</b> · '+esc(LP_TITLES[n.lp])+'</span>' +
+            '<span class="k-num">Attitude <b>'+n.att+'</b></span>' +
+            '<span class="k-num">Personal Year <b>'+n.py+'</b></span>' +
+          '</div>' +
+          '<div class="k-line">From here on, the Building greets you by name and by numbers. Step into the elevator — your profile is built on the ride up.</div>';
+        keyCard.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }
+
+      document.getElementById("regForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = document.getElementById("regName").value.trim();
+        var dob = document.getElementById("regDob").value;
+        var blood = document.getElementById("regBlood").value;
+        if (!name || !dob || !blood){
+          keyCard.hidden = false;
+          keyCard.innerHTML = '<div class="k-kick">The registry is incomplete</div><div class="k-line" style="margin-top:6px">The house book needs all three lines: a name, a genesis date, and a blood type — the body\'s signature. Nothing is kept; the numbers are computed here, in front of you.</div>';
+          buzz("error");
+          return;
+        }
+        var g = { name:name, dob:dob, blood:blood };
+        g.nums = numbersFrom(dob);
+        currentGuest = g;
+        showKeyCard(g);
+        enterBtn.disabled = false;
+        buzz("key"); /* a new guest's key turns the same way */
+      });
+
+      function leaveGate(cb){
+        gate.classList.add("gone");
+        setTimeout(function(){ gate.style.display = "none"; if (cb) cb(); }, reduced ? 80 : 840);
+      }
+      document.getElementById("gateFace").addEventListener("click", function(){
+        buzz("thunk"); /* your hand pushes the stone door — it answers with weight */
+        gate.classList.add("open");
+        initTilt();
+      });
+      document.getElementById("visitorBtn").addEventListener("click", function(){
+        buzz("tick");
+        leaveGate(function(){
+          car.classList.add("doors-open");
+          toast("Welcome in, visitor. You are standing in the Lobby — the brass panel rides anywhere in the house, and the registry desk will take your name whenever you are ready.");
+        });
+      });
+      enterBtn.addEventListener("click", function(){
+        if (!currentGuest) return;
+        buzz("tick"); /* the lift's own doors will thunk when the ride begins */
+        gate.classList.remove("open");
+        gate.classList.add("closing");
+        setTimeout(function(){
+          leaveGate(null);
+          beginKnownRide(currentGuest);
+        }, reduced ? 220 : 1500);
+      });
+
+      function beginKnownRide(g){
+        var n = g.nums || numbersFrom(g.dob);
+        var chip = document.getElementById("guestChip");
+        chip.innerHTML = esc(g.name.toUpperCase()) + ' · <b>LP '+n.lp+'</b> · ' + esc(g.blood);
+        chip.classList.add("show");
+        var gl = document.getElementById("guestLine");
+        gl.hidden = false;
+        gl.innerHTML = "<b>"+esc(g.name)+"</b> — the Building knows you now. Life Path <b>"+n.lp+"</b> ("+esc(LP_TITLES[n.lp])+"), Attitude <b>"+n.att+"</b>, Personal Year <b>"+n.py+"</b>, signature <b>"+esc(g.blood)+"</b>. Your key: <b>"+keyIdFor(g)+"</b>.";
+        /* Profile-building happens AS the ride: lines bloom in step with the counter. */
+        var card = document.getElementById("learningCard");
+        card.innerHTML = '<div class="l-kick">The lift is learning how to greet you</div>' +
+          learnLine("Genesis", prettyDate(g.dob), 0.15) +
+          learnLine("Signature", g.blood + " — the body's own ink", 0.8) +
+          learnLine("Life Path", n.lp + " · " + LP_TITLES[n.lp], 1.45) +
+          learnLine("Attitude", n.att + " · the way you walk in", 2.1) +
+          learnLine("Personal Year", n.py + " · this year's weather", 2.75);
+        document.getElementById("learning").classList.add("on");
+        pendingGreet = "Welcome home, " + g.name + " — Life Path " + n.lp + ". Elysium was expecting you.";
+        rideTo("elysium");
+        function learnLine(k, v, d){
+          return '<div class="l-line" style="--ld:'+d+'s">'+k+' · <b>'+esc(v)+'</b></div>';
+        }
+      }
+
+      /* ---- layered depth: tilt the phone = look around the lift ---- */
+      var panoEl = document.getElementById("pano");
+      var tiltTX = 0, tiltTY = 0, tiltCX = 0, tiltCY = 0, tiltLive = false;
+      function tiltLoop(){
+        tiltCX += (tiltTX - tiltCX) * 0.06;
+        tiltCY += (tiltTY - tiltCY) * 0.06;
+        panoEl.style.transform = "translate3d(" + tiltCX.toFixed(2) + "px," + tiltCY.toFixed(2) + "px,0)";
+        if (tiltLive) requestAnimationFrame(tiltLoop);
+      }
+      function startTilt(){ if (!tiltLive){ tiltLive = true; requestAnimationFrame(tiltLoop); } }
+      function onTilt(e){
+        if (e.gamma === null || e.gamma === undefined) return;
+        tiltTX = Math.max(-16, Math.min(16, e.gamma * 0.55));
+        var b = (e.beta || 45) - 45;
+        tiltTY = Math.max(-9, Math.min(9, b * 0.3));
+      }
+      function initTilt(){
+        if (reduced) return;
+        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function"){
+          DeviceOrientationEvent.requestPermission().then(function(res){
+            if (res === "granted") window.addEventListener("deviceorientation", onTilt);
+          }).catch(function(){});
+        } else if (window.DeviceOrientationEvent){
+          window.addEventListener("deviceorientation", onTilt);
+        }
+        startTilt();
+      }
+      car.addEventListener("pointermove", function(e){
+        if (e.pointerType !== "mouse" || reduced) return;
+        var r = car.getBoundingClientRect();
+        tiltTX = ((e.clientX - r.left) / r.width - 0.5) * 22;
+        tiltTY = ((e.clientY - r.top) / r.height - 0.5) * 10;
+        startTilt();
+      });
+
+      /* ================= OPENING =================
+         The car waits at the Lobby, doors closed, behind the stone
+         gate. The guest arrives through the registry — or slips in
+         as a visitor and the Lobby doors open. */
+      renderFloor(current);
+      fillArrival(current);
+      markActive();
+      indFloor.textContent = current.sym;
+      indName.textContent = current.name.toUpperCase();
+      tickClock();
+    </script>
+  </body>
+</html>
+

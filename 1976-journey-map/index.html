@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>1976 Journey Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hatch-maps.css">
+<style>
+:root{
+  --bg:#ffffff; --ink:#0a0a0a; --blue:#0b4f8c; --gold:#f5b301; --orange:#c2410c;
+  --green:#0e7a3d; --card:#eef4fa; --line:#0a0a0a; --muted:#33566e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#07131f; --ink:#ffffff; --blue:#7ec3f5; --card:#10283d; --line:#ffffff; --muted:#b9d6ea; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+.year{font-family:"Archivo Black",Archivo,sans-serif;font-size:clamp(84px,24vw,190px);line-height:.9;letter-spacing:-.02em}
+.year span{color:var(--orange)}
+h1{font-family:"Archivo Black",Archivo,sans-serif;font-size:clamp(34px,9vw,64px);line-height:1.02;margin:10px 0 12px;text-transform:uppercase}
+.lede{font-size:clamp(20px,5.4vw,28px);font-weight:800;line-height:1.3;margin:0 0 18px}
+.lede .b{color:var(--blue)}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:900;font-size:17px;margin:0 0 22px}
+.route i{font-style:normal;color:var(--orange)}
+.route b{border:3px solid var(--line);border-radius:999px;padding:7px 14px}
+.play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;
+  border:4px solid var(--line);border-radius:18px;background:var(--gold);color:#0a0a0a;
+  font:900 24px Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--line)}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.caption{min-height:96px;display:flex;align-items:center;margin:18px 0 14px;padding:16px 18px;
+  border:4px solid var(--line);border-radius:18px;background:var(--card);
+  font-size:clamp(22px,6vw,32px);font-weight:900;line-height:1.25}
+.caption small{display:block;font-size:17px;color:var(--blue);margin-top:6px}
+.stage{position:relative;border:4px solid var(--line);border-radius:22px;overflow:hidden;background:#8fd3f4}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:720/1200}
+.stop-label{position:absolute;z-index:3;min-height:44px;border:3px solid #0a0a0a;border-radius:999px;
+  background:#fff;color:#0a0a0a;font:900 clamp(15px,4.4vw,22px) Archivo,sans-serif;
+  padding:8px 14px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.55);
+  transition:background .25s,transform .25s}
+.stop-label.on{background:var(--gold)}
+.lbl-jamaica{left:86.98%;top:90.41%;transform:translate(calc(-100% - 40px),-50%)}
+.lbl-miami{left:42.85%;top:26.39%;transform:translate(40px,-50%)}
+.lbl-southbay{left:37.33%;top:19.04%;transform:translate(40px,-50%)}
+.lbl-stpete{left:13.02%;top:9.59%;transform:translate(40px,-50%)}
+.skyway-dot{position:absolute;z-index:3;left:12.77%;top:10.85%;width:22px;height:22px;margin:-11px 0 0 -11px;
+  background:var(--gold);border:4px solid #0a0a0a;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none}
+.landmark-label{position:absolute;z-index:3;left:2%;top:calc(10.85% + 26px);
+  display:flex;align-items:center;gap:10px;min-height:52px;border:4px solid #0a0a0a;border-radius:16px;
+  background:var(--gold);color:#0a0a0a;padding:8px 14px;cursor:pointer;text-align:left;
+  font:900 clamp(16px,4.6vw,22px)/1.1 Archivo,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.55);max-width:min(360px,46%)}
+.landmark-label small{display:block;font-size:14px;font-weight:900;color:#0b4f8c;margin-top:2px}
+.landmark-label svg{flex:0 0 auto;width:38px;height:26px}
+.vehicle{position:absolute;z-index:4;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
+  background:#fff;border:4px solid #0a0a0a;box-shadow:0 6px 16px rgba(0,0,0,.4);
+  display:grid;place-items:center;pointer-events:none;left:86.98%;top:90.41%}
+.vehicle svg{width:36px;height:36px;display:block}
+.vehicle .car{display:none}
+.vehicle.driving .plane{display:none}
+.vehicle.driving .car{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 2px 0;font-size:18px;font-weight:800}
+.legend span{display:inline-flex;align-items:center;gap:9px}
+.sw{width:34px;height:7px;border-radius:99px;display:inline-block}
+.attr{margin:10px 2px 0;font-size:14px}
+.attr a{color:var(--blue);display:inline-block;padding:8px 0}
+h2{font-family:"Archivo Black",Archivo,sans-serif;font-size:clamp(30px,8vw,48px);text-transform:uppercase;margin:44px 0 16px;line-height:1.05}
+.stops{display:grid;gap:14px}
+@media(min-width:760px){.stops{grid-template-columns:1fr 1fr}}
+.stop{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  border:4px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);
+  padding:18px;font-family:Archivo,sans-serif}
+.stop .n{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--bg);font-size:26px;font-weight:900}
+.stop h3{margin:2px 0 6px;font-size:28px;font-weight:900;line-height:1.1}
+.stop p{margin:0;font-size:19px;font-weight:700;line-height:1.35;color:var(--muted)}
+.stop.map-selected,.stop.on{background:var(--gold);color:#0a0a0a}
+.stop.map-selected p,.stop.on p{color:#243b4d}
+.skyway{margin-top:16px;border:4px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
+.skyway h3{margin:0 0 8px;font-size:28px;font-weight:900}
+.skyway p{margin:0;font-size:20px;font-weight:700;line-height:1.4}
+#explore{height:min(72vh,620px);min-height:440px;border:4px solid var(--line);border-radius:22px;overflow:hidden}
+.pin{width:38px;height:38px;border-radius:50%;background:#0b4f8c;color:#fff;border:3px solid #fff;
+  display:grid;place-items:center;font:900 19px Archivo,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.pin--on{background:var(--orange);width:46px;height:46px;font-size:23px}
+.pin--bridge{background:var(--gold);color:#0a0a0a}
+#fallback{display:none}
+#fallback img{width:100%;height:auto;display:block;border:4px solid var(--line);border-radius:22px}
+.hint{font-size:18px;font-weight:700;color:var(--blue);margin:12px 2px 0}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.stop-label{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="year">19<span>76</span></div>
+  <h1>The First Journey</h1>
+  <p class="lede">Master Paul left <span class="b">Jamaica</span> with his family and came to the United States.</p>
+  <p class="route"><b>JAMAICA</b><i>✈</i><b>MIAMI</b><i>→</i><b>SOUTH BAY</b><i>→</i><b>SAINT PETE'S</b></p>
+
+  <button class="play" id="playBtn" type="button">▶&nbsp; PLAY THE JOURNEY</button>
+
+  <div class="caption" aria-live="polite"><div id="captionText">1976 — leaving Jamaica.<small>Press play and watch the plane fly.</small></div></div>
+
+  <div class="stage" id="stage">
+    <img src="assets/journey-map.png" width="720" height="1200"
+      alt="Map of Jamaica and Florida showing the 1976 route: Jamaica to Miami, then South Bay, then Saint Petersburg">
+    <button class="stop-label lbl-jamaica" data-stop="0" type="button">1 · JAMAICA</button>
+    <button class="stop-label lbl-miami" data-stop="1" type="button">2 · MIAMI</button>
+    <button class="stop-label lbl-southbay" data-stop="2" type="button">3 · SOUTH BAY</button>
+    <button class="stop-label lbl-stpete" data-stop="3" type="button">4 · SAINT PETE'S</button>
+    <span class="skyway-dot" aria-hidden="true"></span>
+    <button class="landmark-label" id="skywayLabel" type="button" aria-label="Sunshine Skyway Bridge, damaged in 1980">
+      <svg viewBox="0 0 48 32" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 26h44M10 26V8M38 26V8M2 12c8 7 14 10 22 10s14-3 22-10M10 8c5 6 9 9 14 9s9-3 14-9"/></svg>
+      <span>SUNSHINE SKYWAY BRIDGE<small>Biggest vision · damaged in 1980</small></span>
+    </button>
+    <div class="vehicle" id="vehicle" aria-hidden="true">
+      <svg class="plane" id="planeSvg" viewBox="0 0 24 24" fill="#c2410c"><path d="M12 1.8c.9 0 1.6 1 1.6 2.6v4.2l7 4.2v2.4l-7-2v4.4l2.4 1.8v2L12 20.2l-4 1.2v-2l2.4-1.8v-4.4l-7 2V12.8l7-4.2V4.4C10.4 2.8 11.1 1.8 12 1.8z"/></svg>
+      <svg class="car" id="carSvg" viewBox="0 0 24 24" fill="#0b4f8c"><path d="M5.2 11.2 6.6 6.4C6.9 5.3 7.9 4.5 9 4.5h6c1.1 0 2.1.8 2.4 1.9l1.4 4.8c1.3.3 2.2 1.5 2.2 2.9v4.4h-2.6v1.7c0 .6-.5 1-1 1h-.9c-.6 0-1-.5-1-1v-1.7H8.5v1.7c0 .6-.5 1-1 1h-.9c-.6 0-1-.5-1-1v-1.7H3v-4.4c0-1.4.9-2.6 2.2-2.9zm2.1 0h9.4l-1-3.5c-.1-.4-.5-.7-.9-.7H9.2c-.4 0-.8.3-.9.7l-1 3.5zM7 15.9a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zm10 0a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z"/></svg>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:#c2410c"></i> Air Jamaica flight</span>
+    <span><i class="sw" style="background:#0b4f8c"></i> Drive with family</span>
+  </div>
+  <p class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+
+  <h2>The Four Stops</h2>
+  <div class="stops" id="stops">
+    <button class="stop" data-stop="0" type="button"><span class="n">1</span><span><h3>Jamaica</h3><p>1976 — the first year Master Paul left Jamaica with his family, bound for the United States.</p></span></button>
+    <button class="stop" data-stop="1" type="button"><span class="n">2</span><span><h3>Miami</h3><p>They flew Air Jamaica into Miami. Family picked them up at the airport.</p></span></button>
+    <button class="stop" data-stop="2" type="button"><span class="n">3</span><span><h3>South Bay</h3><p>From Miami they drove to South Bay, Florida, where family was.</p></span></button>
+    <button class="stop" data-stop="3" type="button"><span class="n">4</span><span><h3>Saint Pete's</h3><p>Then on to Saint Petersburg — Saint Pete's, on Florida's Gulf coast.</p></span></button>
+  </div>
+
+  <div class="skyway">
+    <h3>The Sunshine Skyway Bridge</h3>
+    <p>Master Paul remembers: Saint Pete's biggest vision was the Sunshine Skyway Bridge — the bridge that was damaged in 1980.</p>
+  </div>
+
+  <h2>Explore the Map</h2>
+  <div id="explore" aria-label="Interactive map of Jamaica and Florida with the four stops"></div>
+  <div id="fallback">
+    <img src="assets/journey-map.png" width="720" height="1200"
+      alt="Map of Jamaica and Florida showing the 1976 route: Jamaica to Miami, then South Bay, then Saint Petersburg">
+    <p class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+  </div>
+  <p class="hint">Tap a stop above, or tap a numbered pin, to see it on the map. Pinch or scroll to zoom.</p>
+</main>
+
+<script src="assets/hatch-maps.js"></script>
+<script src="assets/map_helpers.js"></script>
+<script>
+(function(){
+  var stops=[
+    {x:86.98,y:90.41,label:'Jamaica',cap:'1976 — leaving Jamaica.',sub:'Master Paul and his family, bound for the United States.'},
+    {x:42.85,y:26.39,label:'Miami',cap:'Miami — they made it to America.',sub:'Family picked them up at the airport.'},
+    {x:37.33,y:19.04,label:'South Bay',cap:'South Bay, Florida.',sub:'Family was there. This is where they went in 1976.'},
+    {x:13.02,y:9.59,label:"Saint Pete's",cap:"Saint Pete's — Saint Petersburg.",sub:'And the biggest vision was the Sunshine Skyway Bridge.'}
+  ];
+  var places=[
+    {label:'Jamaica',lat:17.97092,lng:-76.78827},
+    {label:'Miami',lat:25.795,lng:-80.27912},
+    {label:'South Bay',lat:26.66389,lng:-80.71602},
+    {label:"Saint Pete's",lat:27.77119,lng:-82.63876},
+    {label:'Sunshine Skyway Bridge',lat:27.62498,lng:-82.65882}
+  ];
+  var vehicle=document.getElementById('vehicle'),
+      plane=document.getElementById('planeSvg'),
+      car=document.getElementById('carSvg'),
+      caption=document.getElementById('captionText'),
+      playBtn=document.getElementById('playBtn'),
+      labels=[].slice.call(document.querySelectorAll('.stop-label')),
+      rows=[].slice.call(document.querySelectorAll('.stop')),
+      token=0, mapHandle=null;
+
+  function setCaption(main,sub){ caption.innerHTML=''; caption.appendChild(document.createTextNode(main));
+    if(sub){var s=document.createElement('small');s.textContent=sub;caption.appendChild(s);} }
+  function mark(i){ labels.forEach(function(el,j){el.classList.toggle('on',j===i);});
+    rows.forEach(function(el,j){el.classList.toggle('on',j===i);}); }
+  function place(x,y,angle,driving){
+    vehicle.style.left=x+'%'; vehicle.style.top=y+'%';
+    vehicle.classList.toggle('driving',!!driving);
+    (driving?car:plane).style.transform='rotate('+angle+'deg)';
+  }
+  function angleFor(a,b,driving){
+    var stage=document.getElementById('stage'), r=stage.getBoundingClientRect(),
+        dx=(b.x-a.x)/100*r.width, dy=(b.y-a.y)/100*r.height;
+    return driving ? Math.atan2(dy,dx)*180/Math.PI+90 : Math.atan2(dx,-dy)*180/Math.PI;
+  }
+  function goStop(i,fromMap){
+    token++; var s=stops[i];
+    place(s.x,s.y,i===0?-35:0,i>=2);
+    mark(i); setCaption(s.cap,s.sub);
+    if(mapHandle && !fromMap){ try{mapHandle.selectPlace(i);}catch(e){} }
+  }
+  function animate(a,b,ms,driving,arc,done,myToken){
+    var start=null;
+    function frame(t){
+      if(myToken!==token) return;
+      if(!start) start=t;
+      var p=Math.min(1,(t-start)/ms), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      var x=a.x+(b.x-a.x)*e, y=a.y+(b.y-a.y)*e;
+      if(arc){ var bulge=Math.sin(e*Math.PI)*arc; x+=bulge; }
+      var ahead={x:a.x+(b.x-a.x)*Math.min(1,e+.02)+(arc?Math.sin(Math.min(1,e+.02)*Math.PI)*arc:0),
+                 y:a.y+(b.y-a.y)*Math.min(1,e+.02)};
+      place(x,y,angleFor({x:x,y:y},ahead,driving),driving);
+      if(p<1) requestAnimationFrame(frame); else done();
+    }
+    requestAnimationFrame(frame);
+  }
+  function wait(ms,fn,myToken){ setTimeout(function(){ if(myToken===token) fn(); },ms); }
+  function play(){
+    var myToken=++token;
+    playBtn.innerHTML='↻&nbsp; PLAY IT AGAIN';
+    mark(0); place(stops[0].x,stops[0].y,-35,false);
+    setCaption('1976 — leaving Jamaica.','Master Paul and his family, bound for the United States.');
+    if(mapHandle){try{mapHandle.selectPlace(0);}catch(e){}}
+    wait(1300,function(){
+      setCaption('Air Jamaica — flying to Miami.','Over Cuba, across the water, into Florida.');
+      animate(stops[0],stops[1],3800,false,4,function(){
+        mark(1); setCaption(stops[1].cap,stops[1].sub);
+        if(mapHandle){try{mapHandle.selectPlace(1);}catch(e){}}
+        wait(1500,function(){
+          setCaption('Family picked them up — driving to South Bay.','North from Miami, into the heart of Florida.');
+          animate(stops[1],stops[2],1800,true,0,function(){
+            mark(2); setCaption(stops[2].cap,stops[2].sub);
+            if(mapHandle){try{mapHandle.selectPlace(2);}catch(e){}}
+            wait(1500,function(){
+              setCaption("Then on to Saint Pete's.",'Across Florida to the Gulf coast.');
+              animate(stops[2],stops[3],2400,true,0,function(){
+                mark(3); setCaption(stops[3].cap,stops[3].sub);
+                if(mapHandle){try{mapHandle.selectPlace(3);}catch(e){}}
+              },myToken);
+            },myToken);
+          },myToken);
+        },myToken);
+      },myToken);
+    },myToken);
+  }
+  function showSkyway(fromMap){
+    goStop(3,fromMap);
+    setCaption('The Sunshine Skyway Bridge.',"Saint Pete's biggest vision — the bridge that was damaged in 1980.");
+    if(mapHandle&&!fromMap){try{mapHandle.selectPlace(4);}catch(e){}}
+  }
+  document.getElementById('skywayLabel').addEventListener('click',function(){showSkyway(false);});
+  playBtn.addEventListener('click',play);
+  labels.concat(rows).forEach(function(el){
+    el.addEventListener('click',function(){ goStop(+el.getAttribute('data-stop')); });
+  });
+
+  // Interactive map (Meta), with the stored static map as fallback.
+  function showFallback(){
+    document.getElementById('explore').style.display='none';
+    document.getElementById('fallback').style.display='block';
+  }
+  try{
+    mapHandle=MapHelpers.mountMap(document.getElementById('explore'),{
+      places:places, baseStyle:'light',
+      marker:function(place,index,selected){return index===4?'<div class="pin pin--bridge'+(selected?' pin--on':'')+'" title="Sunshine Skyway Bridge">★</div>':'<div class="pin'+(selected?' pin--on':'')+'">'+(index+1)+'</div>';},
+      onSelectPlace:function(index){ if(index===4){showSkyway(true);} else if(index!==null&&index!==undefined) goStop(index,true); },
+      overlays:[
+        {id:'flight',data:{type:'Feature',geometry:{type:'LineString',coordinates:[[-76.78827,17.97092],[-80.27912,25.795]]},properties:{}},
+         layers:[{id:'flight-line',type:'line',source:'flight',paint:{'line-color':'#c2410c','line-width':4}}]},
+        {id:'drive',data:{type:'Feature',geometry:{type:'LineString',coordinates:[[-80.27912,25.795],[-80.71602,26.66389],[-82.63876,27.77119]]},properties:{}},
+         layers:[{id:'drive-line',type:'line',source:'drive',paint:{'line-color':'#0b4f8c','line-width':4}}]}
+      ]
+    },showFallback);
+  }catch(e){ showFallback(); }
+
+  mark(0);
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ goStop(3); }
+  else{ setTimeout(play,700); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Luna's World — Website Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --sky:#fdf3ec;
+    --sky-deep:#f7e3da;
+    --ink:#2b2135;
+    --ink-soft:#5c4f68;
+    --card:#fffaf6;
+    --card-line:#ecd9cf;
+    --pink:#e2608a;
+    --pink-deep:#c2436e;
+    --pink-soft:#fbd9e4;
+    --gold:#e9a13b;
+    --gold-soft:#fdeecb;
+    --earth:#3e7cb1;
+    --earth-green:#4d9e6b;
+    --obi:#3f5a45;
+    --moon:#fff3cf;
+    --shadow:0 10px 30px rgba(90,40,60,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky:#141126;
+      --sky-deep:#1d1838;
+      --ink:#f6ecdf;
+      --ink-soft:#c9bcd6;
+      --card:#221c42;
+      --card-line:#3a3260;
+      --pink:#f08bb0;
+      --pink-deep:#f6a8c3;
+      --pink-soft:#3d2444;
+      --gold:#f2b95c;
+      --gold-soft:#3a2f16;
+      --earth:#6db3e8;
+      --earth-green:#6fc78d;
+      --obi:#8fb598;
+      --moon:#ffedb8;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Nunito",system-ui,sans-serif;
+    background:var(--sky);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.12;margin:0}
+  p{margin:0}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--sky-deep);
+    overflow:hidden;
+    padding:44px 0 0;
+  }
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .stars i{position:absolute;border-radius:50%;background:var(--gold);opacity:.55}
+  .moon-disc{
+    position:absolute;top:34px;right:6%;
+    width:92px;height:92px;border-radius:50%;
+    background:var(--moon);
+    box-shadow:0 0 0 14px color-mix(in srgb, var(--moon) 22%, transparent), 0 0 60px 18px color-mix(in srgb, var(--moon) 35%, transparent);
+  }
+  .moon-disc::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 68% 30%, transparent 55%, rgba(190,150,60,.18) 56%, transparent 62%),
+               radial-gradient(circle at 30% 62%, transparent 60%, rgba(190,150,60,.14) 61%, transparent 66%);
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+    padding-bottom:40px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1.5px solid var(--card-line);
+    color:var(--pink-deep);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+  }
+  .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;margin:18px 0 6px}
+  .hero h1 .world{color:var(--pink-deep)}
+  .hero .tagline{font-family:"Baloo 2",sans-serif;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:600;color:var(--ink)}
+  .hero .intro{margin-top:12px;color:var(--ink-soft);font-size:1.05rem;max-width:34rem}
+  .hero .intro strong{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{
+    border:none;border-radius:999px;padding:12px 24px;font-weight:800;font-size:1rem;
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-height:48px;
+  }
+  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 8px 20px rgba(200,60,110,.3)}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--card-line)}
+  .hero-note{margin-top:16px;font-size:.9rem;color:var(--ink-soft)}
+
+  /* Luna stage */
+  .luna-stage{position:relative;display:flex;flex-direction:column;align-items:center}
+  .luna-orbit{
+    position:relative;width:min(320px,78vw);aspect-ratio:1;border-radius:50%;
+    background:var(--card);border:2px solid var(--card-line);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;overflow:visible;
+  }
+  .luna-dancer{animation:dance 3.2s ease-in-out infinite;transform-origin:50% 90%}
+  .luna-dancer img{width:min(250px,60vw);height:auto;border-radius:50%}
+  @keyframes dance{
+    0%,100%{transform:rotate(-3deg) translateY(0)}
+    25%{transform:rotate(2deg) translateY(-7px)}
+    50%{transform:rotate(3deg) translateY(0)}
+    75%{transform:rotate(-2deg) translateY(-5px)}
+  }
+  .earth-orb{
+    position:absolute;right:-14px;bottom:16px;width:86px;height:86px;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 28%, #a8d8f0 0 18%, transparent 19%),
+      radial-gradient(circle at 66% 60%, var(--earth-green) 0 26%, transparent 27%),
+      radial-gradient(circle at 40% 74%, var(--earth-green) 0 15%, transparent 16%),
+      radial-gradient(circle at 74% 22%, var(--earth-green) 0 12%, transparent 13%),
+      linear-gradient(145deg,#7cc0ee,#2f6ba3);
+    box-shadow:inset -12px -10px 24px rgba(10,40,80,.45), 0 10px 22px rgba(30,80,130,.35);
+    animation:floaty 4.5s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .earth-label{
+    margin-top:18px;background:var(--card);border:1.5px solid var(--card-line);border-radius:999px;
+    padding:8px 18px;font-weight:800;font-size:.92rem;box-shadow:var(--shadow);text-align:center;
+  }
+  .earth-label span{color:var(--pink-deep)}
+  .petal{position:absolute;color:var(--pink);opacity:.75;pointer-events:none;animation:drift linear infinite}
+  @keyframes drift{
+    0%{transform:translateY(-10px) rotate(0deg)}
+    100%{transform:translateY(46vh) rotate(300deg)}
+  }
+
+  /* formula strip */
+  .formula{
+    position:relative;background:var(--ink);color:var(--sky);
+    padding:20px 0;
+  }
+  @media (prefers-color-scheme: dark){.formula{background:#0c0a1c;color:#f6ecdf}}
+  .formula .wrap{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+  .formula .f-title{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .formula .f-chain{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(1rem,3.4vw,1.5rem);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+  .formula .f-chain .arr{opacity:.55;font-weight:500}
+  .formula .f-chain .hot{color:var(--gold)}
+  .formula .f-sub{font-size:.92rem;opacity:.8;max-width:40rem}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:56px 0 8px}
+  .sec-head{max-width:44rem}
+  .sec-head h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800}
+  .sec-head p{margin-top:10px;color:var(--ink-soft);font-size:1.03rem}
+  .sec-head p strong{color:var(--ink)}
+
+  /* stepper */
+  .stepper{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 20px}
+  .step-chip{
+    border:2px solid var(--card-line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:800;font-size:.95rem;
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  }
+  .step-chip .n{
+    width:24px;height:24px;border-radius:50%;background:var(--pink-soft);color:var(--pink-deep);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex:none;
+  }
+  .step-chip[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .step-chip[aria-selected="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+  .step-chip.bridge{border-style:dashed}
+  .play-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+  .play-btn{background:var(--obi);color:#fff;border:none;border-radius:999px;padding:11px 22px;font-weight:800;font-size:.98rem}
+  .play-status{font-weight:700;color:var(--ink-soft);font-size:.95rem}
+
+  .stage-card{
+    background:var(--card);border:1.5px solid var(--card-line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;
+  }
+  .stage-meta .stage-tag{
+    display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:8px;
+    font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;
+    color:color-mix(in srgb, var(--gold) 72%, var(--ink));
+  }
+  .stage-meta h3{font-size:1.55rem;font-weight:800;margin:12px 0 8px}
+  .stage-meta p{color:var(--ink-soft)}
+  .stage-meta p + p{margin-top:10px}
+  .stage-meta .does{margin-top:14px;background:var(--sky);border:1.5px dashed var(--card-line);border-radius:12px;padding:12px 14px;font-size:.95rem}
+  .stage-meta .does strong{color:var(--pink-deep)}
+
+  /* mock frames */
+  .mock{border-radius:14px;overflow:hidden;border:1.5px solid var(--card-line);background:var(--sky)}
+  .mock-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--sky-deep);border-bottom:1.5px solid var(--card-line)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;flex:none}
+  .mock-bar .t{margin-left:8px;font-size:.8rem;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-body{padding:18px}
+  .idea-note{
+    background:#fff8d6;color:#4a3d12;border-radius:6px;padding:18px;transform:rotate(-1.2deg);
+    box-shadow:0 6px 14px rgba(120,90,10,.18);font-family:"Baloo 2",sans-serif;font-size:1.12rem;font-weight:600;line-height:1.45;
+  }
+  @media (prefers-color-scheme: dark){.idea-note{background:#4a3f14;color:#ffeeb0}}
+  .idea-note small{display:block;margin-top:10px;font-family:"Nunito",sans-serif;font-weight:700;font-size:.8rem;opacity:.7}
+  .img-frame{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .img-frame img{width:190px;height:190px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--pink-soft)}
+  .img-frame .cap{font-size:.88rem;color:var(--ink-soft);text-align:center}
+  .slide-mock{background:linear-gradient(160deg,var(--sky-deep),var(--card));border-radius:10px;padding:20px;text-align:center}
+  .slide-mock .s-title{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.3rem}
+  .slide-mock .s-sub{color:var(--ink-soft);margin-top:4px;font-size:.92rem}
+  .slide-mock img{width:110px;height:110px;object-fit:cover;object-position:top;border-radius:50%;margin:14px auto 4px;border:3px solid var(--pink-soft)}
+  .slide-thumbs{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .slide-thumbs i{width:44px;height:30px;border-radius:5px;background:var(--pink-soft);display:block}
+  .slide-thumbs i.on{background:var(--pink)}
+  .doc-lines p{font-size:.95rem;color:var(--ink-soft);border-bottom:1px dashed var(--card-line);padding:8px 0}
+  .doc-lines p b{color:var(--ink)}
+  .doc-lines .scene{font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--pink-deep);border:none;padding-bottom:0}
+  .video-frame{position:relative;border-radius:10px;background:#191430;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .video-frame img{width:128px;height:128px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid rgba(255,255,255,.35);animation:dance 3.2s ease-in-out infinite}
+  .video-frame .moon-mini{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--moon)}
+  .video-frame .earth-mini{position:absolute;left:16px;bottom:14px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 62% 55%, var(--earth-green) 0 30%, transparent 31%),linear-gradient(145deg,#7cc0ee,#2f6ba3)}
+  .video-ui{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .video-ui .playdot{width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+  .video-ui .track{flex:1;height:8px;border-radius:99px;background:var(--pink-soft);overflow:hidden}
+  .video-ui .track i{display:block;height:100%;width:62%;background:var(--pink);border-radius:99px}
+  .video-ui .time{font-size:.82rem;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+  .web-mini{text-align:center;padding:6px 0}
+  .web-mini .w-title{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.25rem}
+  .web-mini .w-title span{color:var(--pink-deep)}
+  .web-mini img{width:96px;height:96px;object-fit:cover;object-position:top;border-radius:50%;margin:10px auto;border:3px solid var(--pink-soft)}
+  .web-mini .w-btn{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:8px 18px;margin-top:6px}
+  .phone-frame{max-width:230px;margin:0 auto;border:3px solid var(--ink);border-radius:30px;padding:14px 12px;background:var(--card)}
+  .phone-frame .notch{width:64px;height:6px;border-radius:99px;background:var(--card-line);margin:0 auto 12px}
+  .phone-frame img{width:104px;height:104px;object-fit:cover;object-position:top;border-radius:50%;margin:0 auto;border:3px solid var(--pink-soft)}
+  .phone-frame .a-title{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;margin-top:10px;font-size:1.05rem}
+  .phone-frame .a-sub{text-align:center;color:var(--ink-soft);font-size:.8rem}
+  .phone-frame .a-row{display:flex;gap:7px;margin-top:12px}
+  .phone-frame .a-row i{flex:1;height:34px;border-radius:9px;background:var(--pink-soft);display:block}
+  .phone-frame .a-row i:first-child{background:var(--pink)}
+
+  /* fluid trick */
+  .trick{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:26px}
+  .trick .frame{
+    background:var(--card);border:1.5px solid var(--card-line);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--shadow);
+  }
+  .trick .frame .flabel{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.85rem;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.05em}
+  .trick .frame img{width:104px;height:104px;object-fit:cover;object-position:top;border-radius:50%;margin:10px auto;border:3px solid var(--pink-soft)}
+  .trick .frame.same img{border-color:var(--gold)}
+  .trick .frame p{font-size:.88rem;color:var(--ink-soft)}
+  .trick .arrow{align-self:center;font-family:"Baloo 2",sans-serif;font-size:1.6rem;color:var(--gold);font-weight:800}
+  .trick-note{margin-top:16px;color:var(--ink-soft);max-width:44rem}
+  .trick-note strong{color:var(--ink)}
+
+  /* worlds */
+  .worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .world-card{background:var(--card);border:1.5px solid var(--card-line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .world-card .w-ico{font-size:1.7rem;line-height:1}
+  .world-card h3{font-size:1.2rem;font-weight:800;margin:10px 0 6px}
+  .world-card p{color:var(--ink-soft);font-size:.95rem}
+  .world-card .w-forms{margin-top:12px;font-size:.82rem;font-weight:800;color:var(--pink-deep)}
+
+  /* hook */
+  .hook{
+    margin:56px 0 0;background:var(--ink);color:var(--sky);border-radius:26px;
+    padding:44px 30px;text-align:center;position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){.hook{background:#0c0a1c;color:#f6ecdf}}
+  .hook .h-moon{width:54px;height:54px;border-radius:50%;background:var(--moon);margin:0 auto 18px;box-shadow:0 0 34px 6px color-mix(in srgb, var(--moon) 45%, transparent)}
+  .hook h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800;max-width:36rem;margin:0 auto}
+  .hook h2 em{font-style:normal;color:var(--gold)}
+  .hook p{margin:14px auto 0;max-width:34rem;opacity:.85}
+  .hook .h-chain{margin-top:22px;font-family:"Baloo 2",sans-serif;font-weight:700;opacity:.9}
+  footer{padding:30px 0 44px;text-align:center;color:var(--ink-soft);font-size:.9rem}
+  footer .f-luna{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--ink)}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .stage-card{grid-template-columns:1fr}
+    .worlds{grid-template-columns:1fr}
+    .trick{grid-template-columns:1fr}
+    .trick .arrow{transform:rotate(90deg);justify-self:center}
+    .moon-disc{width:64px;height:64px;top:20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .luna-dancer,.earth-orb,.video-frame img,.petal,.kicker .dot{animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO : LUNA'S WORLD INTRO ================= -->
+<header class="hero">
+  <div class="stars" aria-hidden="true">
+    <i style="left:6%;top:18%;width:5px;height:5px"></i>
+    <i style="left:14%;top:52%;width:4px;height:4px"></i>
+    <i style="left:44%;top:10%;width:4px;height:4px"></i>
+    <i style="left:58%;top:30%;width:5px;height:5px"></i>
+    <i style="left:82%;top:58%;width:4px;height:4px"></i>
+    <i style="left:36%;top:66%;width:4px;height:4px"></i>
+  </div>
+  <div class="moon-disc" aria-hidden="true"></div>
+  <span class="petal" style="left:12%;top:-10px;font-size:1.1rem;animation-duration:11s" aria-hidden="true">✿</span>
+  <span class="petal" style="left:70%;top:-10px;font-size:.9rem;animation-duration:14s;animation-delay:3s" aria-hidden="true">✿</span>
+  <span class="petal" style="left:88%;top:-10px;font-size:1rem;animation-duration:12s;animation-delay:6s" aria-hidden="true">✿</span>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span> Luna's World · Intro</span>
+      <h1>Welcome to<br />Luna's <span class="world">World</span></h1>
+      <p class="tagline">She dreams under the moonlight — and while she dreams, she protects the Earth.</p>
+      <p class="intro">This is Luna: the little moon girl in the pink sakura kimono. When she's working, she dances — and the ball in her hands is the <strong>Earth</strong>. Everything in her world starts as one small idea, then <strong>evolves</strong>: image, slides, document, video — until it becomes a website, and then an app you can hold.</p>
+      <div class="hero-cta">
+        <a class="btn btn-pink" href="#evolution">▶ Watch it evolve</a>
+        <a class="btn btn-ghost" href="#worlds">Step into her world</a>
+      </div>
+      <p class="hero-note">This page is the website mockup — one stop on the journey below.</p>
+    </div>
+
+    <div class="luna-stage">
+      <div class="luna-orbit">
+        <div class="luna-dancer">
+          <img src="assets/luna-avatar.png" alt="Luna — chibi girl with a black bun and pink sakura, wearing a pink kimono, holding her glowing ball" />
+        </div>
+        <div class="earth-orb" role="img" aria-label="The Earth, the ball Luna dances with and protects"></div>
+      </div>
+      <div class="earth-label">Luna dances · the ball is <span>the Earth</span> · the Moon protects</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="wrap">
+      <div class="f-title">Production Evolution</div>
+      <div class="f-chain">
+        <span>IDEA</span><span class="arr">→</span>
+        <span>IMAGE</span><span class="arr">→</span>
+        <span>PPT</span><span class="arr">→</span>
+        <span>DOC</span><span class="arr">→</span>
+        <span class="hot">VIDEO</span><span class="arr">→</span>
+        <span>WEBSITE</span><span class="arr">→</span>
+        <span>APP MOCKUP</span>
+      </div>
+      <p class="f-sub">One creation, seven lives. Nothing is thrown away — each version becomes the next.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= EVOLUTION STEPPER ================= -->
+  <section class="block" id="evolution">
+    <div class="sec-head">
+      <h2>One dance, every form it takes</h2>
+      <p>Follow a single piece — <strong>“Luna dances with the Earth”</strong> — through the whole evolution. Tap each stage and watch the same Luna change shape without ever changing who she is. Same avatar. Same dance. New life each time.</p>
+    </div>
+
+    <div class="stepper" role="tablist" aria-label="Production evolution stages" id="stepper"></div>
+
+    <div class="play-row">
+      <button class="play-btn" id="playBtn" type="button">▶ Play the evolution</button>
+      <span class="play-status" id="playStatus">Start at the idea — end holding the app.</span>
+    </div>
+
+    <div class="stage-card" id="stageCard" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= FLUID TRICK ================= -->
+  <section class="block" id="trick">
+    <div class="sec-head">
+      <h2>The trick that makes it flow</h2>
+      <p>Two clips stitched together always show the seam — unless you build it Luna's way. <strong>The last still of one clip becomes the first frame of the next.</strong> No jump, no join, just one unbroken dance.</p>
+    </div>
+    <div class="trick">
+      <div class="frame">
+        <div class="flabel">Clip A · dancing</div>
+        <img src="assets/luna-dance.png" alt="Luna mid-dance, side view, pink kimono flowing" />
+        <p>She turns with the Earth in her arms, petals drifting past.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="frame same">
+        <div class="flabel">The last still — shared</div>
+        <img src="assets/luna-avatar.png" alt="Luna's final still of clip A, which is also the first frame of clip B" />
+        <p>This exact frame ends Clip A <em>and</em> opens Clip B.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="frame">
+        <div class="flabel">Clip B · under the moon</div>
+        <img src="assets/luna-avatar.png" alt="Luna continuing the dance under the moonlight, face lifted to the moon" />
+        <p>She rises into the moonlight — and you'd never know it was two clips.</p>
+      </div>
+    </div>
+    <p class="trick-note">That's how the 16-second moonlight dance was built: <strong>clip, last still, next clip, last still</strong> — chained until the whole piece moves like one breath.</p>
+  </section>
+
+  <!-- ================= WORLDS ================= -->
+  <section class="block" id="worlds">
+    <div class="sec-head">
+      <h2>Inside Luna's World</h2>
+      <p>Every room in her world is born the same way — an idea that evolves until you can step inside it.</p>
+    </div>
+    <div class="worlds">
+      <article class="world-card">
+        <div class="w-ico" aria-hidden="true">🌙</div>
+        <h3>The Moonlight Dream</h3>
+        <p>Luna asleep under a smiling moon, hair and kimono stirring in the breeze, white petals drifting over the city lights below.</p>
+        <div class="w-forms">Born as: Image → Video (16 sec)</div>
+      </article>
+      <article class="world-card">
+        <div class="w-ico" aria-hidden="true">🌍</div>
+        <h3>The Earth Dance</h3>
+        <p>Her working dance — the one she does on her panel — with the ball turned into the Earth. Luna the Moon, protecting it as she turns.</p>
+        <div class="w-forms">Born as: Idea → Video → this Website</div>
+      </article>
+      <article class="world-card">
+        <div class="w-ico" aria-hidden="true">🌸</div>
+        <h3>The Sakura Garden</h3>
+        <p>Where every new creation starts: a quiet garden of first ideas, waiting for their turn to evolve into something you can watch, open, or hold.</p>
+        <div class="w-forms">Born as: Idea → PPT → Doc → App</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= HOOK ================= -->
+  <section class="hook">
+    <div class="h-moon" aria-hidden="true"></div>
+    <h2>You came for a picture.<br />You stayed for <em>a world.</em></h2>
+    <p>That's the evolution. An idea becomes an image. An image learns to move. A video becomes a place — and the place fits in your pocket. Luna is still dancing, and every version of her is on its way to the next one.</p>
+    <div class="h-chain">IDEA → IMAGE → PPT → DOC → VIDEO → WEBSITE → APP — what's the next form? Watch.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-luna">Luna's World</div>
+    <p>Website mockup · One stop on the production evolution — the app mockup is next.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var stages = [
+    {
+      id:"idea", label:"Idea", tag:"Stage 1 · Where it starts",
+      title:"The Idea — one line, that's enough",
+      body:"Every Luna piece begins as a single sentence on a note: what she does, what she holds, how it should feel. No drawing yet, no camera — just the spark, written down before it can float away.",
+      does:"<strong>What this stage does:</strong> fixes the heart of the piece in words, so every later version can be checked against it.",
+      mockLabel:"idea-note.txt",
+      mock:"<div class=\"idea-note\">“Luna dances on her panel while she works. The ball in her hands is the Earth. She is the Moon — and the Moon protects the Earth.”<small>— the note that started this whole page</small></div>"
+    },
+    {
+      id:"image", label:"Image", tag:"Stage 2 · She appears",
+      title:"The Image — Luna, exactly as she is",
+      body:"The note becomes a still: the same Luna every time — black bun with pink sakura, pink kimono, her glowing ball in both hands. Never reinvented, never redrawn into someone else. This still is the anchor every other version must match.",
+      does:"<strong>What this stage does:</strong> locks her look. Video, website and app all trace back to this one image.",
+      mockLabel:"luna-earth-dance.png",
+      mock:"<div class=\"img-frame\"><img src=\"assets/luna-avatar.png\" alt=\"Luna holding her ball — the locked anchor image\" /><p class=\"cap\">The anchor still — Luna holding the ball that becomes the Earth.</p></div>"
+    },
+    {
+      id:"ppt", label:"PPT", tag:"Stage 3 · The story, in slides",
+      title:"The PPT — the dance, told slide by slide",
+      body:"Before anything moves, the piece is presented as slides: the opening under the moon, the turn with the Earth, the closing lift into the moonlight. If the story doesn't work standing still, it won't work moving.",
+      does:"<strong>What this stage does:</strong> lets the whole piece be seen, approved and re-ordered in minutes — cheap to change, easy to share.",
+      mockLabel:"luna-earth-dance — Slides",
+      mock:"<div class=\"slide-mock\"><div class=\"s-title\">Luna Dances with the Earth</div><div class=\"s-sub\">Slide 1 of 4 · The Opening</div><img src=\"assets/luna-avatar.png\" alt=\"Luna on the title slide\" /><div class=\"slide-thumbs\"><i class=\"on\"></i><i></i><i></i><i></i></div></div>"
+    },
+    {
+      id:"doc", label:"Doc", tag:"Stage 4 · The words, written down",
+      title:"The Doc — script & shot list",
+      body:"The slides become a document: the scenes in order, the timing, the effects carried over from the original post — breeze in her hair and kimono, petals drifting, city lights twinkling. The doc is the recipe the video is cooked from.",
+      does:"<strong>What this stage does:</strong> turns pictures into instructions — 16 seconds, two shots, no voice; music goes on when it posts.",
+      mockLabel:"luna-earth-dance — Script",
+      mock:"<div class=\"doc-lines\"><p class=\"scene\">LUNA DANCES WITH THE EARTH — 16 SEC</p><p><b>Shot 1 (0–8s):</b> Luna dances, Earth cradled in her arms. Breeze, petals, moon glowing.</p><p><b>Join:</b> end on a clean still — it becomes Shot 2's first frame.</p><p><b>Shot 2 (8–16s):</b> She lifts the Earth to the moonlight. Face up, eyes closed. Hold.</p><p><b>Sound:</b> none recorded — music added at posting.</p></div>"
+    },
+    {
+      id:"video", label:"Video", tag:"Stage 5 · The bridge — it moves",
+      title:"The Video — where she comes alive",
+      body:"Now the still dances for real. Built in chained clips — the last still of each one opening the next — so the 16 seconds flow like a single take. This is the bridge of the whole evolution: everything before it was preparation; everything after it is a place.",
+      does:"<strong>What this stage does:</strong> gives Luna motion and time — and gives the website and app something alive to carry.",
+      mockLabel:"luna-earth-dance.mp4 · 0:16",
+      mock:"<div class=\"video-frame\"><div class=\"moon-mini\"></div><img src=\"assets/luna-avatar.png\" alt=\"Luna dancing in the video frame\" /><div class=\"earth-mini\"></div></div><div class=\"video-ui\"><span class=\"playdot\">▶</span><div class=\"track\"><i></i></div><span class=\"time\">0:10 / 0:16</span></div>",
+      bridge:true
+    },
+    {
+      id:"website", label:"Website", tag:"Stage 6 · It becomes a place",
+      title:"The Website — you're standing in it",
+      body:"The video's world opens out into a website: this very page. The dance becomes the welcome, the evolution becomes the tour, and Luna greets every visitor the same way she greets her work — dancing, with the Earth in her hands.",
+      does:"<strong>What this stage does:</strong> turns a 16-second moment into a world with rooms — somewhere to arrive, look around, and come back to.",
+      mockLabel:"lunas-world — this mockup",
+      mock:"<div class=\"web-mini\"><div class=\"w-title\">Welcome to Luna's <span>World</span></div><img src=\"assets/luna-avatar.png\" alt=\"Luna welcoming visitors on the website\" /><p style=\"color:var(--ink-soft);font-size:.88rem\">She dreams under the moonlight —<br />and protects the Earth.</p><span class=\"w-btn\">▶ Watch it evolve</span></div>"
+    },
+    {
+      id:"app", label:"App Mockup", tag:"Stage 7 · It fits in a pocket",
+      title:"The App Mockup — Luna, in your hand",
+      body:"The last form — for now. The website folds down into an app: Luna on the home screen, her dances a tap away, the Earth still safe in her hands. Same avatar, same world, now carried everywhere.",
+      does:"<strong>What this stage does:</strong> makes the world personal — not a place you visit, a companion you carry. And from here? The next idea is already on a note.",
+      mockLabel:"Luna's World — App",
+      mock:"<div class=\"phone-frame\"><div class=\"notch\"></div><img src=\"assets/luna-avatar.png\" alt=\"Luna on the app home screen\" /><div class=\"a-title\">Luna's World</div><div class=\"a-sub\">The Earth Dance · 0:16</div><div class=\"a-row\"><i></i><i></i><i></i></div></div>"
+    }
+  ];
+
+  var stepper = document.getElementById('stepper');
+  var card = document.getElementById('stageCard');
+  var status = document.getElementById('playStatus');
+  var playBtn = document.getElementById('playBtn');
+  var current = 0, timer = null;
+
+  stages.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'step-chip' + (s.bridge ? ' bridge' : '');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected','false');
+    b.innerHTML = '<span class="n">' + (i+1) + '</span>' + s.label;
+    b.addEventListener('click', function(){ stopPlay(); show(i); });
+    stepper.appendChild(b);
+  });
+  var chips = stepper.querySelectorAll('.step-chip');
+
+  function show(i){
+    current = i;
+    chips.forEach(function(c, j){ c.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    var s = stages[i];
+    card.innerHTML =
+      '<div class="stage-meta">' +
+        '<span class="stage-tag">' + s.tag + '</span>' +
+        '<h3>' + s.title + '</h3>' +
+        '<p>' + s.body + '</p>' +
+        '<div class="does">' + s.does + '</div>' +
+      '</div>' +
+      '<div class="mock"><div class="mock-bar">' +
+        '<i style="background:#f27d8a"></i><i style="background:#f2c14e"></i><i style="background:#7bc47f"></i>' +
+        '<span class="t">' + s.mockLabel + '</span>' +
+      '</div><div class="mock-body">' + s.mock + '</div></div>';
+  }
+
+  function stopPlay(){
+    if (timer){ clearInterval(timer); timer = null; }
+    playBtn.textContent = '▶ Play the evolution';
+    status.textContent = 'Start at the idea — end holding the app.';
+  }
+
+  playBtn.addEventListener('click', function(){
+    if (timer){ stopPlay(); return; }
+    show(0);
+    playBtn.textContent = '⏸ Stop';
+    status.textContent = 'Evolving… ' + stages[0].label;
+    timer = setInterval(function(){
+      if (current >= stages.length - 1){
+        stopPlay();
+        status.textContent = 'Evolution complete — one Luna, seven lives. Tap any stage to revisit it.';
+        return;
+      }
+      show(current + 1);
+      status.textContent = 'Evolving… ' + stages[current].label;
+    }, 2200);
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

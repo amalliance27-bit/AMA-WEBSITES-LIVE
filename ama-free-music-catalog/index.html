@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AMA Free Music Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --panel:#ffffff; --ink:#0a0a0a; --blue:#0b4fd6; --muted:#334155;
+  --teal:#0e7c7b; --gold:#b8860b; --line:#cbd5e1; --chip:#e0ebff;
+  --rainbow:linear-gradient(100deg,#e8a2a2,#e8c39a,#e8e2a2,#a8d8b9,#9fc8e8,#b8a8e0,#e0a8c8);
+  --shadow:0 10px 30px rgba(15,23,42,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1117;--panel:#161d27;--ink:#ffffff;--blue:#8db8ff;--muted:#c3cedd;--line:#2b3a4d;--chip:#1d3357;--shadow:0 10px 30px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:var(--blue);font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.rainbow-band{height:18px;background:var(--rainbow)}
+.hero{padding:34px 0 8px}
+.eyebrow{color:var(--blue);font-weight:700;font-size:1rem;letter-spacing:.02em}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:700;max-width:12ch}
+.lede{color:var(--blue);font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:700;max-width:62ch;margin:14px 0}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:stretch;margin-top:18px}
+.mojiba{background:linear-gradient(135deg,#14532d,#0e7c7b 55%,#d4a017);color:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.mojiba h2{font-size:2rem;color:#fff}
+.mojiba p{color:#fff;font-weight:700}
+.mojiba ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.mojiba li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mojiba li span{font-weight:700;color:#fff;min-width:11em}
+.mojiba-play{background:#fff;color:#0a0a0a;border:0;border-radius:999px;padding:10px 18px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px}
+.stat b{font-family:Fredoka;font-size:2rem;display:block}
+.stat span{color:var(--blue);font-weight:700}
+.now{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:3px solid var(--ink);margin:26px -18px 0;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.now strong{font-size:1.15rem}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+.eq i{width:6px;height:6px;background:var(--teal);border-radius:3px;display:block}
+.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
+.playing .eq i:nth-child(2){animation-delay:.15s}.playing .eq i:nth-child(3){animation-delay:.3s}.playing .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:6px}to{height:26px}}
+@media (prefers-reduced-motion:reduce){.playing .eq i{animation:none;height:16px}html{scroll-behavior:auto}}
+.stop{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-weight:700;margin-left:auto}
+section{margin-top:44px}
+section>h2{font-size:clamp(2rem,5vw,3rem)}
+.section-note{color:var(--blue);font-weight:700;max-width:70ch}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{flex:1 1 220px;border:2px solid var(--line);border-radius:999px;padding:11px 18px;background:var(--panel);color:var(--ink);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.room-group{margin-top:30px}
+.room-heading{font-size:1.8rem;margin-bottom:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;scroll-margin-top:90px}
+.card .swatch{height:56px;border-radius:14px}
+.card h3{font-size:1.45rem}
+.meta{color:var(--blue);font-weight:700;font-size:.98rem}
+.card p{margin:0;color:var(--muted)}
+.card .feel{font-weight:700;color:var(--ink)}
+.card details summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.card .spacer{flex:1}
+audio{width:100%;min-height:44px}
+.credit{font-size:.92rem;font-weight:700;color:var(--blue);overflow-wrap:anywhere}
+.source-line{font-size:.95rem}
+.bg-card{overflow:hidden;padding:0}
+.bg-preview{height:170px;position:relative;transform-style:preserve-3d;transition:transform .25s ease}
+.bg-preview::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.55),transparent 42%),radial-gradient(circle at 80% 85%,rgba(0,0,0,.18),transparent 45%)}
+.bg-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bg-actions button{flex:1;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:700;padding:10px}
+.bg-actions button:first-child{background:var(--ink);color:var(--bg)}
+.sources{display:grid;gap:14px;margin-top:16px}
+.source{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.source h3{font-size:1.5rem}
+.source p{margin:4px 0;color:var(--muted)}
+.license{color:var(--blue);font-weight:700}
+.source a{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;color:var(--ink);background:var(--chip);white-space:nowrap}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:step}
+.steps li{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;font-weight:700}
+.steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rainbow);color:#0a0a0a;font-family:Fredoka;font-size:1.2rem;margin-bottom:8px}
+.steps span{color:var(--blue);display:block;font-weight:700}
+footer{margin-top:48px;border-top:3px solid var(--line);padding-top:18px;color:var(--blue);font-weight:700}
+.empty{display:none;background:var(--panel);border:2px dashed var(--line);border-radius:18px;padding:22px;font-weight:700}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.source{grid-template-columns:1fr}h1{max-width:none}.grid{grid-template-columns:1fr}.mojiba li span{min-width:0}}
+</style>
+</head>
+<body>
+<div class="rainbow-band" aria-hidden="true"></div>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">AMA &middot; Every room has a sound</p>
+  <h1>Free Music Catalog</h1>
+  <p class="lede">18 verified Kevin MacLeod tracks for the AMA rooms — elevator music, soft instrumentals and background sounds, with matte rainbow and 3D-style backgrounds to match. Every track is CC BY 4.0: free for commercial use, with its credit line shown under the track.</p>
+  <div class="hero-grid">
+    <div class="mojiba">
+      <h2>Mojiba&rsquo;s Celestial Vault — Jamaica</h2>
+      <p>Mojiba is the first showcase room. Suggested tracks for her rooms — her pick is hers:</p>
+      <ul><li><span>Lobby / Welcome</span><button class="mojiba-play" data-play-slug="lobby-time">&#9654; Lobby Time</button></li><li><span>Prayer Room</span><button class="mojiba-play" data-play-slug="meditation-impromptu-01">&#9654; Meditation Impromptu 01</button></li><li><span>Prayer Room (or)</span><button class="mojiba-play" data-play-slug="sovereign">&#9654; Sovereign</button></li><li><span>Celebration Room</span><button class="mojiba-play" data-play-slug="life-of-riley">&#9654; Life of Riley</button></li><li><span>Late Night Room</span><button class="mojiba-play" data-play-slug="night-in-venice">&#9654; Night in Venice</button></li><li><span>Garden Room</span><button class="mojiba-play" data-play-slug="carefree">&#9654; Carefree</button></li></ul>
+    </div>
+    <div class="stats" aria-label="Catalog totals">
+      <div class="stat"><b>18</b><span>verified tracks</span></div>
+      <div class="stat"><b>6</b><span>rooms, 3 tracks each</span></div>
+      <div class="stat"><b>8</b><span>matte backgrounds</span></div>
+      <div class="stat"><b>6</b><span>source libraries</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="now" id="nowBar" aria-live="polite">
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <strong id="nowTitle">Pick a track — press play</strong>
+  <span class="meta" id="nowMeta">Previews stream from Incompetech</span>
+  <button class="stop" id="stopAll">Stop</button>
+</div>
+
+<section id="tracks">
+  <h2>The 18 tracks, room by room</h2>
+  <p class="section-note">All 18 are by Kevin MacLeod, downloaded and verified December 9, 2026. Each preview streams from its Incompetech source MP3. Licence on every track: CC BY 4.0 — free for commercial use with attribution, so keep the credit line under each track wherever the music is used.</p>
+  <div class="controls" role="group" aria-label="Filter tracks by room">
+    <button class="chip" data-filter="all" aria-pressed="true">All 18</button><button class="chip" data-filter="Welcome / Lobby" aria-pressed="false">Welcome / Lobby</button><button class="chip" data-filter="Prayer / Meditation" aria-pressed="false">Prayer / Meditation</button><button class="chip" data-filter="Celebration" aria-pressed="false">Celebration</button><button class="chip" data-filter="Late Night" aria-pressed="false">Late Night</button><button class="chip" data-filter="Garden" aria-pressed="false">Garden</button><button class="chip" data-filter="Travel" aria-pressed="false">Travel</button>
+    <input class="search" id="search" type="search" placeholder="Search a title, mood, or room…" aria-label="Search tracks">
+  </div>
+  <div id="trackGroups">
+    <div class="room-group" data-room-group="Welcome / Lobby">
+      <h3 class="room-heading">Welcome / Lobby</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-lobby-time" data-room="Welcome / Lobby" data-search="lobby time kevin macleod welcome / lobby calming, grooving, relaxed welcome to the lobby of the future! luxurious automatic ashtrays, and modern green vinyl furnishings set off the shag carpeted walls. enjoy a rusty nail from our cheerful bar staff (with a complimentary cheese and fruit plate before 5pm). we feature prime rib dinners every day that ends in a &quot;y&quot;! remember to tip the bellhops at least 5 cents per bag. enjoy your stay! this was written 2 years before it was published, because i didn&#x27;t have a good enough upright bass sample to make it go.">
+        <div class="swatch" style="background:linear-gradient(120deg,#e8c39a,#e8a2a2)" aria-hidden="true"></div>
+        <h3>Lobby Time</h3>
+        <div class="meta">Kevin MacLeod &middot; Welcome / Lobby &middot; 3:13</div>
+        <p class="feel">Calming, Grooving, Relaxed</p>
+        <details><summary>About this track</summary><p>Welcome to the lobby of the FUTURE! Luxurious automatic ashtrays, and modern green vinyl furnishings set off the shag carpeted walls. Enjoy a Rusty Nail from our cheerful bar staff (with a complimentary cheese and fruit plate before 5pm). We feature prime rib dinners every day that ends in a &quot;y&quot;! Remember to tip the bellhops at least 5 cents per bag. Enjoy your stay! This was written 2 years before it was published, because I didn&#x27;t have a good enough upright bass sample to make it go.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3" data-slug="lobby-time" data-title="Lobby Time" data-room="Welcome / Lobby" aria-label="Play Lobby Time by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Lobby Time&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-easy-lemon" data-room="Welcome / Lobby" data-search="easy lemon kevin macleod welcome / lobby bright, calming, relaxed super non-offending little piece. takes voice-over very well. available in several lengths.">
+        <div class="swatch" style="background:linear-gradient(120deg,#e8c39a,#e8a2a2)" aria-hidden="true"></div>
+        <h3>Easy Lemon</h3>
+        <div class="meta">Kevin MacLeod &middot; Welcome / Lobby &middot; 2:06</div>
+        <p class="feel">Bright, Calming, Relaxed</p>
+        <details><summary>About this track</summary><p>Super non-offending little piece. Takes voice-over very well. Available in several lengths.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3" data-slug="easy-lemon" data-title="Easy Lemon" data-room="Welcome / Lobby" aria-label="Play Easy Lemon by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Easy Lemon&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-pleasant-porridge" data-room="Welcome / Lobby" data-search="pleasant porridge kevin macleod welcome / lobby calming, grooving, relaxed attention in the lobby: the show will begin shortly. please find your seat.  souvenir programs are available for purchase at every entrance. remember to set your bleeping devices to non-bleepie mode. this show features flashing lights, live bats, and almond butter.  if you have a condition  that may cause problems, please see us at the ticket counter for further information. the show will begin shortly!">
+        <div class="swatch" style="background:linear-gradient(120deg,#e8c39a,#e8a2a2)" aria-hidden="true"></div>
+        <h3>Pleasant Porridge</h3>
+        <div class="meta">Kevin MacLeod &middot; Welcome / Lobby &middot; 2:51</div>
+        <p class="feel">Calming, Grooving, Relaxed</p>
+        <details><summary>About this track</summary><p>Attention in the lobby: The show will begin shortly. Please find your seat.  Souvenir programs are available for purchase at every entrance. Remember to set your bleeping devices to non-bleepie mode. This show features flashing lights, live bats, and almond butter.  If you have a condition  that may cause problems, please see us at the ticket counter for further information. The show will begin shortly!</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pleasant%20Porridge.mp3" data-slug="pleasant-porridge" data-title="Pleasant Porridge" data-room="Welcome / Lobby" aria-label="Play Pleasant Porridge by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Pleasant Porridge&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pleasant%20Porridge.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="room-group" data-room-group="Prayer / Meditation">
+      <h3 class="room-heading">Prayer / Meditation</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-meditation-impromptu-01" data-room="Prayer / Meditation" data-search="meditation impromptu 01 kevin macleod prayer / meditation relaxed, calming a single piano impromptu in d flat major, broken into three files for easier downloading. this piece was made because many people were using my music as background for hypnosis and meditation products. this is a very very calming (and long) piano piece designed for just that. there is nothing startling contained in this piece... only light flowing melodies.">
+        <div class="swatch" style="background:linear-gradient(120deg,#b8a8e0,#9fc8e8)" aria-hidden="true"></div>
+        <h3>Meditation Impromptu 01</h3>
+        <div class="meta">Kevin MacLeod &middot; Prayer / Meditation &middot; 3:33</div>
+        <p class="feel">Relaxed, Calming</p>
+        <details><summary>About this track</summary><p>A single piano impromptu in D flat Major, broken into three files for easier downloading. This piece was made because many people were using my music as background for hypnosis and meditation products. This is a very very calming (and long) piano piece designed for just that. There is nothing startling contained in this piece... only light flowing melodies.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3" data-slug="meditation-impromptu-01" data-title="Meditation Impromptu 01" data-room="Prayer / Meditation" aria-label="Play Meditation Impromptu 01 by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Meditation Impromptu 01&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-meditation-impromptu-02" data-room="Prayer / Meditation" data-search="meditation impromptu 02 kevin macleod prayer / meditation relaxed, calming a single piano impromptu in d flat major, broken into three files for easier downloading. this piece was made because many people were using my music as background for hypnosis and meditation products. this is a very very calming (and long) piano piece designed for just that. there is nothing startling contained in this piece... only light flowing melodies.">
+        <div class="swatch" style="background:linear-gradient(120deg,#b8a8e0,#9fc8e8)" aria-hidden="true"></div>
+        <h3>Meditation Impromptu 02</h3>
+        <div class="meta">Kevin MacLeod &middot; Prayer / Meditation &middot; 4:09</div>
+        <p class="feel">Relaxed, Calming</p>
+        <details><summary>About this track</summary><p>A single piano impromptu in D flat Major, broken into three files for easier downloading. This piece was made because many people were using my music as background for hypnosis and meditation products. This is a very very calming (and long) piano piece designed for just that. There is nothing startling contained in this piece... only light flowing melodies.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3" data-slug="meditation-impromptu-02" data-title="Meditation Impromptu 02" data-room="Prayer / Meditation" aria-label="Play Meditation Impromptu 02 by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Meditation Impromptu 02&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-sovereign" data-room="Prayer / Meditation" data-search="sovereign kevin macleod prayer / meditation dark, calming very very good new age piano solo in a minor. you might think 6 minutes is a bit long, but it isn&#x27;t. played on a darkly voiced piano. this piece should in no way be offered for free.">
+        <div class="swatch" style="background:linear-gradient(120deg,#b8a8e0,#9fc8e8)" aria-hidden="true"></div>
+        <h3>Sovereign</h3>
+        <div class="meta">Kevin MacLeod &middot; Prayer / Meditation &middot; 6:12</div>
+        <p class="feel">Dark, Calming</p>
+        <details><summary>About this track</summary><p>Very very good new age piano solo in a minor. You might think 6 minutes is a bit long, but it isn&#x27;t. Played on a darkly voiced piano. This piece should in no way be offered for free.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sovereign.mp3" data-slug="sovereign" data-title="Sovereign" data-room="Prayer / Meditation" aria-label="Play Sovereign by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Sovereign&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sovereign.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="room-group" data-room-group="Celebration">
+      <h3 class="room-heading">Celebration</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-monkeys-spinning-monkeys" data-room="Celebration" data-search="monkeys spinning monkeys kevin macleod celebration bouncy, bright, humorous, uplifting loopable happy light fluffy piece with bright flutes and a bunch of pizzicato strings.">
+        <div class="swatch" style="background:linear-gradient(120deg,#f2c14e,#e88ca2)" aria-hidden="true"></div>
+        <h3>Monkeys Spinning Monkeys</h3>
+        <div class="meta">Kevin MacLeod &middot; Celebration &middot; 2:05</div>
+        <p class="feel">Bouncy, Bright, Humorous, Uplifting</p>
+        <details><summary>About this track</summary><p>Loopable happy light fluffy piece with bright flutes and a bunch of pizzicato strings.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3" data-slug="monkeys-spinning-monkeys" data-title="Monkeys Spinning Monkeys" data-room="Celebration" aria-label="Play Monkeys Spinning Monkeys by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Monkeys Spinning Monkeys&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-life-of-riley" data-room="Celebration" data-search="life of riley kevin macleod celebration bright, relaxed, uplifting mid-tempo cheery music for all!">
+        <div class="swatch" style="background:linear-gradient(120deg,#f2c14e,#e88ca2)" aria-hidden="true"></div>
+        <h3>Life of Riley</h3>
+        <div class="meta">Kevin MacLeod &middot; Celebration &middot; 3:55</div>
+        <p class="feel">Bright, Relaxed, Uplifting</p>
+        <details><summary>About this track</summary><p>Mid-tempo cheery music for all!</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3" data-slug="life-of-riley" data-title="Life of Riley" data-room="Celebration" aria-label="Play Life of Riley by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Life of Riley&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-vivacity" data-room="Celebration" data-search="vivacity kevin macleod celebration bouncy, bright, humorous happy, peppy, vibraphone piece. sounds like the late 1950&#x27;s or early 1960&#x27;s.">
+        <div class="swatch" style="background:linear-gradient(120deg,#f2c14e,#e88ca2)" aria-hidden="true"></div>
+        <h3>Vivacity</h3>
+        <div class="meta">Kevin MacLeod &middot; Celebration &middot; 3:52</div>
+        <p class="feel">Bouncy, Bright, Humorous</p>
+        <details><summary>About this track</summary><p>Happy, peppy, vibraphone piece. Sounds like the late 1950&#x27;s or early 1960&#x27;s.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vivacity.mp3" data-slug="vivacity" data-title="Vivacity" data-room="Celebration" aria-label="Play Vivacity by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Vivacity&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vivacity.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="room-group" data-room-group="Late Night">
+      <h3 class="room-heading">Late Night</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-late-night-radio" data-room="Late Night" data-search="late night radio kevin macleod late night calming, relaxed you know when you&#x27;re at a friend&#x27;s house overnight for an experimental airplane convention and there are people sleeping on various sofas, so you don&#x27;t want to turn on the lights - but then you run your shin smack into the metal coffee table, knocking over 3 mostly empty bottles and somehow breaking your friends glasses? this music is the nice feeling before the coffee table incident.">
+        <div class="swatch" style="background:linear-gradient(120deg,#334155,#5b4b8a)" aria-hidden="true"></div>
+        <h3>Late Night Radio</h3>
+        <div class="meta">Kevin MacLeod &middot; Late Night &middot; 4:24</div>
+        <p class="feel">Calming, Relaxed</p>
+        <details><summary>About this track</summary><p>You know when you&#x27;re at a friend&#x27;s house overnight for an experimental airplane convention and there are people sleeping on various sofas, so you don&#x27;t want to turn on the lights - but then you run your shin smack into the metal coffee table, knocking over 3 mostly empty bottles and somehow breaking your friends glasses? This music is the nice feeling before the coffee table incident.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Late%20Night%20Radio.mp3" data-slug="late-night-radio" data-title="Late Night Radio" data-room="Late Night" aria-label="Play Late Night Radio by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Late Night Radio&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Late%20Night%20Radio.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-night-in-venice" data-room="Late Night" data-search="night in venice kevin macleod late night calming, grooving, relaxed just your run of the mill nice jazz; processed to sound a lot older than it is.">
+        <div class="swatch" style="background:linear-gradient(120deg,#334155,#5b4b8a)" aria-hidden="true"></div>
+        <h3>Night in Venice</h3>
+        <div class="meta">Kevin MacLeod &middot; Late Night &middot; 3:38</div>
+        <p class="feel">Calming, Grooving, Relaxed</p>
+        <details><summary>About this track</summary><p>Just your run of the mill nice jazz; processed to sound a lot older than it is.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20in%20Venice.mp3" data-slug="night-in-venice" data-title="Night in Venice" data-room="Late Night" aria-label="Play Night in Venice by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Night in Venice&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20in%20Venice.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-last-kiss-goodnight" data-room="Late Night" data-search="last kiss goodnight kevin macleod late night calming, relaxed classic 50&#x27;s/60&#x27;s i, iv, iv, v chord progression as in &quot;unchained melody&quot; or &quot;sleepwalk&quot;.">
+        <div class="swatch" style="background:linear-gradient(120deg,#334155,#5b4b8a)" aria-hidden="true"></div>
+        <h3>Last Kiss Goodnight</h3>
+        <div class="meta">Kevin MacLeod &middot; Late Night &middot; 3:06</div>
+        <p class="feel">Calming, Relaxed</p>
+        <details><summary>About this track</summary><p>Classic 50&#x27;s/60&#x27;s I, iv, IV, V chord progression as in &quot;Unchained Melody&quot; or &quot;Sleepwalk&quot;.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Last%20Kiss%20Goodnight.mp3" data-slug="last-kiss-goodnight" data-title="Last Kiss Goodnight" data-room="Late Night" aria-label="Play Last Kiss Goodnight by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Last Kiss Goodnight&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Last%20Kiss%20Goodnight.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="room-group" data-room-group="Garden">
+      <h3 class="room-heading">Garden</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-carefree" data-room="Garden" data-search="carefree kevin macleod garden bouncy, bright, calming, uplifting nothing says &quot;it&#x27;ll be okay&quot; quite like a ukulele.">
+        <div class="swatch" style="background:linear-gradient(120deg,#a8d8b9,#e8e2a2)" aria-hidden="true"></div>
+        <h3>Carefree</h3>
+        <div class="meta">Kevin MacLeod &middot; Garden &middot; 3:25</div>
+        <p class="feel">Bouncy, Bright, Calming, Uplifting</p>
+        <details><summary>About this track</summary><p>Nothing says &quot;It&#x27;ll be okay&quot; quite like a ukulele.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3" data-slug="carefree" data-title="Carefree" data-room="Garden" aria-label="Play Carefree by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Carefree&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-fireflies-and-stardust" data-room="Garden" data-search="fireflies and stardust kevin macleod garden bright, calming, relaxed some beautiful rural americana-type music. i mean, just listen to that!  it is an 8 piece ensemble, and everyone is playing a lot of notes, yet it remains so simple.  okay, the violins aren&#x27;t playing that many notes... had to pick up the 2nd violin off the waiver wires, and there wasn&#x27;t enough time to get her up to speed on the offense for this piece. so we made an executive decision, and kept things simple. we should still be able to get some good yardage here, and hope to win on defense.">
+        <div class="swatch" style="background:linear-gradient(120deg,#a8d8b9,#e8e2a2)" aria-hidden="true"></div>
+        <h3>Fireflies and Stardust</h3>
+        <div class="meta">Kevin MacLeod &middot; Garden &middot; 4:15</div>
+        <p class="feel">Bright, Calming, Relaxed</p>
+        <details><summary>About this track</summary><p>Some beautiful rural americana-type music. I mean, just listen to that!  It is an 8 piece ensemble, and everyone is playing a lot of notes, yet it remains so simple.  Okay, the violins aren&#x27;t playing that many notes... had to pick up the 2nd violin off the waiver wires, and there wasn&#x27;t enough time to get her up to speed on the offense for this piece. So we made an executive decision, and kept things simple. We should still be able to get some good yardage here, and hope to win on defense.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fireflies%20and%20Stardust.mp3" data-slug="fireflies-and-stardust" data-title="Fireflies and Stardust" data-room="Garden" aria-label="Play Fireflies and Stardust by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Fireflies and Stardust&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fireflies%20and%20Stardust.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-sunshine" data-room="Garden" data-search="sunshine kevin macleod garden bright, calming, relaxed a bright piece with piano and rhythm guitar throughout.  kit and bass in the background.  main melody carried by piano.">
+        <div class="swatch" style="background:linear-gradient(120deg,#a8d8b9,#e8e2a2)" aria-hidden="true"></div>
+        <h3>Sunshine</h3>
+        <div class="meta">Kevin MacLeod &middot; Garden &middot; 3:22</div>
+        <p class="feel">Bright, Calming, Relaxed</p>
+        <details><summary>About this track</summary><p>A bright piece with piano and rhythm guitar throughout.  Kit and Bass in the background.  Main melody carried by Piano.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sunshine%20A.mp3" data-slug="sunshine" data-title="Sunshine" data-room="Garden" aria-label="Play Sunshine by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Sunshine&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sunshine%20A.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="room-group" data-room-group="Travel">
+      <h3 class="room-heading">Travel</h3>
+      <div class="grid">
+      <article class="card track-card" id="track-samba-isobel" data-room="Travel" data-search="samba isobel kevin macleod travel bright, grooving, relaxed do you eat dinner with no amuse bouche? then you are not classy enough for this high energy background masterpiece. it exceeds all classiness classifications. it can seem cheery, but that&#x27;s really just more classiness. the slightly lazy bass player? classy.">
+        <div class="swatch" style="background:linear-gradient(120deg,#0e7c7b,#f2c14e)" aria-hidden="true"></div>
+        <h3>Samba Isobel</h3>
+        <div class="meta">Kevin MacLeod &middot; Travel &middot; 4:10</div>
+        <p class="feel">Bright, Grooving, Relaxed</p>
+        <details><summary>About this track</summary><p>Do you eat dinner with no amuse bouche? Then you are not classy enough for this high energy background masterpiece. It exceeds all classiness classifications. It can seem cheery, but that&#x27;s really just more classiness. The slightly lazy bass player? Classy.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Samba%20Isobel.mp3" data-slug="samba-isobel" data-title="Samba Isobel" data-room="Travel" aria-label="Play Samba Isobel by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Samba Isobel&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Samba%20Isobel.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-tango-de-manzana" data-room="Travel" data-search="tango de manzana kevin macleod travel bouncy, bright, dark, intense a tango in 2 chords.">
+        <div class="swatch" style="background:linear-gradient(120deg,#0e7c7b,#f2c14e)" aria-hidden="true"></div>
+        <h3>Tango de Manzana</h3>
+        <div class="meta">Kevin MacLeod &middot; Travel &middot; 3:02</div>
+        <p class="feel">Bouncy, Bright, Dark, Intense</p>
+        <details><summary>About this track</summary><p>A tango in 2 chords.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tango%20de%20Manzana.mp3" data-slug="tango-de-manzana" data-title="Tango de Manzana" data-room="Travel" aria-label="Play Tango de Manzana by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Tango de Manzana&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tango%20de%20Manzana.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      <article class="card track-card" id="track-enchanted-journey" data-room="Travel" data-search="enchanted journey kevin macleod travel bright, calming, mystical, uplifting a harp solo in several distinct sections. it works well as a contained piece, but also contains several smaller sections that stand alone.">
+        <div class="swatch" style="background:linear-gradient(120deg,#0e7c7b,#f2c14e)" aria-hidden="true"></div>
+        <h3>Enchanted Journey</h3>
+        <div class="meta">Kevin MacLeod &middot; Travel &middot; 4:30</div>
+        <p class="feel">Bright, Calming, Mystical, Uplifting</p>
+        <details><summary>About this track</summary><p>A harp solo in several distinct sections. It works well as a contained piece, but also contains several smaller sections that stand alone.</p></details>
+        <div class="spacer"></div>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Journey.mp3" data-slug="enchanted-journey" data-title="Enchanted Journey" data-room="Travel" aria-label="Play Enchanted Journey by Kevin MacLeod"></audio>
+        <p class="credit">&quot;Enchanted Journey&quot; Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/</p>
+        <p class="source-line"><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Journey.mp3" target="_blank" rel="noopener">Source MP3 at Incompetech &#8599;</a></p>
+      </article>
+      </div>
+    </div>
+  </div>
+  <p class="empty" id="empty">No track matches that search yet. Try “lobby”, “piano”, “garden”, or “Venice”.</p>
+</section>
+
+<section id="backgrounds">
+  <h2>Matte rainbow &amp; 3D backgrounds</h2>
+  <p class="section-note">Soft matted colour for website rooms, book pages and cards. Download any one as a 1920&times;1080 picture, or copy its colours for a web page. Move your pointer over a tile to feel the depth.</p>
+  <div class="grid" id="bgGrid"></div>
+</section>
+
+<section id="sources">
+  <h2>Where to find more — 6 sources</h2>
+  <p class="section-note">Checked December 9, 2026. “Free” always comes with a licence — read the limits before a track goes on a site, and keep the source record with the file. Only Incompetech tracks are in this catalog so far; the other five are listed with the honest reason nothing has been pulled from them yet.</p>
+  <div class="sources">
+    <article class="source"><div><h3>Incompetech — Kevin MacLeod</h3><p>Elevator music, jazz, ambient and film-style instrumentals. Direct MP3 downloads, no account. All 18 tracks in this catalog come from here.</p><p class="license">CC BY 4.0 on nearly all tracks — free for commercial use WITH attribution. A paid Standard License (from $30/track) removes the credit requirement.</p></div>
+    <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Open source &#8599;</a></article>
+    <article class="source"><div><h3>Pixabay Music</h3><p>A large library of music for websites and videos.</p><p class="license">Pixabay Content License — free for commercial use, attribution not required by Pixabay. No standalone resale or redistribution of the file itself; cannot be used as a trademark. Not yet downloaded from here: Pixabay blocks direct download from this machine, so tracks must be picked in a browser visit. Some Pixabay tracks are registered in YouTube Content ID and can draw a claim on YouTube (not on a website).</p></div>
+    <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Open source &#8599;</a></article>
+    <article class="source"><div><h3>YouTube Audio Library</h3><p>Copyright-safe music inside YouTube Studio, monetizable with no Content ID claims.</p><p class="license">Two licence types per track — the standard YouTube Audio Library License (attribution not required) or CC BY 4.0 (attribution required). Check which one each track carries. Not yet downloaded from here: it requires sign-in to YouTube Studio.</p></div>
+    <a href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener">Open source &#8599;</a></article>
+    <article class="source"><div><h3>Free Music Archive</h3><p>Independent music across jazz, classical, electronic and more.</p><p class="license">Licence varies per track — only CC BY, CC BY-SA and CC0 allow commercial use. Any NC tag means no commercial use, and ND tracks cannot be used as a soundtrack. Check the licence line on each track page before downloading. No tracks pulled yet — each licence must be checked track by track in the browser.</p></div>
+    <a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Open source &#8599;</a></article>
+    <article class="source"><div><h3>Bensound</h3><p>Polished background instrumentals.</p><p class="license">Free License with Attribution — free download, attribution text required (one text per video), covering online videos and live streams free to watch, including monetized YouTube. Limit: the free licence does not clearly cover website background music, podcasts, audiobooks or client work — those need paid licences — and it is described as revocable. No Bensound tracks in this catalog until website use is confirmed.</p></div>
+    <a href="https://www.bensound.com/" target="_blank" rel="noopener">Open source &#8599;</a></article>
+    <article class="source"><div><h3>Uppbeat</h3><p>Royalty-free music and sound effects by real artists.</p><p class="license">Free tier is very limited: 3 downloads upfront, +1 per month, 25% of the catalog, own channels only, credit required per track, account required. No client or business work on the free tier — listed for reference only.</p></div>
+    <a href="https://uppbeat.io/" target="_blank" rel="noopener">Open source &#8599;</a></article>
+  </div>
+</section>
+
+<section id="procedure">
+  <h2>The procedure, every time</h2>
+  <p class="section-note">So anyone can do it the same way, and every good find keeps its source.</p>
+  <ol class="steps">
+    <li>Pick for the room<span>Welcome, prayer, celebration, late night, garden, or travel?</span></li>
+    <li>Check the licence<span>Credit needed? Commercial use allowed?</span></li>
+    <li>Save the source<span>Title, author, library, date downloaded.</span></li>
+    <li>Keep the proof<span>Licence text or certificate with the file.</span></li>
+    <li>Credit where asked<span>Exact words, where people can find them.</span></li>
+  </ol>
+</section>
+
+<footer>AMA Free Music Catalog &middot; Sound for every room, colour for every page. Music by Kevin MacLeod (incompetech.com), CC BY 4.0.</footer>
+</div>
+
+<script>
+var BACKGROUNDS=[
+{name:"Matte Rainbow Dawn",use:"Entrances, covers, welcome pages",stops:["#e8a2a2","#e8c39a","#e8e2a2","#a8d8b9","#9fc8e8","#b8a8e0"]},
+{name:"Teal & Gold Matte",use:"Book pages and cards",stops:["#0e7c7b","#3aa79f","#d4a017","#f2c14e"]},
+{name:"Moon Violet Matte",use:"Night, Luna, reading rooms",stops:["#2b2350","#5b4b8a","#b8a8e0","#e0a8c8"]},
+{name:"Jamaica Green & Gold",use:"Mojiba and island pages",stops:["#14532d","#2e7d4f","#d4a017","#f2e2a2"]},
+{name:"Ocean Matte",use:"Rest, healing, water",stops:["#0b3b5e","#0e7c7b","#7fc8bc","#cfe8ef"]},
+{name:"Tea Rose Matte",use:"Visits, family, gentle pages",stops:["#e0a8c8","#eec9d8","#e8e2a2","#a8d8b9"]},
+{name:"3D Lantern Depth",use:"Teaching and show-off pages",stops:["#f2c14e","#e88ca2","#8a6fd6","#2b2350"]},
+{name:"3D Rainbow Steps",use:"Galleries and catalog covers",stops:["#d96c6c","#e8a24e","#e8d44e","#5cb87a","#4e8ac8","#8a6fd6"]}
+];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+document.getElementById("bgGrid").innerHTML=BACKGROUNDS.map(function(b,i){
+ var css="linear-gradient(120deg,"+b.stops.join(",")+")";
+ return '<article class="card bg-card"><div class="bg-preview" data-tilt style="background:'+css+'" role="img" aria-label="'+esc(b.name)+' background preview"></div>'
+ +'<div class="bg-body"><h3>'+esc(b.name)+'</h3><p>'+esc(b.use)+'</p><div class="meta">'+b.stops.join(" &middot; ")+'</div>'
+ +'<div class="bg-actions"><button data-download="'+i+'">Download PNG</button><button data-copy="'+i+'">Copy colours</button></div></div></article>';
+}).join("");
+
+/* Filters + search over the 18 track cards */
+var activeFilter="all";
+function applyFilter(){
+ var q=document.getElementById("search").value.trim().toLowerCase(),shown=0;
+ document.querySelectorAll(".track-card").forEach(function(card){
+   var ok=(activeFilter==="all"||card.dataset.room===activeFilter)&&(!q||card.dataset.search.indexOf(q)>-1);
+   card.style.display=ok?"":"none"; if(ok)shown++;
+ });
+ document.querySelectorAll("[data-room-group]").forEach(function(group){
+   var any=false;
+   group.querySelectorAll(".track-card").forEach(function(c){if(c.style.display!=="none")any=true});
+   group.style.display=any?"":"none";
+ });
+ document.getElementById("empty").style.display=shown?"none":"block";
+}
+document.querySelectorAll("[data-filter]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+   activeFilter=btn.dataset.filter;
+   document.querySelectorAll("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+   applyFilter();
+ });
+});
+document.getElementById("search").addEventListener("input",applyFilter);
+
+/* One track at a time; now-playing bar follows the real <audio> elements */
+var audios=Array.prototype.slice.call(document.querySelectorAll("audio[data-slug]"));
+function setNow(audio){
+ var bar=document.getElementById("nowBar");
+ bar.classList.toggle("playing",!!audio);
+ document.getElementById("nowTitle").textContent=audio?("Now playing: "+audio.dataset.title):"Pick a track — press play";
+ document.getElementById("nowMeta").textContent=audio?(audio.dataset.room+" · Kevin MacLeod · CC BY 4.0"):"Previews stream from Incompetech";
+}
+audios.forEach(function(audio){
+ audio.addEventListener("play",function(){
+   audios.forEach(function(other){if(other!==audio&&!other.paused)other.pause()});
+   setNow(audio);
+ });
+ audio.addEventListener("pause",function(){if(audios.every(function(a){return a.paused}))setNow(null)});
+ audio.addEventListener("ended",function(){setNow(null)});
+});
+document.getElementById("stopAll").addEventListener("click",function(){
+ audios.forEach(function(a){a.pause()}); setNow(null);
+});
+document.querySelectorAll("[data-play-slug]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+   var audio=document.querySelector('audio[data-slug="'+btn.dataset.playSlug+'"]');
+   if(!audio)return;
+   var card=document.getElementById("track-"+btn.dataset.playSlug);
+   if(card&&card.style.display==="none"){
+     activeFilter="all";document.getElementById("search").value="";
+     document.querySelectorAll("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.filter==="all"?"true":"false")});
+     applyFilter();
+   }
+   if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+   audio.play();
+ });
+});
+
+/* Background download + copy + tilt */
+document.querySelectorAll("[data-download]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+   var b=BACKGROUNDS[+btn.dataset.download],c=document.createElement("canvas");c.width=1920;c.height=1080;
+   var x=c.getContext("2d"),g=x.createLinearGradient(0,0,1920,1080);
+   b.stops.forEach(function(s,i){g.addColorStop(i/(b.stops.length-1),s)});
+   x.fillStyle=g;x.fillRect(0,0,1920,1080);
+   var r=x.createRadialGradient(480,220,50,480,220,900);r.addColorStop(0,"rgba(255,255,255,0.45)");r.addColorStop(1,"rgba(255,255,255,0)");
+   x.fillStyle=r;x.fillRect(0,0,1920,1080);
+   var r2=x.createRadialGradient(1600,920,50,1600,920,900);r2.addColorStop(0,"rgba(0,0,0,0.20)");r2.addColorStop(1,"rgba(0,0,0,0)");
+   x.fillStyle=r2;x.fillRect(0,0,1920,1080);
+   var a=document.createElement("a");a.download=b.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";a.href=c.toDataURL("image/png");a.click();
+ });
+});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+   var b=BACKGROUNDS[+btn.dataset.copy],text="background: linear-gradient(120deg, "+b.stops.join(", ")+");";
+   function done(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy colours"},1600)}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done)}else{done()}
+ });
+});
+document.querySelectorAll("[data-tilt]").forEach(function(el){
+ el.addEventListener("pointermove",function(e){
+   var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+   el.style.transform="perspective(700px) rotateY("+(px*10)+"deg) rotateX("+(-py*10)+"deg) scale(1.03)";
+ });
+ el.addEventListener("pointerleave",function(){el.style.transform=""});
+});
+</script>
+</body>
+</html>

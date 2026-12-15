@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Best AI Video Deal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f7f5f1; --surface:#ffffff; --surface2:#efede8; --ink:#1c1914; --muted:#6b655a;
+    --line:#ddd8cd; --accent:#166534; --accent-bg:#dcfce7; --warm:#9a3412; --warm-bg:#ffedd5;
+    --gold:#92400e; --danger:#991b1b; --danger-bg:#fee2e2; --chip:#e7e2d6;
+    --shadow:0 1px 3px rgba(28,25,20,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131210; --surface:#1e1c19; --surface2:#262320; --ink:#f0ece3; --muted:#a8a196;
+      --line:#3a362f; --accent:#4ade80; --accent-bg:#14532d; --warm:#fdba74; --warm-bg:#431407;
+      --gold:#fbbf24; --danger:#fca5a5; --danger-bg:#450a0a; --chip:#2e2b26;
+      --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.55}
+  a{color:inherit;text-underline-offset:3px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 56px}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+  h2{font-size:1.65rem;margin-bottom:6px}
+  h3{font-size:1.2rem}
+  p{margin:0}
+  .small{font-size:.86rem;color:var(--muted)}
+  .src{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.5}
+  .src a{word-break:break-all}
+
+  /* Verdict */
+  .verdict{padding:28px 0 8px}
+  .verdict-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--warm)}
+  .verdict h1{font-size:2.35rem;max-width:14em;margin:10px 0 12px}
+  .verdict h1 em{font-style:normal;color:var(--accent)}
+  .verdict-lede{font-size:1.08rem;max-width:42em;color:var(--ink)}
+  .verdict-lede strong{font-weight:700}
+  .fact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+  .fact b{display:block;font-size:1.35rem;line-height:1.1;font-family:"Newsreader",Georgia,serif}
+  .fact span{font-size:.84rem;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+  .fact.hot{border-color:var(--warm);background:var(--warm-bg)}
+  .meta-line{margin-top:12px;font-size:.82rem;color:var(--muted)}
+
+  section{margin-top:36px}
+  .sec-head{margin-bottom:14px}
+  .sec-head p{color:var(--muted);max-width:44em;margin-top:4px}
+
+  /* Steps */
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+  .step-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+  .step h3{font-size:1.05rem;font-family:"Archivo",sans-serif;font-weight:700}
+  .step p{color:var(--muted);font-size:.95rem;margin-top:3px}
+  .step p strong{color:var(--ink)}
+  .price-tag{font-weight:700;color:var(--accent)}
+
+  /* Filters + calculator */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .filter-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:40px}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .calc{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .calc label{font-weight:600;font-size:.92rem;display:block;margin-bottom:8px}
+  .calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .calc input[type="number"]{width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+  .calc select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+  .calc-out{font-size:.93rem;margin-top:10px;color:var(--muted)}
+  .calc-out strong{color:var(--ink)}
+
+  /* Ranking cards */
+  .rank-grid{display:grid;gap:12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .card.top{border:2px solid var(--accent)}
+  .card-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .rank-badge{flex:0 0 auto;background:var(--ink);color:var(--bg);font-weight:700;font-size:.82rem;border-radius:999px;padding:4px 10px;margin-top:2px}
+  .card.top .rank-badge{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.card.top .rank-badge{color:#052e16}}
+  .card h3{font-size:1.35rem}
+  .card .sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+  .badge-deal{background:var(--warm-bg);color:var(--warm)}
+  .badge-free{background:var(--accent-bg);color:var(--accent)}
+  .badge-ended{background:var(--chip);color:var(--muted)}
+  .badge-risk{background:var(--danger-bg);color:var(--danger)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .stat{background:var(--surface2);border-radius:8px;padding:10px}
+  .stat dt{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat dd{margin:3px 0 0;font-weight:700;font-size:.98rem;line-height:1.3}
+  .stat dd small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .card ul{margin:8px 0 0;padding-left:18px}
+  .card li{margin:4px 0;font-size:.95rem}
+  .card li::marker{color:var(--muted)}
+  .verdict-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem}
+  .verdict-line strong{color:var(--accent)}
+  .hidden-card{display:none}
+
+  /* Deal table as stacked rows */
+  .deals{display:grid;gap:8px}
+  .deal-row{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .deal-row p{font-size:.93rem}
+  .deal-row p span{color:var(--muted);display:block;font-size:.86rem;margin-top:2px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .note-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+  .note-box h3{font-family:"Archivo",sans-serif;font-size:1rem;margin-bottom:8px}
+  .note-box ul{margin:0;padding-left:18px}
+  .note-box li{margin:5px 0;font-size:.93rem}
+  .open-q{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:16px}
+  .open-q li{margin:6px 0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+  footer ul{columns:2;column-gap:28px;margin:8px 0 0;padding-left:18px;font-size:.82rem;color:var(--muted)}
+  footer li{margin:4px 0;break-inside:avoid}
+  footer a{word-break:break-all}
+
+  @media (max-width:640px){
+    .verdict h1{font-size:1.95rem}
+    .fact-strip{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .two-col{grid-template-columns:1fr}
+    footer ul{columns:1}
+    .deal-row{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- VERDICT -->
+  <div class="verdict">
+    <div class="verdict-kicker">Researched 4–5 Dec 2026 · Prices in USD, before tax</div>
+    <h1>Kling first. Test Seedance for <em>$0.29</em> the same day.</h1>
+    <p class="verdict-lede">You asked for the cheapest path to high-quality, movie-style clips <strong>longer than 30 seconds</strong> that you can splice together — ideally unlimited, or on a Black Friday–style deal or trial. The honest answer: <strong>no tool offers unlimited high-quality generation of &gt;30-second clips.</strong> Only three tools even make a true 30-second single take — Kling 4.0, Seedance 2.5, and Wan 3.0 — and Kling is the best fit for natural acting, walking through doors, and dancing, with the strongest character consistency.</p>
+    <div class="fact-strip">
+      <div class="fact hot"><b>No unlimited 30s plan</b><span>The only true unlimited plan found is Hailuo Max at $216/mo — and it is unlimited only on older Hailuo 2.0 / 2.3 models capped at 10s. It does not solve the long-scene goal.</span></div>
+      <div class="fact"><b>30s</b><span>Longest single take available — Kling 4.0, Seedance 2.5, and Wan 3.0. Everything else is 8–15s and forces heavy splicing.</span></div>
+      <div class="fact"><b>$0.29</b><span>Cheapest real test: Dreamina Basic first month (98% off) for Seedance 2.5. Then $15/mo — cancel before renewal if it doesn't fit.</span></div>
+    </div>
+    <p class="meta-line">Vendor pricing pages are script-gated and change fast — re-check every price at checkout. Where sources disagreed, both figures are shown below.</p>
+  </div>
+
+  <!-- DO THIS -->
+  <section aria-labelledby="do-this">
+    <div class="sec-head"><h2 id="do-this">Do this, in order</h2><p>The recommended path from the research — free tests today, the 29¢ test next, then one paid plan.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h3>Today — test free first</h3><p><strong>Google Flow</strong> — 50 credits/day free (5 Veo 3.1 Lite clips/day) for quality. <strong>Dreamina free</strong> — 120 credits/day (Seedance 2.0) for motion. Plus Kling's free tier. Note: Veo Fast / Quality leave Flow on <strong>5 Dec 2026</strong>, leaving only Lite in Flow — so test Flow today if you want the higher tiers there.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h3>Cheapest real test of a 30s model — <span class="price-tag">$0.29</span></h3><p><strong>Dreamina Basic, first month $0.29</strong> (98% off, eligible new US accounts paying by card/PayPal; $9 by other methods; no published end date). 1,575 credits ≈ 43 seconds of Seedance 2.5 at 720p, or ~18 × 5s Seedance 2.0 clips. Renews at $15/mo.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h3>If Kling's Black Friday price is still live at checkout, lock it in</h3><p><strong>Kling Standard annual — $60 for the first year</strong> (50% off), or $6.50/mo for the first 3 months monthly (35% off). End date is disputed — one source says 3 Dec, another says 13 Dec — so verify at checkout today. This is the cheapest entry to 30s native takes with the strongest character-consistency system.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><h3>Upgrade only when credits run out</h3><p>Kling Pro is <strong>$32.56/mo for 3,000 credits</strong> (Standard is 660). Don't buy the bigger plan until the smaller one actually runs dry.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div><h3>For sustained high volume, compare on keeper rate</h3><p>Higgsfield's Wan 3.0 is ~3× cheaper per second at 720p than Kling on API rates, but Kling 4.0's motion and consistency are the reason to pay more for acting and dancing scenes. There is no unlimited high-quality route — <strong>budget per finished minute, not per month</strong>, and allow 2–4× for retakes.</p></div></div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section aria-labelledby="ranking">
+    <div class="sec-head"><h2 id="ranking">Ranked for your goal</h2><p>High-volume, high-quality clips over 30 seconds, spliced into longer scenes. Cost per minute is arithmetic from the cited per-second / per-credit rates and assumes every take is a keeper — in practice budget 2–4× for retakes.</p></div>
+
+    <div class="calc" aria-label="Splice calculator">
+      <label for="sceneLen">Splice calculator — how many takes for one continuous-feeling scene?</label>
+      <div class="calc-row">
+        <span>Scene length</span>
+        <input type="number" id="sceneLen" value="90" min="10" max="600" step="10">
+        <span>seconds</span>
+        <select id="retakeSel" aria-label="Retake allowance">
+          <option value="1">Keepers only (×1)</option>
+          <option value="2" selected>With retakes (×2)</option>
+          <option value="3">With retakes (×3)</option>
+          <option value="4">With retakes (×4)</option>
+        </select>
+      </div>
+      <p class="calc-out" id="calcOut" aria-live="polite"></p>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Filter tools">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All 9 tools</button>
+      <button class="filter-btn" data-filter="long" aria-pressed="false">Only true 30s takes</button>
+      <button class="filter-btn" data-filter="free" aria-pressed="false">Free to test</button>
+    </div>
+
+    <div class="rank-grid" id="rankGrid">
+
+      <!-- 1 KLING -->
+      <article class="card top" data-tags="long free">
+        <div class="card-head"><div><h3>Kling 4.0</h3><p class="sub">Kuaishou · via kling.ai direct</p></div><span class="rank-badge">#1 — BEST FIT</span></div>
+        <p style="margin-top:8px"><span class="badge badge-deal">Black Friday — end date disputed, check today</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$8.80/mo<small>Standard · 660 credits/mo</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>30s<small>3–30s, 1s steps</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No</dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$9.42 <small>720p API · $14.10 at 1080p</small></dd></div>
+        </dl>
+        <ul>
+          <li><strong>Why it wins:</strong> the only flagship here that natively generates 3–30s in one take, with native stereo audio, lip sync and dialogue in 9+ languages.</li>
+          <li><strong>Same character across clips:</strong> Omni Reference — up to 15 reference assets (10 images, 5 videos ≤30s total, 7 elements incl. 3 video elements, 3 voice profiles), role-tagging like “@Image1 = preserve face / hairstyle / clothing,” plus up to 10 keyframes.</li>
+          <li><strong>Vertical:</strong> Yes — 21:9 / 16:9 / 1:1 / <strong>9:16</strong> / Auto. 1080p / 4K, watermark removal and commercial use start on Standard.</li>
+          <li><strong>Other plans:</strong> Pro $32.56/mo (3,000 credits); Premier from ~$80.96–$181.99/mo (8,000–18,000 credits, selectable to 38,000); Ultra+ $544.99/mo (57,000). Annual: Standard $79.20/yr, Pro $293.04/yr. Monthly credits expire after 31 days.</li>
+          <li><strong>Deal:</strong> Black Friday — 50% off first-year annual (Standard $60/yr) / 35% off first 3 months monthly (Standard $6.50/mo). Sources disagree on the end date — see Deals below.</li>
+          <li><strong>Watch out:</strong> Video Extension “up to 2 minutes” is marked <em>“(Coming soon)”</em> in the official guide — do not count on it yet. Free Basic is watermarked and limited (one tracker says ~66 credits/day, 5s cap — unverified against the official page; treat as a demo).</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Best fit — longest take + best motion + strongest references + cheapest flagship entry. <strong>But:</strong> the consumer per-clip credit cost on kling.ai itself was <strong>not verified</strong> — confirm the credit rate in-app before committing to a big plan.</p>
+        <p class="src">Sources: API pricing verified live 4 Dec 2026 — <a href="https://kling.ai/dev/pricing">kling.ai/dev/pricing</a> (Kling 4.0: 1.0 unit/s at 720p, 1.5 at 1080p, 3.5 at 4K, no input video; dollar value of a unit not stated on that page). API benchmark $0.235/s at 1080p ($7.05 per 30s), $0.157/s at 720p — <a href="https://dev.runwayml.com/learn/ai-video-api-pricing">dev.runwayml.com/learn/ai-video-api-pricing</a> (current 5 Dec 2026). Features — <a href="https://kling.ai/quickstart/kling-4-model-user-guide">kling.ai/quickstart/kling-4-model-user-guide</a> (crawled 5 Dec 2026). Consumer pricing (secondary trackers, Nov–Dec 2026) — <a href="https://blog.kreativemedia.io/kling-review/">blog.kreativemedia.io/kling-review</a>, <a href="https://fruitpunch.ai/review/kling-ai">fruitpunch.ai/review/kling-ai</a>, <a href="https://www.dapols.com/tools/kling">dapols.com/tools/kling</a>.</p>
+      </article>
+
+      <!-- 2 SEEDANCE -->
+      <article class="card" data-tags="long free">
+        <div class="card-head"><div><h3>Seedance 2.5 via Dreamina</h3><p class="sub">ByteDance · Dreamina</p></div><span class="rank-badge">#2</span></div>
+        <p style="margin-top:8px"><span class="badge badge-deal">$0.29 first month — no published end date</span> &nbsp;<span class="badge badge-free">Free: 120 credits/day</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$0.29 first mo<small>Then Basic $15/mo · 1,575 credits</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>30s<small>4–30s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No<small>Promo windows only</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$21 <small>720p on Basic · $13.86 API</small></dd></div>
+        </dl>
+        <ul>
+          <li>Also makes true 4–30s single takes, with native audio and up to <strong>50 references</strong> (30 images, 10 video, 10 audio). 9:16 supported.</li>
+          <li>Cost: Seedance 2.5 is 37 credits/s at 720p on Dreamina → Basic buys ~43s/mo (~$0.35/s, $1.76 per 5s). Seedance 2.0 is 17 credits/s, Fast 8, Mini 5. API (BytePlus): $0.231/s at 720p, $0.569/s at 1080p ($6.93 / $17.06 per 30s).</li>
+          <li>Other plans: Standard $36/mo (3,885 credits); Advanced $159 (17,600); Ultra $520 (59,000). Free US accounts get 120 credits/day on Seedance 2.0. Dreamina long-video beta up to 180s exists but is not on the API.</li>
+          <li>Promo “Unlimited Generation” windows are personal-use only and exclude Agent / Drama workflows — don't count them as unlimited.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Cheapest test of a 30s model, with 50 references — but expensive per second after month 1.</p>
+        <p class="src">Sources: <a href="https://www.ai-media-studio.com/dreamina-pricing">ai-media-studio.com/dreamina-pricing</a> (verified 4 Nov 2026); <a href="https://videofreetier.com/posts/dreamina-seedance-2-0-price/">videofreetier.com</a> (12 Nov 2026); <a href="https://jusnod.com/ai-video-models/seedance-2-5">jusnod.com/ai-video-models/seedance-2-5</a> (checked 10 Nov 2026); <a href="https://kreatorflow.ai/seedance-pricing">kreatorflow.ai/seedance-pricing</a> (updated 3 Dec 2026).</p>
+      </article>
+
+      <!-- 3 WAN -->
+      <article class="card" data-tags="long">
+        <div class="card-head"><div><h3>Wan 3.0 via Higgsfield</h3><p class="sub">Alibaba model · Higgsfield bundles several models in one plan</p></div><span class="rank-badge">#3</span></div>
+        <p style="margin-top:8px"><span class="badge badge-ended">Black Friday ended 1 Dec</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$15/mo<small>Starter · 200 credits</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>30s<small>2–30s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No<small>7-day window ended Oct 2026</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$2.70 <small>720p, Ultra billed yearly</small></dd></div>
+        </dl>
+        <ul>
+          <li><strong>Cheapest per finished second found on a subscription:</strong> Wan 3.0 is 7.5 credits per 5s at 720p (1.5/s), 15 at 1080p. On Higgsfield Ultra billed yearly ($90/mo for 3,000 credits) that's about $0.045/s at 720p; on Plus monthly about $0.074/s.</li>
+          <li>Plans: Starter $15/mo (200 credits); Plus $49/mo ($39 annual, 1,000); Ultra $129/mo ($90 annual, 3,000). One plan also bundles Kling 4.0 (12.5 credits / 5s at 720p on Higgsfield), Seedance 2.5 and Veo 3.1.</li>
+          <li>No unlimited Wan 3.0 now — Higgsfield's 7-day unlimited window ended in Oct 2026. Black Friday up to 75% off annual ended 1 Dec 2026.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Cheapest per second + a multi-model bundle — but quality and consistency are a step below Kling / Seedance for acting.</p>
+        <p class="src">Sources: <a href="https://falconvid.ai/blog/higgsfield-ai-review-faceless-youtube-channel">falconvid.ai/blog/higgsfield-ai-review</a> (read 2 Dec 2026); <a href="https://aliteq.com/best-ai-video-generator-for-long-videos">aliteq.com/best-ai-video-generator-for-long-videos</a>; unlimited window — <a href="https://vidfare.com/guides/wan-3-0-unlimited/">vidfare.com/guides/wan-3-0-unlimited</a> (checked 4 Dec 2026).</p>
+      </article>
+
+      <!-- 4 HAILUO -->
+      <article class="card" data-tags="">
+        <div class="card-head"><div><h3>Hailuo — MiniMax H3 / Hailuo 2.3</h3><p class="sub">MiniMax</p></div><span class="rank-badge">#4</span></div>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$10.50/mo<small>Standard · 1,000 credits</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>15s<small>H3: 4–15s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>Yes — old models only<small>See below</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$3.54 <small>H3 768p on Pro · $6.12 at 2K</small></dd></div>
+        </dl>
+        <ul>
+          <li><strong>The only true unlimited plan found:</strong> Max ($216/mo, $184 annual) adds unlimited generations on Hailuo 1.0, 2.0 and 2.3 after credits run out; Ultra ($124.99) adds unlimited Hailuo 1.0. <strong>H3 — the current flagship — is never unlimited.</strong></li>
+          <li>Plans: Free $0 (0 credits/mo, 150 one-time sign-up credits = six 6s 768p Hailuo 2.3 clips); Standard $10.50/mo (list $14.99; another tracker shows a $7.99 promo) 1,000 credits; Pro $38 (4,500); Master $89 (10,500); Ultra $124.99 (12,000); Max $216 (27,000). Credits expire monthly; payments non-refundable.</li>
+          <li>Hailuo 2.3 costs 25 credits / 6s at 768p, 50 / 10s, 80 / 6s at 1080p → Standard = 40 × 6s clips/mo. H3 is ~$0.047–0.059/s at 768p and $0.081–0.102/s at 2K on Pro monthly — the cheapest per finished second among consumer plans in this set. API: H3 from $0.025/s (480p Lite).</li>
+          <li>H3 Omni Reference takes up to 12 files (9 images, 3 video, 3 audio); native stereo sound, dialogue in 11 languages; aspect ratios include 9:16. Ongoing promo pricing (30% off list) on Standard / Pro / Master — no separate Black Friday deal found.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Good for volume of short clips — but the 15s cap and an unlimited tier that excludes the best model block the long-scene goal.</p>
+        <p class="src">Sources (26 Nov 2026 pricing): <a href="https://honeyvid.ai/learn/hailuo-ai-free/">honeyvid.ai/learn/hailuo-ai-free</a> (updated 3 Dec 2026); <a href="https://keenverdict.com/review/hailuo-ai">keenverdict.com/review/hailuo-ai</a>.</p>
+      </article>
+
+      <!-- 5 PIKA -->
+      <article class="card" data-tags="">
+        <div class="card-head"><div><h3>Pika</h3><p class="sub">Relaunched Sep 2026 · Pika 2.5 / H3 Flex</p></div><span class="rank-badge">#5</span></div>
+        <p style="margin-top:8px"><span class="badge badge-ended">Black Friday ended 2 Dec</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$10/mo<small>Starter ($8 annual) · 600 credits</small></dd></div>
+          <div class="stat"><dt>Max length</dt><dd>30s multi-shot<small>Single clips ~5–10s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No<small>Old plan is legacy</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$23 <small>Kling 4.0 via Pika, Starter</small></dd></div>
+        </dl>
+        <ul>
+          <li>Plans (rechecked 4 Dec 2026): Free $0 — no monthly credits (credit packs only, 60 credits / $1), no commercial licence; Starter $10/mo (600 credits); Creator $35 ($28 annual, 2,600); Fancy from $95 ($76, 8,550+).</li>
+          <li>The “30s” here is <strong>Video Studio multi-shot assembly, not one continuous 30s take</strong> like Kling / Seedance. Per-clip costs for Pika's own models are not consistently published; hosted Kling 4.0 runs ~$0.39/s on Starter, ~$0.26/s on Fancy.</li>
+          <li>Character Studio for reusable characters; Video Studio takes up to 50 references with @-mentions — but reviewers flag weak character consistency across scenes vs Runway / Kling.</li>
+          <li><strong>9:16: not verified</strong> in the sources read — Pika is positioned as social / vertical-first, but no published aspect-ratio list was found. Do not assume.</li>
+          <li>Black Friday up to 60% off yearly / 33% off first month monthly ran through 2 Dec 2026 — ended.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> 30s is assembled multi-shot, not a take — and consistency is weak for acting / dancing scenes.</p>
+        <p class="src">Sources: <a href="https://tramcongngheai.com/pika-ai-review/">tramcongngheai.com/pika-ai-review</a>; <a href="https://www.powerfulai.tools/blog/runway-vs-pika">powerfulai.tools/blog/runway-vs-pika</a> (checked 3 Dec 2026); consistency — <a href="https://www.flowjam.com/blog/pika-labs-review-2026">flowjam.com/blog/pika-labs-review-2026</a> (updated 2 Dec 2026); per-second — <a href="https://clipnovia.io/blog/ai-video-price-per-second-by-plan-runway-luma-pika">clipnovia.io</a> (2 Dec 2026).</p>
+      </article>
+
+      <!-- 6 RUNWAY -->
+      <article class="card" data-tags="">
+        <div class="card-head"><div><h3>Runway — Gen-4.5 / Gen-4 Turbo</h3><p class="sub">Also hosts Veo 3.1, Kling 3.0 / 4.0 and Seedance in one subscription</p></div><span class="rank-badge">#6</span></div>
+        <p style="margin-top:8px"><span class="badge badge-ended">Black Friday ended 1 Dec · Unlimited retired 1 Dec</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$15/mo<small>Standard ($12 annual) · 625 credits</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>10s<small>Gen-4.5: 2–10s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No — retired<small>Replaced by Max</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>~$17 <small>Gen-4.5 on Standard</small></dd></div>
+        </dl>
+        <ul>
+          <li>Plans: Free $0 (125 one-time credits, watermarked, no Gen-4); Standard $15/mo (625 credits); Pro $35 ($28 annual, 2,250); Max $95 ($76, 9,500 credits with 1 month of rollover — not unlimited).</li>
+          <li>Gen-4.5 costs 12 credits/s at 720p → Standard buys 52s/mo; a 10s clip = 120 credits (~$2.88 on Standard, ~$0.29/s). Gen-4 Turbo is 5 credits/s, image-to-video only.</li>
+          <li>Reviewers rate Runway the best in this set for keeping a character / setting consistent across shots (reference-image conditioning, up to 3 references in Gen-4 Image). <strong>9:16: image-to-video yes; text-to-video is 16:9 only.</strong></li>
+          <li>Black Friday 30% off the first year of annual plans ran 27 Nov – 1 Dec 2026 PT — ended. An enterprise offer (up to 2 months free, sign by 31 Dec) remains.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Best consistency and editing, worst length-per-dollar. Use for hero shots, not volume.</p>
+        <p class="src">Sources: <a href="https://iamtuber.com/ai-tools/runway-ai-video-generator/">iamtuber.com/ai-tools/runway-ai-video-generator</a>; <a href="https://mikeshareai.com/runway-review">mikeshareai.com/runway-review</a>; 9:16 — <a href="https://flora.ai/academy/runway-gen-4">flora.ai/academy/runway-gen-4</a>.</p>
+      </article>
+
+      <!-- 7 VEO -->
+      <article class="card" data-tags="free">
+        <div class="card-head"><div><h3>Google Veo 3.1 / Flow</h3><p class="sub">No standalone Flow subscription — rides on Google AI plans</p></div><span class="rank-badge">#7</span></div>
+        <p style="margin-top:8px"><span class="badge badge-free">Best free test: 50 credits/day</span> &nbsp;<span class="badge badge-risk">Fast / Quality leave Flow 5 Dec 2026</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$4.99/mo<small>Plus · +200 credits/mo</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>8s<small>4, 6 or 8s</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No</dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>$24 <small>Standard API at 1080p</small></dd></div>
+        </dl>
+        <ul>
+          <li>Plans: Free 50 credits/day; Plus $4.99/mo (+200 credits/mo); Pro $19.99/mo (+1,000); Ultra $99.99/mo (10,000 credits) or $199.99/mo (25,000; Ultra pays half per generation).</li>
+          <li>In Flow, Veo 3.1 Lite is 10 credits, Fast 20, Quality 100 credits per 8s clip → Pro = 10 Quality clips/mo (80s) or 100 Lite clips/mo. API: Lite $0.05/s at 720p, Fast $0.10–0.12/s, Standard $0.40/s at 1080p ($3.20 per 8s clip).</li>
+          <li>Free tier: 50 credits/day with no subscription (5 Lite clips/day), throttled at peak hours, no rollover — still the best free quality test in this set.</li>
+          <li>Image-to-video, first / last-frame interpolation, Ingredients-to-Video references, and Scenebuilder stitching to a minute+. 9:16 yes (720p / 1080p, 24fps). <strong>But:</strong> Veo Extend was retired 5 Nov 2026, and from 5 Dec 2026 only Veo 3.1 Lite remains in Flow — higher quality stays on the paid API. No deals found for Google AI plans.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Best-in-class realism and native dialogue / audio — but the 8s cap is the shortest here, and the Dec 5 Flow downgrade sharply reduces its value for cinematic work.</p>
+        <p class="src">Sources: <a href="https://www.aitoolbox.hk/tools/google-flow/">aitoolbox.hk/tools/google-flow</a> (updated 5 Dec 2026); API pricing — <a href="https://www.cloudzero.com/blog/veo-3-pricing/">cloudzero.com/blog/veo-3-pricing</a> (updated 3 Dec 2026).</p>
+      </article>
+
+      <!-- 8 LUMA -->
+      <article class="card" data-tags="">
+        <div class="card-head"><div><h3>Luma Dream Machine — Ray 3.2</h3><p class="sub">Now branded “Luma”</p></div><span class="rank-badge">#8</span></div>
+        <p style="margin-top:8px"><span class="badge badge-ended">No Black Friday deal found</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$30/mo<small>Plus ($25 annual) · 10,000 credits</small></dd></div>
+          <div class="stat"><dt>Max single take</dt><dd>10s<small>5 or 10s native</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>No<small>Old tiers are gone</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>$5.40 <small>Ray 720p on Plus †</small></dd></div>
+        </dl>
+        <ul>
+          <li>Plans: <strong>no free plan published</strong> (a trial exists behind login; amount unpublished). Plus $30/mo (10,000 credits); Pro $90 ($75 annual, 40,000); Ultra $300 ($250, 150,000). Annual billing is the only discount (~17%); Luma ran no public Black Friday discount.</li>
+          <li>Ray 3.2 SDR: 5s at 720p = 100 credits, 10s = 300, 5s at 1080p = 400, 10s = 1,200 → Plus buys ~33 × 10s 720p clips (333s) or 8 × 10s 1080p clips/mo — <strong>$0.90 per 10s 720p clip</strong>. † That $5.40/min is at 720p, silent, in 10s clips.</li>
+          <li>Modify Video up to 20s at 1080p; Reframe up to 16s. <strong>No native audio</strong> on Ray text / image-to-video. Image-to-video with reference image and up to 16 keyframes; character consistency is a paid-plan feature, weaker than Runway / Kling per reviewers. 9:16 yes — six aspect ratios from 9:16 to 21:9.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Highest entry price, 10s cap, no audio, no free tier — worst value here for this goal, except as a cheap host for Kling 4.0 on Ultra ($0.16/s).</p>
+        <p class="src">Sources: <a href="https://litmustools.com/review/luma/">litmustools.com/review/luma</a> (re-checked 9 Nov 2026); <a href="https://thetoolsverse.com/tools/luma-dream-machine-ai-video-generator">thetoolsverse.com</a>; 9:16 — <a href="https://keenverdict.com/review/luma-dream-machine">keenverdict.com/review/luma-dream-machine</a>; Kling-on-Ultra rate — <a href="https://clipnovia.io/blog/ai-video-price-per-second-by-plan-runway-luma-pika">clipnovia.io</a> (2 Dec 2026).</p>
+      </article>
+
+      <!-- 9 SORA -->
+      <article class="card" data-tags="">
+        <div class="card-head"><div><h3>Sora — Sora 2 / Sora 2 Pro</h3><p class="sub">OpenAI · no standalone plan, bundled with ChatGPT</p></div><span class="rank-badge">#9</span></div>
+        <p style="margin-top:8px"><span class="badge badge-risk">Status risk — re-check before relying on it</span></p>
+        <dl class="stats">
+          <div class="stat"><dt>Cheapest paid</dt><dd>$20/mo<small>ChatGPT Plus · 1,000 credits/mo</small></dd></div>
+          <div class="stat"><dt>Max length</dt><dd>~10–25s<small>~10–15s Plus · ~20–25s Pro</small></dd></div>
+          <div class="stat"><dt>Unlimited?</dt><dd>Low-res / Pro only<small>480p on Plus; relaxed on Pro</small></dd></div>
+          <div class="stat"><dt>Cost / min*</dt><dd>$6 <small>API Standard at 720p</small></dd></div>
+        </dl>
+        <ul>
+          <li>ChatGPT Plus $20/mo: Sora 2, ~10–15s, 720p, 1,000 credits/mo, unlimited 480p (low-res only). ChatGPT Pro $200/mo: Sora 2 Pro, ~20–25s, up to 1080p, 10,000 credits, unlimited relaxed mode. API: Standard $0.10/s at 720p; Pro $0.30–0.70/s. No 4K in practice (1080p max). No free trial — the free tier lost Sora access in Jan 2026. No deals found.</li>
+          <li>Image-to-video + storyboard + Cameo (drop your own likeness in). 9:16 was not verified in the sources read.</li>
+          <li><strong>Conflicting sources on whether Sora is still live:</strong> reports say the standalone app was retired ~Apr 2026 and the API was slated to sunset late Sep 2026, while other 2026 reviews still describe ChatGPT-bundled access as live.</li>
+        </ul>
+        <p class="verdict-line"><strong>Verdict:</strong> Do not build a long-running project on Sora until OpenAI's current status is re-checked.</p>
+        <p class="src">Sources: <a href="https://www.toolglade.com/blog/sora-review-2026">toolglade.com/blog/sora-review-2026</a>; <a href="https://toolradar.com/tools/sora/pricing">toolradar.com/tools/sora/pricing</a> (verified Sep 2026).</p>
+      </article>
+
+    </div>
+    <p class="small" style="margin-top:10px">* Cost per finished minute is the researcher's arithmetic from the cited per-second / per-credit rates. PixVerse was checked briefly (Black Friday up to 59% off annual through 1 Dec — ended) but not ranked: shorter clips, no 30s advantage found.</p>
+  </section>
+
+  <!-- DEALS -->
+  <section aria-labelledby="deals">
+    <div class="sec-head"><h2 id="deals">Deal status — what's still live</h2><p>Most Black Friday offers in this category have already ended. Only Kling's is possibly still open, and the sources conflict.</p></div>
+    <div class="deals">
+      <div class="deal-row"><p><strong>Kling — 50% off first-year annual / 35% off first 3 months monthly</strong><span>Standard $60/yr or $6.50/mo on the deal. End date disputed: Fourth Feed (checked 2 Dec) says it ended 3 Dec 2026; i4u (checked 4 Dec) says still live, “valid until December 13, 2026 (UTC-8)” per the pricing page, plus a second note saying Dec 31 with unclear scope. Treat as expiring imminently — verify at checkout today.</span></p><span class="badge badge-deal">Check today</span></div>
+      <div class="deal-row"><p><strong>Dreamina — $0.29 first month (98% off Basic)</strong><span>From 21 Oct 2026, eligible new US accounts, no published end date. Still listed as “Early Black Friday” in November sources. This is effectively the live deal to use.</span></p><span class="badge badge-deal">Live per research</span></div>
+      <div class="deal-row"><p><strong>Runway — 30% off first year of annual plans</strong><span>Ran 27 Nov – 1 Dec 2026 PT. Ended.</span></p><span class="badge badge-ended">Ended 1 Dec</span></div>
+      <div class="deal-row"><p><strong>Higgsfield — up to 75% off annual</strong><span>Ended 1 Dec 2026.</span></p><span class="badge badge-ended">Ended 1 Dec</span></div>
+      <div class="deal-row"><p><strong>Pika — up to 60% off yearly / 33% off first month</strong><span>Through 2 Dec 2026. Ended.</span></p><span class="badge badge-ended">Ended 2 Dec</span></div>
+      <div class="deal-row"><p><strong>Luma, Google, OpenAI</strong><span>No public Black Friday discount found for Luma, Google AI plans, or ChatGPT. Hailuo runs ongoing promo pricing (30% off list) instead of a Black Friday deal.</span></p><span class="badge badge-ended">None found</span></div>
+    </div>
+    <p class="src">Deal sources: <a href="https://fourthfeed.com/deals/black-friday">fourthfeed.com/deals/black-friday</a> (checked 2 Dec 2026); Kling end-date conflict — <a href="https://i4u.business/en/cyber-monday/kling/">i4u.business/en/cyber-monday/kling</a> (checked 4 Dec 2026); ended-deals recheck — <a href="https://agentscamp.com/guides/deals/ai-video-voice-black-friday-deals">agentscamp.com/guides/deals/ai-video-voice-black-friday-deals</a> (rechecked 4 Dec 2026); no-sale check — <a href="https://whichmodelhq.com/news/ai-black-friday-deals-2026">whichmodelhq.com/news/ai-black-friday-deals-2026</a>.</p>
+  </section>
+
+  <!-- SPLICING + BLOCKERS -->
+  <section aria-labelledby="splice">
+    <div class="sec-head"><h2 id="splice">Making scenes longer than 30 seconds</h2></div>
+    <div class="two-col">
+      <div class="note-box"><h3>How splicing actually works here</h3><ul>
+        <li>No tool in this set makes a &gt;30s continuous scene — and even Kling's extension to 2 minutes is still “coming soon.” Plan on <strong>30s takes</strong> as your building blocks.</li>
+        <li>Chain takes with first / last-frame or last-frame continuation: Kling keyframes, Seedance extension, Flow Scenebuilder.</li>
+        <li>Finish in an external editor — the splice, sound and pacing live there, not in the generator.</li>
+        <li>Keep the same face: use each tool's reference system on every take (Kling Omni Reference, Seedance's 50 references, Runway's @-tagged references) rather than re-describing the character in text.</li>
+      </ul></div>
+      <div class="note-box"><h3>What blocks long cinematic scenes</h3><ul>
+        <li><strong>8s:</strong> Veo — plus Fast / Quality leave Flow on 5 Dec 2026.</li>
+        <li><strong>10s:</strong> Runway and Luma — Luma also has no native audio.</li>
+        <li><strong>15s:</strong> Hailuo — and its unlimited tier excludes its best model.</li>
+        <li><strong>~10–25s:</strong> Sora — with unresolved shutdown reports.</li>
+        <li><strong>Retired “unlimited”:</strong> Runway Unlimited (retired 1 Dec 2026) and Pika Unlimited (legacy) are both gone. Don't shop for them.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section aria-labelledby="open">
+    <div class="sec-head"><h2 id="open">Open questions — not verified</h2><p>Stated plainly, so you don't budget on a guess.</p></div>
+    <div class="open-q"><ul style="margin:0;padding-left:18px">
+      <li><strong>Kling 4.0's consumer credit cost per second on kling.ai</strong> — the membership page is script-gated; trackers disagree and reseller rates use different credit systems. The $0.235/s figure is the API rate, not the subscription rate. This is the biggest gap in the research.</li>
+      <li><strong>Kling Black Friday end date</strong> — 3 Dec vs 13 Dec across sources, and whether the sale is still live on 5 Dec.</li>
+      <li><strong>Pika 9:16 support and Pika's own-model per-clip credit costs</strong> — not found in the published sources read.</li>
+      <li><strong>Sora's current live status</strong> — sources conflict (retired vs still bundled in ChatGPT); needs a check on OpenAI / ChatGPT.</li>
+      <li><strong>Dreamina $0.29 offer end date and renewal credit allowance</strong> — no end date published; the renewal allowance at $15/mo was not stated on the page.</li>
+      <li><strong>Hailuo Standard promo price</strong> — $10.50 vs $7.99 across trackers (different check dates / regions).</li>
+      <li><strong>Exact free-tier allowances</strong> for Kling Basic and Luma — both login-gated.</li>
+    </ul></div>
+  </section>
+
+  <footer>
+    <p class="small"><strong>All sources</strong> — every price and claim above is cited to its source page in its card. Full list:</p>
+    <ul>
+      <li><a href="https://kling.ai/">kling.ai</a> · <a href="https://kling.ai/dev/pricing">kling.ai/dev/pricing</a> (verified live 4 Dec 2026)</li>
+      <li><a href="https://kling.ai/quickstart/kling-4-model-user-guide">kling.ai/quickstart/kling-4-model-user-guide</a> (crawled 5 Dec 2026)</li>
+      <li><a href="https://dev.runwayml.com/learn/ai-video-api-pricing">dev.runwayml.com/learn/ai-video-api-pricing</a></li>
+      <li><a href="https://blog.kreativemedia.io/kling-review/">blog.kreativemedia.io/kling-review</a> · <a href="https://fruitpunch.ai/review/kling-ai">fruitpunch.ai/review/kling-ai</a> · <a href="https://www.dapols.com/tools/kling">dapols.com/tools/kling</a></li>
+      <li><a href="https://fourthfeed.com/deals/black-friday">fourthfeed.com/deals/black-friday</a> · <a href="https://i4u.business/en/cyber-monday/kling/">i4u.business/en/cyber-monday/kling</a> · <a href="https://agentscamp.com/guides/deals/ai-video-voice-black-friday-deals">agentscamp.com</a></li>
+      <li><a href="https://www.ai-media-studio.com/dreamina-pricing">ai-media-studio.com/dreamina-pricing</a> · <a href="https://kreatorflow.ai/seedance-pricing">kreatorflow.ai/seedance-pricing</a> · <a href="https://jusnod.com/ai-video-models/seedance-2-5">jusnod.com</a></li>
+      <li><a href="https://falconvid.ai/blog/higgsfield-ai-review-faceless-youtube-channel">falconvid.ai</a> · <a href="https://aliteq.com/best-ai-video-generator-for-long-videos">aliteq.com</a> · <a href="https://vidfare.com/guides/wan-3-0-unlimited/">vidfare.com</a></li>
+      <li><a href="https://honeyvid.ai/learn/hailuo-ai-free/">honeyvid.ai</a> · <a href="https://keenverdict.com/review/hailuo-ai">keenverdict.com/review/hailuo-ai</a></li>
+      <li><a href="https://iamtuber.com/ai-tools/runway-ai-video-generator/">iamtuber.com</a> · <a href="https://mikeshareai.com/runway-review">mikeshareai.com</a> · <a href="https://flora.ai/academy/runway-gen-4">flora.ai/academy/runway-gen-4</a></li>
+      <li><a href="https://www.aitoolbox.hk/tools/google-flow/">aitoolbox.hk/tools/google-flow</a> · <a href="https://www.cloudzero.com/blog/veo-3-pricing/">cloudzero.com/blog/veo-3-pricing</a></li>
+      <li><a href="https://litmustools.com/review/luma/">litmustools.com/review/luma</a> · <a href="https://clipnovia.io/blog/ai-video-price-per-second-by-plan-runway-luma-pika">clipnovia.io</a> (2 Dec 2026)</li>
+      <li><a href="https://www.toolglade.com/blog/sora-review-2026">toolglade.com/blog/sora-review-2026</a> · <a href="https://toolradar.com/tools/sora/pricing">toolradar.com/tools/sora/pricing</a></li>
+    </ul>
+    <p class="small" style="margin-top:12px">Researched 4–5 Dec 2026. Nothing here was bought or signed up for — this page is the comparison only, so you can decide before spending anything.</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var tools=[
+    {name:"Kling 4.0", take:30},
+    {name:"Seedance 2.5", take:30},
+    {name:"Wan 3.0", take:30},
+    {name:"Hailuo H3", take:15},
+    {name:"Runway Gen-4.5", take:10},
+    {name:"Luma Ray 3.2", take:10},
+    {name:"Veo 3.1", take:8}
+  ];
+  var lenEl=document.getElementById("sceneLen");
+  var retEl=document.getElementById("retakeSel");
+  var out=document.getElementById("calcOut");
+  function render(){
+    var len=parseInt(lenEl.value,10);
+    if(isNaN(len)||len<1){out.textContent="Enter a scene length in seconds.";return;}
+    var mult=parseInt(retEl.value,10)||1;
+    var parts=tools.map(function(t){
+      var takes=Math.ceil(len/t.take)*mult;
+      return "<strong>"+t.name+":</strong> "+takes+" take"+(takes===1?"":"s")+" ("+t.take+"s each)";
+    });
+    out.innerHTML="For a "+len+"-second scene: "+parts.join(" &nbsp;·&nbsp; ")+". Pika's 30s is multi-shot assembly and Sora's status is unresolved, so they are left out of this count.";
+  }
+  lenEl.addEventListener("input",render);
+  retEl.addEventListener("change",render);
+  render();
+
+  var btns=document.querySelectorAll(".filter-btn");
+  var cards=document.querySelectorAll("#rankGrid .card");
+  btns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      btns.forEach(function(b){b.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      var f=btn.getAttribute("data-filter");
+      cards.forEach(function(c){
+        var show = f==="all" || (c.getAttribute("data-tags")||"").split(" ").indexOf(f)>-1;
+        c.classList.toggle("hidden-card",!show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

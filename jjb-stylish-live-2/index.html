@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>JJB Stylish Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Jost:wght@500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Great Vibes";src:url(assets/great-vibes.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--bg:#fbe9ef;--bg-deep:#f6d7e0;--surface:#fff;--text:#1f0d13;--dim:#5a3541;--border:#eec3d2;--accent:#8a2b4f;--tag:#ffd60a;--tag-text:#1f0d13;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,a,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+button,a{min-height:36px}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.wrap{max-width:768px;margin:0 auto;padding:0 16px}
+.wide{max-width:1152px;margin:0 auto;padding:0 16px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:0 2px 14px rgba(90,53,65,.14);overflow:hidden}
+.pad{padding:16px}.pad-lg{padding:20px}
+h2.big{font-family:"Playfair Display",Georgia,serif;font-size:36px;font-weight:900;margin:0}
+h3.big{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:900;margin:0}
+.dim{color:var(--dim)} .bold{font-weight:700}.xbold{font-weight:800}.black{font-weight:900}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800}
+.pill-sale{background:var(--accent);color:#fff;text-transform:uppercase}
+.pill-new{background:var(--text);color:#fff;text-transform:uppercase}
+.pill-stock{background:var(--tag);color:var(--tag-text);font-size:16px}
+.pill-live{background:var(--accent);color:#fff;text-transform:uppercase}
+.btn-dark{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--text);color:#fff;padding:0 20px;font-size:18px;font-weight:800;text-decoration:none;margin-top:16px;width:100%}
+.btn-tag{display:flex;align-items:center;justify-content:center;min-height:64px;width:100%;border-radius:999px;background:var(--tag);color:var(--tag-text);padding:0 24px;font-size:24px;font-weight:900;box-shadow:0 3px 0 rgba(31,13,19,.35)}
+.btn-tag:active{transform:translateY(2px)} .btn-tag:disabled{opacity:.6}
+.note{margin-top:12px;border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px;line-height:1.35;font-weight:600;color:var(--dim)}
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#065f46 0%,#022c22 50%,#011710 100%)}
+#cover:before{content:"";position:absolute;inset:20px;border:1px solid rgba(52,211,153,.45);pointer-events:none}
+#cover:after{content:"";position:absolute;inset:30px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 0 40px rgba(16,185,129,.15);pointer-events:none}
+.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-height:100%}
+.cover-welcome{font-size:11px;font-weight:600;letter-spacing:.3em;color:#34d399;text-transform:uppercase;margin:0}
+.cover-jjb{font-family:"Playfair Display",Georgia,serif;font-size:min(84px,18vw);line-height:1.08;font-weight:700;letter-spacing:.02em;margin:0;background:linear-gradient(110deg,#059669,#34d399,#6ee7b7,#10b981,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover-stylish{font-size:13px;font-weight:500;letter-spacing:.42em;color:#a7f3d0;margin:0}
+#diamondBtn{margin-top:8px;width:min(240px,42vh,72vw);height:min(240px,42vh,72vw);display:flex;align-items:center;justify-content:center;background:transparent;padding:0}
+#diamondBtn:active{transform:scale(.95)}
+#diamondBtn img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.cover-exec{margin:4px 0 0;color:#34d399;white-space:nowrap}
+.cover-exec .script{display:block;font-family:"Great Vibes",cursive;font-size:min(38px,9vw);line-height:1.15}
+.cover-exec .tagline{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:min(17px,4.4vw);line-height:1.4}
+@keyframes price-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.price-pulse{animation:price-pulse 2.2s ease-in-out infinite;margin:12px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:min(18px,4.6vw);font-weight:700;font-style:italic;color:#34d399;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.price-pulse{animation:none}}
+.cover-www{position:absolute;left:0;right:0;bottom:44px;z-index:2;text-align:center;font-size:17px;font-weight:600;letter-spacing:.3em;color:#34d399;white-space:nowrap;margin:0}
+/* warning */
+#warning{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#000;padding:8px;text-align:center;cursor:pointer}
+#warning:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,214,10,.4);pointer-events:none}
+#warningLine{position:relative;z-index:2;font-size:min(30px,7.7vw);line-height:1.2;font-weight:800;letter-spacing:-.01em;white-space:nowrap;color:#fff;transition:opacity 1.2s ease-in-out,transform 1.2s ease-in-out;opacity:0;transform:scale(.97);margin:0;min-height:40px}
+#warningLine.show{opacity:1;transform:scale(1)}
+#warningLine.gold{color:#ffd60a}
+#warningAll{display:none;position:relative;z-index:2}
+#warningAll p{font-size:min(30px,7.7vw);line-height:1.2;font-weight:800;white-space:nowrap;margin:12px 0 0;color:#fff}
+#warningAll p.gold{color:#ffd60a;margin-top:0}
+#skipBtn{position:relative;z-index:2;margin-top:48px;min-height:48px;border-radius:999px;border:2px solid #ffd60a;padding:0 32px;font-size:20px;font-weight:900;color:#ffd60a;background:transparent}
+/* header/nav */
+header{text-align:center;padding:32px 16px 8px}
+header .logo{font-family:"Playfair Display",Georgia,serif;font-size:60px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:0}
+header .price{font-size:24px;font-weight:800;margin:8px 0 0}
+header .sub{font-size:18px;font-weight:600;color:var(--dim);margin:4px 0 0}
+nav#section-nav{position:sticky;top:0;z-index:20;border-bottom:2px solid var(--border);background:var(--bg);padding:12px 16px;box-shadow:0 6px 16px rgba(90,53,65,.16)}
+nav .tabs{max-width:768px;margin:0 auto;display:flex;gap:8px}
+nav .tabs button{flex:1;min-height:48px;border-radius:999px;padding:0 8px;font-size:17px;font-weight:800;background:var(--surface);box-shadow:0 1px 6px rgba(90,53,65,.18)}
+nav .tabs button[aria-pressed="true"]{background:var(--text);color:#fff;box-shadow:none}
+.tabhint{max-width:768px;margin:0 auto;padding:12px 16px 4px;text-align:center;font-size:16px;line-height:1.35;font-weight:700;color:var(--dim)}
+/* listings */
+.photo-box{display:flex;aspect-ratio:3/4;width:100%;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.photo-box img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.photo-box.large{aspect-ratio:auto;display:block}
+.photo-box.large img{width:100%;height:auto;max-height:none}
+.photo-none{display:flex;aspect-ratio:3/4;width:100%;align-items:center;justify-content:center;background:var(--bg-deep);padding:24px;text-align:center;font-size:18px;font-weight:700;color:var(--dim)}
+.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px 0}
+.thumbs button{height:56px;width:44px;overflow:hidden;border-radius:8px;border:2px solid var(--border);padding:0;opacity:.7}
+.thumbs button[aria-pressed="true"]{border-color:var(--text);opacity:1}
+.thumbs img{height:100%;width:100%;object-fit:cover}
+.thumbs span{font-size:14px;font-weight:700;color:var(--dim)}
+.brand{font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:0}
+.item-name{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.15;font-weight:900;margin:0}
+.item-name.large{font-size:30px}
+.price-row{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.item-price{font-size:30px;font-weight:900;margin:0}
+.item-price.large{font-size:36px}
+.item-price .usd{margin-left:4px;font-size:14px;font-weight:700;color:var(--dim);vertical-align:middle}
+.reg{font-size:20px;font-weight:700;color:var(--dim);text-decoration:line-through;margin:0}
+.desc{margin-top:12px;font-size:18px;line-height:1.35;font-weight:500}
+dl.meta{margin:12px 0 0;font-size:18px;font-weight:600}
+dl.meta div{display:flex;gap:8px;margin-top:4px}
+dl.meta dt{color:var(--dim)} dl.meta dd{margin:0}
+.grid{display:grid;gap:24px;margin-top:24px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.filters{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.filters button{min-height:44px;border-radius:999px;padding:0 16px;font-size:16px;font-weight:800;background:var(--surface);box-shadow:0 1px 6px rgba(90,53,65,.18)}
+.filters button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:none}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
+.steps li{display:flex;gap:12px}
+.steps .num{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--tag);font-size:20px;font-weight:900;color:var(--tag-text)}
+.steps .t{font-size:20px;line-height:1.2;font-weight:800;margin:0}
+.steps .b{font-size:18px;line-height:1.35;font-weight:500;margin:0}
+.thumb-img{aspect-ratio:4/5;width:100%;object-fit:cover;display:block}
+.paylist{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.paylist li{border-radius:999px;background:var(--bg);padding:8px 16px;font-size:18px;font-weight:800}
+.paylist li.dim{font-weight:700;color:var(--dim)}
+a.mail{font-weight:800;color:var(--accent)}
+/* admin */
+label.lab{display:block;font-size:18px;font-weight:800}
+input.inp,select.inp,textarea.inp{margin-top:4px;width:100%;border-radius:12px;border:2px solid var(--border);background:#fff;padding:10px 12px;font-size:18px;font-weight:600;color:var(--text);outline:none;min-height:48px}
+input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--accent)}
+.form-grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.status{margin-top:16px;border-radius:12px;background:var(--bg);padding:10px 12px;font-size:18px;font-weight:800}
+.status.err{color:var(--accent)}
+.pub-row{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:var(--radius);box-shadow:0 2px 14px rgba(90,53,65,.14);padding:12px 16px;margin-top:12px}
+.pub-row img{height:64px;width:48px;border-radius:8px;object-fit:cover}
+.pub-row .grow{flex:1;min-width:0}
+.pub-row .nm{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.pub-row .mt{font-size:16px;font-weight:700;color:var(--dim);margin:0}
+.remove-btn{min-height:48px;flex:none;border-radius:999px;padding:0 16px;font-size:16px;font-weight:800;background:var(--bg);color:var(--accent)}
+.remove-btn.confirm{background:var(--accent);color:#fff}
+.small-btn{min-height:48px;border-radius:999px;padding:0 20px;font-size:17px;font-weight:800;background:var(--text);color:#fff}
+.small-btn.light{background:var(--bg);color:var(--accent)}
+#tourBtn{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;border-radius:999px;border:2px solid var(--text);background:var(--tag);padding:0 20px;font-size:20px;font-weight:900;color:var(--tag-text);box-shadow:0 4px 18px rgba(31,13,19,.35)}
+#tourBtn:active{transform:translateY(2px)}
+.tour-highlight{outline:5px solid var(--tag);outline-offset:5px;box-shadow:0 0 0 9px rgba(31,13,19,.85)}
+section{scroll-margin-top:90px}
+.hidden{display:none!important}
+.pb{padding-bottom:112px}
+</style>
+</head>
+<body>
+<audio id="jjb-audio" src="assets/entrance-gong-warning-gleam-welcome-song.mp3" preload="auto"></audio>
+<audio id="jjb-voice" src="assets/pandora-tour.mp3" preload="metadata"></audio>
+
+<div id="warning" role="dialog" aria-label="Warning. This mockup is the property of JJB Stylish. Do not attempt to copy or recreate the design. Demo only. © AMA 2026. All rights reserved.">
+  <div>
+    <p id="warningLine" aria-live="polite"></p>
+    <div id="warningAll"></div>
+    <button id="skipBtn" type="button" data-tour-control aria-label="Skip">Skip</button>
+  </div>
+</div>
+
+<div id="cover" role="dialog" aria-label="JJB Stylish cover — click the diamond to enter">
+  <div class="cover-in">
+    <p class="cover-welcome">Welcome to JJB Stylish</p>
+    <p class="cover-jjb">JJB</p>
+    <p class="cover-stylish">STYLISH</p>
+    <button id="diamondBtn" type="button" data-tour-control data-audio-control aria-label="Click Diamond to Enter" title="Click Diamond to Enter">
+      <img src="assets/diamond.gif" alt="JJB Stylish faceted diamond">
+    </button>
+    <p class="cover-exec">
+      <span class="script">Executive Salon</span>
+      <span class="tagline">Where rare design meets refined taste</span>
+    </p>
+    <p class="price-pulse">and our price is right...</p>
+  </div>
+  <p class="cover-www">www.jjbstylish.com</p>
+</div>
+
+<header id="tour-top">
+  <p class="logo">JJB <em>Stylish</em></p>
+  <p class="price">The price is right</p>
+  <p class="sub">Women's boutique by Jeannie · <span class="live-count">32</span> items live</p>
+</header>
+
+<nav id="section-nav" aria-label="JJB Stylish sections">
+  <div class="tabs">
+    <button type="button" data-tab="shop" aria-pressed="true">Shop</button>
+    <button type="button" data-tab="needs" aria-pressed="false">Pending</button>
+    <button type="button" data-tab="admin" aria-pressed="false">Admin</button>
+  </div>
+</nav>
+<p class="tabhint">Shop is for buying · Pending is waiting on Jeannie's OK (a price or photo still missing) · Admin is where Jeannie uploads her items</p>
+
+<main>
+  <div id="tab-shop">
+    <section id="tour-featured" aria-label="Featured listing" class="wrap">
+      <div id="featured"></div>
+      <div id="how" style="margin-top:24px"></div>
+    </section>
+    <div style="padding-top:40px">
+      <section id="tour-live" aria-label="JJB Stylish is live — thumbnail and song" class="wrap" style="padding-bottom:32px">
+        <div style="max-width:576px;margin:0 auto;display:grid;gap:24px">
+          <figure class="card" style="margin:0">
+            <img class="thumb-img" src="assets/jjb-stylish-whatsapp-thumbnail.jpg" alt="JJB Stylish thumbnail in the shop page look — JJB Stylish, The price is right, women's boutique by Jeannie, Shop, Pending and Admin tabs on pink, above the featured listing photo">
+            <figcaption class="pad">
+              <p style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;margin:0"><span class="pill pill-live">Live</span> Jeannie's shop is live</p>
+              <p style="margin:8px 0 0;font-size:16px;line-height:1.35;font-weight:600;color:var(--dim)">This is the JJB Stylish thumbnail, sized 1200 × 1500 for WhatsApp.</p>
+              <button type="button" id="goAdminBtn" class="small-btn light" style="margin-top:8px;width:100%">Jeannie — upload your items</button>
+            </figcaption>
+          </figure>
+          <div class="card">
+            <div style="padding:20px 20px 0">
+              <p class="brand">Music for the shop</p>
+              <h2 class="serif" style="font-size:30px;line-height:1.15;font-weight:900;margin:0">I Say a Little Prayer</h2>
+              <p style="margin:4px 0 0;font-size:18px;font-weight:700;color:var(--dim)">Aretha Franklin</p>
+            </div>
+            <div style="padding:16px 20px 0">
+              <button type="button" id="songBtn" data-tour-control data-audio-control class="btn-tag" aria-pressed="false" aria-label="Play I Say a Little Prayer by Aretha Franklin">▶ Play the song</button>
+            </div>
+            <p style="padding:16px 20px;font-size:16px;line-height:1.35;font-weight:600;color:var(--dim);margin:0">The actual song file from the Ask247 main site — the official karaoke instrumental, the music without the vocal. Press the diamond and you hear the Asian Gong on the warning page; at the main page the Gleam Glow chimes and Pandora welcomes Jeannie as the page scrolls. No music interrupts — the song plays after the tour finishes.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section id="tour-shop" aria-label="Shop all items" class="wide" style="padding-top:40px;padding-bottom:24px">
+      <h2 class="big" style="text-align:center">Shop</h2>
+      <p style="margin:4px 0 0;text-align:center;font-size:18px;font-weight:600;color:var(--dim)"><span class="live-count">32</span> items live — every price in USD</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter the shop by category"></div>
+      <div class="grid" id="grid"></div>
+      <p id="gridEmpty" class="hidden" style="margin-top:32px;text-align:center;font-size:18px;font-weight:600;color:var(--dim)"></p>
+    </section>
+    <section id="tour-pay" aria-label="How to pay and contact Jeannie" class="wrap pb">
+      <div class="card pad-lg">
+        <h2 class="serif" style="font-size:30px;font-weight:900;margin:0">How to pay</h2>
+        <ul class="paylist" id="paylist"></ul>
+        <p style="margin-top:12px;font-size:18px;line-height:1.35;font-weight:600">Ask Jeannie for her payment details when you order.</p>
+        <h2 class="serif" style="font-size:30px;font-weight:900;margin:24px 0 0">Contact Jeannie</h2>
+        <p style="margin-top:8px;font-size:18px;line-height:1.35;font-weight:600">Email <a class="mail" href="mailto:jjbstylish14@gmail.com">jjbstylish14@gmail.com</a> — or tap “Message Jeannie” on any listing.</p>
+      </div>
+      <p style="margin-top:24px;text-align:center;font-size:16px;font-weight:700;color:var(--dim)">JJB Stylish — The price is right</p>
+    </section>
+  </div>
+
+  <div id="tab-needs" class="hidden">
+    <section id="tour-pending" aria-label="Pending" class="wide pb">
+      <h2 class="big">Pending</h2>
+      <p style="margin-top:8px;max-width:672px;font-size:18px;line-height:1.35;font-weight:600">These pieces came in with a price or a photo still missing, so they are not in the shop yet. Each one says exactly what Jeannie needs to confirm.</p>
+      <div class="grid" id="needsGrid"></div>
+      <h3 class="big" style="margin-top:40px">Photos with no listing yet</h3>
+      <p style="margin-top:8px;max-width:672px;font-size:18px;line-height:1.35;font-weight:600">Jeannie to name and price these satin cowl camisole bodysuits.</p>
+      <div class="grid" id="unassignedGrid"></div>
+    </section>
+  </div>
+
+  <div id="tab-admin" class="hidden">
+    <section id="tour-admin" aria-label="Jeannie's Admin" class="wrap pb">
+      <h2 class="big">Jeannie's Admin</h2>
+      <p style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800"><span class="pill pill-live">Live</span> Your upload page is live, Jeannie.</p>
+      <p style="margin-top:8px;font-size:18px;line-height:1.35;font-weight:600">Welcome, Jeannie. Add your own item here: upload a picture, set your price, and publish — it appears in the shop right away. Your pictures and prices save to your GitHub vault, in the <strong>jeannie</strong> folder.</p>
+      <figure class="card" style="margin:20px auto 0;max-width:576px">
+        <img class="thumb-img" src="assets/jjb-stylish-whatsapp-thumbnail.jpg" alt="JJB Stylish thumbnail in the shop page look — JJB Stylish, The price is right, and the Shop, Pending and Admin tabs on pink">
+        <figcaption class="pad">
+          <p style="font-size:18px;font-weight:800;margin:0">Your JJB Stylish thumbnail</p>
+          <p style="margin:4px 0 0;font-size:16px;line-height:1.35;font-weight:600;color:var(--dim)">Sized 1200 × 1500 for WhatsApp, so anybody can look in and see the shop.</p>
+        </figcaption>
+      </figure>
+
+      <div class="card pad-lg" style="margin-top:20px">
+        <ol class="steps" style="margin-top:0" id="adminSteps"></ol>
+        <p style="margin-top:16px;font-size:18px;line-height:1.35;font-weight:500"><strong>Before step 1:</strong> HEIC photos go through the AMA uploader app first — it converts HEIC to JPG and cleans the filename, because this site cannot take HEIC.</p>
+      </div>
+
+      <form id="adminForm" class="card pad-lg" style="margin-top:24px">
+        <h3 class="big">Add a new item</h3>
+
+        <div style="margin-top:16px;border-radius:12px;background:var(--bg);padding:14px">
+          <label class="lab" for="admin-token">GitHub token (one time)</label>
+          <input id="admin-token" class="inp" type="password" autocomplete="off" placeholder="Paste your GitHub token here">
+          <p id="tokenStatus" style="margin:8px 0 0;font-size:16px;font-weight:700;color:var(--dim)"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <button type="button" id="saveTokenBtn" class="small-btn">Save token on this phone</button>
+            <button type="button" id="clearTokenBtn" class="small-btn light">Remove token</button>
+          </div>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.35;font-weight:600;color:var(--dim)">Paste it once and it stays saved in this browser on this phone only, so publishing can save your picture and price into your GitHub vault. It is never written into this page.</p>
+        </div>
+
+        <div id="admin-picture" style="margin-top:16px;border-radius:12px">
+          <label class="lab" for="admin-photo">1. Picture</label>
+          <input id="admin-photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" style="margin-top:4px;width:100%;font-size:18px;font-weight:600;min-height:48px">
+          <p style="margin:4px 0 0;font-size:16px;font-weight:600;color:var(--dim)">JPG, PNG or WebP. HEIC photos go through the AMA uploader app first. The site shrinks the picture for the shop.</p>
+          <img id="photoPreview" alt="Preview of the picture you picked" class="hidden" style="margin-top:12px;max-height:320px;width:auto;max-width:100%;border-radius:12px">
+        </div>
+
+        <div style="margin-top:16px">
+          <label class="lab" for="admin-name">Item name</label>
+          <input id="admin-name" class="inp" placeholder="e.g. Red satin blouse">
+        </div>
+
+        <div class="form-grid">
+          <div id="admin-price-field" style="border-radius:12px">
+            <label class="lab" for="admin-price">2. Price in USD (required)</label>
+            <input id="admin-price" class="inp" inputmode="decimal" placeholder="e.g. 45 or 45.99">
+          </div>
+          <div>
+            <label class="lab" for="admin-category">Category</label>
+            <select id="admin-category" class="inp"></select>
+          </div>
+          <div>
+            <label class="lab" for="admin-brand">Brand</label>
+            <input id="admin-brand" class="inp">
+          </div>
+          <div>
+            <label class="lab" for="admin-size">Size</label>
+            <input id="admin-size" class="inp" placeholder="e.g. M, or S, M, L">
+          </div>
+          <div>
+            <label class="lab" for="admin-stock">Stock note</label>
+            <input id="admin-stock" class="inp" placeholder="e.g. Only one left">
+          </div>
+          <div>
+            <label class="lab" for="admin-condition">Condition</label>
+            <input id="admin-condition" class="inp" placeholder="e.g. Brand New">
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <label class="lab" for="admin-description">Description</label>
+          <textarea id="admin-description" class="inp" rows="3"></textarea>
+        </div>
+
+        <p id="adminStatus" class="status hidden" role="alert"></p>
+        <div id="publishedBox" class="hidden" style="margin-top:16px;border-radius:12px;background:var(--bg);padding:12px">
+          <p id="publishedMsg" style="font-size:18px;font-weight:800;margin:0"></p>
+          <button type="button" id="seeShopBtn" class="small-btn" style="margin-top:8px">See it in the shop</button>
+        </div>
+
+        <button id="admin-publish" type="submit" class="btn-tag" style="margin-top:20px">3. Publish to the shop</button>
+      </form>
+
+      <div class="card pad-lg" style="margin-top:24px">
+        <h3 class="serif" style="font-size:24px;font-weight:900;margin:0">What this admin does</h3>
+        <ul style="margin:8px 0 0;padding-left:20px;font-size:18px;line-height:1.4;font-weight:500">
+          <li>Items you publish here save to your GitHub vault — the <strong>jeannie</strong> folder in AMA-VAULT-UPLOADER- — and show in the shop for every visitor.</li>
+          <li>Your GitHub token stays in this browser on this phone only. It is not in this page.</li>
+          <li>There is no payment checkout on this site yet — buying happens by messaging Jeannie.</li>
+          <li>The 32 items from your emails are already in the shop; this form adds new ones on top.</li>
+        </ul>
+      </div>
+
+      <h3 class="big" style="margin-top:32px">Items you added here</h3>
+      <p id="pubEmpty" style="margin-top:8px;font-size:18px;font-weight:600;color:var(--dim)">Nothing added yet — your first published item will show here and in the shop.</p>
+      <div id="pubList"></div>
+    </section>
+  </div>
+</main>
+
+<button id="tourBtn" type="button" data-tour-control aria-label="Start the tour — the page scrolls for you" aria-pressed="false">▶ Tour</button>
+<script>
+"use strict";
+var CATALOG = {"live":[{"id":"graphic-sleeves-tank-top","name":"Graphic Sleeves Tank Top","brand":"Q Design Lab","price":"$24.99","size":"XL","stock":"Only one left","condition":"Pristine (listed as New)","category":"Tops","photos":["graphic-sleeves-tank-top"],"description":"Elegant and trendy graphic sleeves tank top. Perfect for casual chic outfits, or dressed with leather pants, jeans or skirts. Only one left.","note":"Grey with black front design."},{"id":"roc-roll-graphic-tank-top","name":"ROC & ROLL Graphic Tank Top","price":"$24","size":"M","stock":"Only 2 left","category":"Tops","photos":["roc-roll-graphic-tank-top"]},{"id":"white-pearl-embellished-tank-top","name":"White Pearl Embellished Tank Top","brand":"H & B","price":"$28","size":"M","stock":"Only one left","category":"Tops","photos":["white-pearl-embellished-tank-top"]},{"id":"kedma-blazer-dress","name":"Stunning Deep Purple Structured Double-Breasted Blazer Dress","brand":"KEDMA","price":"$80","size":"42","stock":"Only one left","category":"Dresses & Skirts","photos":["kedma-blazer-dress"]},{"id":"stunning-elegant-blouses","name":"Stunning and Elegant Blouses","price":"$89 each","size":"38, 40, 42","category":"Tops","photos":["mint-green-blouses-1","mint-green-blouses-2","mint-green-blouses-3"],"note":"Three colours shown: white, navy polka-dot, and mint green."},{"id":"tank-cargo-pant-set","name":"Tank & Cargo Pant Set","price":"$110","size":"L","stock":"Only one left","category":"Sets & Tracksuits","photos":["tank-cargo-pant-set"]},{"id":"alberto-makali-blouses","name":"Alberto Makali Blouses","brand":"Alberto Makali","price":"$125","size":"Medium","stock":"Only 2 left","category":"Tops","photos":["alberto-makali-blouses"],"note":"Available in 2 colours."},{"id":"black-pink-luxury-sport-tracksuit","name":"Black and Pink Luxury Sport Tracksuit Set","price":"$59.99","size":"38","stock":"Only one left","category":"Sets & Tracksuits","photos":["black-pink-luxury-sport-tracksuit"]},{"id":"navy-gold-greek-key-track-set","name":"Navy Blue and Gold Greek Key Two-Piece Track Set","price":"$55","size":"38–40","stock":"Only one left","category":"Sets & Tracksuits","photos":["navy-gold-greek-key-track-set"]},{"id":"beluci-bella-two-piece-set","name":"Beluci Bella Two-Piece Set","brand":"Beluci Bella","price":"$38","size":"Small","stock":"Only one left","category":"Sets & Tracksuits","photos":["beluci-bella-two-piece-set"]},{"id":"kazee-rhinestone-blouse","name":"Kazee Rhinestone Shoulder Long Sleeve Blouse","brand":"Kazee","price":"$35","size":"Medium","stock":"2 left","category":"Tops","photos":["kazee-rhinestone-blouse"]},{"id":"alberto-makali-maxi-skirt","name":"Alberto Makali Elegant Maxi Skirt","brand":"Alberto Makali","price":"$65","size":"10","stock":"Only one left","category":"Dresses & Skirts","photos":["alberto-makali-maxi-skirt"]},{"id":"philanthropy-bodysuit","name":"Philanthropy Bodysuit","price":"$65","size":"S, M, L","category":"Tops","photos":["philanthropy-bodysuit"]},{"id":"turquoise-snakeskin-bodysuit","name":"Turquoise Snakeskin Bodysuit","price":"$46","size":"S, M, L","category":"Tops","photos":["turquoise-snakeskin-bodysuit-1","turquoise-snakeskin-bodysuit-2"]},{"id":"michael-kors-mina-crossbody","name":"Michael Kors Mina Small Chain Crossbody Bag","brand":"Michael Kors","price":"$149.99","sale":true,"category":"Bags & Sunglasses","photos":["michael-kors-mina-crossbody"]},{"id":"ina-multicolor-floral-maxi-skirt","name":"Multicolor Floral Maxi Skirt","brand":"INA","price":"$65","size":"S, M, L","category":"Dresses & Skirts","photos":["ina-multicolor-floral-maxi-skirt"]},{"id":"bottega-veneta-sunglasses","name":"Bottega Veneta Sunglasses","brand":"Bottega Veneta","price":"$260","category":"Bags & Sunglasses","photos":["bottega-veneta-sunglasses"]},{"id":"bianco-dark-wash-denim-jeans","name":"Bianco Dark-Wash Denim Jeans","brand":"Bianco","price":"$49.99","sale":true,"size":"27, 28, 29","category":"Jeans & Bottoms","photos":["bianco-dark-wash-denim-jeans"]},{"id":"black-shimmer-faux-leather-jumpsuit","name":"Women's Black Shimmer Printed Faux Leather Long Sleeve Jumpsuit","price":"$110","size":"S, M, L, XL","category":"Dresses & Skirts","photos":["black-shimmer-faux-leather-jumpsuit-1","black-shimmer-faux-leather-jumpsuit-2"],"note":"Shown in black and cognac brown."},{"id":"olive-green-faux-leather-cargo-midi-skirt","name":"Olive Green Faux Leather Cargo Midi Skirt","price":"$50","size":"S, M, L","category":"Dresses & Skirts","photos":["olive-green-faux-leather-cargo-midi-skirt-1","olive-green-faux-leather-cargo-midi-skirt-2"]},{"id":"bardot-black-bodysuit","name":"Bardot Black Bodysuit","price":"$109","size":"8, 10, 12","category":"Tops","photos":["bardot-black-bodysuit-1","bardot-black-bodysuit-2"]},{"id":"burgundy-floral-satin-midi-skirt","name":"Burgundy Floral Satin Midi Skirt","price":"$71","size":"S, M, L","category":"Dresses & Skirts","photos":["burgundy-floral-satin-midi-skirt"],"note":"Elastic waistband with matching adjustable tie."},{"id":"fashion-print-silk-wrap-blouse","name":"A Fashion Print Silk Wrap Blouse","price":"$55","size":"S, M","stock":"2 left","category":"Tops","photos":["fashion-print-silk-wrap-blouse"]},{"id":"aceso-patterned-shirt-dress","name":"Aceso Patterned Season Shirt Dress","brand":"Aceso (Turkey)","price":"$149.90","regularPrice":"$249.99","sale":true,"size":"S, M","stock":"Only 2 left","category":"Dresses & Skirts","photos":["aceso-patterned-shirt-dress"]},{"id":"bianco-womens-jeans-32","name":"Bianco Women's Jeans","brand":"Bianco","price":"$32 each","size":"26, 27, 28, 29, 30","category":"Jeans & Bottoms","photos":["bianco-womens-jeans-32-1","bianco-womens-jeans-32-2","bianco-womens-jeans-32-3","bianco-womens-jeans-32-4","bianco-womens-jeans-32-5","bianco-womens-jeans-32-6"],"note":"Photo 4 shows camo pants with a Bianco patch, not denim jeans. Her size note read “26, 27, 28, 39. 30” — the 39 looks like a typo for 29."},{"id":"loeffler-randall-camellia-heel","name":"Loeffler Randall Camellia Gold Pleated Bow Heel","brand":"Loeffler Randall","price":"$110","size":"8½","category":"Shoes","photos":["loeffler-randall-camellia-heel-1","loeffler-randall-camellia-heel-2","loeffler-randall-camellia-heel-3"]},{"id":"valentino-royal-blue-glitter-sneakers","name":"Valentino Royal Blue Glitter Sneakers","brand":"Valentino","price":"$90","category":"Shoes","photos":["valentino-royal-blue-glitter-sneakers-1","valentino-royal-blue-glitter-sneakers-2"]},{"id":"prada-black-leather-pumps","name":"Prada Black Leather Pumps","brand":"Prada","price":"$220","size":"36.5","category":"Shoes","photos":["prada-black-leather-pumps-1","prada-black-leather-pumps-2","prada-black-leather-pumps-3"]},{"id":"fashion-leather-ankle-boots","name":"Fashion Leather Ankle Boots","price":"$149","category":"Shoes","photos":["fashion-leather-ankle-boots-1","fashion-leather-ankle-boots-2","fashion-leather-ankle-boots-3"]},{"id":"love-light-wash-denim-jeans","name":"Women's Fashion Light-Wash Stretch Denim Jeans","brand":"Love","price":"$42","sale":true,"size":"26, 28, 29","category":"Jeans & Bottoms","photos":["love-light-wash-denim-jeans"]},{"id":"womens-denim-jeans-49","name":"Women's Denim Jeans","price":"$49","sale":true,"size":"26, 27, 28, 29, 30","category":"Jeans & Bottoms","photos":["bianco-womens-jeans-32-1"]},{"id":"black-studded-skinny-jeans","name":"Black Studded Skinny Jeans","price":"$108","condition":"Brand New","category":"Jeans & Bottoms","photos":["black-studded-skinny-jeans"],"description":"High-waisted skinny jeans with a beautiful silver studded geometric pattern. Slim fit, button closure, belt loops, front pockets and decorative stitching. Ankle-length.","note":"Name, price and details are read from the listing photo itself; size was not stated."}],"needs":[{"id":"purple-candy-jeans","name":"Authentic Purple Candy Women's Jeans","priceLine":"Ask Jeannie — price to confirm","size":"S, M, L","photos":["purple-candy-jeans-1"],"missing":"Price to confirm — her Nov 27 note said $99, but the Dec 1 listing left the price blank. Tie-dye denim, light blue / acid wash."},{"id":"glossy-high-neck-bodysuit","name":"Glossy High-Neck Bodysuit","priceLine":"Ask Jeannie","size":"S, M, L","photos":["glossy-high-neck-bodysuit-1","glossy-high-neck-bodysuit-2"],"missing":"Price to confirm — no price was given. Black, 70% cotton, 30% polyester."},{"id":"item-8b","name":"New Arrival — Off-Shoulder Floral Blouse","priceLine":"Ask Jeannie","photos":["item-8b-unknown"],"missing":"Details coming — this photo arrived with no name, price or size. Jeannie to confirm."},{"id":"denim-bomber-jacket","name":"Denim Bomber Jacket","priceLine":"Ask Jeannie — price to confirm","photos":["denim-bomber-jacket"],"missing":"Price to confirm — the photo itself shows $98, but no price was written in the email. Size to confirm too."},{"id":"calista-sequin-top","name":"Calista Sequin Top","priceLine":"$109 retail","size":"S, M, L","photos":[],"missing":"Photo coming — Jeannie to send one. Metallic sequins, white and silver."}],"unassigned":[{"photo":"unmapped-1","label":"Silver satin cowl camisole bodysuit"},{"photo":"unmapped-2","label":"Burgundy satin cowl camisole bodysuit"},{"photo":"unmapped-3","label":"Dark green satin cowl camisole top"}],"cats":["Tops","Jeans & Bottoms","Dresses & Skirts","Sets & Tracksuits","Shoes","Bags & Sunglasses"],"pay":["Cash App for Business","Square (in person)","Credit & Debit Cards","Apple Pay","PayPal"],"email":"jjbstylish14@gmail.com"};
+var WARNING_STATEMENTS = ["WARNING","This mockup is the","Property of JJB Stylish.","Do not attempt to copy","Or recreate the design.","DEMO ONLY","© AMA 2026","All rights reserved."];
+var GLEAM_AT = 33.6, INTRO_END = 50.9, SONG_AT = 52.9;
+var GH = { owner:"amalliance27-bit", repo:"AMA-VAULT-UPLOADER-", branch:"main", folder:"jeannie" };
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function audioEl(){return $("jjb-audio");}
+function voiceEl(){return $("jjb-voice");}
+function claimPlaybackSession(){try{var s=navigator.audioSession;if(s)s.type="playback";}catch(e){}}
+function playNow(el){
+  el.muted=false;
+  var p;
+  try{p=el.play();}catch(e){p=Promise.reject(e);}
+  if(!p||!p.catch)return Promise.resolve();
+  return p.catch(function(){
+    return new Promise(function(resolve){
+      var timer=setTimeout(function(){el.removeEventListener("canplay",retry);resolve();},8000);
+      function retry(){clearTimeout(timer);el.removeEventListener("canplay",retry);var q;try{q=el.play();}catch(e){resolve();return;} if(q&&q.then)q.then(resolve,resolve);else resolve();}
+      el.addEventListener("canplay",retry);
+    }).then(function(){ if(el.paused) throw new Error("playback refused"); });
+  });
+}
+var musicWanted=true;
+function resumeMusic(){
+  var el=audioEl(); if(!el)return Promise.reject(new Error("no audio"));
+  el.volume=0.65; el.muted=false; el.loop=false;
+  if(el.ended||el.currentTime<SONG_AT){try{el.currentTime=SONG_AT;}catch(e){}}
+  return playNow(el);
+}
+
+/* ---------- state ---------- */
+var tab="shop", filter="All", publishedItems=[], tourRunning=false;
+var tourToken=0, entryToken=0, lastTourToggle=0, entered=false, diamondTapped=false;
+
+function photoSrc(key){return "assets/photos/"+key+".jpg";}
+function priceText(p){
+  if(typeof p==="number")return "$"+(Math.round(p*100)/100).toFixed(2).replace(/\.00$/,"");
+  var s=String(p||"").trim(); if(!s)return "";
+  return s.charAt(0)==="$"?s:"$"+s;
+}
+function publishedToDisplay(it,i){
+  return {key:"pub-"+i+"-"+(it.date||""),name:it.name||"New item",brand:it.brand||undefined,
+    price:priceText(it.price),size:it.size||undefined,stock:it.stock||it.stockNote||undefined,
+    condition:it.condition||undefined,category:it.category||"Tops",
+    photos:it.photo?[it.photo]:(it.photoUrl?[it.photoUrl]:[]),
+    description:it.description||undefined,isNew:true};
+}
+function catalogToDisplay(item){
+  var d={};for(var k in item)d[k]=item[k];
+  d.key=item.id; d.photos=(item.photos||[]).map(photoSrc); return d;
+}
+function messageLink(name){return "mailto:"+CATALOG.email+"?subject="+encodeURIComponent("JJB Stylish — "+name);}
+
+function photoHTML(item,large){
+  if(!item.photos||!item.photos.length)
+    return '<div class="photo-none"><p>Photo coming — Jeannie to send one</p></div>';
+  var h='<div><div class="photo-box'+(large?" large":"")+'"><img src="'+esc(item.photos[0])+'" alt="'+esc(item.name)+'" loading="'+(large?"eager":"lazy")+'" data-main-photo></div>';
+  if(item.photos.length>1){
+    h+='<div class="thumbs">';
+    item.photos.forEach(function(src,i){
+      h+='<button type="button" data-thumb="'+esc(src)+'" data-idx="'+i+'" aria-label="Show photo '+(i+1)+' of '+item.photos.length+' for '+esc(item.name)+'" aria-pressed="'+(i===0)+'"><img src="'+esc(src)+'" alt="" loading="lazy"></button>';
+    });
+    h+='<span data-thumb-count>Photo 1 of '+item.photos.length+'</span></div>';
+  }
+  return h+"</div>";
+}
+function cardHTML(item,large){
+  var h='<article class="card">'+photoHTML(item,large)+'<div class="'+(large?"pad-lg":"pad")+'">';
+  if(item.brand)h+='<p class="brand">'+esc(item.brand)+"</p>";
+  h+='<h3 class="item-name'+(large?" large":"")+'">'+esc(item.name)+"</h3>";
+  h+='<div class="price-row"><p class="item-price'+(large?" large":"")+'">'+esc(item.price)+'<span class="usd">USD</span></p>';
+  if(item.regularPrice)h+='<p class="reg">'+esc(item.regularPrice)+"</p>";
+  if(item.sale)h+='<span class="pill pill-sale">Sale</span>';
+  if(item.isNew)h+='<span class="pill pill-new">New in the shop</span>';
+  if(item.stock)h+='<span class="pill pill-stock">'+esc(item.stock)+"</span>";
+  h+="</div>";
+  if(item.description)h+='<p class="desc">'+esc(item.description)+"</p>";
+  h+='<dl class="meta">';
+  if(item.size)h+="<div><dt>Size</dt><dd>"+esc(item.size)+"</dd></div>";
+  if(item.condition)h+="<div><dt>Condition</dt><dd>"+esc(item.condition)+"</dd></div>";
+  h+="<div><dt>Category</dt><dd>Women / "+esc(item.category)+"</dd></div></dl>";
+  if(item.note)h+='<p class="note">'+esc(item.note)+"</p>";
+  h+='<a class="btn-dark" href="'+esc(messageLink(item.name))+'">Message Jeannie</a>';
+  return h+"</div></article>";
+}
+function wireThumbs(root){
+  root.querySelectorAll("[data-thumb]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest("article"); if(!card)return;
+      var img=card.querySelector("[data-main-photo]"); if(img)img.src=btn.getAttribute("data-thumb");
+      card.querySelectorAll("[data-thumb]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      var c=card.querySelector("[data-thumb-count]");
+      if(c)c.textContent="Photo "+(Number(btn.getAttribute("data-idx"))+1)+" of "+card.querySelectorAll("[data-thumb]").length;
+    });
+  });
+}
+var STEPS=[
+ {title:"Upload the picture",body:"Upload the picture in Jeannie's Admin. The site shrinks it for the shop."},
+ {title:"Set the price",body:"Set the price in the same admin form. The price is required — an item cannot go up without one."},
+ {title:"Publish",body:"Publish, and the item appears in the shop — picture, price and all, just like the listing above."}
+];
+function stepsHTML(){
+  return STEPS.map(function(s,i){
+    return '<li><span class="num">'+(i+1)+'</span><div><p class="t">'+esc(s.title)+'</p><p class="b">'+esc(s.body)+"</p></div></li>";
+  }).join("");
+}
+function liveCount(){return CATALOG.live.length+publishedItems.length;}
+function renderCounts(){
+  document.querySelectorAll(".live-count").forEach(function(el){el.textContent=liveCount();});
+  var how=$("howCount"); if(how)how.textContent=liveCount()+" items live in the shop below.";
+}
+function renderShop(){
+  var featured=CATALOG.live[0];
+  $("featured").innerHTML=cardHTML(catalogToDisplay(featured),true);
+  $("how").innerHTML='<section id="tour-listen" aria-label="How an item gets here"><div class="card pad-lg">'
+    +'<h2 class="serif" style="font-size:30px;font-weight:900;margin:0">How an item gets here</h2>'
+    +'<p style="margin-top:8px;font-size:18px;line-height:1.35;font-weight:600">Welcome, Jeannie, to JJB Stylish. This is your admin, and here is how an item gets here.</p>'
+    +'<ol class="steps">'+stepsHTML()+"</ol>"
+    +'<p style="margin-top:16px;font-size:18px;line-height:1.35;font-weight:500"><strong>Before step 1:</strong> the AMA uploader app is the picture pre-step — it converts HEIC to JPG and cleans the filename, because the site cannot take HEIC. The price itself goes in through the JJB admin form, since the uploader app has no price field.</p>'
+    +'<p id="howCount" style="margin-top:16px;font-size:18px;font-weight:800"></p></div></section>';
+  var fromPub=publishedItems.map(publishedToDisplay);
+  var fromCat=CATALOG.live.filter(function(it){return filter!=="All"||it.id!==featured.id;}).map(catalogToDisplay);
+  var all=fromPub.concat(fromCat);
+  var items=filter==="All"?all:all.filter(function(it){return it.category===filter;});
+  $("grid").innerHTML=items.map(function(it){return cardHTML(it,false);}).join("");
+  var empty=$("gridEmpty");
+  if(filter!=="All"&&items.length===0){empty.textContent="Nothing in "+filter+" yet.";empty.classList.remove("hidden");}
+  else empty.classList.add("hidden");
+  wireThumbs($("tab-shop"));
+  renderCounts();
+}
+function renderFilters(){
+  var cats=["All"].concat(CATALOG.cats);
+  $("filters").innerHTML=cats.map(function(c){
+    return '<button type="button" data-filter="'+esc(c)+'" aria-pressed="'+(filter===c)+'">'+esc(c)+"</button>";
+  }).join("");
+  $("filters").querySelectorAll("[data-filter]").forEach(function(b){
+    b.addEventListener("click",function(){filter=b.getAttribute("data-filter");renderFilters();renderShop();});
+  });
+}
+function renderPending(){
+  $("needsGrid").innerHTML=CATALOG.needs.map(function(item){
+    var d={name:item.name,photos:(item.photos||[]).map(photoSrc)};
+    var h='<article class="card">'+photoHTML(d,false)+'<div class="pad">';
+    h+='<h3 class="item-name">'+esc(item.name)+"</h3>";
+    h+='<p style="margin-top:8px;font-size:24px;font-weight:900">'+esc(item.priceLine)+"</p>";
+    if(item.size)h+='<p style="margin-top:4px;font-size:18px;font-weight:600"><span class="dim">Size </span>'+esc(item.size)+"</p>";
+    h+='<p class="note">'+esc(item.missing)+"</p>";
+    h+='<a class="btn-dark" href="'+esc(messageLink(item.name))+'">Message Jeannie</a>';
+    return h+"</div></article>";
+  }).join("");
+  $("unassignedGrid").innerHTML=CATALOG.unassigned.map(function(e){
+    var d={name:e.label,photos:[photoSrc(e.photo)]};
+    return '<article class="card">'+photoHTML(d,false)+'<div class="pad"><h4 class="item-name">'+esc(e.label)
+      +'</h4><p style="margin-top:8px;font-size:18px;font-weight:600;color:var(--dim)">No listing yet — Jeannie to name and price.</p></div></article>';
+  }).join("");
+  wireThumbs($("tab-needs"));
+}
+function renderPay(){
+  $("paylist").innerHTML=CATALOG.pay.map(function(m){return "<li>"+esc(m)+"</li>";}).join("")
+    +'<li class="dim">Klarna coming later</li>';
+}
+function renderPubList(){
+  $("pubEmpty").classList.toggle("hidden",publishedItems.length>0);
+  $("pubList").innerHTML=publishedItems.map(function(it,i){
+    var d=publishedToDisplay(it,i);
+    return '<div class="pub-row">'
+      +(d.photos.length?'<img src="'+esc(d.photos[0])+'" alt="">':"")
+      +'<div class="grow"><p class="nm">'+esc(d.name)+'</p><p class="mt">'+esc(d.price)+" USD"
+      +(d.size?" · Size "+esc(d.size):"")+" · "+esc(d.category)+"</p></div>"
+      +'<button type="button" class="remove-btn" data-remove="'+i+'" aria-label="Remove '+esc(d.name)+' from the shop">Remove</button></div>';
+  }).join("");
+  $("pubList").querySelectorAll("[data-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i=Number(btn.getAttribute("data-remove"));
+      if(btn.classList.contains("confirm")){deletePublished(i,btn);}
+      else{btn.classList.add("confirm");btn.textContent="Tap again to remove";
+        setTimeout(function(){btn.classList.remove("confirm");btn.textContent="Remove";},4000);}
+    });
+  });
+}
+function setTab(t){
+  tab=t;
+  ["shop","needs","admin"].forEach(function(id){
+    $("tab-"+id).classList.toggle("hidden",id!==t);
+  });
+  document.querySelectorAll("nav .tabs button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-tab")===t?"true":"false");
+  });
+}
+document.querySelectorAll("nav .tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(tourRunning)stopTour(false);
+    setTab(b.getAttribute("data-tab"));
+  });
+});
+$("goAdminBtn").addEventListener("click",function(){setTab("admin");scrollToId("tour-admin",600);});
+$("seeShopBtn").addEventListener("click",function(){filter="All";renderFilters();renderShop();setTab("shop");scrollToId("tour-shop",600);});
+
+/* ---------- scrolling helpers ---------- */
+function getScroller(){
+  var node=$("tour-top");
+  while(node&&node!==document.body){
+    var oy=getComputedStyle(node).overflowY;
+    if((oy==="auto"||oy==="scroll")&&node.scrollHeight>node.clientHeight)return node;
+    node=node.parentElement;
+  }
+  return document.scrollingElement||document.documentElement;
+}
+function smoothScrollToY(targetY,duration,isAlive){
+  return new Promise(function(resolve){
+    var scroller=getScroller(),startY=scroller.scrollTop,distance=targetY-startY;
+    if(Math.abs(distance)<4||reducedMotion){scroller.scrollTop=targetY;resolve(isAlive());return;}
+    var start=performance.now();
+    var timer=setInterval(function(){
+      if(!isAlive()){clearInterval(timer);resolve(false);return;}
+      var t=Math.min(1,(performance.now()-start)/duration);
+      var eased=t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+      scroller.scrollTop=startY+distance*eased;
+      if(t>=1){clearInterval(timer);resolve(true);}
+    },16);
+  });
+}
+function scrollToId(id,duration,isAlive){
+  isAlive=isAlive||function(){return true;};
+  var el=$(id); if(!el)return Promise.resolve(false);
+  var scroller=getScroller();
+  var navH=$("section-nav").getBoundingClientRect().height||84;
+  var scrollerTop=scroller===document.scrollingElement?0:scroller.getBoundingClientRect().top;
+  var targetY=Math.max(0,el.getBoundingClientRect().top-scrollerTop+scroller.scrollTop-navH-12);
+  return smoothScrollToY(targetY,duration||1100,isAlive);
+}
+function dwell(ms,isAlive){
+  return new Promise(function(resolve){setTimeout(function(){resolve(isAlive());},ms);});
+}
+function clearHighlight(){
+  document.querySelectorAll(".tour-highlight").forEach(function(el){el.classList.remove("tour-highlight");});
+}
+
+/* ---------- entry scroll ---------- */
+function cancelEntryScroll(){entryToken++;clearHighlight();}
+function startEntryScroll(){
+  if(reducedMotion)return;
+  var token=++entryToken;
+  var alive=function(){return entryToken===token;};
+  var stops=[
+    {tab:"shop",target:"tour-top",dwellMs:2500},
+    {tab:"shop",target:"tour-featured",dwellMs:4500},
+    {tab:"shop",target:"tour-listen",dwellMs:6500},
+    {tab:"shop",target:"tour-live",dwellMs:5500},
+    {tab:"shop",target:"tour-shop",dwellMs:4500},
+    {tab:"shop",target:"tour-pay",dwellMs:5500},
+    {tab:"admin",target:"tour-admin",dwellMs:5000},
+    {tab:"admin",target:"admin-picture",dwellMs:4500,highlight:true},
+    {tab:"admin",target:"admin-price-field",dwellMs:4500,highlight:true},
+    {tab:"admin",target:"admin-publish",dwellMs:4500,highlight:true}
+  ];
+  (async function(){
+    if(!(await dwell(800,alive)))return;
+    for(;;){
+      for(var i=0;i<stops.length;i++){
+        var stop=stops[i];
+        if(!alive())return;
+        setTab(stop.tab);
+        if(!(await dwell(350,alive)))return;
+        clearHighlight();
+        if(stop.highlight){var el=$(stop.target);if(el)el.classList.add("tour-highlight");}
+        if(!(await scrollToId(stop.target,1400,alive)))return;
+        if(!(await dwell(stop.dwellMs,alive)))return;
+      }
+      clearHighlight();setTab("shop");
+      if(!(await dwell(350,alive)))return;
+      if(!(await scrollToId("tour-top",1400,alive)))return;
+      if(!(await dwell(2500,alive)))return;
+    }
+  })();
+}
+
+/* ---------- tour ---------- */
+function updateTourBtn(){
+  var b=$("tourBtn");
+  b.textContent=tourRunning?"■ Stop":"▶ Tour";
+  b.setAttribute("aria-pressed",tourRunning?"true":"false");
+  b.setAttribute("aria-label",tourRunning?"Stop the tour":"Start the tour — the page scrolls for you");
+}
+function stopTour(resumeScroll){
+  tourToken++;tourRunning=false;updateTourBtn();clearHighlight();
+  var v=voiceEl();if(v)v.pause();
+  if(musicWanted){
+    resumeMusic().catch(function(){});
+    if(resumeScroll&&tab==="shop")startEntryScroll();
+  }
+}
+function startTour(){
+  cancelEntryScroll();
+  var token=++tourToken;
+  var alive=function(){return tourToken===token;};
+  tourRunning=true;updateTourBtn();
+  claimPlaybackSession();
+  musicWanted=true;
+  var a=audioEl();if(a)a.pause();
+  var voice=voiceEl();
+  if(voice){
+    voice.loop=false;voice.muted=false;voice.volume=1;
+    if(voice.readyState>=1&&voice.currentTime>0){try{voice.currentTime=0;}catch(e){}}
+    var giveUp=function(){
+      if(!alive())return;
+      tourToken++;tourRunning=false;updateTourBtn();clearHighlight();
+    };
+    var p;try{p=voice.play();}catch(e){p=Promise.reject(e);}
+    if(p&&p.catch)p.catch(function(){
+      if(!alive())return;
+      var retry=function(){voice.muted=false;voice.volume=1;var q;try{q=voice.play();}catch(e){giveUp();return;}if(q&&q.catch)q.catch(giveUp);};
+      if(voice.readyState>=3)retry();
+      else{
+        voice.addEventListener("canplay",retry,{once:true});
+        setTimeout(function(){voice.removeEventListener("canplay",retry);if(voice.paused&&alive())retry();},4000);
+      }
+    });
+  }
+  setTab("shop");
+  var stops=[
+    {tab:"shop",target:"tour-top",lineStart:0.8},
+    {tab:"shop",target:"tour-featured",lineStart:14.77},
+    {tab:"needs",target:"tour-pending",lineStart:26.78},
+    {tab:"admin",target:"tour-admin",lineStart:41.4},
+    {tab:"admin",target:"admin-picture",lineStart:49.32,highlight:true},
+    {tab:"admin",target:"admin-price-field",lineStart:59.33,highlight:true},
+    {tab:"admin",target:"admin-publish",lineStart:68.64,highlight:true},
+    {tab:"shop",target:"tour-top",lineStart:78.26}
+  ];
+  function waitForVoice(at){
+    return new Promise(function(resolve){
+      var started=Date.now();
+      var poll=setInterval(function(){
+        if(!alive()){clearInterval(poll);resolve(false);return;}
+        var player=voiceEl();
+        if(!player||player.ended||player.currentTime>=at||Date.now()-started>180000){
+          clearInterval(poll);resolve(alive());
+        }
+      },100);
+    });
+  }
+  (async function(){
+    for(var i=0;i<stops.length;i++){
+      var stop=stops[i];
+      if(!alive())return;
+      var v=voiceEl();if(v&&v.ended)break;
+      if(i>0&&!(await waitForVoice(stop.lineStart-1.8)))return;
+      setTab(stop.tab);
+      if(!(await dwell(250,alive)))return;
+      clearHighlight();
+      if(stop.highlight){var el=$(stop.target);if(el)el.classList.add("tour-highlight");}
+      if(!(await scrollToId(stop.target,1000,alive)))return;
+    }
+    if(!(await waitForVoice(86.0)))return;
+    if(!alive())return;
+    tourRunning=false;updateTourBtn();clearHighlight();
+    if(musicWanted){resumeMusic().catch(function(){});startEntryScroll();}
+  })();
+}
+$("tourBtn").addEventListener("click",function(){
+  var now=Date.now();
+  if(now-lastTourToggle<1200)return;
+  lastTourToggle=now;
+  if(tourRunning)stopTour(true);else startTour();
+});
+
+/* ---------- song button ---------- */
+function syncSongBtn(){
+  var el=audioEl(),playing=!!(el&&!el.paused&&!el.ended&&el.currentTime>=SONG_AT);
+  var b=$("songBtn");
+  b.textContent=playing?"⏸ Pause the song":"▶ Play the song";
+  b.setAttribute("aria-pressed",playing?"true":"false");
+  b.setAttribute("aria-label",(playing?"Pause":"Play")+" I Say a Little Prayer by Aretha Franklin");
+}
+$("songBtn").addEventListener("click",function(){
+  var el=audioEl();if(!el)return;
+  var playing=!el.paused&&!el.ended&&el.currentTime>=SONG_AT;
+  if(playing){musicWanted=false;el.pause();}
+  else{
+    musicWanted=true;
+    if(tourRunning){tourToken++;tourRunning=false;updateTourBtn();clearHighlight();var v=voiceEl();if(v)v.pause();}
+    resumeMusic().catch(function(){});
+  }
+  setTimeout(syncSongBtn,150);
+});
+
+/* ---------- entrance sequence ---------- */
+function enterShop(){
+  if(entered)return;
+  entered=true;
+  $("warning").style.display="none";
+  musicWanted=true;
+  var el=audioEl();
+  if(el){
+    el.muted=false;el.volume=1;
+    if(el.currentTime<SONG_AT){try{el.currentTime=GLEAM_AT;}catch(e){}}
+    if(el.paused)playNow(el).catch(function(){});
+  }
+  var voice=voiceEl();
+  if(voice){voice.preload="auto";if(voice.readyState<3){try{voice.load();}catch(e){}}}
+  startEntryScroll();
+}
+function pressDiamond(){
+  claimPlaybackSession();
+  diamondTapped=true;
+  $("cover").style.display="none";
+  var w=$("warning");w.style.display="flex";
+  var music=audioEl();
+  if(music){music.loop=false;music.volume=1;music.muted=false;playNow(music).catch(function(){});}
+  if(reducedMotion){
+    $("warningLine").style.display="none";
+    var all=$("warningAll");all.style.display="block";
+    all.innerHTML=WARNING_STATEMENTS.map(function(s,i){
+      return '<p class="'+(i<2?"gold":"")+'">'+esc(s)+"</p>";
+    }).join("");
+    $("skipBtn").textContent="Tap to continue";
+    return;
+  }
+  var line=$("warningLine"),at=500;
+  WARNING_STATEMENTS.forEach(function(statement,i){
+    setTimeout(function(){
+      if(entered)return;
+      line.textContent=statement;
+      line.className=i<2?"gold show":"show";
+      line.id="warningLine";
+    },at);
+    setTimeout(function(){if(!entered)line.classList.remove("show");},at+4100-1300);
+    at+=4100;
+  });
+  setTimeout(enterShop,at+300);
+}
+$("diamondBtn").addEventListener("click",pressDiamond);
+$("warning").addEventListener("click",function(){if(diamondTapped)enterShop();});
+(function(){
+  var el=audioEl();if(!el)return;
+  el.addEventListener("timeupdate",function(){
+    if(entered&&!tourRunning&&el.currentTime>=INTRO_END&&el.currentTime<SONG_AT){
+      el.pause();try{el.currentTime=SONG_AT;}catch(e){}
+    }
+    syncSongBtn();
+  });
+  el.addEventListener("play",syncSongBtn);
+  el.addEventListener("pause",syncSongBtn);
+  el.addEventListener("ended",function(){syncSongBtn();if(musicWanted)resumeMusic().catch(function(){});});
+})();
+/* visitor takes over */
+["wheel","touchstart","pointerdown","keydown"].forEach(function(type){
+  window.addEventListener(type,function(event){
+    var target=event.target;
+    if(target&&target.closest&&target.closest("[data-tour-control]"))return;
+    if(type==="keydown"&&target&&target.closest&&target.closest("button,a,input,select,textarea"))return;
+    if(!entered)return;
+    cancelEntryScroll();
+    if(tourRunning)stopTour(false);
+  },{passive:true});
+});
+
+/* ---------- GitHub vault ---------- */
+function rawItemsUrl(){
+  return "https://raw.githubusercontent.com/"+GH.owner+"/"+GH.repo+"/"+GH.branch+"/"+GH.folder+"/items.json?t="+Date.now();
+}
+function loadPublished(){
+  fetch(rawItemsUrl(),{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("no items yet");
+    return r.json();
+  }).then(function(data){
+    publishedItems=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+    renderShop();renderPubList();
+  }).catch(function(){
+    publishedItems=[];renderShop();renderPubList();
+  });
+}
+function getToken(){
+  var typed=$("admin-token").value.trim();
+  if(typed)return typed;
+  try{return localStorage.getItem("ama_github_pat")||"";}catch(e){return "";}
+}
+function refreshTokenStatus(){
+  var saved=false;
+  try{saved=!!localStorage.getItem("ama_github_pat");}catch(e){}
+  $("tokenStatus").textContent=saved
+    ?"✓ Token saved on this phone — you're ready to publish."
+    :"No token saved yet — paste your GitHub token once, then Save.";
+  $("admin-token").placeholder=saved?"Saved on this phone — paste a new one to replace it":"Paste your GitHub token here";
+}
+$("saveTokenBtn").addEventListener("click",function(){
+  var t=$("admin-token").value.trim();
+  if(!t){setStatus("Paste your GitHub token first, then Save.",true);return;}
+  try{localStorage.setItem("ama_github_pat",t);}catch(e){}
+  $("admin-token").value="";
+  refreshTokenStatus();
+  setStatus("Token saved on this phone. Now pick a picture, set the price, and Publish.",false);
+});
+$("clearTokenBtn").addEventListener("click",function(){
+  try{localStorage.removeItem("ama_github_pat");}catch(e){}
+  $("admin-token").value="";
+  refreshTokenStatus();
+  setStatus("Token removed from this phone.",false);
+});
+function setStatus(msg,isErr){
+  var s=$("adminStatus");
+  s.textContent=msg;
+  s.className="status"+(isErr?" err":"");
+  s.classList.remove("hidden");
+}
+function ghHeaders(token){
+  return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"};
+}
+function ghPut(token,path,body){
+  return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path,{
+    method:"PUT",headers:ghHeaders(token),body:JSON.stringify(body)
+  }).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(data){
+      if(!r.ok)throw new Error(data.message||("GitHub said "+r.status));
+      return data;
+    });
+  });
+}
+function ghGetItemsFile(token){
+  return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+GH.folder+"/items.json?ref="+GH.branch,{
+    headers:ghHeaders(token),cache:"no-store"
+  }).then(function(r){
+    if(r.status===404)return {items:[],sha:null};
+    return r.json().then(function(data){
+      if(!r.ok)throw new Error(data.message||("GitHub said "+r.status));
+      var text=decodeURIComponent(escape(atob(String(data.content||"").replace(/\n/g,""))));
+      var parsed=[];try{parsed=JSON.parse(text);}catch(e){parsed=[];}
+      return {items:Array.isArray(parsed)?parsed:[],sha:data.sha};
+    });
+  });
+}
+function b64FromBytes(bytes){
+  var bin="",chunk=0x8000;
+  for(var i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+  return btoa(bin);
+}
+function b64FromText(text){return btoa(unescape(encodeURIComponent(text)));}
+function slugify(name){
+  var s=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s||"item";
+}
+function shrinkPhoto(file){
+  function draw(bitmap,w,h){
+    var maxSide=1600,scale=Math.min(1,maxSide/Math.max(w,h));
+    var canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(w*scale));
+    canvas.height=Math.max(1,Math.round(h*scale));
+    var ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("This photo could not be prepared.");
+    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    return new Promise(function(resolve,reject){
+      canvas.toBlob(function(blob){
+        if(!blob){reject(new Error("This photo could not be prepared."));return;}
+        blob.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf));},reject);
+      },"image/jpeg",0.85);
+    });
+  }
+  var heic=/heic|heif/i.test(file.type)||/\.(heic|heif)$/i.test(file.name||"");
+  var fail=function(){
+    throw new Error(heic
+      ?"This browser could not open that HEIC photo. Run it through the AMA uploader app first to make a JPG, then pick the JPG here."
+      :"This photo could not be opened. Try a JPG, PNG or WebP picture.");
+  };
+  if(window.createImageBitmap){
+    return createImageBitmap(file).then(function(bmp){return draw(bmp,bmp.width,bmp.height);}).catch(fail);
+  }
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){draw(img,img.naturalWidth,img.naturalHeight).then(resolve,reject);};
+    img.onerror=function(){reject(new Error("x"));};
+    img.src=url;
+  }).catch(fail);
+}
+var pickedPhoto=null;
+$("admin-photo").addEventListener("change",function(e){
+  pickedPhoto=e.target.files&&e.target.files[0]?e.target.files[0]:null;
+  var prev=$("photoPreview");
+  if(pickedPhoto){prev.src=URL.createObjectURL(pickedPhoto);prev.classList.remove("hidden");}
+  else prev.classList.add("hidden");
+  $("publishedBox").classList.add("hidden");
+});
+$("adminForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  $("publishedBox").classList.add("hidden");
+  var token=getToken();
+  var name=$("admin-name").value.trim();
+  var priceRaw=$("admin-price").value.trim().replace(/^\$/,"");
+  var amount=Number(priceRaw);
+  if(!token){setStatus("Paste your GitHub token first (the one-time box at the top), then Publish.",true);$("admin-token").focus();return;}
+  if(!pickedPhoto){setStatus("Pick a picture first — step 1.",true);return;}
+  if(!name){setStatus("Give the item a name first.",true);return;}
+  if(!priceRaw||!isFinite(amount)||amount<=0){setStatus("Set a price — an item cannot go up without one.",true);return;}
+  var btn=$("admin-publish");
+  btn.disabled=true;btn.textContent="Publishing…";
+  setStatus("Shrinking your picture…",false);
+  var stamp=Date.now();
+  var fileName=slugify(name)+"-"+stamp+".jpg";
+  var photoPath=GH.folder+"/"+fileName;
+  var photoUrl="https://raw.githubusercontent.com/"+GH.owner+"/"+GH.repo+"/"+GH.branch+"/"+photoPath;
+  var item={
+    name:name,
+    price:Math.round(amount*100)/100,
+    photo:photoUrl,
+    date:new Date().toISOString(),
+    brand:$("admin-brand").value.trim(),
+    size:$("admin-size").value.trim(),
+    stock:$("admin-stock").value.trim(),
+    condition:$("admin-condition").value.trim(),
+    category:$("admin-category").value,
+    description:$("admin-description").value.trim()
+  };
+  shrinkPhoto(pickedPhoto).then(function(bytes){
+    setStatus("Saving your picture to your GitHub vault…",false);
+    return ghPut(token,photoPath,{
+      message:"JJB Stylish: add photo for "+name,
+      content:b64FromBytes(bytes),
+      branch:GH.branch
+    });
+  }).then(function(){
+    setStatus("Picture saved. Adding “"+name+"” to your shop list…",false);
+    return ghGetItemsFile(token);
+  }).then(function(current){
+    var items=current.items.concat([item]);
+    var body={
+      message:"JJB Stylish: publish "+name,
+      content:b64FromText(JSON.stringify(items,null,2)),
+      branch:GH.branch
+    };
+    if(current.sha)body.sha=current.sha;
+    return ghPut(token,GH.folder+"/items.json",body).then(function(){return items;});
+  }).then(function(items){
+    publishedItems=items;
+    renderShop();renderPubList();
+    try{localStorage.setItem("ama_github_pat",token);}catch(err){}
+    $("admin-token").value="";refreshTokenStatus();
+    ["admin-name","admin-price","admin-brand","admin-size","admin-stock","admin-condition","admin-description"].forEach(function(id){$(id).value="";});
+    pickedPhoto=null;$("admin-photo").value="";$("photoPreview").classList.add("hidden");
+    setStatus("Published — “"+name+"” is saved in your GitHub vault and now in the shop.",false);
+    $("publishedMsg").textContent="Published — “"+name+"” is now in the shop.";
+    $("publishedBox").classList.remove("hidden");
+  }).catch(function(err){
+    setStatus("Publishing did not finish: "+(err&&err.message?err.message:"please try again.")
+      +" Check the token is right and try again.",true);
+  }).then(function(){
+    btn.disabled=false;btn.textContent="3. Publish to the shop";
+  });
+});
+function deletePublished(index,btn){
+  var token=getToken();
+  if(!token){setStatus("Paste your GitHub token first, then remove the item.",true);scrollToId("tour-admin",600);return;}
+  var target=publishedItems[index];
+  if(!target)return;
+  btn.disabled=true;btn.textContent="Removing…";
+  ghGetItemsFile(token).then(function(current){
+    var items=current.items.filter(function(it){
+      return !(it.photo===target.photo&&it.name===target.name&&it.date===target.date);
+    });
+    var body={
+      message:"JJB Stylish: remove "+target.name,
+      content:b64FromText(JSON.stringify(items,null,2)),
+      branch:GH.branch
+    };
+    if(current.sha)body.sha=current.sha;
+    return ghPut(token,GH.folder+"/items.json",body).then(function(){return items;});
+  }).then(function(items){
+    publishedItems=items;renderShop();renderPubList();
+    setStatus("Removed “"+target.name+"” from the shop.",false);
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Remove";btn.classList.remove("confirm");
+    setStatus("That item could not be removed: "+(err&&err.message?err.message:"please try again."),true);
+  });
+}
+
+/* ---------- init ---------- */
+$("adminSteps").innerHTML=stepsHTML();
+$("admin-category").innerHTML=CATALOG.cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+"</option>";}).join("");
+renderFilters();renderShop();renderPending();renderPay();renderPubList();refreshTokenStatus();syncSongBtn();
+loadPublished();
+</script>
+</body>
+</html>

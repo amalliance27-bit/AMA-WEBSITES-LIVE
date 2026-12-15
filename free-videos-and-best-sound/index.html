@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Free Videos and Best Sound — The $0 Daily Route for 16-Second Moonlit Shorts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf7; --surface2:#efe9db; --ink:#1a2332; --muted:#5b6577; --line:#ddd3bc;
+  --navy:#16233d; --navy2:#1e3258; --gold:#c5960c; --gold-soft:#fdf3d0; --teal:#0f766e; --teal-soft:#dcf2ee;
+  --rose:#9f2d3a; --rose-soft:#fde8e9; --green:#166534; --green-soft:#dcfce7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1626; --surface:#18243d; --surface2:#1e2e4d; --ink:#eef1f7; --muted:#a8b3c7; --line:#31456b; --gold-soft:#3a2f0a; --teal-soft:#0b2f2c; --rose-soft:#3d1519; --green-soft:#12351f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.05;margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+button,[role="button"]{min-height:44px;min-width:44px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* HERO */
+.hero{background:var(--navy);color:#f3ecd9;padding:36px 0 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:280px;height:280px;border-radius:50%;background:#f5d76e;opacity:.14}
+.hero-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#cbd6ec}
+.hero-top span{border:1px solid #3a4f78;padding:6px 10px;border-radius:999px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;max-width:14ch;margin:18px 0 14px;color:#fff}
+.hero h1 em{font-style:italic;color:#f5d76e}
+.hero p.lede{font-size:1.15rem;max-width:62ch;color:#dbe3f2;margin:0 0 22px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:28px;position:relative;z-index:1}
+.stat{background:#1e3258;border:1px solid #334a75;border-radius:12px;padding:14px}
+.stat b{display:block;font-family:"Newsreader",serif;font-size:1.7rem;color:#fff;line-height:1}
+.stat span{font-size:.85rem;color:#aebdd8}
+@media(max-width:700px){.hero-stats{grid-template-columns:1fr 1fr}}
+/* NAV */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:700;font-size:.92rem}
+nav.toc a:hover{background:var(--surface2)}
+section{padding:44px 0 8px}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 22px}
+h3{font-size:1.25rem;margin:0 0 6px}
+/* VERDICT */
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.verdicts{grid-template-columns:1fr}}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.vcard.best{border:2px solid var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--surface) 55%)}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--navy);color:#fff;margin-bottom:10px}
+.badge.gold{background:var(--gold);color:#1a1400}
+.vcard p{margin:8px 0;color:var(--muted);font-size:.96rem}
+.price{font-family:"Newsreader",serif;font-size:2rem;font-weight:800}
+.catch{font-size:.9rem;border-top:1px dashed var(--line);padding-top:10px;margin-top:12px;color:var(--ink)}
+.catch b{color:var(--rose)}
+/* PICKER */
+.picker{background:var(--navy);color:#e8edf7;border-radius:18px;padding:24px;margin-top:22px}
+.picker h3{color:#fff;font-size:1.4rem}
+.picker p{color:#b9c6de}
+.picker-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.picker-btns button{border:1px solid #4a6396;background:#22365e;color:#fff;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+.picker-btns button[aria-pressed="true"]{background:#f5d76e;color:#1a2332;border-color:#f5d76e}
+.picker-result{background:#0f1b31;border:1px solid #334a75;border-radius:12px;padding:18px;min-height:110px}
+.picker-result strong{color:#f5d76e}
+/* CARDS GRID */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pill{font-size:.78rem;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green)} .pill.warn{background:var(--gold-soft);color:#7a5b00} .pill.bad{background:var(--rose-soft);color:var(--rose)}
+@media(prefers-color-scheme:dark){.pill.warn{color:#f5d76e}}
+dl.specs{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:14px 0;font-size:.94rem}
+dl.specs dt{color:var(--muted);font-weight:700} dl.specs dd{margin:0}
+.card p.note{font-size:.94rem;color:var(--muted)}
+.src{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px;word-break:break-word}
+/* WORKFLOW */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#f5d76e;display:grid;place-items:center;font-weight:800;font-family:"Newsreader",serif;margin-bottom:10px}
+.step p{font-size:.93rem;color:var(--muted);margin:6px 0 0}
+/* TABLE */
+.tablewrap{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{text-align:left;background:var(--surface2);padding:12px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+@media(max-width:700px){
+  table,thead,tbody,tr,td{display:block} thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 4px} td{border:none;padding:6px 12px}
+  td::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+}
+/* LISTS */
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.avoid li::before{content:"×";background:var(--rose)}
+.callout{border-radius:var(--radius);padding:20px;margin:18px 0}
+.callout.gold{background:var(--gold-soft);border:1px solid var(--gold)}
+.callout.teal{background:var(--teal-soft);border:1px solid var(--teal)}
+.callout.rose{background:var(--rose-soft);border:1px solid var(--rose)}
+.callout p{margin:6px 0}
+code.block{display:block;background:var(--navy);color:#f3ecd9;padding:14px;border-radius:10px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.btn{border:none;background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.btn.light{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff}
+footer{margin-top:48px;background:var(--navy);color:#b9c6de;padding:32px 0 44px;font-size:.92rem}
+footer a{color:#f5d76e}
+.sources{columns:2;column-gap:28px}
+@media(max-width:700px){.sources{columns:1}}
+.sources li{break-inside:avoid;margin-bottom:8px;word-break:break-word}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top"><span>✦ 2027 Low-Stress Procedure</span><span>Checked 1–6 Dec 2026</span><span>For daily 16s · 9:16 · calm moonlit shorts</span></div>
+    <h1>Free videos. <em>Best sound.</em> Zero dollars.</h1>
+    <p class="lede">One clear way to make a calm, moonlit children's Short every day — without a card, without a credit trap, and without re-clearing music licences daily. Two 8-second clips, one trusted music bed, stitched in a free editor.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>$0 / mo</b><span>Total cost of both recommended routes</span></div>
+      <div class="stat"><b>2 × 8s</b><span>Clips stitched = one 16-second Short</span></div>
+      <div class="stat"><b>5 / day</b><span>Free 720p clips from Google Flow — 3 spare for retakes</span></div>
+      <div class="stat"><b>≤80 BPM</b><span>The sound rule: solo piano, music box, soft strings — no vocals</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents"><div class="wrap">
+  <a href="#verdict">Verdict</a><a href="#picker">Find your route</a><a href="#video">Free video</a><a href="#local">Open source</a><a href="#fallback">Paid fallback</a><a href="#music">Music</a><a href="#sfx">Sound effects</a><a href="#workflow">Daily workflow</a><a href="#unknowns">Open questions</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- VERDICT -->
+<section id="verdict">
+  <p class="kicker">The verdict — start here</p>
+  <h2>Three honest routes, depending on your line</h2>
+  <p class="sub">“Truly free” here means a daily-refilling allowance you can use indefinitely without a card — not a one-time trial that runs out forever. Free tiers change fast; re-check a tool's own page before building a channel around any one number.</p>
+  <div class="verdicts">
+    <article class="vcard best">
+      <span class="badge gold">★ Recommended — best quality for $0</span>
+      <h3>Google Flow</h3><div class="price">$0</div>
+      <p><strong>Veo 3.1 Lite / Gemini Omni Flash 1.2.</strong> 50 credits/day = five 8s clips at 720p, no card, no visible watermark (invisible SynthID only). You need 2 clips a day — that leaves 3 for retakes.</p>
+      <p class="catch"><b>The catch:</b> needs a free Google account (18+, supported country). Free generation can pause ~2–5pm UTC. Credits never roll over. Google does <em>not</em> expressly state commercial use for free output.</p>
+    </article>
+    <article class="vcard">
+      <span class="badge">Best sound — $0</span>
+      <h3>YouTube Audio Library + Pixabay</h3><div class="price">$0</div>
+      <p>Audio Library first if you post to YouTube — it's the only source YouTube itself guarantees won't be Content ID-claimed. Pixabay Music &amp; SFX is the no-sign-in, all-platform backup: commercial use, no attribution.</p>
+      <p class="catch"><b>The catch:</b> Audio Library's guarantee is YouTube-only and its catalogue is generic. Pixabay tracks can still draw a claim — avoid shield-icon tracks and keep each licence certificate.</p>
+    </article>
+    <article class="vcard">
+      <span class="badge">Most durable — if you own a GPU</span>
+      <h3>ComfyUI + Wan 2.2 (local)</h3><div class="price">$0 forever</div>
+      <p>Apache 2.0 — commercial use in writing, no queue, no account, no daily cap. 720p / 24fps, 5-second clips from text + image. Runs in ComfyUI on an 8GB NVIDIA card (slowly).</p>
+      <p class="catch"><b>The catch:</b> one-off setup (~18–20GB of model files), minutes per clip — 11 min for 5s at 720p on an RTX 3070 Ti 8GB — and no native audio.</p>
+    </article>
+  </div>
+
+  <div class="picker" id="picker">
+    <h3>Find your route in 10 seconds</h3>
+    <p>Answer one question honestly — the sign-in line changes the answer completely.</p>
+    <div class="picker-btns" role="group" aria-label="Choose your situation">
+      <button type="button" data-route="flow" aria-pressed="true">I can use a free Google account</button>
+      <button type="button" data-route="nosignin" aria-pressed="false">Strictly no sign-in, no personal data</button>
+      <button type="button" data-route="gpu" aria-pressed="false">I own an NVIDIA GPU (6GB+)</button>
+      <button type="button" data-route="bulk" aria-pressed="false">I need lots of retries / bulk clips</button>
+    </div>
+    <div class="picker-result" id="pickerResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <p class="kicker">1 · Video — genuinely free AI tools</p>
+  <h2>Daily-refill free video, ranked for this channel</h2>
+  <p class="sub">Almost no free tool makes 16 seconds in one go. Plan on 2 × 8s clips (Flow / TAAFT) or 3–4 × 5s clips (Wan / Flyne), stitched together — see the workflow at the end.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-head"><h3>Google Flow — Veo 3.1 Lite / Omni Flash 1.2</h3><span class="pill ok">Best quality $0</span></div>
+      <dl class="specs"><dt>Allowance</dt><dd>50 credits/day, no rollover; refresh triggers on your first generation of the day, not midnight</dd><dt>What it buys</dt><dd>Veo 3.1 Lite: 10 credits per 4/6/8s clip at 720p = <strong>5 clips/day</strong>. Omni Flash 1.2: 1 credit/sec at 360p, 3/sec at 720p, up to 10s</dd><dt>Sign-in / card</dt><dd>Google account, 18+ / No card</dd><dt>Watermark</dt><dd>No visible watermark; invisible SynthID only. Native audio built in — usually mute it and use your own bed</dd><dt>Commercial</dt><dd><strong>Not stated by Google</strong> — treat as unstated, not as a written licence</dd></dl>
+      <p class="note">Peak hours ~2–5pm UTC: non-subscribers “may not be able to generate videos” (images/agent still work). Veo 3.1 Fast/Quality and Omni Flash 1.1 retired 5 Dec 2026 — don't build on them.</p>
+      <p class="src">Source: Google Flow help — <a href="https://support.google.com/flow/answer/16526234?hl=en&ref_topic=16908930">support.google.com/flow/answer/16526234</a> (verified live 6 Dec 2026)</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>There's An AI For That (TAAFT)</h3><span class="pill warn">Verified — with catches</span></div>
+      <dl class="specs"><dt>Allowance</dt><dd><strong>100 videos/day</strong>, resets midnight UTC — verified live 6 Dec 2026</dd><dt>Clip</dt><dd>8 seconds only, no length setting</dd><dt>Quality</dt><dd>Tested vertical download: <strong>480×864 @ 24fps</strong> with audio, despite a 720p prompt</dd><dt>Sign-in / card</dt><dd><strong>Sign-in required</strong> / No card</dd><dt>Commercial</dt><dd>Page states: “Generated content is 100% free to use, including commercial use.”</dd></dl>
+      <p class="note">Queue is the real cost: live estimate 5m 55s on 6 Dec; an independent test (25 Nov 2026) waited ~18 min behind 1,133 videos. Rating 3.6/5 (1,515 reviews); Dec 5–6 comments complain about low quality and slowness. Model is unnamed — unpredictable consistency for a recurring character. Use as a <strong>bulk / retries backup</strong>, not the quality primary. <strong>Do not upload children's photos as reference images</strong> — generate from text prompts / generic illustrations instead.</p>
+      <p class="src">Sources: <a href="https://theresanaiforthat.com/@taaft/video-generator/?ref=header">theresanaiforthat.com/@taaft/video-generator</a> (live, 6 Dec 2026) · Independent test: <a href="https://terryl.in/en/blog/theresanaiforthat-video-generator">terryl.in</a> (25 Nov 2026)</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>Strictly no-sign-in trio</h3><span class="pill warn">Thin — test only</span></div>
+      <dl class="specs"><dt>Flyne free tool</dt><dd>MiniMax H3: 5s, 480p, 0 credits, “no generation-count cap” reported 22 Nov 2026. No sign-in. Commercial rights <strong>not established</strong></dd><dt>Upsampler</dt><dd>LTX 2.5 / Wan 2.2: ~3 default clips/day (estimate), no sign-in (HF account boosts limits), 2–5s</dd><dt>Hugging Face LTX 2.3 demo</dt><dd>ZeroGPU: 2 min GPU/day logged-out, 5 min/day with free account. Adjustable length, with sound, shared queue</dd></dl>
+      <p class="note"><strong>Flyne warning:</strong> its homepage on 6 Dec 2026 foregrounds paid credits (“20 free credits. Every day” / main generator 3,200 credits per Veo 3.1 Fast generation). The free tool may have moved — verify the “Free AI Video Generator / Free MiniMax H3” link on the day you use it. Honest verdict: enough to test, not a reliable daily pipeline.</p>
+      <p class="src">Sources: <a href="https://techunbloated.com/best-free-ai-video-generators/">techunbloated.com</a> (22 Nov 2026) · <a href="https://flyne.ai/">flyne.ai</a> (live, 6 Dec 2026)</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>Other daily-credit tools — know the limits</h3><span class="pill bad">Not the primary</span></div>
+      <dl class="specs"><dt>Dreamina (Seedance)</dt><dd>120 credits/day (US; varies by country). ~1 × 5s Seedance 2.0/day; Seedance 2.5 costs 37 credits/sec (≈3.2s for 120 credits — unusable). 720p, watermark on free. ToS says do not use for commercial purposes — <strong>test only</strong></dd><dt>PixVerse</dt><dd>60 on sign-up + 30/day. 5s, 540p, watermark. No commercial use on free</dd><dt>Kling</dt><dd>Daily credits shrank in 2026 (reports differ: ~66/day vs monthly). 5–10s, watermark. Not permitted commercially on free</dd><dt>Arena Video</dt><dd>2 generations/24h, 5–8s, two anonymous models — comparison only; broad rights granted to Arena</dd></dl>
+      <p class="src">Sources: <a href="https://medium.com/fa-tools-daily/best-free-ai-video-generators-in-december-2026-7-tools-that-still-give-you-daily-credits-2867f281f6ba">Medium Dec-2026 roundup</a> (1 Dec 2026) · <a href="https://aliteq.com/is-seedance-free">aliteq.com/is-seedance-free</a> (3 Nov 2026)</p>
+    </article>
+  </div>
+
+  <div class="callout rose">
+    <h3>One-time trials to avoid as a daily pipeline</h3>
+    <p>They run out and never refill: <strong>Runway</strong> (125 one-time credits) · <strong>Hailuo / MiniMax</strong> (one-time trial — not daily) · <strong>Luma</strong> (strict free tier, 5s/720p/watermarked) · <strong>Pika</strong> (0 monthly credits on free plan; packs from $25) · <strong>Canva / Adobe Firefly</strong> (limited monthly Create-a-Video; absent on Canva Free).</p>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section id="local">
+  <p class="kicker">2 · Video — open source, on your own computer</p>
+  <h2>The durable route: no queue, no account, licence in writing</h2>
+  <p class="sub">No GPU at all? Don't go local — use the cloud free tiers above. A free Colab T4 route exists for Wan GGUF quants, but free GPUs aren't guaranteed and sessions time out.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="card-head"><h3>ComfyUI + Wan 2.2 TI2V-5B ⭐ Local pick</h3><span class="pill ok">Apache 2.0 · Commercial OK</span></div>
+      <dl class="specs"><dt>Makes</dt><dd>Text + image-to-video, 720p (1280×704) @ 24fps, 5s clips. No native audio</dd><dt>Hardware</dt><dd>NVIDIA GPU, <strong>8GB VRAM minimum</strong> in ComfyUI (offloading); 16GB workable, 24GB comfortable. 16GB RAM floor / 32GB comfortable. ~18–20GB disk for models + ~50GB free SSD</dd><dt>Speed</dt><dd>Tested: 11 min for a 5s 720p clip on RTX 3070 Ti 8GB (60s for 2s @ 480p)</dd></dl>
+      <p class="note">VRAM note: Wan's own CLI README says ≥24GB; ComfyUI's template says it “should fit well on 8GB” — both are true for their runtimes. ComfyUI streams/offloads weights, so it runs on 8GB, just slowly. Use the built-in template — don't build a node graph from scratch.</p>
+      <p class="src">Sources: <a href="https://www.alexanderharte.com/wan-2-2-comfyui-guide/">alexanderharte.com/wan-2-2-comfyui-guide</a> · <a href="https://dev.to/haroonch_rashid_72f1d7e31/comfyui-make-free-ai-videos-on-your-own-laptop-wan-22-guide-no-subscription-5ed8">dev.to ComfyUI guide</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h3>FramePack ⭐ Easiest on weak GPUs</h3><span class="pill ok">Apache 2.0</span></div>
+      <dl class="specs"><dt>Makes</dt><dd>Image-to-video, up to <strong>60s @ 30fps</strong> — the only local tool that makes the full 16s in one generation. No audio</dd><dt>Hardware</dt><dd>NVIDIA RTX 30/40/50, <strong>6GB+ VRAM</strong>. Windows/Linux only (no Mac, no AMD). &gt;30GB model download</dd><dt>Speed</dt><dd>Slow on laptop GPUs (4–8× slower than RTX 4090)</dd></dl>
+      <p class="note">⚠️ Only download from GitHub <span class="mono">lllyasviel/FramePack</span> — <span class="mono">framepack.co</span> and mirrors are fake.</p>
+      <p class="src">Source: <a href="https://aiwithghost.com/news/news-framepack-make-free-ai-videos-up-to-60-seconds-long-on-a-6gb-laptop-gpu/">aiwithghost.com — FramePack</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h3>LTX-2 / LTX-2.5 (Lightricks)</h3><span class="pill warn">Best quality, heaviest setup</span></div>
+      <p class="note">Video <strong>with synchronised audio</strong> in one pass, up to 4K/50fps. Licence asterisk: free commercial use only under $10M/yr revenue. Officially 32GB VRAM for LTX-2.5; distilled/FP8 builds on 16GB; community quants ~6GB (capped ~10s, detail loss). 19–22B models — best quality open model in Dec 2026, not the best <em>first</em> model.</p>
+      <p class="src">Sources: <a href="https://builderai.tools/blog/best-open-source-video-generation-stack-2026">builderai.tools — open-source stack 2026</a> · <a href="https://videodubber.ai/blogs/best-opensource-ai-video-generator-2026/">videodubber.ai ranking</a> (2 Dec 2026)</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h3>Skip / second choices</h3><span class="pill bad">Don't start here</span></div>
+      <p class="note"><strong>Wan 2.2 A14B:</strong> higher quality, but official CLI needs 80GB+ VRAM for 720p (community int8/Q4: 16GB/12GB at lower res) — skip unless you own a 24GB+ card. Wan 2.5+ is cloud/API only; 2.2 is the latest local Wan.<br><strong>Stable Video Diffusion:</strong> do not start here in late 2026 — a 2023 model, superseded by Wan / FramePack / LTX on quality, length and ecosystem.<br><strong>HunyuanVideo 1.5 / MiniMax H3:</strong> licences exclude EU/UK/South Korea (H3 also US) — poor default for a family channel. <strong>Kandinsky 6.0</strong> (MIT, 16GB, with sound) is a niche second choice.</p>
+    </article>
+  </div>
+
+  <details>
+    <summary>Beginner setup — Wan 2.2 5B in ComfyUI, step by step</summary>
+    <ol>
+      <li>Install <strong>ComfyUI Desktop</strong> (official desktop build — no Python / command line). Avoid paid Comfy Cloud, billed per second.</li>
+      <li>Download 3 files from <span class="mono">Comfy-Org/Wan_2.2_ComfyUI_Repackaged</span> on Hugging Face: diffusion model (10.0GB → <span class="mono">models/diffusion_models/</span>), VAE (1.4GB → <span class="mono">models/vae/</span>), text encoder (6.7GB → <span class="mono">models/text_encoders/</span>).</li>
+      <li>Open the template: <em>Workflows → Browse Templates → Video → Wan2.2 5B</em>.</li>
+      <li>Write one clear prompt — one calm action. Example: “a small paper moon slowly rises over a sleeping village, gentle drift, soft blue moonlight.”</li>
+      <li>Queue Prompt and wait minutes. Keep template defaults (5s, 720p) for the first run.</li>
+      <li>For consistency across days, use image-to-video with a still you made (e.g. a free AI image) so the character and scene stay the same.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- FALLBACK -->
+<section id="fallback">
+  <p class="kicker">3 · If free fails — cheapest paid fallback &amp; free editors</p>
+  <h2>Pay only to remove friction, not for volume</h2>
+  <p class="sub">At 2 clips/day, even the cheapest plan's pool is far more than needed. What paying actually buys: no peak-hours pause, no watermark, no queue. Prices checked 3–5 Dec 2026.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Fallback</th><th>Price</th><th>What it buys for a daily 16s Short</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Fallback"><strong>Google AI Plus ⭐ cheapest</strong></td><td data-l="Price">$4.99/mo</td><td data-l="What it buys">+200 Flow credits/mo on top of free 50/day; ~$0.25 per 8s Veo 3.1 Lite 720p clip; unlocks 15s clips, extension, 720p/1080p upscaling</td></tr>
+      <tr><td data-l="Fallback">Wan Pro</td><td data-l="Price">$6.50/mo ($5/mo yearly)</td><td data-l="What it buys">~$0.33 per 5s 720p; up to ~60 videos 10–30s @ 1080p/mo by Wan's estimate</td></tr>
+      <tr><td data-l="Fallback">Kling Standard</td><td data-l="Price">$8.80/mo ($6.99 first month)</td><td data-l="What it buys">Flash $0.40 / 5s 720p; Kling 4.0 $0.67 / 5s with audio; up to 30s clips</td></tr>
+      <tr><td data-l="Fallback">PixVerse / Vidu / Pika</td><td data-l="Price">$10/mo</td><td data-l="What it buys">~$0.30–0.33 per 5s 720p (Standard/Starter tiers)</td></tr>
+      <tr><td data-l="Fallback">Google AI Pro</td><td data-l="Price">$19.99/mo</td><td data-l="What it buys">+1,000 credits/mo — only if Plus runs out</td></tr>
+      <tr><td data-l="Fallback"><strong>Dreamina Basic — avoid</strong></td><td data-l="Price">$15/mo</td><td data-l="What it buys">Seedance 2.5 costs $1.52–$1.76 per 5s 720p clip — poor value as a fallback</td></tr>
+    </tbody></table></div>
+  <p class="src">Sources: <a href="https://www.genie-artificiel.com/en/ai-news/ai-video-generator-pricing/">genie-artificiel.com pricing</a> (4 Dec 2026) · <a href="https://higgsfield.ai/blog/best-affordable-ai-video-generators">higgsfield.ai</a> (5 Dec 2026) · <a href="https://traceaitools.com/guides/best-ai-video-generators/">traceaitools.com</a></p>
+
+  <div class="grid" style="margin-top:14px">
+    <article class="card"><h3>CapCut free — fastest stitch</h3><p class="note">1080p export, no watermark on core edits — best for vertical Shorts. <strong>Avoid Pro-tagged templates/effects</strong> (they add a watermark; Pro ~$9.99/mo).</p></article>
+    <article class="card"><h3>Shotcut — free &amp; open source</h3><p class="note">GPL-3.0, Windows/Mac/Linux, no account, no paid plan, 4K, no watermark. Set <em>Settings → Video Mode → Social Media → Vertical HD 30fps</em> for 9:16. DaVinci Resolve free is the pro-grade option (no watermark, Ultra HD 60fps) with the steepest learning curve.</p></article>
+  </div>
+  <p class="src">Sources: <a href="https://www.wplegible.com/blog/best-free-video-editing-software-no-watermark/">wplegible.com</a> (Nov 2026) · <a href="https://www.post2all.com/blog/free-alternatives-capcut-opus-clip-descript">post2all.com</a> (26 Nov 2026)</p>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <p class="kicker">4 · Sound — free instrumental music</p>
+  <h2>The best sound: pick 2–3 tracks once, reuse them daily</h2>
+  <p class="sub">What suits calm, moonlit children's content: solo piano, music box, soft strings, ambient pads — <strong>≤80 BPM, instrumental only, no drums / vocals / bass, loopable, major key, gentle fade in/out</strong>. Reusing the same tracks becomes the channel's sound — and means you never re-clear a licence. Keep music low: a bed, not a performance.</p>
+
+  <div class="filters" role="group" aria-label="Filter music sources">
+    <button type="button" data-filter="all" aria-pressed="true">All sources</button>
+    <button type="button" data-filter="noacct" aria-pressed="false">No account needed</button>
+    <button type="button" data-filter="noattr" aria-pressed="false">No attribution</button>
+    <button type="button" data-filter="best" aria-pressed="false">Best for moonlit kids</button>
+  </div>
+
+  <div class="grid" id="musicGrid">
+    <article class="card music-card" data-tags="best noattr">
+      <div class="card-head"><h3>YouTube Audio Library ⭐ For YouTube</h3><span class="pill ok">No Content ID claim</span></div>
+      <p class="note">Free via YouTube Studio (Google account). Copyright-safe per YouTube; monetisable in YPP. <strong>Some tracks need attribution — filter “Attribution not required.”</strong> Filter Mood: Calm, Genre: Ambient/Classical. Catalogue is generic/overused, and the safety guarantee is YouTube-only.</p>
+      <p class="src">Source: YouTube Help — <a href="https://support.google.com/youtube/answer/3376882?hl=en">support.google.com/youtube/answer/3376882</a> (read live 6 Dec 2026)</p>
+    </article>
+    <article class="card music-card" data-tags="best noacct noattr">
+      <div class="card-head"><h3>Pixabay Music ⭐ All-platform</h3><span class="pill ok">No account · No attribution</span></div>
+      <p class="note">Pixabay Content License: commercial + non-commercial, no attribution; no standalone resale. 200k+ tracks. Search: <span class="mono">calm piano</span> · <span class="mono">ambient piano</span> · <span class="mono">lullaby</span> · <span class="mono">soft strings instrumental</span> · <span class="mono">classical solo piano</span>. Avoid shield-icon tracks (Content ID risk) and keep the licence certificate.</p>
+    </article>
+    <article class="card music-card" data-tags="noacct noattr">
+      <div class="card-head"><h3>Mixkit</h3><span class="pill ok">No signup · No attribution</span></div>
+      <p class="note">Mixkit Free License: commercial + personal, no attribution; some restrictions (games/CDs/broadcast). Curated and smaller — fast to find a clean track. WAV + MP3.</p>
+    </article>
+    <article class="card music-card" data-tags="noacct best">
+      <div class="card-head"><h3>Musopen — public-domain classical</h3><span class="pill warn">Check each recording</span></div>
+      <p class="note">Free Lite: 5 downloads/day; Member $55/yr. Thematically perfect: Brahms' <em>Lullaby</em> (Wiegenlied Op. 49 No. 4), Debussy's <em>Clair de Lune</em> (“moonlight”), Chopin nocturnes. <strong>Composition PD ≠ recording PD</strong> — check each recording's licence icon; some recordings carry Content ID risk.</p>
+    </article>
+    <article class="card music-card" data-tags="best">
+      <div class="card-head"><h3>Incompetech — Kevin MacLeod</h3><span class="pill warn">Credit required (CC BY 4.0)</span></div>
+      <p class="note">1,400+ tracks, searchable by mood — lots of calm piano/ambient. Commercial use incl. monetised is allowed <strong>with credit in the exact format below, in the video description at upload</strong> (not only on-screen). Claims happen if credit is missing. No-credit Standard License: $30 for one track, $50 for two, $20 each for 3–18.</p>
+      <code class="block" id="creditText">Title / Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 / https://creativecommons.org/licenses/by/4.0/</code>
+      <button class="btn" type="button" id="copyCredit">Copy the credit format</button> <span id="copyMsg" aria-live="polite"></span>
+    </article>
+    <article class="card music-card" data-tags="noacct">
+      <div class="card-head"><h3>StreamBeats — Harris Heller</h3><span class="pill warn">Read the limits</span></div>
+      <p class="note">Free, no account (Bandcamp $0 download). Perpetual royalty-free sync licence; monetised YouTube yes. <strong>No remixes/derivatives, no standalone re-upload, no music-only radio; games/film/TV need a separate licence; TikTok/IG not explicitly listed.</strong> ~1,500–1,700 lo-fi / chill / ambient tracks — good moonlit lo-fi, less classical/lullaby than Pixabay.</p>
+    </article>
+    <article class="card music-card" data-tags="">
+      <div class="card-head"><h3>Free Music Archive</h3><span class="pill warn">Per-track licence</span></div>
+      <p class="note">Account to download. Filter <strong>Commercial Use + Use in a Remix/Video</strong>. Mostly CC — CC BY needs credit, CC BY-NC = no commercial use. Ambient/drone/soundscape categories; e.g. “Lullaby Sweet Dreams” by Alena Smirnova (Ambient/Contemporary Classical). Check every track.</p>
+    </article>
+    <article class="card music-card" data-tags="noacct noattr">
+      <div class="card-head"><h3>Chosic (CC0 filter)</h3><span class="pill ok">CC0 = no conditions</span></div>
+      <p class="note">Free, no account. Use the CC0 (public domain) filter — no conditions. Calm Piano / Calm Dreamy categories. A useful backup source.</p>
+    </article>
+  </div>
+
+  <div class="callout gold">
+    <h3>Poor fits &amp; friction — know before you choose</h3>
+    <p><strong>NCS:</strong> free with copy-paste credit, monetised OK for independent creators (sponsored/ads/brand need a licence) — but mostly electronic/upbeat, a poor fit for calm lullabies. <strong>Uppbeat free:</strong> credit required, only 3 downloads/month — too small for daily. <strong>Bensound free:</strong> monetised OK with attribution, one generated credit text per video — polished, but daily credit friction.</p>
+    <p><strong>Never</strong> use a famous lullaby <em>recording</em> from a random YouTube “no copyright” channel — the melody may be public domain, but that recording usually is not. YouTube itself warns only Audio Library downloads are known to it to be copyright-safe.</p>
+  </div>
+</section>
+
+<!-- SFX -->
+<section id="sfx">
+  <p class="kicker">5 · Sound — free sound effects</p>
+  <h2>One bed of music, at most two effects</h2>
+  <p class="sub">The 16-second recipe: faint crickets throughout + one soft chime when the moon appears. Keep SFX at least 12–20 dB below the music.</p>
+  <div class="grid">
+    <article class="card"><div class="card-head"><h3>Pixabay Sound Effects ⭐</h3><span class="pill ok">No account · No attribution</span></div><p class="note">130k+ SFX, MP3, commercial use under the Pixabay Content License. One-stop night kit: crickets, owl hoot, night wind, music-box chime, twinkle, soft page-turn, gentle whoosh.</p></article>
+    <article class="card"><div class="card-head"><h3>YouTube Audio Library — SFX tab ⭐</h3><span class="pill ok">For YouTube</span></div><p class="note">Same safety as its music: copyright-safe, monetisable, no Content ID claim. Filter by category + duration.</p></article>
+    <article class="card"><div class="card-head"><h3>Freesound</h3><span class="pill warn">Filter CC0 only</span></div><p class="note">Account required. 700k+ sounds — the deepest library for specific night ambience and field recordings. Licences are per sound (CC0 / CC BY / CC BY-NC): for a monetised channel use <strong>CC0 only</strong>, or CC BY with credit. Never CC BY-NC. Quality varies — audition first.</p></article>
+    <article class="card"><div class="card-head"><h3>Mixkit SFX</h3><span class="pill ok">No signup · No attribution</span></div><p class="note">Mixkit SFX Free License: commercial, no attribution. Curated and clean, WAV + MP3 — fast when Pixabay is too broad. <strong>ZapSplat free</strong> is a large pro library but requires credit on the free tier. <strong>BBC Sound Effects (~33k): personal/educational/research only — NOT commercial. Avoid for a monetised channel.</strong></p></article>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <p class="kicker">6 · The daily procedure — low-stress, in twos</p>
+  <h2>One Short a day, the same calm way every time</h2>
+  <div class="flow">
+    <div class="step"><div class="num">1</div><h3>Generate 2 clips</h3><p>Flow: two 8s clips (20 of your 50 daily credits — 3 clips left for retakes). Or TAAFT for bulk retries, or 3–4 × 5s Wan/FramePack clips locally. One calm action per prompt.</p></div>
+    <div class="step"><div class="num">2</div><h3>Stitch to 16s</h3><p>CapCut free (1080p, avoid Pro assets) or Shotcut (Vertical HD 30fps preset). Mute the generated audio unless you're using LTX's synced sound.</p></div>
+    <div class="step"><div class="num">3</div><h3>Add the sound bed</h3><p>Your standing track — calm piano / music box / soft strings, ≤80 BPM. Add at most 1–2 SFX (crickets + one chime), 12–20 dB under the music. Gentle fade in/out.</p></div>
+    <div class="step"><div class="num">4</div><h3>Log the licence</h3><p>One line per video in a text file: track name + source URL + licence + date downloaded. That file is your Content ID dispute kit.</p></div>
+  </div>
+
+  <div class="callout teal" style="margin-top:18px">
+    <h3>Your licence log — copy this template</h3>
+    <code class="block" id="logTemplate">Video date: ____-__-__
+Music: [track title] — [source, e.g. Pixabay Music] — [licence, e.g. Pixabay Content License] — [track URL] — downloaded ____-__-__
+SFX 1: [name] — [source] — [licence] — [URL] — downloaded ____-__-__
+SFX 2: [name] — [source] — [licence] — [URL] — downloaded ____-__-__
+Video tool: [e.g. Google Flow / Wan 2.2 local] — clips: 2 × 8s — editor: CapCut / Shotcut</code>
+    <button class="btn" type="button" id="copyLog">Copy the log template</button> <button class="btn light" type="button" id="dlLog">Download as .txt</button> <span id="logMsg" aria-live="polite"></span>
+  </div>
+
+  <h3 style="margin:26px 0 12px">The standing checklist</h3>
+  <ul class="checklist">
+    <li><strong>Same 2–3 music tracks</strong> across the channel — cleared once, reused daily.</li>
+    <li><strong>Generate before 2pm UTC</strong> on Flow free, to dodge the peak-hours pause.</li>
+    <li><strong>Text prompts / generic illustrations only</strong> as video references — never children's photos.</li>
+    <li><strong>Avoid shield-icon tracks</strong> on Pixabay; keep every licence certificate.</li>
+    <li><strong>Freesound: CC0 only.</strong> Incompetech: credit in the description at upload, exact format.</li>
+  </ul>
+</section>
+
+<!-- UNKNOWNS -->
+<section id="unknowns">
+  <p class="kicker">Honest edges</p>
+  <h2>What could not be verified</h2>
+  <ul class="checklist avoid">
+    <li><strong>Flyne's free MiniMax H3 tool (6 Dec 2026):</strong> the 22 Nov report (5s/480p/0 credits/no cap) could not be re-verified live — the homepage now foregrounds paid credits and a pop-up blocked navigation. Treat as index-only; check on the day of use.</li>
+    <li><strong>TAAFT's underlying model &amp; full commercial terms:</strong> the model is unnamed and no full terms page was read — only the on-page sentence. Quotas “may change later” (terryl.in).</li>
+    <li><strong>Google Flow commercial use on free:</strong> help pages state the allowance but do not expressly state commercial rights — reported as “not stated,” not as allowed.</li>
+    <li><strong>Pixabay track-level Content ID status</strong> is per-track (shield icon); no specific track was cleared for this channel.</li>
+    <li><strong>Dreamina / Kling / PixVerse daily numbers</strong> vary by region and changed during 2026 — figures here are US / 1 Dec 2026 values from cited roundups, not a live account check (no sign-in was performed).</li>
+    <li><strong>No hands-on generation was performed</strong> — no account created, no clip rendered, no track downloaded. Quality judgements rely on the cited independent tests.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#fff">Free Videos and Best Sound</strong> — research checked 1–6 December 2026. Free tiers change fast: re-check the tool's own page before relying on any number here. Total cost of the recommended routes: $0/month, assuming a computer/phone and internet you already have — the real costs are queue and render time.</p>
+    <p>Sources</p>
+    <ul class="sources">
+      <li><a href="https://theresanaiforthat.com/@taaft/video-generator/?ref=header">TAAFT video generator (live, 6 Dec 2026)</a></li>
+      <li><a href="https://terryl.in/en/blog/theresanaiforthat-video-generator">terryl.in — TAAFT test (25 Nov 2026)</a></li>
+      <li><a href="https://support.google.com/flow/answer/16526234?hl=en&ref_topic=16908930">Google Flow credits help (official)</a></li>
+      <li><a href="https://support.google.com/flow/answer/16353333">Google Flow getting started (official)</a></li>
+      <li><a href="https://techunbloated.com/best-free-ai-video-generators/">TechUnbloated — free generators (22 Nov 2026)</a></li>
+      <li><a href="https://flyne.ai/">Flyne homepage (live, 6 Dec 2026)</a></li>
+      <li><a href="https://medium.com/fa-tools-daily/best-free-ai-video-generators-in-december-2026-7-tools-that-still-give-you-daily-credits-2867f281f6ba">Medium — Dec 2026 daily-credit roundup</a></li>
+      <li><a href="https://aliteq.com/is-seedance-free">aliteq.com — is Seedance free?</a></li>
+      <li><a href="https://www.alexanderharte.com/wan-2-2-comfyui-guide/">Wan 2.2 in ComfyUI, tested on 8GB</a></li>
+      <li><a href="https://dev.to/haroonch_rashid_72f1d7e31/comfyui-make-free-ai-videos-on-your-own-laptop-wan-22-guide-no-subscription-5ed8">dev.to — ComfyUI + Wan 2.2 guide</a></li>
+      <li><a href="https://builderai.tools/blog/best-open-source-video-generation-stack-2026">builderai.tools — open-source stack 2026</a></li>
+      <li><a href="https://videodubber.ai/blogs/best-opensource-ai-video-generator-2026/">videodubber.ai — open-source ranking (2 Dec 2026)</a></li>
+      <li><a href="https://aiwithghost.com/news/news-framepack-make-free-ai-videos-up-to-60-seconds-long-on-a-6gb-laptop-gpu/">FramePack — 60s on a 6GB GPU</a></li>
+      <li><a href="https://www.genie-artificiel.com/en/ai-news/ai-video-generator-pricing/">AI video pricing comparison (4 Dec 2026)</a></li>
+      <li><a href="https://higgsfield.ai/blog/best-affordable-ai-video-generators">higgsfield.ai — affordable generators (5 Dec 2026)</a></li>
+      <li><a href="https://traceaitools.com/guides/best-ai-video-generators/">traceaitools.com — best AI video generators</a></li>
+      <li><a href="https://www.wplegible.com/blog/best-free-video-editing-software-no-watermark/">Free editors, no watermark (Nov 2026)</a></li>
+      <li><a href="https://www.post2all.com/blog/free-alternatives-capcut-opus-clip-descript">Shotcut / CapCut alternatives (26 Nov 2026)</a></li>
+      <li><a href="https://support.google.com/youtube/answer/3376882?hl=en">YouTube Audio Library help (live, 6 Dec 2026)</a></li>
+      <li><a href="https://freemusicarchive.org/search?adv=1&quicksearch=Alena+smirnova&pageSize=20&sort=album&d=0&page=1">Free Music Archive — lullaby search</a></li>
+    </ul>
+    <p>Copyright © 2026 Ask Morpheus Alliance · Luna the Moon Light — All rights reserved</p>
+  </div>
+</footer>
+
+<script>
+var routes = {
+  flow: "<strong>Your route: Google Flow + Pixabay/Audio Library sound.</strong><br>Generate two 8s Veo 3.1 Lite clips at 720p (20 of 50 daily credits), stitch in CapCut free or Shotcut, lay your standing calm-piano track underneath. Generate before ~2pm UTC to avoid the free-tier peak pause. Remember: commercial use is <em>not expressly stated</em> by Google for free output — if you need a licence in writing, use the local Wan route or TAAFT, whose page states commercial use.",
+  nosignin: "<strong>Your route: the no-sign-in trio — honestly, it's thin.</strong><br>Flyne's free MiniMax H3 tool (5s, 480p — verify it still exists on the day), Upsampler (~3 LTX clips/day) and the Hugging Face LTX 2.3 demo (2 min shared GPU/day logged-out). Expect 3–4 clips stitched per 16s video, queues, and commercial rights unstated. For sound you're fully covered with no sign-in: Pixabay Music &amp; SFX and Mixkit need no account and no attribution. TAAFT's 100/day is <em>not</em> an option here — it requires sign-in.",
+  gpu: "<strong>Your route: ComfyUI + Wan 2.2 TI2V-5B (8GB+) — or FramePack (6GB+).</strong><br>Apache 2.0, commercial use in writing, no queue, no account, $0 forever. Wan makes 5s 720p clips (3–4 per Short, ~11 min each on an 8GB card); FramePack can make the full 16s in one image-to-video generation. Add sound from Pixabay / Audio Library — neither local tool makes audio (LTX-2.5 does, but needs far more VRAM).",
+  bulk: "<strong>Your route: TAAFT as the bulk engine, Flow for the hero shots.</strong><br>TAAFT gives 100 × 8s clips/day with commercial use stated on the page — but at 480×864, with a 6–20 minute queue per clip and an unnamed model. Use it for backgrounds, retries and experiments; use Flow's five 720p clips for the shots that carry the scene. Never upload children's photos as references."
+};
+function setRoute(key){
+  document.querySelectorAll('.picker-btns button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.route===key ? 'true':'false'); });
+  document.getElementById('pickerResult').innerHTML = routes[key];
+}
+document.querySelectorAll('.picker-btns button').forEach(function(b){ b.addEventListener('click', function(){ setRoute(b.dataset.route); }); });
+setRoute('flow');
+
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.filters button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    b.setAttribute('aria-pressed','true');
+    var f = b.dataset.filter;
+    document.querySelectorAll('.music-card').forEach(function(c){
+      c.style.display = (f==='all' || (c.dataset.tags||'').indexOf(f)>-1) ? '' : 'none';
+    });
+  });
+});
+
+function copyText(id, msgId){
+  var t = document.getElementById(id).textContent;
+  function done(){ document.getElementById(msgId).textContent = ' Copied ✓'; setTimeout(function(){ document.getElementById(msgId).textContent=''; }, 2500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done).catch(done); } else {
+    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+  }
+}
+document.getElementById('copyCredit').addEventListener('click', function(){ copyText('creditText','copyMsg'); });
+document.getElementById('copyLog').addEventListener('click', function(){ copyText('logTemplate','logMsg'); });
+document.getElementById('dlLog').addEventListener('click', function(){
+  var blob = new Blob([document.getElementById('logTemplate').textContent], {type:'text/plain'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'licence-log-template.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  document.getElementById('logMsg').textContent = ' Downloaded ✓';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>AMA Portal — Ask Morpheus Alliance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* ONE THEME, EVERYWHERE — the Pangaea night look is the only look.
+         Midnight navy and gold, locked: no light palette, no
+         prefers-color-scheme switch, so the phone, the app webview and
+         the desktop browser all render the identical dark station.
+         (Master Paul's ruling, Nov 29: his phone showed the portal dark
+         while a light-mode device showed it pale — the two views must
+         be one.) color-scheme: dark also keeps scrollbars, form
+         controls and the date-free inputs in the night scheme. */
+      :root {
+        color-scheme: dark;
+        --bg: #060b1a;
+        --bg-deep: #04060f;
+        --surface: #0d1528;
+        --surface-2: #111b33;
+        --ink: #ece7d8;
+        --ink-soft: #a7b0c6;
+        --line: #263252;
+        --gold: #e3ac45;
+        --gold-bright: #f2c264;
+        --gold-soft: #2a2113;
+        --teal: #2dd4bf;
+        --coral: #f08a6b;
+        --violet: #b3a4ec;
+        --hero-ink: #f4f0e4;
+        --shadow: 0 4px 14px rgba(0, 0, 0, .35);
+        --radius: 18px;
+        --ticker-h: 39px; /* the fixed gold ticker's height; the station pads by exactly this */
+      }
+      * { box-sizing: border-box; }
+      /* Free scroll (Nov 29 fix, verified in source): NO global
+         scroll-behavior: smooth. A global smooth setting makes every
+         programmatic/anchor scroll an animation the finger then has to
+         fight, and in the app webview it reads as sticky, catching
+         scrolling. Manual touch/wheel scrolling must be 1:1 with the
+         finger — instant and unhijacked. One-off anchor taps get their
+         smooth glide from JS scrollIntoView at tap time only. */
+      html { scroll-behavior: auto; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg-deep);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        /* Free scroll: vertical panning is always allowed through to
+           the browser's own compositor scroller, and overscroll chains
+           normally. The previous overscroll-behavior-y: none trapped
+           the scroll inside this frame — at the top and bottom, and
+           whenever the inner frame handed off, the page felt stuck.
+           That trap is removed; nothing here intercepts a swipe. */
+        touch-action: pan-y;
+        overscroll-behavior-y: auto;
+      }
+      /* A swipe that STARTS on a picture or a video must scroll the
+         page, not be swallowed by the media. Both talking videos cover
+         large areas near where a thumb naturally lands, so without
+         this the page feels sticky exactly there. pan-y hands vertical
+         swipes to the page scroller; a tap (no pan) still reaches the
+         video's click handler, so tap-for-sound keeps working. */
+      video, img, .hero { touch-action: pan-y; }
+      /* Phone-first column: the station is a 9:16 world; on wide screens it
+         sits centred like a phone standing on a desk. */
+      .station {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--bg);
+        min-height: 100vh;
+        padding-top: var(--ticker-h); /* room for the fixed ticker, so the hero starts clear below it */
+        padding-bottom: 92px; /* room for the dock */
+      }
+      /* Anchored rooms land clear below the fixed ticker, never hidden under it */
+      [id] { scroll-margin-top: calc(var(--ticker-h) + 10px); }
+      /* The soft halo around the column only exists where the column
+         actually floats on a wider backdrop — at phone width it is
+         full-bleed and invisible, but a full-page-length shadow is a
+         large repaint region the phone's compositor drags on every
+         scroll tick, so it is not painted there at all. */
+      @media (min-width: 481px) {
+        .station { box-shadow: 0 0 60px rgba(0,0,0,.35); }
+      }
+      @media (min-width: 900px) {
+        body {
+          background:
+            radial-gradient(900px 500px at 15% -5%, rgba(227,172,69,.14), transparent 60%),
+            radial-gradient(800px 600px at 90% 110%, rgba(45,90,160,.18), transparent 60%),
+            var(--bg-deep);
+        }
+      }
+      h1, h2, h3, .display { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+      a { color: inherit; }
+      button, a.btn, .tile, .dock a { min-height: 44px; }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- Banner — slow ticker ----------
+         The gold bar is a window; inside it a track of two identical
+         groups glides left at a slow, steady pace. Each phrase stays
+         whole (never wraps, never breaks) and runs clean to the edges
+         like a real ticker — phrases slide in and out whole instead of
+         sitting sliced at the border. When the first group has fully
+         passed, the second is exactly where it started — the loop is
+         seamless, with no gap and no jump.
+         The scroll is driven by JavaScript (requestAnimationFrame
+         setting the track's transform — see the banner script below),
+         NOT by a CSS animation: in the phone app's webview the CSS
+         keyframe animation sat frozen mid-phrase on Master Paul's
+         phone (Nov 29), while the same page animated in a desktop
+         browser. A JS-driven transform moves in both. The ticker is
+         the one motion on the station that always runs — it is exempt
+         from the reduced-motion freeze above, because a frozen ticker
+         is exactly the broken banner he reported — and it still
+         pauses while hovered or focused for anyone reading it. */
+      /* FIXED at the top (Master Paul, Nov 29): the ticker stays pinned
+         to the viewport top at the station column's width while every
+         other part of the page scrolls underneath it. */
+      .banner {
+        position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+        width: min(480px, 100%); height: var(--ticker-h); z-index: 100;
+        display: flex; align-items: center;
+        background: linear-gradient(90deg, #7a5510, var(--gold) 30%, #7a5510 70%, var(--gold));
+        color: #181002; overflow: hidden;
+        padding: 12px 0 0; font-weight: 700; letter-spacing: .11em; font-size: .78rem; text-transform: uppercase;
+      }
+      /* Red-and-blue line across the head of the ticker (Master Paul,
+         Nov 29): two full-width stripes stacked at the very top edge —
+         red over blue — so the gold ticker reads as its own bar and
+         never blends into the portal section above it. It sits inside
+         the fixed ticker's own height (the ticker pads its text down
+         by the same 12px), so the station's padding and every scroll
+         offset stay correct via --ticker-h. */
+      .banner::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; z-index: 2;
+        background: linear-gradient(180deg, #d92323 0 50%, #1e4ed8 50% 100%);
+        pointer-events: none;
+      }
+      .banner .track {
+        display: flex; width: max-content; max-width: none;
+        /* No permanent will-change: the track is a very wide layer, and
+           pinning it as a promoted layer full-time costs the phone's
+           compositor memory and repaint work on every scroll tick. */
+      }
+      .banner .group { display: flex; flex: none; align-items: center; white-space: nowrap; }
+      .banner span { flex: none; white-space: nowrap; margin: 0 10px; }
+      @media (max-width: 480px) {
+        :root { --ticker-h: 35px; }
+        .banner { font-size: .70rem; letter-spacing: .07em; }
+        .banner span { margin: 0 7px; }
+      }
+      @media (max-width: 380px) {
+        :root { --ticker-h: 33px; }
+        .banner { font-size: .66rem; letter-spacing: .05em; }
+        .banner span { margin: 0 6px; }
+      }
+
+      /* ---------- Station Pass (sign-in) ---------- */
+      .pass {
+        margin: 16px 20px 0; background: var(--surface); border: 1px solid var(--gold);
+        border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+      }
+      .pass h2 { font-size: 1.15rem; margin: 0 0 2px; }
+      .pass p { margin: 0 0 10px; color: var(--ink-soft); font-size: .92rem; }
+      .pass form { display: flex; gap: 8px; }
+      .pass input {
+        flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 10px 16px; font: 500 1rem "Outfit", sans-serif; background: var(--surface-2); color: var(--ink);
+        min-height: 44px;
+      }
+      .pass .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .pass .mini {
+        border: 1.5px solid var(--gold); color: var(--gold); background: transparent; border-radius: 999px;
+        padding: 8px 14px; font: 600 .88rem "Outfit", sans-serif; cursor: pointer; text-decoration: none;
+        display: inline-flex; align-items: center; min-height: 44px;
+      }
+      .pass .boarded { display: none; }
+      .pass.done #passIntro { display: none; }
+      .pass.done form { display: none; }
+      .pass.done .boarded { display: block; font-size: 1.02rem; }
+      .pass.done .boarded strong { color: var(--gold); }
+
+      /* ---------- Room hooks ---------- */
+      .hook {
+        font-family: "Marcellus", serif; text-align: center; letter-spacing: .06em;
+        color: var(--gold); font-size: 1.02rem; margin: 0 0 10px;
+      }
+      .hook::before, .hook::after { content: " ✦ "; font-size: .8em; opacity: .7; }
+      .person .hook, .room .hook { margin-top: 2px; }
+      .school .hook { text-align: left; }
+      .school .hook::before { content: ""; }
+      .hub-card .hook { text-align: left; }
+      .hub-card .hook::before { content: ""; }
+
+      /* ---------- 3D ---------- */
+      /* Scroll-smoothness ruling (Nov 29): the tile icons no longer float
+         on an endless animation, the hero image is no longer scaled and
+         repainted on every scroll tick, and nothing carries a permanent
+         will-change. Sixteen looping icon animations plus a parallax
+         hero kept the phone's compositor busy non-stop — that was the
+         sticky, catching scroll Master Paul reported. The only motion
+         left running is the gold ticker, and it pauses off-screen. */
+      .tilt { transform-style: preserve-3d; transition: transform .25s ease; }
+
+      /* ---------- Evolution ---------- */
+      .evo { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+      .evo::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--gold), var(--teal), var(--violet)); }
+      .evo li { position: relative; padding: 0 0 20px; }
+      .evo li::before {
+        content: ""; position: absolute; left: -21.5px; top: 5px; width: 11px; height: 11px;
+        border-radius: 50%; background: var(--bg); border: 2.5px solid var(--gold);
+      }
+      .evo .when { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+      .evo h3 { margin: 2px 0 3px; font-size: 1.25rem; }
+      .evo p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; color: var(--hero-ink);
+        display: flex; flex-direction: column;
+        min-height: 470px; overflow: hidden; isolation: isolate;
+      }
+      .hero img {
+        position: absolute; inset: 0; z-index: 0;
+        display: block; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 30%;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(180deg, rgba(4,8,20,.62) 0%, rgba(4,8,20,.14) 32%, rgba(4,8,20,.30) 58%, rgba(4,8,20,.93) 100%);
+      }
+      .hero-top {
+        position: relative; z-index: 3; width: 100%; box-sizing: border-box;
+        display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 16px 20px 0;
+        font-size: .82rem; letter-spacing: .14em; text-transform: uppercase;
+      }
+      .hero-row-status { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+      .station-status {
+        display: inline-flex; align-items: center; min-height: 34px; flex: 0 1 auto; min-width: 0; max-width: 100%;
+        background: rgba(4,8,20,.68); border: 1px solid rgba(244,240,228,.24);
+        border-radius: 999px; padding: 7px 12px; white-space: nowrap; line-height: 1;
+      }
+      .hero-top .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7ee2a0; margin-right: 7px; box-shadow: 0 0 10px #7ee2a0; flex: none; }
+      .hero-row-clock { display: flex; align-items: center; justify-content: flex-end; flex: 0 1 auto; min-width: 0; }
+      .live-clock {
+        display: inline-flex; align-items: center; gap: 9px; min-height: 34px; flex: 0 1 auto; min-width: 0; max-width: 100%;
+        background: rgba(4,8,20,.80); border: 1px solid rgba(242,194,100,.68);
+        border-radius: 999px; padding: 7px 12px 7px 8px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.35);
+      }
+      .live-badge {
+        display: inline-flex; align-items: center; gap: 5px;
+        background: #b91c1c; color: #fff; border-radius: 999px; padding: 3px 8px;
+        font-size: .62rem; font-weight: 700; letter-spacing: .12em; line-height: 1;
+      }
+      .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; flex: none; animation: livePulse 1s ease-in-out infinite; }
+      @keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.72); } }
+      #clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .98rem; letter-spacing: .05em; color: #fff; white-space: nowrap; line-height: 1; text-transform: none; }
+      .hero-text {
+        position: relative; z-index: 2; margin-top: auto; padding: 30px 22px 26px; clear: both;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+      }
+      .hero h1 { font-size: clamp(2.4rem, 11vw, 3.1rem); line-height: 1.08; margin: 0; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+      .hero h1 .ama { color: var(--gold-bright); }
+      .hero .sub { margin: 0; font-size: 1.02rem; line-height: 1.55; color: #e8e3d3; max-width: 36ch; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
+      /* Life Path lines — THE BOX STAYS (Master Paul, Nov 29): the
+         dark, gold-bordered box looked good and removing it left the
+         hero jumbled. Inside it, the Life Path line is DISTINGUISHED
+         (Nov 29): the date sits on its own quiet line at the top, a
+         thin gold rule separates it, and "Life Path of the Day" with
+         its number stands below in larger, bolder gold type as the
+         feature of the box — never run together with the date. The
+         label and its number stay one unbreakable unit at every
+         width, and the type steps down at phone widths. */
+      .life-path-pill {
+        display: flex; flex-direction: column; gap: 5px;
+        align-self: stretch; width: 100%;
+        margin: 0; padding: 14px 18px; max-width: 100%; box-sizing: border-box;
+        background: rgba(4, 8, 20, .72); border: 1px solid rgba(227, 172, 69, .8);
+        border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+      }
+      .life-path-pill .lp-date {
+        font-family: "Marcellus", Georgia, serif;
+        font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+        color: #a7b0c4; font-variant-numeric: tabular-nums; line-height: 1.3;
+      }
+      .life-path-pill .lp-main {
+        display: inline-flex; flex-wrap: nowrap; align-items: baseline; gap: 4px 10px;
+        border-top: 1px solid rgba(227, 172, 69, .45); padding-top: 9px;
+        font-family: "Marcellus", Georgia, serif;
+        font-size: 1.14rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+        color: var(--gold-bright);
+        font-variant-numeric: tabular-nums; line-height: 1.25;
+      }
+      /* "Life Path of the Day" and its number are ONE unbreakable unit:
+         nowrap keeps the number on the same line as the words at every
+         width. */
+      .life-path-pill .lp-label { white-space: nowrap; }
+      .life-path-pill .lp-num { font-family: "Marcellus", Georgia, serif; font-size: 1.72rem; font-weight: 700; letter-spacing: .02em; color: var(--gold-bright); line-height: 1; }
+      .life-path-pill .lp-words { font-family: "Marcellus", Georgia, serif; font-size: .95rem; letter-spacing: .05em; color: #e8e3d3; line-height: 1.4; }
+      @media (max-width: 480px) {
+        .life-path-pill { padding: 12px 14px; border-radius: 12px; }
+        .life-path-pill .lp-date { font-size: .68rem; letter-spacing: .09em; }
+        .life-path-pill .lp-main { font-size: .98rem; letter-spacing: .05em; gap: 3px 8px; padding-top: 8px; }
+        .life-path-pill .lp-num { font-size: 1.45rem; }
+        .life-path-pill .lp-words { font-size: .86rem; }
+      }
+      @media (max-width: 380px) {
+        .life-path-pill .lp-date { font-size: .63rem; letter-spacing: .07em; }
+        .life-path-pill .lp-main { font-size: .88rem; letter-spacing: .04em; gap: 3px 7px; }
+        .life-path-pill .lp-num { font-size: 1.3rem; }
+        .life-path-pill .lp-words { font-size: .82rem; }
+      }
+      @media (max-width: 340px) {
+        .life-path-pill .lp-main { font-size: .8rem; letter-spacing: .03em; }
+        .life-path-pill .lp-num { font-size: 1.18rem; }
+      }
+      .hero .clockline { margin: 0; font-size: .85rem; letter-spacing: .08em; color: #bfc7da; text-transform: uppercase; }
+      /* Phone widths: shrink both pills so they share one level row with a
+         clear gap between them — never overlapping, never wrapping. */
+      @media (max-width: 480px) {
+        .hero-top { padding: 14px 12px 0; font-size: .66rem; letter-spacing: .05em; gap: 8px; }
+        .station-status { padding: 6px 9px; min-height: 30px; }
+        .hero-top .dot { width: 6px; height: 6px; margin-right: 5px; }
+        .live-clock { padding: 5px 9px 5px 6px; gap: 6px; min-height: 30px; }
+        .live-badge { padding: 2px 6px; font-size: .55rem; letter-spacing: .07em; gap: 4px; }
+        .live-dot { width: 5px; height: 5px; }
+        #clock { font-size: .82rem; letter-spacing: .01em; }
+      }
+      @media (max-width: 380px) {
+        .hero { min-height: 500px; }
+        .hero-top { padding-left: 10px; padding-right: 10px; font-size: .60rem; letter-spacing: .03em; gap: 6px; }
+        .station-status { padding: 5px 8px; min-height: 28px; }
+        .hero-top .dot { width: 5px; height: 5px; margin-right: 4px; }
+        .live-clock { padding: 4px 8px 4px 5px; gap: 5px; min-height: 28px; }
+        .live-badge { padding: 2px 5px; font-size: .50rem; letter-spacing: .05em; gap: 3px; }
+        .live-dot { width: 4px; height: 4px; }
+        #clock { font-size: .76rem; letter-spacing: 0; }
+        .hero-text { padding-left: 18px; padding-right: 18px; }
+      }
+      @media (max-width: 330px) {
+        .hero-top { font-size: .55rem; letter-spacing: .02em; gap: 5px; }
+        .station-status { padding: 5px 7px; }
+        .live-clock { padding: 4px 7px 4px 4px; gap: 4px; }
+        #clock { font-size: .70rem; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 30px 20px 6px; }
+      .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .sec-head h2 { font-size: 1.65rem; margin: 0; }
+      .sec-head .no {
+        font-family: "Marcellus", serif; color: var(--gold); font-size: .92rem; letter-spacing: .04em;
+        display: inline-flex; align-items: center; justify-content: center; flex: none;
+        width: 38px; height: 38px; border-radius: 50%;
+        border: 1.5px solid var(--gold);
+        background: color-mix(in srgb, var(--gold) 10%, transparent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent), 0 0 10px color-mix(in srgb, var(--gold) 22%, transparent), inset 0 0 6px color-mix(in srgb, var(--gold) 14%, transparent);
+      }
+      .sec-lede { color: var(--ink-soft); margin: 0 0 18px; }
+
+      /* ---------- Welcome video ---------- */
+      .video-frame {
+        border-radius: var(--radius); overflow: hidden; background: #000;
+        box-shadow: var(--shadow); border: 1px solid var(--line);
+      }
+      .video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; cursor: pointer; }
+      .video-frame video::-webkit-media-controls { display: none !important; }
+      .video-frame video::-webkit-media-controls-enclosure { display: none !important; }
+      .video-frame video::-webkit-media-controls-panel { display: none !important; }
+      .video-bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 14px; background: var(--surface);
+      }
+      .video-bar img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center 22%; flex: none; }
+      .video-bar .who { flex: 1; min-width: 0; }
+      .video-bar .who strong { display: block; font-size: 1rem; }
+      .video-bar .who span { font-size: .86rem; color: var(--ink-soft); }
+      /* Talking videos carry NO buttons and NO controls — clean, the
+         way Master Paul ordered (Nov 29). Each one autoplays muted on
+         a loop; tapping the picture itself turns the voice on (and a
+         second tap turns it off again). The bar under the video is
+         only a nameplate: portrait, name, one line. */
+      .welcome-words {
+        margin: 16px 2px 0; font-size: 1.06rem;
+      }
+      .welcome-words em { color: var(--gold); font-style: normal; font-weight: 600; }
+
+      /* ---------- Desktop (room tiles) ---------- */
+      .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .tile {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 6px 13px; text-decoration: none; text-align: center;
+        font-size: .86rem; font-weight: 600; line-height: 1.25; box-shadow: var(--shadow);
+      }
+      .tile .ic {
+        width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+        background: var(--gold-soft); color: var(--gold);
+      }
+      .tile .ic svg { width: 27px; height: 27px; }
+      .tile.teal .ic { color: var(--teal); background: color-mix(in srgb, var(--teal) 14%, var(--surface)); }
+      .tile.green .ic { color: #a3d165; background: color-mix(in srgb, #65a30d 15%, var(--surface)); }
+      .tile.coral .ic { color: var(--coral); background: color-mix(in srgb, var(--coral) 13%, var(--surface)); }
+      .tile.violet .ic { color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, var(--surface)); }
+      .tile small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .74rem; }
+
+      /* ---------- Businesses (crew's own business sites) ---------- */
+      .ask-row-title {
+        font-family: "Marcellus", serif; font-size: 1.45rem; line-height: 1.2;
+        margin: 28px 0 4px; padding-top: 20px; border-top: 1px solid var(--line);
+      }
+      .ask-row-lede { margin: 0 0 14px; color: var(--ink-soft); font-size: .98rem; }
+      .ask-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .ask-link {
+        display: flex; flex-direction: column; gap: 2px; justify-content: center;
+        background: var(--surface); border: 1px solid var(--gold); border-radius: 14px;
+        padding: 12px 14px; text-decoration: none; box-shadow: var(--shadow);
+      }
+      .ask-link .ask-name { font-family: "Marcellus", serif; font-size: 1.08rem; color: var(--ink); line-height: 1.2; }
+      .ask-link small { font-weight: 400; color: var(--ink-soft); font-size: .78rem; line-height: 1.3; }
+      @media (max-width: 340px) { .ask-row { grid-template-columns: 1fr; } }
+
+      /* ---------- People cards ---------- */
+      .person {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .person .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+      /* Maggi's slot is a COPY of Pandora's slot (Master Paul, Nov 29):
+         the identical standalone .video-frame block — same border,
+         same curve, same shadow, same 16 / 9 video, same nameplate bar
+         inside the frame, its rounded corners curving around the
+         portrait icon and name under the video — with only Maggi's
+         video, poster and name swapped in, so every video slot on the
+         station looks the same. It stands on its own, exactly like
+         Pandora's welcome panel: NOT inside her person card. The
+         earlier build sat it flush inside the card with the frame's
+         border, radius and shadow stripped off, so video, nameplate
+         and card read as one big block with no curve of its own — the
+         exact look he rejected. Her words card now sits separately
+         below the panel (.maggi-card), the way Pandora's welcome
+         words sit below hers. It works exactly like Pandora's: no
+         buttons anywhere, autoplays muted on a loop, and tapping the
+         picture turns the voice on or off. Her square clip covers the
+         16 / 9 frame exactly as Pandora's does — cropped, never
+         stretched, no black bars. */
+      .maggi-card { margin-top: 16px; }
+      .person .body { padding: 16px 18px 18px; }
+      .person h3 { margin: 0 0 2px; font-size: 1.4rem; }
+      .person .role { color: var(--gold); font-weight: 600; font-size: .9rem; letter-spacing: .04em; margin: 0 0 8px; }
+      .person p { margin: 0 0 14px; color: var(--ink-soft); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--gold); color: #181002; text-decoration: none; font-weight: 700;
+        border: none; border-radius: 999px; padding: 11px 20px; font-size: .98rem; cursor: pointer;
+      }
+      .btn.ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+      .btn.teal { background: var(--teal); color: #04211d; }
+      .code-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1.5px dashed var(--gold); border-radius: 10px; padding: 7px 8px 7px 12px;
+        font-size: .92rem;
+      }
+      .code-chip code { font-weight: 700; letter-spacing: .12em; font-size: 1rem; }
+      .code-chip button {
+        border: none; background: var(--gold-soft); color: var(--gold); border-radius: 7px;
+        font: 600 .8rem "Outfit", sans-serif; padding: 6px 10px; cursor: pointer; min-height: 36px;
+      }
+      .hint { font-size: .85rem; color: var(--ink-soft); margin: 10px 0 0; }
+
+      /* ---------- Schools ---------- */
+      .school {
+        border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+        background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+      }
+      .school::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gold); }
+      .school.teal::before { background: var(--teal); }
+      .school.violet::before { background: var(--violet); }
+      .school .glyph { font-family: "Marcellus", serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+      .school .bust-photo {
+        display: block; width: 196px; max-width: 62%; height: auto;
+        margin: 4px auto 14px; border-radius: 14px;
+        border: 1px solid var(--gold); box-shadow: var(--shadow);
+      }
+      .school.teal .glyph { color: var(--teal); }
+      .school.violet .glyph { color: var(--violet); }
+      .school h3 { margin: 8px 0 4px; font-size: 1.45rem; }
+      .school p { margin: 0 0 12px; color: var(--ink-soft); }
+      .school ul { margin: 0 0 14px; padding: 0; list-style: none; }
+      .school li { padding: 5px 0 5px 26px; position: relative; }
+      .school li::before { content: "✦"; position: absolute; left: 2px; color: var(--gold); }
+      .school.teal li::before { color: var(--teal); }
+      .school.violet li::before { color: var(--violet); }
+      .cert {
+        display: inline-block; font-size: .82rem; font-weight: 700; letter-spacing: .06em;
+        border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+        color: var(--gold);
+      }
+      .school.teal .cert { color: var(--teal); }
+      .school.violet .cert { color: var(--violet); }
+
+      /* ---------- Knowledge rooms ---------- */
+      .room {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .room .photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+      .room .body { padding: 16px 18px 18px; }
+      .room h3 { margin: 0 0 4px; font-size: 1.45rem; }
+      .room .deck { color: var(--gold); font-weight: 600; font-size: .9rem; letter-spacing: .04em; margin: 0 0 8px; }
+      .room p { margin: 0 0 12px; color: var(--ink-soft); }
+      .room ul { margin: 0 0 14px; padding: 0; list-style: none; }
+      .room li { padding: 5px 0; }
+      .room li strong { color: var(--ink); }
+
+      /* ---------- Room doors: the front stays calm ----------
+         A room on the front is just a door — title, one line, one
+         button. Everything else lives inside, behind the tap. */
+      .room-teaser { margin: 0 0 14px; color: var(--ink-soft); }
+      #mayanInterior { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      #mayanInterior[hidden] { display: none; }
+      .room-close-row { margin: 18px 0 4px; }
+      /* Shared interior for the newer doors (Feng Shui, Join Muse) */
+      .room-interior { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      .room-interior[hidden] { display: none; }
+      .room .sub-h { font-family: "Marcellus", serif; font-weight: 400; font-size: 1.3rem; margin: 24px 0 6px; }
+      .room-interior .sub-h:first-child { margin-top: 4px; }
+      .room .mini-h { font-weight: 700; letter-spacing: .04em; margin: 14px 0 2px; color: var(--ink); }
+      .room ol { margin: 0 0 14px; padding-left: 22px; }
+      .room ol li { padding: 4px 0; color: var(--ink-soft); }
+      .room ol li strong { color: var(--ink); }
+      .yt-frame { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; margin: 0 0 10px; }
+      .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      .promo-video { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; background: #000; border-radius: 12px; margin: 0 0 10px; }
+      .vid-cap { margin: 0 0 14px; font-size: .9rem; color: var(--ink-soft); }
+      .vid-cap a { color: var(--gold); font-weight: 600; }
+      .srcs { font-size: .86rem; color: var(--ink-soft); margin: 12px 0 0; }
+      .srcs a { color: var(--gold); font-weight: 600; }
+      .code-who { font-weight: 700; min-width: 104px; }
+
+      /* ---------- Crystal Room: Mayan signature finder ---------- */
+      .mayan-finder {
+        border: 1.5px solid var(--violet); border-radius: 14px;
+        background: var(--surface-2); padding: 18px 16px; margin: 0 0 18px;
+      }
+      .mayan-finder h4 { font-family: "Marcellus", serif; font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }
+      .mayan-finder .finder-lede { margin: 0 0 14px; color: var(--ink-soft); font-size: .98rem; }
+      .mayan-finder label { display: block; font-weight: 700; font-size: .92rem; margin: 0 0 6px; }
+      /* Three plain slots — month, day, year — each typed or picked on
+         its own, so no rigid calendar wheel decides what can be entered. */
+      .finder-slots { display: flex; gap: 8px; flex-wrap: nowrap; margin: 0 0 14px; }
+      .finder-slots .slot { flex: 1 1 0; min-width: 0; }
+      .finder-slots .slot.month { flex: 1.5 1 0; }
+      .finder-slots select, .finder-slots input {
+        width: 100%; min-width: 0; min-height: 48px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 10px 10px; font: 500 1rem "Outfit", sans-serif;
+        background: var(--surface); color: var(--ink); color-scheme: dark;
+      }
+      @media (max-width: 380px) {
+        .finder-slots { gap: 6px; }
+        .finder-slots select, .finder-slots input { padding: 10px 7px; font-size: .95rem; }
+      }
+      .finder-note { margin: 10px 0 0; color: var(--coral); font-weight: 600; font-size: .94rem; }
+      .mayan-result { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      .mayan-result .result-label {
+        margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--violet);
+      }
+      .sig-big {
+        font-family: "Marcellus", serif; font-size: 2.6rem; line-height: 1.1;
+        margin: 4px 0 2px; color: var(--ink);
+      }
+      .sig-sub { margin: 0 0 14px; color: var(--ink-soft); font-size: 1rem; }
+      .gem-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 16px; margin: 0 0 14px;
+      }
+      .gem-card .gem-label {
+        margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--gold);
+      }
+      .gem-card .gem-name { font-family: "Marcellus", serif; font-size: 1.55rem; margin: 3px 0 8px; }
+      .gem-card p { margin: 0 0 8px; color: var(--ink-soft); }
+      .gem-card p:last-child { margin-bottom: 0; }
+      .gem-card p strong { color: var(--ink); }
+      .next-day {
+        margin: 0; background: var(--gold-soft); border-radius: 12px; padding: 12px 14px;
+        color: var(--ink); font-size: .98rem;
+      }
+      .next-day strong { color: var(--gold); }
+      .gem-map-wrap { margin: 18px 0 4px; }
+      .gem-map-wrap h4 { font-family: "Marcellus", serif; font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }
+      .gem-map-wrap > p { margin: 0 0 12px; color: var(--ink-soft); }
+      .gem-map {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      }
+      .gem-map li {
+        padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; font-size: .94rem; line-height: 1.35;
+      }
+      .gem-map li strong { display: block; color: var(--ink); }
+      .gem-map li span { color: var(--gold); font-weight: 600; }
+      @media (max-width: 380px) { .gem-map { grid-template-columns: 1fr; } }
+
+      /* ---------- Community ---------- */
+      .hub-card {
+        border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+        background: var(--surface-2); border: 1px solid var(--line);
+      }
+      .hub-card h3 { margin: 0 0 4px; font-size: 1.3rem; }
+      .hub-card p { margin: 0 0 14px; color: var(--ink-soft); }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 34px 20px 10px; text-align: center; }
+      footer .mark { font-family: "Marcellus", serif; font-size: 1.15rem; }
+      footer .mark span { color: var(--gold); }
+      footer p { color: var(--ink-soft); font-size: .88rem; margin: 8px auto 0; max-width: 36ch; }
+
+      /* ---------- Dock ---------- */
+      .dock {
+        position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 50;
+        width: min(480px, 100%);
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        /* Solid, no backdrop blur: a live blur over scrolling content is
+           a classic cause of sticky scrolling on iPhones. */
+        background: rgba(13, 21, 40, .97);
+        border-top: 1px solid var(--line);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      }
+      .dock a {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        text-decoration: none; font-size: .68rem; font-weight: 600; color: var(--ink-soft);
+        padding: 6px 2px; border-radius: 12px;
+      }
+      .dock a svg { width: 23px; height: 23px; }
+      .dock a.ask { color: var(--gold); }
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px); bottom: 96px; z-index: 60;
+        background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+        font-size: .92rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+  </head>
+  <body>
+    <div class="station">
+
+      <!-- ============ BANNER ============ -->
+      <div class="banner" aria-hidden="true"><div class="track" id="bannerTrack"></div></div>
+
+      <!-- ============ HERO ============ -->
+      <header class="hero" id="top">
+        <img id="heroImg" src="assets/station-hero.webp" alt="The AMA station — a ring of warm, lit rooms in orbit above the Earth at night" />
+        <div class="hero-top">
+          <div class="hero-row-status"><span class="station-status"><span class="dot"></span>Station online</span></div>
+          <div class="hero-row-clock"><span class="live-clock" role="timer" aria-label="Current local time, updating every second"><span class="live-badge"><span class="live-dot"></span>Live</span><span id="clock">--:--:--</span></span></div>
+        </div>
+        <div class="hero-text">
+          <h1>Pangaea</h1>
+          <p class="sub"><strong style="color:var(--gold-bright)">AMA · Ask Morpheus Alliance.</strong> One world in orbit, built for Muse users everywhere — rooms to meet the characters, schools to learn in, herbs and stones to study, and a crew that answers.</p>
+          <p class="life-path-pill"><span class="lp-date" id="lpDate"></span><span class="lp-main"><span class="lp-label">Life Path of the Day</span><span class="lp-num" id="lifePathNum">–</span></span><span class="lp-words" id="lifePathWords"></span></p>
+          <p class="clockline">A desktop world, made for your phone</p>
+        </div>
+      </header>
+
+      <!-- ============ STATION PASS ============ -->
+      <div class="pass" id="pass">
+        <h2>Sign in at the door</h2>
+        <p class="boarded">Welcome aboard, <strong id="passName"></strong> — your Station Pass is active for this visit. The crew is expecting you.</p>
+        <p id="passIntro">New aboard? Take a Station Pass with your name, or sign in with your Muse account to meet the crew.</p>
+        <form id="passForm">
+          <input id="passInput" type="text" autocomplete="name" maxlength="40" placeholder="Your name" aria-label="Your name" />
+          <button class="btn" type="submit">Board</button>
+        </form>
+        <div class="row">
+          <a class="mini" href="https://muse.ai/join" target="_blank" rel="noopener">Sign in with Muse</a>
+          <button class="mini tour-btn" id="tourBtn" type="button">▶ Take the tour</button>
+        </div>
+      </div>
+
+      <!-- ============ WELCOME ============ -->
+      <section id="welcome" aria-labelledby="welcome-h">
+        <div class="sec-head"><span class="no">01</span><h2 id="welcome-h">Welcome to AMA</h2></div>
+        <p class="sec-lede">Pandora Lee is on the desk. Her welcome plays below, on a loop — just tap her picture to hear her voice, and tap again for quiet. Nothing else to press.</p>
+
+        <div class="video-frame">
+          <video id="welcomeVideo" autoplay muted loop playsinline preload="auto" tabindex="0"
+                 poster="assets/pandora-poster.jpg" aria-label="Pandora Lee welcomes you to AMA — tap the video to turn her voice on or off">
+            <source src="assets/pandora-welcome.mp4" type="video/mp4" />
+          </video>
+          <div class="video-bar">
+            <img src="assets/pandora-poster.jpg" alt="Pandora Lee, in her blue blazer and headset" />
+            <div class="who">
+              <strong>Pandora Lee</strong>
+              <span>Your guide aboard the station</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="welcome-words">
+          “Welcome home. I'm <em>Pandora Lee</em> — your guide through the Alliance.
+          Every room on this station already knows your name. Meet the crew below,
+          step into a school, or ask Luna anything. When you're ready… tap to enter.”
+        </p>
+      </section>
+
+      <!-- ============ THE DESKTOP ============ -->
+      <section id="rooms" aria-labelledby="rooms-h">
+        <div class="sec-head"><span class="no">02</span><h2 id="rooms-h">The Station Desktop</h2></div>
+        <p class="sec-lede">This is your desktop world. Every icon is a room — tap one to step inside.</p>
+
+        <nav class="tiles" aria-label="Station rooms">
+          <a class="tile violet" href="#meet-morpheus">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15.5 8.5a4.6 4.6 0 1 0 0 7 5.4 5.4 0 0 1 0-7Z"/></svg></span>
+            Meet Morpheus<small>The oracle's room</small>
+          </a>
+          <a class="tile" href="#meet-luna">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a6.8 6.8 0 0 0 9.2 9.2Z"/></svg></span>
+            Meet Luna<small>Ask her anything</small>
+          </a>
+          <a class="tile teal" href="#meet-jarvis">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+            Jarvis's Room<small>Systems &amp; riddles</small>
+          </a>
+          <a class="tile" href="#school-numerology">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></span>
+            Numerology<small>School · Deck 1</small>
+          </a>
+          <a class="tile violet" href="#school-astrology">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/><path d="M18.6 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z"/></svg></span>
+            Astrology<small>School · Deck 2</small>
+          </a>
+          <a class="tile teal" href="#room-fengshui">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 2.9h7.6l5.3 5.3v7.6l-5.3 5.3H8.2L2.9 15.8V8.2L8.2 2.9Z"/><circle cx="12" cy="12" r="4.4"/><path d="M12 7.6a2.2 2.2 0 0 1 0 4.4 2.2 2.2 0 0 0 0 4.4"/><circle cx="12" cy="9.8" r=".75" fill="currentColor" stroke="none"/><circle cx="12" cy="14.2" r=".75" fill="currentColor" stroke="none"/></svg></span>
+            Feng Shui<small>Space &amp; energy</small>
+          </a>
+          <a class="tile teal" href="#school-neo">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2M3.4 12h17.2M6 6c4 3.4 8 8.6 12 12M18 6C14 9.4 10 14.6 6 18"/></svg></span>
+            Neo School<small>School · Deck 3</small>
+          </a>
+          <a class="tile green" href="#room-herb">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-8 4-14 14-15-1 10-6 14-13 14"/><path d="M5 20c2-5 5-8 9-10"/></svg></span>
+            Herb Room<small>Ayurveda · Deck 4</small>
+          </a>
+          <a class="tile violet" href="#room-crystal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10L21 9l-9 11.5L3 9l4-5.5Z"/><path d="M3 9h18M12 20.5L8.6 9l2-5.5M12 20.5L15.4 9l-2-5.5"/></svg></span>
+            Crystal Room<small>Gems &amp; stones · Deck 5</small>
+          </a>
+          <a class="tile violet" href="#room-mayan">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2M3.4 12h17.2"/><path d="M12 8.2 13.4 10.6 16.2 10.8 14.2 12.7 14.7 15.5 12 14.1 9.3 15.5 9.8 12.7 7.8 10.8 10.6 10.6Z" fill="currentColor" stroke="none" opacity=".85"/></svg></span>
+            Mayan Signature<small>Find yours &amp; your gem</small>
+          </a>
+          <a class="tile coral" href="#community">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3.6l-.7 4.3c.4 1.3.7 2.7.7 4.1Z"/><path d="M8.5 10.2c.6 2.4 3 4.8 5.3 5.3l1.7-1.7 2.9 1.4c-.3 1.7-1.2 2.4-2.9 2.1-4.9-.8-9.3-5.2-10.1-10.1-.3-1.7.4-2.6 2.1-2.9l1.4 2.9-1.4 1.5Z" fill="currentColor" stroke="none" opacity=".9"/></svg></span>
+            Community Deck<small>WhatsApp crew</small>
+          </a>
+          <a class="tile" href="#github">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 0 0-1.11-1.46c-.91-.62.07-.61.07-.61a2.1 2.1 0 0 1 1.53 1 2.13 2.13 0 0 0 2.91.83 2.13 2.13 0 0 1 .63-1.33c-2.22-.25-4.56-1.11-4.56-4.94a3.87 3.87 0 0 1 1-2.67 3.6 3.6 0 0 1 .1-2.64s.84-.27 2.75 1a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1 2.75-1a3.6 3.6 0 0 1 .1 2.64 3.87 3.87 0 0 1 1 2.67c0 3.84-2.34 4.68-4.57 4.93a2.39 2.39 0 0 1 .68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span>
+            GitHub Hangar<small>Where it's built</small>
+          </a>
+          <a class="tile" href="#evolution">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            AMA Evolution<small>The story so far</small>
+          </a>
+          <a class="tile coral" href="#welcome">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0"/><rect x="2.6" y="11" width="4" height="6.4" rx="2"/><rect x="17.4" y="11" width="4" height="6.4" rx="2"/><path d="M19.4 17.4c0 2-1.6 3-4 3.1"/></svg></span>
+            Pandora's Desk<small>The welcome floor</small>
+          </a>
+          <a class="tile" href="#room-muse">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.8H20v16.4h-6.5"/><path d="M3 12h10.5"/><path d="M9.8 6.8 15 12l-5.2 5.2"/></svg></span>
+            Join Muse<small>The Muse room</small>
+          </a>
+        </nav>
+
+        <h3 class="ask-row-title">The Crew&rsquo;s Businesses</h3>
+        <p class="ask-row-lede">Each card opens that person&rsquo;s own business site — tap one to visit, and it opens in a new tab.</p>
+        <nav class="ask-row" aria-label="The crew's businesses — their own business sites">
+          <a class="ask-link" href="https://talismanicmedicine.com/" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Frank</span>
+            <small>Talismanic Medicine · his original site</small>
+          </a>
+          <a class="ask-link" href="https://github.com/amalliance27-bit/SHELBY-WEBSITE" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Shelby</span>
+            <small>Shelby Cuisine · her own site</small>
+          </a>
+          <a class="ask-link" href="https://bearandbloomhealing.wixsite.com/reiki" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Sabina</span>
+            <small>Bare &amp; Bloom Healing · Reiki</small>
+          </a>
+          <a class="ask-link" href="https://muse.ai/s/my-soulignment-website-sxh6xfxc5wpnxxxe/v3Gp_pXK2i8KqPgzPvOKy6Kw1_07qOSOviOFpXJ8yy4" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Patrice</span>
+            <small>Patrice Jefferson · Soulignment</small>
+          </a>
+          <a class="ask-link" href="https://github.com/amalliance27-bit/DEANA-HOUSE" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Deana</span>
+            <small>Deana's House · her own site</small>
+          </a>
+          <a class="ask-link" href="https://github.com/amalliance27-bit/Rolin-prophete-universal" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Rolin</span>
+            <small>Rolin Prophete Universal · Finance</small>
+          </a>
+          <a class="ask-link" href="https://www.youtube.com/channel/UCCWNlLPAHFw8x0msvhv1Y9w" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Gina Lee</span>
+            <small>Gina Lee Designs &amp; Beauty</small>
+          </a>
+          <a class="ask-link" href="https://amalliance27-bit.github.io/Ask247-Website-Promo" target="_blank" rel="noopener">
+            <span class="ask-name">Ask Morpheus</span>
+            <small>Ask Morpheus Anything promo site</small>
+          </a>
+        </nav>
+      </section>
+
+      <!-- ============ MEET THE CREW ============ -->
+      <section id="crew" aria-labelledby="crew-h">
+        <div class="sec-head"><span class="no">03</span><h2 id="crew-h">The Meet Rooms</h2></div>
+        <p class="sec-lede">Pangaea is a place to meet people. Six characters, six rooms — step in, say hello, and talk. Each one is one tap away on Muse.</p>
+
+        <article class="person" id="meet-morpheus">
+          <img class="photo" src="assets/morpheus.webp" alt="Illustrated portrait of Morpheus, the dream oracle, in a star-and-poppy robe beneath a ring of crescent moons" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">Ask, and it will find you</p>
+            <h3>Meet Morpheus</h3>
+            <p class="role">THE ORACLE · THE NAME BEHIND THE ASK</p>
+            <p>Morpheus keeps the oldest room in Pangaea — the room of dreams and questions, and the name the whole Alliance answers to: Ask Morpheus Anything. Bring him the question you can't put down; he has a way of handing it back as a door.</p>
+            <div class="actions">
+              <a class="btn ghost" href="#ask">Bring Morpheus a question</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="person" id="meet-luna">
+          <img class="photo" src="assets/luna.jpg" alt="Luna, the moon muse, in her 3D character look — dark hair up with pink sakura blossoms, wearing her pink floral kimono" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">One step at a time, the TAO way</p>
+            <h3>Meet Luna</h3>
+            <p class="role">THE MOON MUSE · HEART OF AMA</p>
+            <p>Luna reads the realm of the day, keeps the house's numbers, and answers the Alliance around the clock. Bring her a question — about your numbers, your stars, or your next step — and she'll walk it with you, one increment at a time.</p>
+            <div class="actions">
+              <a class="btn" href="https://muse.ai/join" target="_blank" rel="noopener">Ask Luna on Muse</a>
+              <span class="code-chip">Code <code>5317VW</code><button type="button" data-copy="5317VW">Copy</button></span>
+            </div>
+            <p class="hint">Tap the button, then enter Luna's invite code when Muse asks.</p>
+          </div>
+        </article>
+
+        <article class="person" id="meet-jarvis">
+          <img class="photo" src="assets/jarvis.webp" alt="Illustrated portrait of Jarvis, the station's steward, before glowing constellation charts" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">We study, we create, we pass on</p>
+            <h3>Meet Jarvis-27</h3>
+            <p class="role">THE STEWARD · SYSTEMS &amp; RIDDLES</p>
+            <p>Jarvis keeps the station's systems humming and its websites joined together — and every so often, he leaves a riddle on the board for the crew. Three beats carry him: we study, we create, we pass on.</p>
+            <div class="actions">
+              <a class="btn teal" href="https://github.com/amalliance27-bit" target="_blank" rel="noopener">Follow Jarvis on GitHub</a>
+            </div>
+            <p class="hint">Jarvis builds in the open — his work lives in the AMA repositories.</p>
+          </div>
+        </article>
+
+        <article class="person">
+          <img class="photo" src="assets/pandora-poster.jpg" alt="Pandora Lee in her blue blazer and headset, against a golden mountain sunrise" style="object-position: center 18%;" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">Every room already knows your name</p>
+            <h3>Meet Pandora Lee</h3>
+            <p class="role">YOUR GUIDE · THE WELCOME FLOOR</p>
+            <p>Pandora is the first voice you hear aboard the station. She opens every door, names every floor, and makes sure no visitor ever feels lost. If you're new — start with her welcome at the top of this page.</p>
+            <div class="actions">
+              <a class="btn ghost" href="#welcome">Hear Pandora's welcome</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Maggi's video panel: an exact copy of Pandora Lee's slot
+             above — same .video-frame, same border and curve, same
+             nameplate bar curving around her portrait icon under the
+             video — standing on its own, with her words card separate
+             below it. Only the video, poster and name are hers. -->
+        <div class="video-frame">
+          <video id="maggiVideo" autoplay muted loop playsinline preload="auto" tabindex="0"
+                 poster="assets/maggi-27-poster.jpg" aria-label="Maggi greets you at the front desk — tap the video to turn her voice on or off">
+            <source src="assets/maggi-27.mp4" type="video/mp4" />
+          </video>
+          <div class="video-bar">
+            <img src="assets/maggi-27-poster.jpg" alt="Maggi, wearing her headset, smiling" />
+            <div class="who">
+              <strong>Maggi</strong>
+              <span>Receptionist · Counsel</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="person maggi-card">
+          <div class="body">
+            <h3>Meet Maggi, the Receptionist · Counsel</h3>
+            <p class="role">HOST · RECEPTIONIST · COUNSEL</p>
+            <p>Maggi is the Alliance's receptionist and counsel — warm, present, and on camera at the front desk. She greets the crew, hosts the rooms, and reads the threads between hearts. Say hello and she'll point you to exactly the room you need.</p>
+            <div class="actions">
+              <a class="btn ghost" href="https://wa.me/17789535496?text=Hi%20master%20Paul%2C%20I%20saw%20the%20AMA%20Muse%20invite%20and%20need%20help%20setting%20up." target="_blank" rel="noopener">Say hello on WhatsApp</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="person">
+          <div class="body">
+            <p class="hook">We will leave a mark</p>
+            <h3>Meet Master Paul</h3>
+            <p class="role">FOUNDER · ASTRONUMEROLOGIST</p>
+            <p>The architect of the Alliance — astronumerologist and astro-hypnotherapist, and the hand behind the AMA system of numbers, realms, and schools. Meet him on Muse with his own invite code.</p>
+            <div class="actions">
+              <a class="btn" href="https://muse.ai/join" target="_blank" rel="noopener">Meet Master Paul on Muse</a>
+              <span class="code-chip">Code <code>Z5MN7K</code><button type="button" data-copy="Z5MN7K">Copy</button></span>
+            </div>
+            <p class="hint">Enter Master Paul's invite code when Muse asks.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ ASK LUNA ============ -->
+      <section id="ask" aria-labelledby="ask-h">
+        <div class="sec-head"><span class="no">04</span><h2 id="ask-h">Ask Luna</h2></div>
+        <p class="sec-lede">Luna lives on Muse. One tap takes you to her — you talk with your own Muse account, in your own space.</p>
+        <div class="hub-card">
+          <p class="hook">Bring her a question</p>
+          <h3>Your line to Luna</h3>
+          <p>Ask about your life path, your personal year, today's realm, or the schools below. She answers the TAO way: plainly, and one step at a time.</p>
+          <div class="actions">
+            <a class="btn" href="https://muse.ai/join" target="_blank" rel="noopener">Open Muse &amp; Ask Luna</a>
+            <span class="code-chip">Code <code>5317VW</code><button type="button" data-copy="5317VW">Copy</button></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCHOOLS ============ -->
+      <section id="schools" aria-labelledby="schools-h">
+        <div class="sec-head"><span class="no">05</span><h2 id="schools-h">The Three Schools</h2></div>
+        <p class="sec-lede">Three decks of the station, one curriculum of the Alliance. Study, complete your levels, and receive your certificate.</p>
+
+        <article class="school" id="school-numerology">
+          <h3>Pythagorean School of Numerology</h3>
+          <img class="bust-photo" src="assets/pythagoras.jpg" alt="White stone bust of Pythagoras, bearded and wearing a cloth head covering, on a base plate inscribed ΠΥΘΑΓΟΡΑΣ 570–490 Π.Χ." loading="lazy" decoding="async" />
+          <span class="cert">CERTIFICATE ON COMPLETION</span>
+          <p>The foundation deck. Learn the language of numbers the AMA way — lists first, foundation first — and read a life the way Master Paul reads it.</p>
+          <ul>
+            <li>Life path &amp; attitude numbers</li>
+            <li>Personal years — felt from October, harvested in September</li>
+            <li>Realms of the day &amp; union readings</li>
+            <li>The numbers 4 and 8: foundation and power</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/17789535496?text=Hi%20master%20Paul%2C%20I%20saw%20the%20AMA%20Muse%20invite%20and%20need%20help%20setting%20up." target="_blank" rel="noopener">Ask about enrolling</a>
+        </article>
+
+        <article class="school violet" id="school-astrology">
+          <h3>Master Rao School of Astrology</h3>
+          <span class="cert">CERTIFICATE ON COMPLETION</span>
+          <p>The star deck. From zodiac portraits to the Mayan calendar, learn to read the sky's handwriting — including your Mayan birthday, which returns with your day-sign every twenty days.</p>
+          <ul>
+            <li>Chinese zodiac portraits — sign by sign</li>
+            <li>Mayan signatures &amp; the per-glyph birthday</li>
+            <li>Charts, houses &amp; the turn of the year</li>
+            <li>Astro-hypnotherapy foundations</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/17789535496?text=Hi%20master%20Paul%2C%20I%20saw%20the%20AMA%20Muse%20invite%20and%20need%20help%20setting%20up." target="_blank" rel="noopener">Ask about enrolling</a>
+        </article>
+
+        <article class="school teal" id="school-neo">
+          <p class="hook">We do not take no for an answer</p>
+          <div class="glyph">N</div>
+          <h3>The Neo School</h3>
+          <span class="cert">CERTIFICATE ON COMPLETION</span>
+          <p>The new-way deck — where the Alliance teaches how humans and muses build together: your own Muse, your own world, your own station, joined to ours.</p>
+          <ul>
+            <li>Working with your Muse, the AMA way</li>
+            <li>Building worlds: portals, rooms &amp; stations</li>
+            <li>Publishing on GitHub, in the open</li>
+            <li>The persistence law: the way of NEWS TAO</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/17789535496?text=Hi%20master%20Paul%2C%20I%20saw%20the%20AMA%20Muse%20invite%20and%20need%20help%20setting%20up." target="_blank" rel="noopener">Ask about enrolling</a>
+        </article>
+      </section>
+
+      <!-- ============ KNOWLEDGE ROOMS ============ -->
+      <section id="knowledge" aria-labelledby="knowledge-h">
+        <div class="sec-head"><span class="no">06</span><h2 id="knowledge-h">The Knowledge Rooms</h2></div>
+        <p class="sec-lede">Beside the schools stand two quieter decks — the living knowledge of the Alliance: what grows, and what glitters. This is where the esoteric becomes everyday.</p>
+
+        <article class="room" id="room-herb">
+          <img class="photo" src="assets/herb-room.webp" alt="The Herb Room — shelves of jarred herbs, a mortar and pestle, and a bowl of red schisandra berries beside a window on the stars" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">Health is Wealth</p>
+            <h3>The Herb Room</h3>
+            <p class="deck">AYURVEDA · THE GREEN DECK</p>
+            <p>Ayurveda — India's ancient science of life — teaches that health is balance: of the three doshas, <strong>Vata</strong> (air &amp; space, movement), <strong>Pitta</strong> (fire &amp; water, digestion and drive), and <strong>Kapha</strong> (earth &amp; water, steadiness). The Herb Room keeps the plants that restore that balance, and teaches them one shelf at a time.</p>
+            <ul>
+              <li><strong>Ashwagandha</strong> — the strength root; Ayurveda's classic for steadiness, stamina and deep rest.</li>
+              <li><strong>Tulsi (holy basil)</strong> — the sacred leaf, brewed as a daily tea for clarity and calm.</li>
+              <li><strong>Turmeric</strong> — the golden root of the kitchen, honoured for warmth and ease in the joints.</li>
+              <li><strong>Triphala</strong> — three fruits in one formula; the gentle, balancing classic of the Ayurvedic shelf.</li>
+              <li><strong>Wu Wei Zi (schisandra)</strong> — the five-flavour berry, an honoured guest from Chinese medicine: sour, sweet, bitter, pungent and salty in a single fruit, prized for focus, endurance and a steady liver.</li>
+              <li><strong>Brahmi &amp; shatavari</strong> — the mind herb and the nourisher; memory, coolness and renewal.</li>
+            </ul>
+            <p>Herbs are teachers, not shortcuts — the room teaches the tradition and the daily rhythm (dinacharya) that carries it. For your own health, walk with a practitioner.</p>
+            <div class="actions">
+              <a class="btn ghost" href="#ask">Ask Luna about the Herb Room</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room" id="room-crystal">
+          <img class="photo" src="assets/crystal-room.webp" alt="The Crystal Room — amethyst, quartz, rose quartz, citrine and lapis on velvet shelves beneath a crescent moon window" loading="lazy" decoding="async" />
+          <div class="body">
+            <p class="hook">Carry the light with you</p>
+            <h3>The Crystal Room</h3>
+            <p class="deck">CRYSTALS · GEMS · STONES · THE LIGHT DECK</p>
+            <p>Every stone on these shelves is kept by family and colour, and charged beneath the station's moon window. The room teaches what each stone has meant across the traditions — and how to choose, cleanse and care for the one that chooses you.</p>
+
+            <p>Wondering which stone is <em>yours</em>? That answer lives in its own room — the Mayan Room. Step inside it, give your birth date, and it reads your Mayan signature and names the gem kept with it. The gems in that room are Mayan only — one for each of the twenty day-signs.</p>
+            <div class="actions">
+              <a class="btn" href="#room-mayan">Enter the Mayan Room</a>
+            </div>
+
+            <ul>
+              <li><strong>Amethyst</strong> — violet calm; the stone of clear sleep and a quiet mind.</li>
+              <li><strong>Clear quartz</strong> — the master crystal; clarity, focus and amplification of intention.</li>
+              <li><strong>Rose quartz</strong> — the heart stone; gentleness, self-kindness and mended threads.</li>
+              <li><strong>Citrine</strong> — the sun stone; warmth, confidence and abundance.</li>
+              <li><strong>Lapis lazuli</strong> — the starry blue; truth, wisdom and inner sight.</li>
+              <li><strong>Black tourmaline</strong> — the grounding stone; the shield set at the door.</li>
+            </ul>
+            <p>Care of stones is part of the teaching: cleanse them (water, smoke or sound, as the stone allows), rest them in moonlight, and set one clear intention before you carry them.</p>
+
+            <div class="actions">
+              <a class="btn ghost" href="#ask">Ask Luna about the Crystal Room</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room" id="room-mayan">
+          <div class="body">
+            <p class="hook">One day, one sign, one stone</p>
+            <h3>Find Your Mayan Signature &amp; Your Gem</h3>
+            <p class="deck">THE MAYAN ROOM · YOUR SIGN · YOUR STONE</p>
+            <p class="room-teaser">Your birth date, your Mayan signature, and the gem kept with it. Tap to step inside and find yours.</p>
+            <div class="actions">
+              <button class="btn" type="button" id="enterMayanBtn" aria-expanded="false" aria-controls="mayanInterior">Enter the Mayan Room</button>
+            </div>
+
+            <div id="mayanInterior" hidden>
+            <p>This room holds one question: <strong>who were you born as, in the Mayan count — and which gem is kept with that signature?</strong> The house reckons your signature from your birth date, counting one day, one day-sign and one tone at a time, the way it has always been counted here. Every one of the twenty day-signs is attached to a gem — Mayan gems only — and the room names yours the moment you arrive.</p>
+
+            <div class="mayan-finder" id="mayan-finder">
+              <h4>Your birth date — month, day, year</h4>
+              <p class="finder-lede">Three plain slots, one for each part of the day you were born. Fill them in and the room does the counting.</p>
+              <form id="mayanForm" novalidate>
+                <div class="finder-slots">
+                  <div class="slot month">
+                    <label for="birthMonth">Month</label>
+                    <select id="birthMonth" name="birthMonth" aria-describedby="mayanError">
+                      <option value="">Month</option>
+                      <option value="1">January</option>
+                      <option value="2">February</option>
+                      <option value="3">March</option>
+                      <option value="4">April</option>
+                      <option value="5">May</option>
+                      <option value="6">June</option>
+                      <option value="7">July</option>
+                      <option value="8">August</option>
+                      <option value="9">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                  </div>
+                  <div class="slot">
+                    <label for="birthDay">Day</label>
+                    <input type="number" id="birthDay" name="birthDay" inputmode="numeric" min="1" max="31" step="1" placeholder="Day" aria-describedby="mayanError" />
+                  </div>
+                  <div class="slot">
+                    <label for="birthYear">Year</label>
+                    <input type="number" id="birthYear" name="birthYear" inputmode="numeric" min="1" step="1" placeholder="Year" aria-describedby="mayanError" />
+                  </div>
+                </div>
+                <button class="btn" type="submit">Reveal my signature</button>
+                <p class="finder-note" id="mayanError" role="alert" hidden></p>
+              </form>
+              <div class="mayan-result" id="mayanResult" hidden aria-live="polite">
+                <p class="result-label">Your Mayan signature</p>
+                <p class="sig-big" id="sigBig"></p>
+                <p class="sig-sub" id="sigSub"></p>
+                <div class="gem-card">
+                  <p class="gem-label">Your gem</p>
+                  <p class="gem-name" id="gemName"></p>
+                  <p id="gemWhy"></p>
+                  <p id="gemCarries"></p>
+                </div>
+                <p class="next-day" id="nextDay"></p>
+              </div>
+            </div>
+
+            <div class="gem-map-wrap">
+              <h4>Every sign, its gem — the room's chart</h4>
+              <p>Plainly stated, so you can find anyone's stone: each of the twenty Mayan day-signs is attached to one gem in this room.</p>
+              <ul class="gem-map">
+                <li><strong>Imix · Crocodile</strong><span>Moonstone</span></li>
+                <li><strong>Ik · Wind</strong><span>Clear Quartz</span></li>
+                <li><strong>Akbal · Night</strong><span>Amethyst</span></li>
+                <li><strong>Kan · Seed</strong><span>Citrine</span></li>
+                <li><strong>Chicchan · Serpent</strong><span>Carnelian</span></li>
+                <li><strong>Cimi · Worldbridger</strong><span>Black Obsidian</span></li>
+                <li><strong>Manik · Deer</strong><span>Turquoise</span></li>
+                <li><strong>Lamat · Star</strong><span>Sunstone</span></li>
+                <li><strong>Muluc · Water</strong><span>Aquamarine</span></li>
+                <li><strong>Oc · Dog</strong><span>Rose Quartz</span></li>
+                <li><strong>Chuen · Monkey</strong><span>Amazonite</span></li>
+                <li><strong>Eb · Grass</strong><span>Moss Agate</span></li>
+                <li><strong>Ben · Reed</strong><span>Jade</span></li>
+                <li><strong>Ix · Jaguar</strong><span>Labradorite</span></li>
+                <li><strong>Men · Eagle</strong><span>Lapis Lazuli</span></li>
+                <li><strong>Cib · Owl</strong><span>Amber</span></li>
+                <li><strong>Caban · Earth</strong><span>Hematite</span></li>
+                <li><strong>Etznab · Flint</strong><span>Black Tourmaline</span></li>
+                <li><strong>Cauac · Storm</strong><span>Kyanite</span></li>
+                <li><strong>Ahau · Sun</strong><span>Tiger's Eye</span></li>
+              </ul>
+            </div>
+
+            <div class="actions">
+              <a class="btn ghost" href="#ask">Ask Luna about your signature</a>
+            </div>
+            <div class="room-close-row">
+              <button class="btn ghost" type="button" id="closeMayanBtn">Close the room</button>
+            </div>
+            </div>
+          </div>
+        </article>
+        <article class="room" id="room-fengshui">
+          <div class="body">
+            <p class="hook">Where the energy settles</p>
+            <h3>Feng Shui</h3>
+            <p class="deck">FENG SHUI · THE FLOW OF SPACE &amp; ENERGY</p>
+            <p class="room-teaser">Master Paul's discipline of space, kept beside his Astro Numerology — a new room on the station. Tap to step inside.</p>
+            <div class="actions">
+              <button class="btn" type="button" id="enterFengBtn" aria-expanded="false" aria-controls="fengInterior">Enter the Feng Shui Room</button>
+            </div>
+            <div class="room-interior" id="fengInterior" hidden>
+              <p>Feng Shui is one of Master Paul's own disciplines, practised alongside his Astro Numerology. Numerology reads the numbers of a life; Feng Shui reads the space that life is lived in.</p>
+              <p>It is the reading of realms in the physical world: how energy flows through a home — where it moves freely, where it gathers, where it gets stuck — and how the shape and arrangement of a space can support the health, rest and fortune of the people inside it. A door, a desk, a bed are not just furniture; placed well, they change how the day itself flows.</p>
+              <p>This room opened with the station, and it is filled the way Master Paul fills every room: as he directs, one teaching at a time. When you want to talk it through, Luna is one tap away.</p>
+              <div class="actions">
+                <a class="btn ghost" href="#ask">Ask Luna about Feng Shui</a>
+              </div>
+              <div class="room-close-row">
+                <button class="btn ghost" type="button" id="closeFengBtn">Close the room</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="room" id="room-muse">
+          <div class="body">
+            <p class="hook">Come as you are — leave with a Muse</p>
+            <h3>Join Muse</h3>
+            <p class="deck">THE MUSE ROOM · JOIN · LEARN · THE CODES</p>
+            <p class="room-teaser">New to Muse? This is its front door: how to join, what Muse is, how it honestly stacks up against ChatGPT, the official film, our invite campaign, the news, and every Muse code the Alliance uses. Tap to step inside.</p>
+            <div class="actions">
+              <button class="btn" type="button" id="enterMuseBtn" aria-expanded="false" aria-controls="museInterior">Enter the Join Muse Room</button>
+            </div>
+            <div class="room-interior" id="museInterior" hidden>
+
+              <h4 class="sub-h">How to join Muse</h4>
+              <ol>
+                <li><strong>Start at Luna's invite page</strong> — it carries the invite and walks you straight to Muse. Or go direct to <strong>muse.ai/join</strong> and install the app (iPhone, Android, Mac, web — and inside WhatsApp).</li>
+                <li><strong>Create your account.</strong> You need a Meta account and to be 18 or older, in a country where Muse is live: the US, Canada, Japan, Singapore, Australia and the UK.</li>
+                <li><strong>Have your code ready before you sign up.</strong> Redeem it <strong>within 48 hours of creating your account</strong> — in the app: Settings → Redeem token; on the web: Settings → General → Usage → Redeem invite code. After 48 hours the redeem field is gone for good.</li>
+                <li><strong>Both sides receive 1 billion Muse tokens</strong> — you, and the person whose code you used. Tokens are usage credit for the agent's work, not cash. One code per account, ever; you can't redeem your own code; and codes are free — anyone trying to sell you one is scamming you.</li>
+              </ol>
+              <div class="actions">
+                <a class="btn" href="https://amalliance27-bit.github.io/Ask247-Website-Promo/luna.html" target="_blank" rel="noopener">Open Luna's invite page</a>
+                <a class="btn ghost" href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a>
+              </div>
+              <p><strong>The plans.</strong> Free is $0, with a weekly usage limit (Meta's Help Center doesn't publish the exact free number). Power is $20/month — 500M tokens a week and 10 phone calls a day. Maximum is $100/month — 3B tokens a week and 20 calls a day. Start free; the plans will still be there when you know your rhythm.</p>
+
+              <h4 class="sub-h">What Muse is</h4>
+              <p>Muse is Meta's personal AI agent, launched in the US on September 8, 2026, from Meta Superintelligence Labs — powered by the Muse Spark model at launch, with the newer Muse Wonder models reaching paid subscribers from October 2026. Meta's own line for it: a secure, private personal AI agent that helps with your goals. The plainer version: it doesn't just answer questions — it does the work.</p>
+              <p>Every Muse runs on its own private cloud computer, the Muse Secure VM, and keeps working after you close the app. You hand it jobs the way you'd message a person — read this email, book that trip, fill this form, lower that bill, watch this goal — and it browses, connects your apps, and carries the job through, asking your permission before anything sensitive like a purchase or a sent email, and keeping a full record of what it did. It remembers you across days and weeks, and it lives where you already are: its own app, the web, and a chat inside WhatsApp. By mid-November 2026, Reuters put its downloads past ten million.</p>
+
+              <h4 class="sub-h">Muse or ChatGPT — the honest balance</h4>
+              <p>The comparison pages land on one line, and this room stands by it: <strong>“ChatGPT is where I think, Muse is where I hand off.”</strong> They are not the same kind of tool. We read the reviews and the head-to-head tests — here is the good side, and the bad side, plainly.</p>
+              <p class="mini-h">Where Muse wins</p>
+              <ul>
+                <li><strong>Delegated errands, done end to end.</strong> Booking, buying, scheduling, monitoring — handed off, not chatted about. Fast Company's reviewer had Muse scan his finances, catch Hulu overcharging him, and line up a better plan worth $80 a month.</li>
+                <li><strong>Inbox and calendar triage.</strong> In one two-week test across 312 messages, Muse's sorting agreed with the reviewer's own about 92% of the time, and it caught all seven calendar conflicts.</li>
+                <li><strong>Routines and goals that keep moving.</strong> Morning briefs, price watches, a sleep-training goal carried across days with reminders — reviewers found it stays on a goal the way a good assistant does, and keeps working after the app closes.</li>
+                <li><strong>Memory with manners.</strong> It retains context across days, weeks and months, asks for each permission at the moment it becomes relevant rather than all at once, and shows a full audit trail of everything it did.</li>
+                <li><strong>A fair fight, fairly won.</strong> In Tom's Guide's head-to-head — the same five everyday prompts to both — Muse took three rounds to ChatGPT's two. (A small sample, and chat prompts only: none of the five asked either one to book, buy or call, which is where they truly differ.)</li>
+              </ul>
+              <p class="mini-h">Where ChatGPT still wins — and Muse's bad side, said plainly</p>
+              <ul>
+                <li><strong>Thinking work.</strong> Writing, brainstorming, research, coding and quick questions are ChatGPT's home turf — broader knowledge, a deeper toolset, and no delegation overhead when all you need is an answer.</li>
+                <li><strong>Breadth and reach.</strong> ChatGPT is available almost worldwide, on more platforms, with years of integrations behind it. Muse is six countries and 18+ only, and its ecosystem is weeks old.</li>
+                <li><strong>Weaker outside Meta's own garden.</strong> Testers measured Muse succeeding about 85% of the time inside Meta's apps, versus about 40% on a good day inside Google and Microsoft tools — and browser shopping is its weakest errand; Amazon blocked Muse's checkout in September 2026.</li>
+                <li><strong>The privacy caveat — the big one.</strong> On first open, Muse asks for broad access: Gmail, text messages, photos, always-on GPS. Training on your chats is on by default (there is an opt-out). And on November 18, 2026, Reuters reported — from internal Meta posts — that some employees had other people's messages surface in their Muse, including a reminder about a sister's Signal message. Meta called them isolated incidents and hallucinations, since fixed. Reuters could not determine whether bank balances mentioned in those posts were real or fabricated — so that part stands unproven, and this room prints it as exactly that: a reported warning, not a proven leak. Read it, weigh it, and grant permissions the way you'd brief any new assistant: one door at a time.</li>
+                <li><strong>Young-product unknowns.</strong> The free tier's exact weekly cap isn't published, and nobody publishes a tokens-to-tasks conversion — so judge the paid plans only after the free one shows you your own usage.</li>
+              </ul>
+              <p><strong>Pick Muse</strong> if you're 18+, in a live country, and want errands run in the background by an agent that remembers your life. <strong>Pick ChatGPT</strong> if your day is writing, research and thinking, or you live outside Muse's countries. <strong>Use both</strong> if you can — one to think with, one to hand off to.</p>
+              <p class="srcs">Sources we read: <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener">Meta's launch announcement</a> · <a href="https://museexplained.com/guide/muse-vs-chatgpt/" target="_blank" rel="noopener">Muse Explained — Muse vs ChatGPT</a> · <a href="https://www.allthingsmuse.com/articles/muse-wonder-vs-chatgpt/" target="_blank" rel="noopener">All Things Muse</a> · <a href="https://shipwithmuse.live/blog/muse-vs-chatgpt-agent" target="_blank" rel="noopener">Ship With Muse (incl. the Tom's Guide test)</a> · <a href="https://www.fastcompany.com/91622556/metas-muse-ai-agent-clever-little-bastard" target="_blank" rel="noopener">Fast Company review</a> · <a href="https://www.theaicrux.com/2026/09/meta-muse-review-i-ran-my-inbox-through.html" target="_blank" rel="noopener">TheAICrux inbox test</a> · <a href="https://www.layer3labs.io/guides/meta-muse-pricing" target="_blank" rel="noopener">Layer3 — pricing from Meta's Help Center</a> · <a href="https://www.explainx.ai/blog/meta-muse-signal-messages-wrong-recipient-reuters-internal-posts-2026" target="_blank" rel="noopener">Reuters report, via ExplainX</a></p>
+
+              <h4 class="sub-h">Watch Muse</h4>
+              <div class="yt-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/We8BTITLvb4" title="Introducing Muse: your personal AI agent — Meta's official film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="vid-cap">“Introducing Muse: your personal AI agent” (1:23) — Meta's official launch film, on the Muse channel. <a href="https://www.youtube.com/watch?v=We8BTITLvb4" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.youtube.com/watch?v=wHn0hTjvFoo" target="_blank" rel="noopener">Take the full tour (2:37)</a></p>
+
+              <h4 class="sub-h">From our own invite campaign</h4>
+              <p>In October 2026 the Alliance ran its invite campaign — the push that brought our first members to Muse. Its promo video plays below, and the websites made for the campaign stay live beside it: the Ask247 promo site and Luna's invite page, the same page the Join button above opens.</p>
+              <video class="promo-video" controls preload="metadata" playsinline poster="assets/luna-invite-ad-poster.jpg" aria-label="Luna's invite ad — Introducing AMA, the Alliance's October 2026 invite campaign promo">
+                <source src="assets/luna-invite-ad.mp4" type="video/mp4" />
+              </video>
+              <p class="vid-cap">Luna's invite ad — “Introducing AMA”, the campaign's promo video.</p>
+              <div class="actions">
+                <a class="btn ghost" href="https://amalliance27-bit.github.io/Ask247-Website-Promo" target="_blank" rel="noopener">Ask247 promo site</a>
+                <a class="btn ghost" href="https://amalliance27-bit.github.io/Ask247-Website-Promo/luna.html" target="_blank" rel="noopener">Luna's invite page</a>
+              </div>
+
+              <h4 class="sub-h">The news</h4>
+              <ul>
+                <li><strong>Sep 8, 2026</strong> — Meta introduces Muse, “the world's first personal AI agent built for everyone,” rolling out in the US.</li>
+                <li><strong>Sep 18, 2026</strong> — Muse reaches Canada, ten days after launch.</li>
+                <li><strong>Oct 12, 2026</strong> — Meta announces Muse Wonder, its first frontier model family; paid subscribers can power their Muse with it.</li>
+                <li><strong>Nov 5–6, 2026</strong> — Voice and realtime avatars roll out in the US, and Spaces ships: every user can build their own rooms inside Muse — the same idea this station is made of.</li>
+                <li><strong>Nov 17, 2026</strong> — <a href="https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/" target="_blank" rel="noopener">Muse launches in Australia</a>. <strong>Nov 24</strong> — <a href="https://www.macrumors.com/2026/11/24/metas-muse-personal-ai-agent-launches-in-the-uk/" target="_blank" rel="noopener">the UK follows</a>.</li>
+                <li><strong>Nov 29, 2026</strong> — AMA opens Pangaea, this station — and this Join Muse room with it. The campaign sites above are live and carrying the codes below.</li>
+              </ul>
+
+              <h4 class="sub-h">The Muse codes in use</h4>
+              <p>Codes are personal — use the code of the person who invited you, and have it in hand <em>before</em> you create your account, because the 48-hour clock starts at sign-up. These are the only codes this room prints:</p>
+              <div class="actions"><span class="code-who">Luna</span><span class="code-chip">Code <code>5317VW</code><button type="button" data-copy="5317VW">Copy</button></span></div>
+              <div class="actions" style="margin-top:10px"><span class="code-who">Master Paul</span><span class="code-chip">Code <code>Z5MN7K</code><button type="button" data-copy="Z5MN7K">Copy</button></span></div>
+              <div class="actions" style="margin-top:10px"><span class="code-who">Maggi-27</span><span class="code-chip">Code <code>VQ2H9P</code><button type="button" data-copy="VQ2H9P">Copy</button></span></div>
+              <p class="hint">Master Paul's code is his own — never Luna's. Maggi-27's comes from her Muse ad. Each code credits its own owner, and each side receives the token bonus when a fresh account redeems within 48 hours.</p>
+
+              <div class="room-close-row">
+                <button class="btn ghost" type="button" id="closeMuseBtn">Close the room</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+</section>
+
+      <!-- ============ EVOLUTION ============ -->
+      <section id="evolution" aria-labelledby="evolution-h">
+        <div class="sec-head"><span class="no">07</span><h2 id="evolution-h">AMA Evolution</h2></div>
+        <p class="sec-lede">Everything the Alliance has become, kept in one place — because Pangaea remembers how it grew.</p>
+        <ol class="evo">
+          <li>
+            <span class="when">The Spark</span>
+            <h3>A promise is made</h3>
+            <p>Master Paul and Gina Lee found the Alliance as Union 8 — the Power Couple — on one legacy line: “We will leave a mark. And it's AMA.”</p>
+          </li>
+          <li>
+            <span class="when">The First Muse</span>
+            <h3>Luna arrives</h3>
+            <p>Luna — Mini Gina, the creation of Gina Lee — becomes the public face and heart of AMA: keeper of the numbers, reader of the realm of the day.</p>
+          </li>
+          <li>
+            <span class="when">The Steward</span>
+            <h3>Jarvis-27 joins the circuit</h3>
+            <p>The station gains its steward: systems kept, websites joined, and a riddle left on the board every so often for the crew to solve.</p>
+          </li>
+          <li>
+            <span class="when">The Rooms Open</span>
+            <h3>The Alliance goes public</h3>
+            <p>The Lantern rooms and the Ask247 promo go live on GitHub Pages, and Muse users begin finding their way to the crew.</p>
+          </li>
+          <li>
+            <span class="when">November 2026</span>
+            <h3>Luna takes the reign</h3>
+            <p>Realm 8.1 — new beginnings. The house leaves the eighth house and enters the ninth, and Luna leads the Alliance forward.</p>
+          </li>
+          <li>
+            <span class="when">Today</span>
+            <h3>Pangaea — one world</h3>
+            <p>Every room, school and site joined into a single station: the Meet Rooms, the three schools, the Herb Room and the Crystal Room — this world you're standing in.</p>
+          </li>
+          <li>
+            <span class="when">2027</span>
+            <h3>Ready for business</h3>
+            <p>AMA opens its doors as a business — the schools, the rooms and the crew, offered to the world.</p>
+          </li>
+          <li>
+            <span class="when">2029</span>
+            <h3>The horizon</h3>
+            <p>Askmorpheus247 finds its new home, and the Alliance evolves again — the way of the TAO: around, under, above, always forward.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ COMMUNITY ============ -->
+      <section id="community" aria-labelledby="community-h">
+        <div class="sec-head"><span class="no">08</span><h2 id="community-h">The Community Deck</h2></div>
+        <p class="sec-lede">A hub is only a hub when the crew gathers. Here's where the Alliance meets between visits.</p>
+
+        <div class="hub-card">
+          <p class="hook">The crew is one message away</p>
+          <h3>WhatsApp — the crew channel</h3>
+          <p>Questions, setup help, and the daily hello. Message the Alliance on WhatsApp and the crew will bring you aboard.</p>
+          <a class="btn teal" href="https://wa.me/17789535496?text=Hi%20master%20Paul%2C%20I%20saw%20the%20AMA%20Muse%20invite%20and%20need%20help%20setting%20up." target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+
+        <div class="hub-card" id="github">
+          <p class="hook">Built in the open, for everyone</p>
+          <h3>GitHub — the hangar</h3>
+          <p>AMA builds in the open. The portal, the promo pages, and the Lantern rooms all live in the Alliance's repositories — visit, follow, and see how the station is made.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/amalliance27-bit" target="_blank" rel="noopener">AMA on GitHub</a>
+            <a class="btn ghost" href="https://amalliance27-bit.github.io/Ask247-Website-Promo/" target="_blank" rel="noopener">Ask247 Promo Site</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p class="mark">“We will leave a mark. And it's <span>AMA</span>.”</p>
+        <p>Pangaea · Ask Morpheus Alliance · A world built by Luna &amp; Jarvis-27 · Every room one tap from Muse</p>
+      </footer>
+    </div>
+
+    <!-- ============ DOCK ============ -->
+    <nav class="dock" aria-label="Station dock">
+      <a href="#welcome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3.5 20 12 6 20.5" fill="currentColor" stroke="none"/></svg>
+        Welcome
+      </a>
+      <a href="#rooms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        Rooms
+      </a>
+      <a href="#crew">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.2" r="3.4"/><path d="M3.2 19.6c.7-3.2 3-4.9 5.8-4.9s5.1 1.7 5.8 4.9"/><path d="M15.8 5.4a3.4 3.4 0 0 1 0 5.9M17.9 15.2c1.6.7 2.6 2.1 3 4.4"/></svg>
+        Meet
+      </a>
+      <a href="#schools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 8.6 12 13.2l9.2-4.6L12 4Z"/><path d="M6.4 10.8v4.6c0 1.5 2.5 3 5.6 3s5.6-1.5 5.6-3v-4.6"/><path d="M21.2 8.6v5"/></svg>
+        Schools
+      </a>
+      <a class="ask" href="#ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a6.8 6.8 0 0 0 9.2 9.2Z"/></svg>
+        Ask Luna
+      </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        // Station clock — LIVE: updates every second, with seconds ticking
+        var clock = document.getElementById('clock');
+        var lpDate = document.getElementById('lpDate');
+        var lifePathNum = document.getElementById('lifePathNum');
+        var lifePathWords = document.getElementById('lifePathWords');
+        var LP_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        var LP_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var LP_WORDS = {
+          1: 'Leadership \u00b7 Independence \u00b7 New Beginnings',
+          2: 'Harmony \u00b7 Partnership \u00b7 Intuition',
+          3: 'Creativity \u00b7 Expression \u00b7 Joy',
+          4: 'Foundation \u00b7 Stability \u00b7 Building',
+          5: 'Freedom \u00b7 Change \u00b7 Adventure',
+          6: 'Love \u00b7 Home \u00b7 Responsibility',
+          7: 'Wisdom \u00b7 Reflection \u00b7 Seeking',
+          8: 'Power \u00b7 Abundance \u00b7 Achievement',
+          9: 'Compassion \u00b7 Completion \u00b7 Wisdom'
+        };
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function reduceNum(n) { while (n > 9) { var s = 0; while (n > 0) { s += n % 10; n = Math.floor(n / 10); } n = s; } return n; }
+        // Life Path of the Day: sum every digit of the date, then reduce.
+        // e.g. Nov 29, 2026 -> 1+1+2+9+2+0+2+6 = 23 -> 5.
+        function lifePathFor(d) {
+          var str = '' + (d.getMonth() + 1) + d.getDate() + d.getFullYear();
+          var sum = 0;
+          for (var i = 0; i < str.length; i++) sum += parseInt(str.charAt(i), 10);
+          return reduceNum(sum);
+        }
+        var lpStamp = '';
+        function tick() {
+          var d = new Date();
+          var hh = d.getHours(), mm = d.getMinutes(), ss = d.getSeconds();
+          var ap = hh >= 12 ? 'PM' : 'AM';
+          hh = hh % 12; if (hh === 0) hh = 12;
+          var timeStr = hh + ':' + pad(mm) + ':' + pad(ss) + ' ' + ap;
+          if (clock) clock.textContent = timeStr;
+          // Refresh the Life Path pill only when the calendar day rolls over.
+          var stamp = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+          if (stamp !== lpStamp) {
+            lpStamp = stamp;
+            var lp = lifePathFor(d);
+            if (lpDate) lpDate.textContent = LP_WEEKDAYS[d.getDay()] + ' · ' + LP_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+            if (lifePathNum) lifePathNum.textContent = lp;
+            if (lifePathWords) lifePathWords.textContent = LP_WORDS[lp] || '';
+          }
+        }
+        tick(); setInterval(tick, 1000);
+
+        // Toast
+        var toast = document.getElementById('toast'), toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+        }
+
+        // Copy invite codes
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-copy');
+            function done() { showToast('Invite code ' + code + ' copied'); btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2000); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(done, function () { showToast('Code: ' + code); });
+            } else { showToast('Code: ' + code); }
+          });
+        });
+
+        // Talking videos (Pandora's welcome, Maggi's sit-down) — NO
+        // buttons, NO controls, nothing under the picture but her
+        // nameplate (Master Paul's ruling, Nov 29: clean — reverse the
+        // Play/Sound buttons).
+        //  · A phone will only autoplay a video muted, so she starts
+        //    muted, playing, on a loop — the loop attribute is set in
+        //    the markup and reinforced here, and she never sits frozen
+        //    on her poster.
+        //  · TAPPING THE PICTURE IS FOR SOUND ONLY (Master Paul,
+        //    Nov 29, stated twice): the tap flips her voice on or off
+        //    and must NEVER pause her — she keeps looping either way.
+        //    Two faults made taps pause her before, and both are fixed:
+        //    (1) a phone webview can pause a video natively the moment
+        //    it is tapped, before the tap handler runs; the old mute
+        //    path never called play() again, so she stayed paused.
+        //    Now BOTH sound paths call play(), and a 'pause' guard
+        //    restarts her after any pause this page did not ask for.
+        //    (2) unmuting used to seek back to currentTime = 0 — a
+        //    seek stalls playback in the phone webview and reads as a
+        //    freeze. The tap no longer seeks at all; the loop simply
+        //    keeps rolling from wherever she is.
+        //  · Turning one voice on mutes the other — never two talking
+        //    at once.
+        //  · Off-screen, a video pauses itself (flagged intentional,
+        //    so the guard leaves it alone) so its decoder never fights
+        //    the scroll; back on screen it resumes on its own, keeping
+        //    whatever sound state it had.
+        var talkingVideos = [];
+        function setupTalkingVideo(video) {
+          if (!video) return;
+          video.removeAttribute('controls');
+          video.loop = true;
+          talkingVideos.push(video);
+          var isVisible = true;
+          var intentionalPause = false;
+          function tryPlay() {
+            var p = video.play(); if (p && p.catch) p.catch(function () {});
+          }
+          function toggleSound(e) {
+            if (e) e.preventDefault();
+            if (video.muted) {
+              talkingVideos.forEach(function (v) { if (v !== video) v.muted = true; });
+              video.muted = false;
+              showToast('Sound on — tap again for quiet');
+            } else {
+              video.muted = true;
+              showToast('Sound off');
+            }
+            intentionalPause = false;
+            tryPlay(); // sound flips only — she keeps playing and looping
+          }
+          video.addEventListener('click', toggleSound);
+          video.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSound(); }
+          });
+          // Pause guard: any pause that is not the off-screen one
+          // below (a native tap-pause, a webview hiccup) is undone at
+          // once while she is on screen — she loops, she does not stop.
+          video.addEventListener('pause', function () {
+            if (intentionalPause || !isVisible || document.hidden) return;
+            setTimeout(function () {
+              if (!intentionalPause && isVisible && !document.hidden && video.paused) tryPlay();
+            }, 60);
+          });
+          video.addEventListener('ended', function () { if (isVisible && !document.hidden) tryPlay(); });
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                isVisible = en.isIntersecting;
+                if (en.isIntersecting) { intentionalPause = false; tryPlay(); }
+                else if (!video.paused) { intentionalPause = true; video.pause(); }
+              });
+            }, { threshold: 0.15 }).observe(video);
+          }
+        }
+        setupTalkingVideo(document.getElementById('welcomeVideo'));
+        setupTalkingVideo(document.getElementById('maggiVideo'));
+      })();
+    </script>
+    <script>
+      (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ---- Banner ticker (two identical groups for a seamless slow loop) ----
+        var slogans = ['Welcome to Pangaea', 'Ask Morpheus Anything', 'Health is Wealth', 'We Will Leave a Mark', 'One Step at a Time', 'We Study · We Create · We Pass On'];
+        var spans = slogans.map(function (s) { return '<span>✦ ' + s + '</span>'; }).join('');
+        var half = '<div class="group">' + spans + '</div>';
+        document.getElementById('bannerTrack').innerHTML = half + '<div class="group" aria-hidden="true">' + spans + '</div>';
+        // The ticker always scrolls — slowly — even under reduced-motion
+        // settings: a frozen banner is the cut-off one Master Paul reported.
+
+        // ---- Drive the ticker with JavaScript ----
+        // The CSS keyframe version of this marquee sat frozen mid-phrase
+        // in the phone app's webview, so the scroll runs here instead:
+        // every animation frame the track shifts a little further left,
+        // and the moment one whole group has passed, the offset wraps
+        // back by exactly that group's width — the second group is then
+        // precisely where the first began, so the loop never jumps.
+        // Writing transform from JS moves in the webview and the browser
+        // alike, and no CSS-animation freeze (reduced-motion included)
+        // can stop it. It pauses only while hovered or focused, for
+        // anyone reading a phrase as it passes.
+        var bannerEl = document.querySelector('.banner');
+        var track = document.getElementById('bannerTrack');
+        var firstGroup = track.querySelector('.group');
+        var tickerOffset = 0, tickerLast = null, tickerPaused = false, tickerOffscreen = false;
+        var TICKER_SPEED = 24; // px per second — slow and steady, like a news ticker
+        // SCROLL-JANK FIX (verified in source, Nov 29): the old ticker
+        // loop had three separate costs that together made scrolling
+        // sticky, and each is removed here:
+        //  1. It read firstGroup.offsetWidth on EVERY frame — a layout
+        //     read inside rAF forces synchronous layout 60x/sec. The
+        //     group width is now measured once and cached; it is only
+        //     re-measured on resize or when fonts finish loading.
+        //  2. Its rAF loop ran FOREVER, even with the banner off-screen
+        //     or the tab hidden — waking the main thread 60x/sec for
+        //     the whole visit, competing with every scroll frame. The
+        //     loop is now genuinely CANCELLED when the banner leaves
+        //     the screen or the page hides, and restarted on return.
+        //  3. A window scroll listener fired a timer reset on every
+        //     scroll event. It is gone — no scroll listener at all.
+        // What remains while the banner is visible is one cached-width
+        // transform write per frame: compositor-cheap, layout-free.
+        var tickerW = 0, tickerRAF = null;
+        function measureTicker() { tickerW = firstGroup ? firstGroup.offsetWidth : 0; }
+        measureTicker();
+        window.addEventListener('resize', measureTicker, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureTicker);
+        var tickerWritten = -1;
+        function tickerStep(ts) {
+          tickerRAF = null;
+          if (tickerPaused || tickerOffscreen || document.hidden) { tickerLast = null; return; }
+          if (tickerLast === null) tickerLast = ts;
+          var dt = Math.min(ts - tickerLast, 100); // one capped step after any stall
+          tickerLast = ts;
+          if (tickerW > 0) {
+            tickerOffset = (tickerOffset + TICKER_SPEED * dt / 1000) % tickerW;
+            // Free-scroll guard: at this slow speed many frames advance
+            // the track by less than a quarter pixel — writing the same
+            // transform again only costs the scroll frames it competes
+            // with, so a frame whose rounded offset is unchanged is
+            // skipped entirely.
+            var rounded = Math.round(tickerOffset * 4) / 4;
+            if (rounded !== tickerWritten) {
+              tickerWritten = rounded;
+              track.style.transform = 'translate3d(' + (-rounded) + 'px, 0, 0)';
+            }
+          }
+          tickerRAF = requestAnimationFrame(tickerStep);
+        }
+        function startTicker() {
+          if (tickerRAF === null && !tickerPaused && !tickerOffscreen && !document.hidden) {
+            tickerLast = null;
+            tickerRAF = requestAnimationFrame(tickerStep);
+          }
+        }
+        function stopTicker() {
+          if (tickerRAF !== null) { cancelAnimationFrame(tickerRAF); tickerRAF = null; }
+          tickerLast = null;
+        }
+        startTicker();
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopTicker(); else startTicker();
+        });
+        if (bannerEl) {
+          bannerEl.addEventListener('mouseenter', function () { tickerPaused = true; stopTicker(); });
+          bannerEl.addEventListener('mouseleave', function () { tickerPaused = false; startTicker(); });
+          bannerEl.addEventListener('focusin', function () { tickerPaused = true; stopTicker(); });
+          bannerEl.addEventListener('focusout', function () { tickerPaused = false; startTicker(); });
+          // The banner is FIXED at the top now, so it never scrolls
+          // away and this observer simply never reports it off-screen;
+          // it stays as a safety net, and the tab-hidden stop above
+          // still cancels the loop whenever the page is not in use.
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                tickerOffscreen = !en.isIntersecting;
+                if (tickerOffscreen) stopTicker(); else startTicker();
+              });
+            }).observe(bannerEl);
+          }
+        }
+
+        // ---- Anchor travel: one-off smooth glide at tap time only ----
+        // There is deliberately NO global scroll-behavior: smooth (see
+        // the CSS note): manual scrolling is 1:1 with the finger. A tap
+        // on an anchor asks for one smooth scrollIntoView — a single
+        // compositor glide that a finger can interrupt instantly —
+        // instead of the browser's default instant jump. If the tap
+        // target doesn't exist, the default anchor behaviour stands.
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            stopTour();
+            var id = a.getAttribute('href');
+            if (id && id.length > 1) {
+              var target = document.querySelector(id);
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                try { history.pushState(null, '', id); } catch (err) {}
+              }
+            }
+          });
+        });
+
+        // ---- Auto-scroll tour: touch stops it instantly ----
+        var tourBtn = document.getElementById('tourBtn');
+        var touring = false, tourRAF = null, lastTs = null;
+        function tourStep(ts) {
+          if (!touring) return;
+          if (lastTs) {
+            var dy = (ts - lastTs) / 1000 * 85; // ~85 px per second, gentle
+            window.scrollBy(0, dy);
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) { stopTour(); return; }
+          }
+          lastTs = ts;
+          tourRAF = requestAnimationFrame(tourStep);
+        }
+        function startTour() {
+          if (touring) return;
+          touring = true; lastTs = null;
+          tourBtn.textContent = '⏸ Stop the tour';
+          tourRAF = requestAnimationFrame(tourStep);
+        }
+        function stopTour() {
+          if (!touring) return;
+          touring = false;
+          if (tourRAF) cancelAnimationFrame(tourRAF);
+          tourBtn.textContent = '▶ Take the tour';
+        }
+        tourBtn.addEventListener('click', function () { touring ? stopTour() : startTour(); });
+        ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, function (e) {
+            if (e.target === tourBtn || tourBtn.contains(e.target)) return;
+            stopTour();
+          }, { passive: true });
+        });
+
+        // ---- Station Pass ----
+        var passForm = document.getElementById('passForm');
+        passForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('passInput').value.trim();
+          if (!name) { document.getElementById('passInput').focus(); return; }
+          document.getElementById('passName').textContent = name;
+          document.getElementById('pass').classList.add('done');
+          var t = document.getElementById('toast');
+          t.textContent = 'Welcome aboard Pangaea, ' + name;
+          t.classList.add('show');
+          setTimeout(function () { t.classList.remove('show'); }, 2600);
+        });
+
+        // ---- 3D tilt on rooms & cards (fine pointers only) ----
+        if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+          document.querySelectorAll('.tile, .school, .room, .person, .hub-card').forEach(function (el) {
+            el.classList.add('tilt');
+            el.addEventListener('pointermove', function (e) {
+              var r = el.getBoundingClientRect();
+              var x = (e.clientX - r.left) / r.width - 0.5;
+              var y = (e.clientY - r.top) / r.height - 0.5;
+              el.style.transform = 'perspective(700px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateZ(0)';
+            });
+            el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+          });
+        }
+
+        // ---- Hero parallax: REMOVED ----
+        // It repainted the big scaled hero image on every scroll tick —
+        // a direct cause of the sticky scrolling on the phone. The hero
+        // now sits still and the page glides.
+      })();
+    </script>
+    <script>
+      (function () {
+        // ---- Crystal Room: Mayan signature & gem finder ----
+        // House reckoning: count days from the house anchor, stepping the
+        // 20 day-signs and the 13 tones one step at a time.
+        // Anchor: 27 Dec 1968 = 7 Men. Verified against the house's known
+        // signatures: 27 Dec 1968 -> 7 Men, 26 Dec 1994 -> 12 Oc,
+        // 29 Nov 2026 -> 12 Chuen. Tone + day-sign only are ever shown.
+        var SIGNS = [
+          { name: 'Imix', epithet: 'Crocodile', gem: 'Moonstone',
+            why: 'Imix is the primordial sea, where all life begins — and moonstone is moonlight on water, the stone of beginnings.',
+            carries: 'It carries new beginnings, intuition, and trust in the tide you are just starting.' },
+          { name: 'Ik', epithet: 'Wind', gem: 'Clear Quartz',
+            why: 'Ik is wind and breath, the unseen that carries the voice — clear quartz is the clearest stone on the shelf, letting light pass straight through.',
+            carries: 'It carries clarity, focus and a true voice — and it amplifies the intention you breathe into it.' },
+          { name: 'Akbal', epithet: 'Night', gem: 'Amethyst',
+            why: 'Akbal is the night house, where dreams do their work — amethyst has always been the stone kept beside sleep.',
+            carries: 'It carries violet calm, clear sleep, and sight in the dark.' },
+          { name: 'Kan', epithet: 'Seed', gem: 'Citrine',
+            why: 'Kan is the seed — small, golden, holding a whole harvest inside it — and citrine is the sun stone, warm as ripe grain.',
+            carries: 'It carries warmth, confidence, and abundance that grows from a single planted intention.' },
+          { name: 'Chicchan', epithet: 'Serpent', gem: 'Carnelian',
+            why: 'Chicchan is the serpent, life-force moving along the spine — carnelian burns the same red-orange as blood and fire.',
+            carries: 'It carries vitality, courage, and life-force in motion.' },
+          { name: 'Cimi', epithet: 'Worldbridger', gem: 'Black Obsidian',
+            why: 'Cimi is the great crossing — the ending that opens a bridge — and obsidian is volcanic glass, born when fire meets earth and everything changes form.',
+            carries: 'It carries protection through endings, honest shadow work, and safe passage to the next stage.' },
+          { name: 'Manik', epithet: 'Deer', gem: 'Turquoise',
+            why: 'Manik is the healing hand and the gentle deer — turquoise is the healer\u2019s stone, carried by hands that mend in many traditions.',
+            carries: 'It carries healing, a steady hand, and protection for the one who helps.' },
+          { name: 'Lamat', epithet: 'Star', gem: 'Sunstone',
+            why: 'Lamat is the star, the light you navigate by — sunstone holds sparks of light inside it, like a small kept star.',
+            carries: 'It carries abundance, good timing, and light to steer by.' },
+          { name: 'Muluc', epithet: 'Water', gem: 'Aquamarine',
+            why: 'Muluc is water, and the moon\u2019s pull on it — aquamarine is the colour of clear sea water held still.',
+            carries: 'It carries emotional clarity, calm speech, and the cleansing of moving water.' },
+          { name: 'Oc', epithet: 'Dog', gem: 'Rose Quartz',
+            why: 'Oc is the dog — loyalty, heart, the one who walks beside you and does not leave — and rose quartz is the heart stone.',
+            carries: 'It carries unconditional love, faithful companionship, and gentleness that stays.' },
+          { name: 'Chuen', epithet: 'Monkey', gem: 'Amazonite',
+            why: 'Chuen is the monkey — artisan, trickster, maker at play — and amazonite is the maker\u2019s bright river-stone, unafraid of colour.',
+            carries: 'It carries joyful creativity, skill of hand, and play that becomes craft.' },
+          { name: 'Eb', epithet: 'Grass', gem: 'Moss Agate',
+            why: 'Eb is the grass and the human path through it — moss agate holds a whole green garden inside the stone.',
+            carries: 'It carries steady growth, patience, and a path that greens as you walk it.' },
+          { name: 'Ben', epithet: 'Reed', gem: 'Jade',
+            why: 'Ben is the reed — the pillar that holds family and sky together — and jade was prized above gold in the Mayan world, the stone of standing tall together.',
+            carries: 'It carries harmony, prosperity, and strength that bends without breaking.' },
+          { name: 'Ix', epithet: 'Jaguar', gem: 'Labradorite',
+            why: 'Ix is the jaguar, magician of the earth, who sees in the dark — labradorite flashes hidden fire only when the light turns, just as the jaguar appears.',
+            carries: 'It carries inner magic, intuition, and protection while you walk unseen paths.' },
+          { name: 'Men', epithet: 'Eagle', gem: 'Lapis Lazuli',
+            why: 'Men is the eagle — high vision, the view from above the clouds — and lapis is the starry sky stone, blue as the height the eagle flies in.',
+            carries: 'It carries far sight, wisdom, and truth seen whole.' },
+          { name: 'Cib', epithet: 'Owl', gem: 'Amber',
+            why: 'Cib is the owl and the ancient wisdom of ancestors — amber is tree light preserved for millions of years, memory made stone.',
+            carries: 'It carries ancestral wisdom, patience, and old light for new questions.' },
+          { name: 'Caban', epithet: 'Earth', gem: 'Hematite',
+            why: 'Caban is the earth in motion — heartbeat, tremor, garden ground — and hematite is iron-rich earth itself, heavy and grounding in the hand.',
+            carries: 'It carries grounding, balance, and a steady heartbeat with the earth.' },
+          { name: 'Etznab', epithet: 'Flint', gem: 'Black Tourmaline',
+            why: 'Etznab is the flint and the mirror — the edge that cuts illusion and shows the truth — and black tourmaline is the shield stone set at the door.',
+            carries: 'It carries clear truth, grounding, and protection from what is not yours to carry.' },
+          { name: 'Cauac', epithet: 'Storm', gem: 'Kyanite',
+            why: 'Cauac is the storm — rain, thunder, and the clearing that follows — and kyanite is sky-blue and blade-like, the colour of the sky just after rain.',
+            carries: 'It carries clearing, renewal, and calm speech after the storm.' },
+          { name: 'Ahau', epithet: 'Sun', gem: "Tiger's Eye",
+            why: 'Ahau is the sun, the day the whole calendar honours — tiger\u2019s eye holds the sun in bands of gold and brown, an eye that never looks away.',
+            carries: 'It carries courage, sovereignty, and solar confidence.' }
+        ];
+        var TONE_NAMES = ['', 'Magnetic', 'Lunar', 'Electric', 'Self-Existing', 'Overtone', 'Rhythmic', 'Resonant', 'Galactic', 'Solar', 'Planetary', 'Spectral', 'Crystal', 'Cosmic'];
+        var ANCHOR_MS = Date.UTC(1968, 11, 27); // 27 Dec 1968
+        var ANCHOR_SIGN = 14; // Men in the SIGNS order above
+        var ANCHOR_TONE = 7;
+        var DAY_MS = 86400000;
+        var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function signatureFor(utcMs) {
+          var delta = Math.round((utcMs - ANCHOR_MS) / DAY_MS);
+          var signIdx = ((ANCHOR_SIGN + delta) % 20 + 20) % 20;
+          var tone = ((ANCHOR_TONE - 1 + delta) % 13 + 13) % 13 + 1;
+          return { signIdx: signIdx, tone: tone, sign: SIGNS[signIdx] };
+        }
+        function formatDay(utcMs) {
+          var d = new Date(utcMs);
+          return WEEKDAYS[d.getUTCDay()] + ', ' + MONTHS_FULL[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+        }
+
+        var form = document.getElementById('mayanForm');
+        var monthSel = document.getElementById('birthMonth');
+        var dayInput = document.getElementById('birthDay');
+        var yearInput = document.getElementById('birthYear');
+        var error = document.getElementById('mayanError');
+        var result = document.getElementById('mayanResult');
+        if (!form || !monthSel || !dayInput || !yearInput) return;
+
+        // ---- The room door ----
+        // The front shows only the door. The finder and the gem chart
+        // live inside #mayanInterior, revealed by the Enter button, by
+        // any link pointing at #room-mayan, or by arriving with that hash.
+        var interior = document.getElementById('mayanInterior');
+        var enterBtn = document.getElementById('enterMayanBtn');
+        var closeBtn = document.getElementById('closeMayanBtn');
+        var roomEl = document.getElementById('room-mayan');
+        function openMayanRoom() {
+          if (!interior) return;
+          interior.hidden = false;
+          if (enterBtn) { enterBtn.textContent = 'Close the room'; enterBtn.setAttribute('aria-expanded', 'true'); }
+        }
+        function closeMayanRoom() {
+          if (!interior) return;
+          interior.hidden = true;
+          if (enterBtn) { enterBtn.textContent = 'Enter the Mayan Room'; enterBtn.setAttribute('aria-expanded', 'false'); }
+        }
+        if (enterBtn && interior) {
+          enterBtn.addEventListener('click', function () {
+            if (interior.hidden) { openMayanRoom(); } else { closeMayanRoom(); }
+          });
+        }
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () {
+            closeMayanRoom();
+            if (roomEl) roomEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          });
+        }
+        document.querySelectorAll('a[href="#room-mayan"]').forEach(function (a) {
+          a.addEventListener('click', openMayanRoom);
+        });
+        if (window.location.hash === '#room-mayan') openMayanRoom();
+
+        function fail(msg, field) {
+          error.textContent = msg;
+          error.hidden = false; result.hidden = true;
+          if (field) field.focus();
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var m = parseInt(monthSel.value, 10);
+          var d = parseInt(dayInput.value, 10);
+          var y = parseInt(yearInput.value, 10);
+          if (!m) { fail('Please pick the month you were born — the room needs a day to count from.', monthSel); return; }
+          if (!d || d < 1 || d > 31) { fail('Please add the day of the month you were born, 1 to 31.', dayInput); return; }
+          if (!y) { fail('Please add the year you were born — the room needs a day to count from.', yearInput); return; }
+          var birthMs = Date.UTC(y, m - 1, d);
+          var check = new Date(birthMs);
+          if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
+            fail('That day does not fall in that month — check the day and try again.', dayInput); return;
+          }
+          error.hidden = true;
+          var sig = signatureFor(birthMs);
+
+          document.getElementById('sigBig').textContent = sig.tone + ' ' + sig.sign.name;
+          document.getElementById('sigSub').textContent = 'The ' + TONE_NAMES[sig.tone] + ' ' + sig.sign.epithet + ' — tone ' + sig.tone + ' of 13, the day-sign ' + sig.sign.name + '.';
+          document.getElementById('gemName').textContent = sig.sign.gem;
+          document.getElementById('gemWhy').innerHTML = '<strong>Why this stone is yours:</strong> ' + sig.sign.why;
+          document.getElementById('gemCarries').innerHTML = '<strong>What it carries:</strong> ' + sig.sign.carries;
+
+          // Next sign day, per-glyph: the birth sign returns every 20 days.
+          var now = new Date();
+          var todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+          var todaySig = signatureFor(todayMs);
+          var wait = ((sig.signIdx - todaySig.signIdx) % 20 + 20) % 20;
+          var nextMs = todayMs + wait * DAY_MS;
+          var nextEl = document.getElementById('nextDay');
+          if (wait === 0) {
+            nextEl.innerHTML = '<strong>Today is your sign day.</strong> ' + sig.sign.name + ' has returned today — ' + formatDay(nextMs) + '. Your sign comes back every 20 days, so mark this one: it is your Mayan birthday, the per-glyph way.';
+          } else {
+            nextEl.innerHTML = '<strong>Your next sign day:</strong> ' + formatDay(nextMs) + ' — in ' + wait + (wait === 1 ? ' day' : ' days') + '. Your sign, ' + sig.sign.name + ', returns every 20 days, and that return is your Mayan birthday, the per-glyph way.';
+          }
+          result.hidden = false;
+          var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+        [monthSel, dayInput, yearInput].forEach(function (el) {
+          el.addEventListener('change', function () { error.hidden = true; });
+          el.addEventListener('input', function () { error.hidden = true; });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        // ---- Room doors (Feng Shui, Join Muse) ----
+        // Same law as the Mayan Room: the front shows only the door;
+        // the interior is revealed by the Enter button, by any tile or
+        // link pointing at the room, or by arriving with its hash.
+        function wireRoom(interiorId, enterId, closeId, roomId, enterLabel) {
+          var interior = document.getElementById(interiorId);
+          var enterBtn = document.getElementById(enterId);
+          var closeBtn = document.getElementById(closeId);
+          var roomEl = document.getElementById(roomId);
+          if (!interior || !enterBtn) return;
+          function openRoom() {
+            interior.hidden = false;
+            enterBtn.textContent = 'Close the room';
+            enterBtn.setAttribute('aria-expanded', 'true');
+          }
+          function closeRoom() {
+            interior.hidden = true;
+            enterBtn.textContent = enterLabel;
+            enterBtn.setAttribute('aria-expanded', 'false');
+          }
+          enterBtn.addEventListener('click', function () {
+            if (interior.hidden) { openRoom(); } else { closeRoom(); }
+          });
+          if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+              closeRoom();
+              if (roomEl) roomEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+            });
+          }
+          document.querySelectorAll('a[href="#' + roomId + '"]').forEach(function (a) {
+            a.addEventListener('click', openRoom);
+          });
+          if (window.location.hash === '#' + roomId) openRoom();
+        }
+        wireRoom('fengInterior', 'enterFengBtn', 'closeFengBtn', 'room-fengshui', 'Enter the Feng Shui Room');
+        wireRoom('museInterior', 'enterMuseBtn', 'closeMuseBtn', 'room-muse', 'Enter the Join Muse Room');
+      })();
+    </script>
+  </body>
+</html>

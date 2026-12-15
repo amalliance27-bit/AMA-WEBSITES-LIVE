@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AMA Sound Library Player</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0b0b0d; --panel:#17171b;
+    --ink:#f7f3e8; --muted:#c9c2b2; --gold:#e6c87a; --gold2:#f4dfa8;
+    --line:#33333c; --playing:#2a2413;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  main{max-width:760px;margin:0 auto;padding:22px 16px 10px}
+  h1{font-size:34px;line-height:1.15;margin:4px 0 8px;font-weight:800}
+  h1 .gold{color:var(--gold)}
+  .how{font-size:20px;line-height:1.45;color:var(--muted);margin:0 0 6px}
+  .how strong{color:var(--ink)}
+  h2{font-size:30px;margin:34px 0 4px;font-weight:800;color:var(--gold2)}
+  .sub{font-size:18px;color:var(--muted);margin:0 0 16px;line-height:1.4}
+  .row{
+    display:flex;align-items:center;gap:14px;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:16px 14px;margin:0 0 12px;
+  }
+  .row.playing{background:var(--playing);border-color:var(--gold)}
+  .num{
+    flex:0 0 52px;width:52px;height:52px;border-radius:50%;
+    border:2px solid var(--gold);color:var(--gold2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:800;
+  }
+  .row.playing .num{background:var(--gold);color:#171204}
+  .meta{flex:1 1 auto;min-width:0}
+  .title{font-size:25px;font-weight:750;line-height:1.18}
+  .title span{display:block;white-space:nowrap}
+  .detail{font-size:17px;color:var(--muted);margin-top:5px;line-height:1.35}
+  .detail .time{color:var(--gold2);font-variant-numeric:tabular-nums}
+  .detail span{display:block;white-space:nowrap}
+  .bar{height:6px;border-radius:3px;background:#33333c;margin-top:10px;overflow:hidden;display:none}
+  .row.active .bar{display:block}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+  button.play{
+    flex:0 0 auto;min-width:118px;min-height:64px;
+    border:0;border-radius:16px;cursor:pointer;
+    background:var(--gold);color:#171204;
+    font-size:21px;font-weight:800;font-family:inherit;
+    padding:12px 16px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button.play:active{transform:scale(.97)}
+  .row.playing button.play{background:var(--ink)}
+  button.play:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .icon{font-size:20px;line-height:1}
+  footer{max-width:760px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);font-size:15px;line-height:1.6}
+  footer h3{color:var(--ink);font-size:19px;margin:22px 0 8px}
+  footer a{color:var(--gold2);padding:6px 0}
+  #nowbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    background:#141318;border-top:2px solid var(--gold);
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:none;align-items:center;gap:14px;
+  }
+  #nowbar.show{display:flex}
+  #nowtext{flex:1;min-width:0;font-size:19px;font-weight:700;line-height:1.3}
+  #nowtext small{display:block;font-size:15px;color:var(--muted);font-weight:500}
+  #nowbtn{
+    flex:0 0 auto;min-width:110px;min-height:56px;border:0;border-radius:14px;
+    background:var(--gold);color:#171204;font-size:20px;font-weight:800;font-family:inherit;cursor:pointer;
+  }
+  @media (max-width:420px){
+    h1{font-size:30px}
+    .title{font-size:22px}
+    .num{flex-basis:46px;width:46px;height:46px;font-size:23px}
+    button.play{min-width:104px;min-height:60px;font-size:19px;padding:10px 12px}
+    .row{gap:11px;padding:14px 12px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>AMA <span class="gold">Sound Library</span></h1>
+  <p class="how">Press <strong>Play</strong> on any song or chime to hear it.
+  Press it again to pause. Only one plays at a time — pressing a new one stops the last.</p>
+
+  <h2>Songs 1–14</h2>
+  <p class="sub">Full songs. Songs 1–7 are elevator / lobby music.
+  Songs 8–14 are background music.</p>
+  <div id="songs"></div>
+
+  <h2>Chimes 1–8</h2>
+  <p class="sub">Entrance chimes and gongs. Each one plays in full.</p>
+  <div id="chimes"></div>
+</main>
+
+<footer>
+  <h3>Credits</h3>
+  <p>Songs 1–14: &ldquo;Local Forecast - Elevator&rdquo;, &ldquo;Leopard Print Elevator&rdquo;,
+  &ldquo;Lobby Time&rdquo;, &ldquo;Backbay Lounge&rdquo;, &ldquo;Ultralounge&rdquo;,
+  &ldquo;Mining by Moonlight&rdquo;, &ldquo;Jazz Brunch&rdquo;, &ldquo;Carefree&rdquo;,
+  &ldquo;Bossa Antigua&rdquo;, &ldquo;Casa Bossa Nova&rdquo;, &ldquo;Smooth Lovin&rdquo;,
+  &ldquo;Wholesome&rdquo;, &ldquo;Easy Lemon&rdquo; and &ldquo;Moonlight Hall&rdquo;
+  — Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>),
+  licensed under Creative Commons: By Attribution 4.0
+  (<a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>).</p>
+  <p>Chimes 1–8 are CC0 (public domain) sounds from Freesound — no attribution required.</p>
+</footer>
+
+<div id="nowbar" role="region" aria-label="Now playing">
+  <div id="nowtext"></div>
+  <button id="nowbtn" type="button">Pause</button>
+</div>
+
+<script>
+var SONGS = [
+  {n:1,  lines:["Local Forecast","Elevator"],     dur:"3:09", kind:"Elevator / lobby", file:"assets/audio/song-01-local-forecast-elevator.mp3"},
+  {n:2,  lines:["Leopard Print","Elevator"],      dur:"5:28", kind:"Elevator / lobby", file:"assets/audio/song-02-leopard-print-elevator.mp3"},
+  {n:3,  lines:["Lobby Time"],                    dur:"3:13", kind:"Elevator / lobby", file:"assets/audio/song-03-lobby-time.mp3"},
+  {n:4,  lines:["Backbay","Lounge"],                dur:"4:27", kind:"Elevator / lobby", file:"assets/audio/song-04-backbay-lounge.mp3"},
+  {n:5,  lines:["Ultralounge"],                   dur:"5:17", kind:"Elevator / lobby", file:"assets/audio/song-05-ultralounge.mp3"},
+  {n:6,  lines:["Mining by","Moonlight"],         dur:"3:24", kind:"Elevator / lobby", file:"assets/audio/song-06-mining-by-moonlight.mp3"},
+  {n:7,  lines:["Jazz Brunch"],                   dur:"5:23", kind:"Elevator / lobby", file:"assets/audio/song-07-jazz-brunch.mp3"},
+  {n:8,  lines:["Carefree"],                      dur:"3:25", kind:"Background",       file:"assets/audio/song-08-carefree.mp3"},
+  {n:9,  lines:["Bossa Antigua"],                 dur:"4:43", kind:"Background",       file:"assets/audio/song-09-bossa-antigua.mp3"},
+  {n:10, lines:["Casa Bossa","Nova"],               dur:"4:02", kind:"Background",       file:"assets/audio/song-10-casa-bossa-nova.mp3"},
+  {n:11, lines:["Smooth Lovin"],                  dur:"4:19", kind:"Background",       file:"assets/audio/song-11-smooth-lovin.mp3"},
+  {n:12, lines:["Wholesome"],                     dur:"6:04", kind:"Background",       file:"assets/audio/song-12-wholesome.mp3"},
+  {n:13, lines:["Easy Lemon"],                    dur:"2:06", kind:"Background",       file:"assets/audio/song-13-easy-lemon.mp3"},
+  {n:14, lines:["Moonlight Hall"],                dur:"3:18", kind:"Background",       file:"assets/audio/song-14-moonlight-hall.mp3"}
+];
+var CHIMES = [
+  {n:1, lines:["Asian Gong"],               dur:"12 sec", kind:"Deep, warm gong",     file:"assets/audio/chime-1-asian-gong.mp3"},
+  {n:2, lines:["Gong","qubodup"],           dur:"5 sec",  kind:"Short, clean gong",   file:"assets/audio/chime-2-gong-qubodup.mp3"},
+  {n:3, lines:["Paiste Gong"],              dur:"17 sec", kind:"Big concert gong",    file:"assets/audio/chime-3-paiste-gong.mp3"},
+  {n:4, lines:["Sparkling","Star"],           dur:"3 sec",  kind:"Diamond sparkle",     file:"assets/audio/chime-4-sparkling-star.mp3"},
+  {n:5, lines:["Gleam Glow"],               dur:"5 sec",  kind:"Glowing chime",  file:"assets/audio/chime-5-gleam-glow.mp3"},
+  {n:6, lines:["Logotone","Sparkle Sweep"], dur:"10 sec", kind:"Arrival sweep", file:"assets/audio/chime-6-logotone-sparkle-sweep.mp3"},
+  {n:7, lines:["Tibetan Bell"],             dur:"8 sec",  kind:"Calm temple bell",    file:"assets/audio/chime-7-tibetan-bell.mp3"},
+  {n:8, lines:["Echo Chime"],               dur:"4 sec",  kind:"Guitar chime",   file:"assets/audio/chime-8-echo-chime.mp3"}
+];
+
+var audio = new Audio();
+audio.preload = "none";
+var current = null;
+
+function fmt(s){
+  if(!isFinite(s) || s < 0) return "0:00";
+  s = Math.floor(s);
+  var m = Math.floor(s/60), r = s%60;
+  return m + ":" + (r<10 ? "0" : "") + r;
+}
+
+function setBtn(btn, playing){
+  btn.innerHTML = playing
+    ? '<span class="icon" aria-hidden="true">&#10073;&#10073;</span> Pause'
+    : '<span class="icon" aria-hidden="true">&#9654;</span> Play';
+  btn.setAttribute("aria-pressed", playing ? "true" : "false");
+}
+
+function clearCurrent(){
+  if(!current) return;
+  current.row.classList.remove("playing","active");
+  setBtn(current.btn, false);
+  current.fill.style.width = "0";
+  current.clock.textContent = current.item.dur;
+  current = null;
+  document.getElementById("nowbar").classList.remove("show");
+}
+
+function playItem(item, section, row, btn, fill, clock){
+  if(current && current.item === item && current.section === section){
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+    return;
+  }
+  clearCurrent();
+  current = {item:item, section:section, row:row, btn:btn, fill:fill, clock:clock};
+  row.classList.add("active","playing");
+  setBtn(btn, true);
+  document.getElementById("nowbtn").textContent = "Pause";
+  audio.src = item.file;
+  audio.currentTime = 0;
+  var p = audio.play();
+  if(p && p.catch) p.catch(function(){ if(current && current.item===item){ row.classList.remove("playing"); setBtn(btn,false); } });
+  var label = (section === "Songs" ? "Song " : "Chime ") + item.n + " — " + item.lines.join(" ");
+  document.getElementById("nowtext").innerHTML =
+    label.replace(/</g,"&lt;") + "<small>Now playing</small>";
+  document.getElementById("nowbar").classList.add("show");
+}
+
+function build(list, section, mountId){
+  var mount = document.getElementById(mountId);
+  list.forEach(function(item){
+    var row = document.createElement("div");
+    row.className = "row";
+    var num = document.createElement("div");
+    num.className = "num";
+    num.textContent = item.n;
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var title = document.createElement("div");
+    title.className = "title";
+    item.lines.forEach(function(line){
+      var sp = document.createElement("span");
+      sp.textContent = line;
+      title.appendChild(sp);
+    });
+    var detail = document.createElement("div");
+    detail.className = "detail";
+    var clock = document.createElement("span");
+    clock.className = "time";
+    clock.textContent = item.dur;
+    detail.appendChild(clock);
+    var kindEl = document.createElement("span");
+    kindEl.textContent = item.kind;
+    detail.appendChild(kindEl);
+    var bar = document.createElement("div");
+    bar.className = "bar";
+    var fill = document.createElement("i");
+    bar.appendChild(fill);
+    meta.appendChild(title);
+    meta.appendChild(detail);
+    meta.appendChild(bar);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "play";
+    btn.setAttribute("aria-label",
+      "Play " + (section === "Songs" ? "song " : "chime ") + item.n);
+    setBtn(btn, false);
+    btn.addEventListener("click", function(){
+      playItem(item, section, row, btn, fill, clock);
+    });
+    row.appendChild(num);
+    row.appendChild(meta);
+    row.appendChild(btn);
+    mount.appendChild(row);
+  });
+}
+
+build(SONGS, "Songs", "songs");
+build(CHIMES, "Chimes", "chimes");
+
+var nowbtn = document.getElementById("nowbtn");
+nowbtn.addEventListener("click", function(){
+  if(!current) return;
+  if(audio.paused) audio.play(); else audio.pause();
+});
+
+audio.addEventListener("playing", function(){
+  if(!current) return;
+  current.row.classList.add("playing");
+  setBtn(current.btn, true);
+  nowbtn.textContent = "Pause";
+});
+audio.addEventListener("pause", function(){
+  if(!current) return;
+  current.row.classList.remove("playing");
+  setBtn(current.btn, false);
+  nowbtn.textContent = "Play";
+});
+audio.addEventListener("timeupdate", function(){
+  if(!current || !audio.duration) return;
+  current.fill.style.width = (audio.currentTime / audio.duration * 100) + "%";
+  current.clock.textContent = fmt(audio.currentTime) + " / " + current.item.dur;
+});
+audio.addEventListener("ended", function(){
+  clearCurrent();
+});
+</script>
+</body>
+</html>

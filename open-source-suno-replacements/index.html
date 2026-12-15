@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Open-Source Suno Replacements</title>
+<style>
+  :root{
+    --bg:#f4f6f7; --surface:#ffffff; --surface2:#eef3f3; --ink:#132022; --muted:#5a6b6e; --line:#d7e0df;
+    --teal:#0e6b62; --teal-dark:#094f48; --teal-soft:#dff0ec; --amber:#b45309; --amber-soft:#fdf0dc;
+    --red:#b42318; --red-soft:#fdecea; --green:#067647; --green-soft:#dcfae6;
+    --radius:14px; --radius-sm:9px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1517; --surface:#162224; --surface2:#1c2c2e; --ink:#e8f0ef; --muted:#9db3b1; --line:#2a3d3f;
+      --teal:#3ec9b8; --teal-dark:#7fe0d2; --teal-soft:#123a36; --amber:#f0a94a; --amber-soft:#3a2a12;
+      --red:#ff8a80; --red-soft:#3d1f1c; --green:#5eeaa0; --green-soft:#123826;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration-color:color-mix(in srgb,var(--teal) 45%,transparent);text-underline-offset:2px}
+  a:hover{text-decoration-color:var(--teal)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+
+  /* Header / verdict */
+  header{padding:36px 0 8px}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:68ch;margin:0 0 18px}
+  .lede strong{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .meta span{font-size:.78rem;font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--muted)}
+  .verdict{background:var(--teal-dark);color:#eafffb;border-radius:18px;padding:26px 26px 22px;display:grid;grid-template-columns:1.5fr .9fr;gap:24px}
+  @media (prefers-color-scheme: dark){.verdict{background:#0d3d37}}
+  .verdict h2{font-family:var(--serif);font-size:1.65rem;line-height:1.15;margin:0 0 8px;color:#fff}
+  .verdict p{margin:0;color:#c9e8e2;font-size:.97rem}
+  .verdict p+p{margin-top:8px}
+  .verdict .actions{display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .btn{display:block;text-align:center;padding:12px 16px;border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none}
+  .btn-primary{background:#fff;color:#094f48}
+  .btn-ghost{border:1.5px solid #5fb8ab;color:#dff7f2}
+  .btn small{display:block;font-weight:500;font-size:.75rem;opacity:.75;margin-top:2px}
+  @media(max-width:700px){.verdict{grid-template-columns:1fr}}
+
+  /* Sections */
+  section{margin-top:44px}
+  h2.sec{font-family:var(--serif);font-size:1.55rem;margin:0 0 6px;line-height:1.2}
+  .sec-sub{color:var(--muted);margin:0 0 18px;max-width:70ch;font-size:.97rem}
+  h3{font-size:1.05rem;margin:0 0 6px}
+
+  /* Tonight steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step .n{font-family:var(--serif);font-size:1.9rem;color:var(--teal);line-height:1;display:block;margin-bottom:8px}
+  .step p{margin:0;font-size:.9rem;color:var(--muted)}
+  .step p strong{color:var(--ink)}
+  .promptbox{background:var(--surface2);border:1px dashed color-mix(in srgb,var(--teal) 45%,var(--line));border-radius:var(--radius-sm);padding:14px 16px;margin-top:14px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .promptbox code{font-family:var(--mono);font-size:.88rem;flex:1 1 320px;line-height:1.5}
+  .copybtn{border:1px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .copybtn:active{transform:scale(.97)}
+  .note{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .note strong{color:var(--amber)}
+
+  /* Table */
+  .tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;table-layout:fixed}
+  th{text-align:left;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:11px 10px;border-bottom:1.5px solid var(--line);background:var(--surface2);overflow-wrap:break-word}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+  tr:last-child td{border-bottom:none}
+  th:nth-child(1),td:nth-child(1){width:13%}
+  th:nth-child(2),td:nth-child(2){width:13%}
+  th:nth-child(3),td:nth-child(3){width:10%}
+  th:nth-child(4),td:nth-child(4){width:16%}
+  th:nth-child(5),td:nth-child(5){width:17%}
+  th:nth-child(6),td:nth-child(6){width:15%}
+  th:nth-child(7),td:nth-child(7){width:16%}
+  td.name{font-weight:700}
+  .pill{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;overflow-wrap:break-word}
+  .pill-ok{background:var(--green-soft);color:var(--green)}
+  .pill-warn{background:var(--amber-soft);color:var(--amber)}
+  .pill-bad{background:var(--red-soft);color:var(--red)}
+  .pill-neutral{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  @media(max-width:760px){
+    table,thead,tbody,tr,td{display:block}
+    table{table-layout:auto}
+    th,td{width:auto !important}
+    thead{display:none}
+    tr{padding:10px 0;border-bottom:1px solid var(--line)}
+    tr:last-child{border-bottom:none}
+    td{border:none;padding:3px 14px}
+    td.name{font-size:1rem;padding-top:6px}
+    td::before{content:attr(data-l);display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);width:86px;vertical-align:top}
+  }
+
+  /* Filters + cards */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .fbtn{font:inherit;font-size:.85rem;font-weight:600;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .fbtn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.fbtn[aria-pressed="true"]{color:#06231f}}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+  .card.hidden{display:none}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .card h3{font-family:var(--serif);font-size:1.25rem;line-height:1.2}
+  .by{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+  .card p{font-size:.92rem;margin:0 0 10px}
+  .card p.dim{color:var(--muted)}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .specs div{font-size:.82rem}
+  .specs b{display:block;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+  .card .links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;font-weight:600}
+  .rank{font-family:var(--mono);font-size:.7rem;font-weight:700;background:var(--teal-soft);color:var(--teal);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .rank.quality{background:var(--amber-soft);color:var(--amber)}
+  .callout{border-radius:var(--radius-sm);padding:12px 14px;font-size:.88rem;margin:10px 0}
+  .callout.warn{background:var(--amber-soft)}
+  .callout.bad{background:var(--red-soft)}
+  .callout.good{background:var(--green-soft)}
+  .callout p{margin:0;font-size:.88rem}
+
+  /* Self-host + avoid */
+  .twocol{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  @media(max-width:760px){.twocol{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .panel ul{margin:8px 0 0;padding-left:19px}
+  .panel li{font-size:.92rem;margin-bottom:8px}
+  .panel li::marker{color:var(--teal)}
+  .cost{font-family:var(--serif);font-size:2rem;color:var(--teal);line-height:1.1}
+  .avoid li::marker{color:var(--red)}
+  .avoid li strong{color:var(--ink)}
+
+  /* Open questions */
+  .oq{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:var(--radius);padding:20px 22px}
+  .oq ul{margin:6px 0 0;padding-left:19px}
+  .oq li{font-size:.92rem;margin-bottom:9px}
+  .oq li::marker{color:var(--amber)}
+
+  /* Sources */
+  .sources{font-size:.85rem;color:var(--muted)}
+  .sources h3{color:var(--ink);font-size:.92rem;margin:16px 0 6px}
+  .sources ul{margin:0;padding-left:19px;columns:2;column-gap:32px}
+  @media(max-width:700px){.sources ul{columns:1}}
+  .sources li{margin-bottom:5px;break-inside:avoid}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Field guide · Researched 23 October 2026</p>
+  <h1>Open-Source Suno Replacements</h1>
+  <p class="lede">Suno's free plan built the songs but allows <strong>zero downloads</strong> — the audio stays locked in its workspace. This guide finds the way around that wall: open models that <strong>sing your own lyrics</strong>, take a style direction like “magical orchestral, violin lead,” and hand you a file you actually own — for a small children's media project, with no per-download paywall.</p>
+  <div class="meta">
+    <span>Need: sung vocals from supplied lyrics</span>
+    <span>Need: downloadable audio</span>
+    <span>Need: commercial-safe licence</span>
+    <span>9 candidates checked against their own repos &amp; model cards</span>
+  </div>
+
+  <div class="verdict">
+    <div>
+      <h2>Tonight's answer: ACE-Step 1.5</h2>
+      <p>The only candidate that wins on every axis at once — <strong style="color:#fff">MIT licence</strong> (unrestricted commercial use), full songs up to <strong style="color:#fff">10 minutes</strong> in 50+ languages, a free official browser demo, and the lightest hardware of any serious song model: under 4&nbsp;GB VRAM with offloading when you self-host later.</p>
+      <p>Honest trade-off: independent tests put its vocal realism a notch below Suno and YuE2 — the voice can wobble. The workflow is to generate several takes and pick the best, which its speed makes cheap.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://huggingface.co/spaces/ACE-Step/Ace-Step-v1.5">Open the official demo<small>Hugging Face Space · ACE-Step v1.5</small></a>
+      <a class="btn btn-ghost" href="https://acemusic.ai">Or use acemusic.ai<small>The project's own front end — “100% free, no GPU required”</small></a>
+    </div>
+  </div>
+  <p class="note"><strong>Verification caveat:</strong> Hugging Face Space status was index-verified on 2026-10-23 — the research browser could not load huggingface.co directly (DNS failure), so confirm a Space loads in your own browser before promising it for a deadline. Free Spaces generally run on a limited daily ZeroGPU quota; sign-in may be required to spend it.</p>
+</header>
+
+<section id="tonight">
+  <h2 class="sec">Make a song tonight — four steps</h2>
+  <p class="sec-sub">No install, no GPU, no payment. This is the ACE-Step 1.5 route, with YuE2 as a quality cross-check.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p><strong>Open the demo.</strong> The ACE-Step v1.5 Space above, or acemusic.ai if the Space is queued.</p></div>
+    <div class="step"><span class="n">2</span><p><strong>Paste your lyrics</strong> with structure markers — <strong>[Verse]</strong>, <strong>[Chorus]</strong> — the format ACE-Step expects.</p></div>
+    <div class="step"><span class="n">3</span><p><strong>Set the caption</strong> (style prompt), duration, and — if you want them — explicit BPM, key and time signature. ACE-Step's planner expands a short prompt into a full song blueprint.</p></div>
+    <div class="step"><span class="n">4</span><p><strong>Generate several takes, pick, download.</strong> No per-download paywall — and because the model is MIT, tonight's output carries no licence hangover if the project later earns money.</p></div>
+  </div>
+  <div class="promptbox">
+    <code id="promptText">magical orchestral, violin lead, gentle children's choir feel, warm and wonder-filled</code>
+    <button class="copybtn" id="copyBtn" type="button">Copy caption</button>
+  </div>
+  <p class="note">Caption wording is the report's suggested starting point for this project. <strong>Cross-check option:</strong> the YuE2 demo at <a href="https://yue.noizai.net/">yue.noizai.net</a> (hosted by NOIZ, linked from the YuE repo) has Song description + Lyrics fields with no sign-in or paywall visible when checked — arguably better-sounding vocals, but read its licence trap in its card below before using outputs commercially. A third free option is the MiniMax Music 3 official HF Space (via <a href="https://minimusic3.com/">minimusic3.com</a>), subject to ZeroGPU queues.</p>
+</section>
+
+<section id="compare">
+  <h2 class="sec">All nine candidates at a glance</h2>
+  <p class="sec-sub">Every value below comes from the project's own GitHub repo or Hugging Face model card, checked 2026-10-23.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Candidate</th><th>Sings your lyrics?</th><th>Max length</th><th>Licence (weights)</th><th>Commercial?</th><th>Min practical VRAM</th><th>Free browser demo?</th></tr></thead>
+      <tbody>
+        <tr><td class="name">ACE-Step 1.5</td><td data-l="Vocals">Yes, 50+ languages</td><td data-l="Length">10 min</td><td data-l="Licence"><span class="pill pill-ok">MIT</span></td><td data-l="Commercial">Yes, unrestricted</td><td data-l="VRAM">&lt;4 GB (offload) · 8 GB comfortable · XL 12–20 GB</td><td data-l="Demo">Yes — official HF Space + acemusic.ai</td></tr>
+        <tr><td class="name">YuE2</td><td data-l="Vocals">Yes (EN/ZH primary)</td><td data-l="Length">~3.5–5 min (no official max stated)</td><td data-l="Licence"><span class="pill pill-warn">CC BY-NC 4.0 + creator permission</span></td><td data-l="Commercial">Individuals/creators may monetize outputs; companies must buy a licence</td><td data-l="VRAM">24 GB official (community GGUF ~8 GB)</td><td data-l="Demo">Yes — NOIZ-hosted demo linked from repo</td></tr>
+        <tr><td class="name">HeartMuLa (oss-3B)</td><td data-l="Vocals">Yes, multilingual</td><td data-l="Length">4 min (default cap)</td><td data-l="Licence"><span class="pill pill-ok">Apache 2.0</span></td><td data-l="Commercial">Yes</td><td data-l="VRAM">~15–21 GB (community figures; no official number)</td><td data-l="Demo">HF Space <strong>paused</strong> at check time; ModelScope demo claimed</td></tr>
+        <tr><td class="name">LeVo 2 / SongGeneration</td><td data-l="Vocals">Yes, zh/en/es/ja+</td><td data-l="Length">4 min 30 s</td><td data-l="Licence"><span class="pill pill-warn">Custom LICENSE file — not verified</span></td><td data-l="Commercial"><strong>Unknown — read the LICENSE first</strong></td><td data-l="VRAM">10 GB (base) – 22 GB (v2-large)</td><td data-l="Demo">Yes — HF Space (v2-fast) per repo</td></tr>
+        <tr><td class="name">MiniMax Music 3</td><td data-l="Vocals">Yes</td><td data-l="Length">5 min</td><td data-l="Licence"><span class="pill pill-warn">Community License — not OSI open source</span></td><td data-l="Commercial">Yes, with UI attribution; written authorization above US$20M revenue</td><td data-l="VRAM">24 GB (8 GB with slow streaming); reference server needs 2 GPUs</td><td data-l="Demo">Yes — official HF Space (ZeroGPU queue)</td></tr>
+        <tr><td class="name">DiffRhythm / DiffRhythm 2</td><td data-l="Vocals">Yes (EN/ZH focus)</td><td data-l="Length">4 min 45 s (v1 full) / 210 s (v2)</td><td data-l="Licence"><span class="pill pill-ok">Apache 2.0</span> <span class="pill pill-warn">v1 VAE caveat</span></td><td data-l="Commercial">Yes for code+DiT; v1 VAE under Stability licence</td><td data-l="VRAM">8 GB (v1, chunked)</td><td data-l="Demo">Yes — HF Space (v1)</td></tr>
+        <tr><td class="name">SongGen</td><td data-l="Vocals">Yes, <strong>English only</strong></td><td data-l="Length"><strong>30 seconds</strong></td><td data-l="Licence"><span class="pill pill-ok">Apache 2.0</span></td><td data-l="Commercial">Yes</td><td data-l="VRAM">Not stated; 1.3B model</td><td data-l="Demo">Demo page (samples) only</td></tr>
+        <tr><td class="name">Meta MusicGen / AudioCraft</td><td data-l="Vocals"><strong>No — instrumental only</strong></td><td data-l="Length">~30 s per generation</td><td data-l="Licence">Code MIT, <span class="pill pill-bad">weights CC BY-NC 4.0</span></td><td data-l="Commercial"><strong>No</strong> (weights)</td><td data-l="VRAM">Small 300M runs on modest GPU/CPU</td><td data-l="Demo">HF demos exist (instrumental)</td></tr>
+        <tr><td class="name">Stable Audio Open 1.0 / SA3</td><td data-l="Vocals"><strong>No — no realistic vocals</strong></td><td data-l="Length">47 s (Open 1.0) / 2 min Small, 6 min 20 s Medium (SA3)</td><td data-l="Licence"><span class="pill pill-warn">Stability AI Community License</span></td><td data-l="Commercial">Yes below US$1M revenue; enterprise above</td><td data-l="VRAM">Small runs on CPU/laptop-class hardware</td><td data-l="Demo">Hosted product is paid; weights free</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="deep">
+  <h2 class="sec">The candidates in depth</h2>
+  <p class="sec-sub">Filter by what matters to you. Quality scores are flagged by who ran the benchmark — no single neutral benchmark exists, and each team's numbers favour its own model.</p>
+  <div class="filters" role="group" aria-label="Filter candidates">
+    <button class="fbtn" type="button" data-filter="all" aria-pressed="true">All candidates</button>
+    <button class="fbtn" type="button" data-filter="sell" aria-pressed="false">Safe to sell outputs</button>
+    <button class="fbtn" type="button" data-filter="tonight" aria-pressed="false">Try tonight in a browser</button>
+    <button class="fbtn" type="button" data-filter="avoid" aria-pressed="false">Doesn't meet the brief</button>
+  </div>
+
+  <div class="cards">
+    <!-- ACE-Step -->
+    <article class="card" data-tags="sell tonight">
+      <div class="top"><h3>ACE-Step 1.5</h3><span class="rank">★ Top pick</span></div>
+      <p class="by">ACE Studio &amp; StepFun · v1.5 released 28 Jan 2026 · XL 4B variants 2 Apr 2026</p>
+      <p>Full songs with sung vocals from your lyrics, plus cover, repaint/edit, vocal-to-BGM, track separation and LoRA personalization. Style is exactly the requested pattern — a caption like “magical orchestral, violin lead” works as-is.</p>
+      <div class="callout good"><p><strong>Licence: MIT</strong> — repo metadata and README agree. The XL-SFT model card adds: “Commercial-Ready: trained on legally compliant datasets. Generated music can be used for commercial purposes.” (The original v1 was Apache-2.0; 1.5 moved to MIT.)</p></div>
+      <div class="specs">
+        <div><b>Length</b>10 s – 10 min</div>
+        <div><b>Languages</b>50+ for lyrics</div>
+        <div><b>Hardware</b>&lt;4 GB VRAM (2B turbo, INT8 + CPU offload); XL needs ≥12 GB with offload, ≥20 GB without</div>
+        <div><b>Speed</b>&lt;2 s/song on A100, &lt;10 s on RTX 3090 (project claims)</div>
+        <div><b>Platforms</b>CUDA, Apple Silicon (MLX), AMD ROCm, Intel XPU, CPU</div>
+        <div><b>CPU-only?</b>Supported but “extremely slow (RTF &lt; 0.1)” — a 3-min song could take 30+ min. Try-it mode, not a workflow.</div>
+      </div>
+      <p class="dim"><strong>Quality vs Suno:</strong> the project claims quality “between Suno v4.5 and Suno v5” (SongEval 8.09). An independent reviewer (z.tools, ~1 month of use) calls that headline “a little misleading” while still calling it “the most interesting thing to happen to text-to-music in 2026.” In YuE2's WildSongBench it scored 6.0118 vs Suno v5's 6.8721, with strong lyric alignment (PER 7.46%). A small independent blind test ranked it 3rd of 3 on a sung song — “the voice wobbles” — but by far the fastest. An independent AMD test (RX 7900 XT, 20 GB) made two 2:15 songs in 2:07 total at ~13 GB VRAM.</p>
+      <div class="links">
+        <a href="https://github.com/ace-step/ACE-Step-1.5">GitHub repo</a>
+        <a href="https://huggingface.co/spaces/ACE-Step/Ace-Step-v1.5">HF Space demo</a>
+        <a href="https://acemusic.ai">acemusic.ai</a>
+        <a href="https://huggingface.co/ACE-Step/acestep-v15-xl-sft">XL-SFT model card</a>
+      </div>
+    </article>
+
+    <!-- YuE2 -->
+    <article class="card" data-tags="tonight">
+      <div class="top"><h3>YuE2</h3><span class="rank quality">Best raw quality</span></div>
+      <p class="by">M-A-P community / HKUST / HKGAI · technical report Sep 2026 · model m-a-p/YuE2-3B</p>
+      <p>Lyrics + style prompt → an editable melody-and-chord score (ABC notation) → full song at 48 kHz stereo. Zero-shot covers and score editing are unique strengths. English and Mandarin are primary; community tests got usable Japanese and Hindi, with pronunciation slips in Tamil and Malayalam.</p>
+      <div class="callout warn"><p><strong>Licence trap — read carefully.</strong> Code is Apache 2.0, but <strong>weights are CC BY-NC 4.0</strong> with a creator carve-out: “Personal users, content creators, and musicians: free to use YuE2 and monetize generated outputs.” But <strong>companies must contact the team for a commercial licence</strong> (inquiries: lauryliuyang@hkgai.org). Fine for an individual creator; not free for a company product. Note YuE <em>v1</em> is Apache 2.0 including weights — but see the avoid list for why v1 self-hosting is impractical.</p></div>
+      <div class="specs">
+        <div><b>Length</b>~215–225 s in official tests; examples up to 5 min; no official max stated</div>
+        <div><b>Hardware (official)</b>Linux, NVIDIA BF16, 24 GB VRAM; ~7.8 GB weights; 24 GB host RAM recommended</div>
+        <div><b>Speed</b>RTX 4090: 71 s to render 215 s of audio, 11.18 GiB peak</div>
+        <div><b>Community builds</b>GGUF via audio.cpp: ~8–9 GB VRAM (Q8), ~7.8 GB (Q4) — unofficial</div>
+        <div><b>CPU-only?</b>Not a realistic official path</div>
+        <div><b>Demo reliability</b>Community HF Spaces are unreliable — one was unavailable on 2026-09-16; “do not rely on it for a deadline” (Airmore)</div>
+      </div>
+      <p class="dim"><strong>Quality vs Suno:</strong> the strongest open-model claim available — on the YuE team's own WildSongBench, YuE2 best-of-8 scored 6.9632, above Suno v5 (6.8721); experts preferred YuE2 best-of-8 over Suno v4.5 (57.3% vs 30.5%) and tied Suno v5 (40.4% vs 39.9%). The authors note the lead is not statistically significant, and best-of-8 means generating eight songs and picking one. Independent checks are more tempered: “YuE2's audio is the cleanest — cleaner than Suno's — but Suno still writes better songs” (YouTube AMD tester); a close 2nd to Suno in the dev.to blind test.</p>
+      <div class="links">
+        <a href="https://github.com/multimodal-art-projection/YuE">GitHub repo</a>
+        <a href="https://yue.noizai.net/">Free NOIZ demo</a>
+      </div>
+    </article>
+
+    <!-- HeartMuLa -->
+    <article class="card" data-tags="sell">
+      <div class="top"><h3>HeartMuLa (oss-3B)</h3><span class="rank">Licence-clean · lyric control</span></div>
+      <p class="by">HeartMuLa Team / MuLa Labs · Jan 2026 (arXiv 2601.10547) · cover/remix sibling MuLaCover launched Sep 2026</p>
+      <p>Music conditioned on lyrics + tags, with [Verse]/[Chorus] sections. Style comes as comma-separated tags, not a sentence — e.g. the official example <em>piano,happy,wedding,synthesizer,romantic</em>; for this project, think <em>orchestral,magical,violin,children,cheerful</em>. The LM is described as covering “almost all languages”; demos list EN, ZH, JP, KR, ES.</p>
+      <div class="callout good"><p><strong>Licence: Apache 2.0</strong> for the repo and all related model weights (updated 2026-01-20) — clean commercial use. The project claims the oss-3B is “currently the best open-sourced model in terms of lyrics controllability and music quality” — its lyric-clarity claims vs Suno v5 come from its own benchmark, so treat as self-reported.</p></div>
+      <div class="specs">
+        <div><b>Length</b>240,000 ms (4 min) default cap, adjustable</div>
+        <div><b>Hardware</b>No official VRAM figure; community docs estimate ~21 GB peak full precision, ~15 GB with model swapping, 10 GB+ required / 12 GB+ recommended — plan on a 16–24 GB card</div>
+        <div><b>Speed</b>~RTF 1.0 — a 4-min song takes ~4 min. Much slower than ACE-Step</div>
+        <div><b>CPU-only?</b>Not documented — assume not realistic</div>
+      </div>
+      <p class="dim"><strong>Quality:</strong> WildSongBench 6.2483 — above ACE-Step 1.5, below LeVo 2 / MiniMax Music 3. A 2026 comparison (Medium, aitoolscan) summarizes community feedback: “ACE-Step leads on speed, editing, and low-spec compatibility; HeartMuLa leads on lyrics accuracy and musical density.” Note: an internal 7B model is claimed comparable to Suno but has <strong>not been released</strong>.</p>
+      <div class="callout bad"><p><strong>Don't plan around its hosted demo tonight</strong> — the HF Space returned “This Space has been paused” when fetched on 2026-10-23. The repo announced HF and ModelScope demo spaces on 10 Apr 2026; check the ModelScope studio or the samples page instead.</p></div>
+      <div class="links">
+        <a href="https://github.com/HeartMuLa/heartlib">GitHub repo</a>
+        <a href="https://huggingface.co/spaces/HeartMuLa/heartmula">HF Space (paused at check)</a>
+        <a href="https://heartmula.github.io/">Demo samples page</a>
+      </div>
+    </article>
+
+    <!-- LeVo 2 -->
+    <article class="card" data-tags="">
+      <div class="top"><h3>LeVo 2 / SongGeneration</h3><span class="rank quality">Dark horse</span></div>
+      <p class="by">Tencent AI Lab · LeVo 2 (SongGeneration-v2-large, 4B) open-sourced 1 Mar 2026</p>
+      <p>Vocals + accompaniment by default, plus --bgm (pure music), --vocal (a cappella) and --separate (split tracks) modes, and 10-second reference-audio style cloning.</p>
+      <div class="callout bad"><p><strong>Licence could not be verified.</strong> Repo and HF card say only that code and weights are “released under the LICENSE file,” without naming it; GitHub's API classifies it as “Other” (NOASSERTION) — a custom licence, not MIT/Apache. <strong>Do not assume commercial use is allowed — read the LICENSE file in the repo first.</strong> This is the single most important open item if LeVo 2 is shortlisted.</p></div>
+      <div class="specs">
+        <div><b>Length</b>4 min 30 s max</div>
+        <div><b>Languages</b>Base zh only; base-new/full/large zh+en; v2 adds es, ja, “etc.”</div>
+        <div><b>Hardware</b>Base 10 GB GPU (16 GB with prompt audio); large &amp; v2-large 22/28 GB; --low_mem mode exists; CUDA ≥ 11.8; no CPU path documented</div>
+        <div><b>Speed</b>RTF 0.67–0.82 on an H20 (faster than real time on a datacenter card)</div>
+      </div>
+      <p class="dim"><strong>Input gotcha for this project:</strong> the descriptions field <strong>must be comma-separated tags, NOT sentences</strong> — the docs explicitly mark “Please generate a sad pop song…” as invalid. Use e.g. <em>female, orchestral, magical, violin, piano</em>. Lyric formatting is equally strict (section labels, semicolon separators, English punctuation only).</p>
+      <p class="dim"><strong>Quality:</strong> Tencent's expert evaluation (20 professionals, 100 songs/model) claims it beats all open baselines and rivals MiniMax 2.5, with a phoneme error rate of 8.55% vs Suno v5's 12.4% — but YuE2's WildSongBench puts LeVo 2 at 6.3247 with a much worse PER of 26.12%. A direct conflict between the two teams' benchmarks: report both, trust neither absolutely. The original LeVo paper (May 2025) put it close to Suno v4.5 on structure/audio quality and ahead on lyrics-following (3.38 vs 3.17).</p>
+      <div class="links">
+        <a href="https://github.com/tencent-ailab/SongGeneration">GitHub repo</a>
+        <a href="https://huggingface.co/tencent/SongGeneration">HF weights</a>
+      </div>
+      <p class="note">Free hosted: the repo's March 2026 news announces a SongGeneration-v2-Fast HF Space (“complete song in under 1 minute,” slight musicality trade-off), linked from the HF card as “Space Demo” — its exact URL/status could not be retrieved from the fetched card text. A paid third-party API (WaveSpeedAI, from $0.05/run) also hosts it; that is not free and not needed.</p>
+    </article>
+
+    <!-- MiniMax -->
+    <article class="card" data-tags="tonight">
+      <div class="top"><h3>MiniMax Music 3</h3><span class="rank">Polished · heavy</span></div>
+      <p class="by">MiniMax · released 13 Aug 2026 · ~11.1B parameters · ~57.4 GB on disk</p>
+      <p>Lyrics with section tags + a music description — ideally a Structured Caption (Global Metadata / Vocal Details / Arrangement), so “Genre: magical orchestral; Instruments: violin lead…” fits natively. The repo honestly warns descriptions are “generative control rather than strict symbolic guarantees” — BPM/key/instrumentation may drift. Complete songs up to 5 minutes, 32 kHz 16-bit stereo WAV.</p>
+      <div class="callout warn"><p><strong>Not open source.</strong> The MiniMax-Music3 Community License permits commercial use, <strong>but</strong> any commercial product/service must prominently display “MiniMax-Music3” in its UI, published material must be marked machine-generated, hosts serving third parties must implement safeguards, and organizations above US$20M yearly revenue need prior written authorization. No territorial exclusion. For a small project the thresholds don't bite — the attribution/display duty is real if songs ship inside a product.</p></div>
+      <div class="specs">
+        <div><b>Hardware</b>Reference serving path needs <strong>two CUDA GPUs</strong>; diffusers path fits under 24 GB VRAM, ~22 GB with CPU offload, 8 GB with layer-by-layer streaming (“slower”)</div>
+        <div><b>CPU-only?</b>No — CUDA required</div>
+        <div><b>Languages</b>Not enumerated on the card — could not verify a list</div>
+        <div><b>Free demo</b>Official HF Space (runs on ZeroGPU — queue varies); minimusic3.com embeds it. MiniMax's own page is listening-only; hosted cloud API “coming soon,” no confirmed pricing</div>
+      </div>
+      <p class="dim"><strong>Quality:</strong> WildSongBench 6.2830, with PER 6.27% — the best lyric accuracy in that table after Suno v4.5/v5.5. One reviewer (singularitybyte): “It scores lower, it sounds a step behind the current Suno releases, and it is licensed so you can put it in a product and sell it.” MiniMax published no controlled benchmarks vs Suno at launch — quality evidence is thinner than for YuE2/ACE-Step.</p>
+      <div class="links">
+        <a href="https://github.com/MiniMax-AI/MiniMax-Music3">GitHub repo</a>
+        <a href="https://huggingface.co/MiniMaxAI/MiniMax-Music3">HF weights</a>
+        <a href="https://minimusic3.com/">Unofficial front end (embeds official Space)</a>
+      </div>
+    </article>
+
+    <!-- DiffRhythm -->
+    <article class="card" data-tags="sell tonight">
+      <div class="top"><h3>DiffRhythm / DiffRhythm 2</h3><span class="rank">Usable · outclassed</span></div>
+      <p class="by">ASLP Lab (NWPU) · DiffRhythm 2 released 30 Oct 2025 (Xiaomi co-authors on the paper)</p>
+      <p>End-to-end full-length songs with vocals from <strong>timestamped (LRC-style) lyrics</strong> — the project provides an HF tool to generate the timestamps, but it's extra work versus ACE-Step's plain lyric paste. Style via text prompt or reference audio. Languages are EN/ZH-centric (Japanese support discussed in issues).</p>
+      <div class="callout warn"><p><strong>Mixed-licence caveat (v1):</strong> code and DiT weights are Apache 2.0, but the separate DiffRhythm-VAE is fine-tuned from Stable Audio Open and sits under the <strong>Stability AI Community License</strong> — check which components your deployment uses before commercial release. DiffRhythm 2 states code <em>and</em> weights are Apache 2.0.</p></div>
+      <div class="specs">
+        <div><b>Length</b>v1.2-base 1 min 35 s · v1.2-full 4 min 45 s · v2 up to 210 s</div>
+        <div><b>Hardware</b>v1 base minimum 8 GB VRAM (with --chunked); no official CPU timing — treat GPU as required</div>
+        <div><b>Free demo</b>Official HF Space for v1. DiffRhythm 2's own TODO still shows “Gradio support” and “Support Colab” unchecked — no official v2 browser demo found</div>
+        <div><b>Quality</b>WildSongBench: DiffRhythm 2 scored lowest of the serious song models (5.2428). The ACE-Step paper credits it with exceptional lyric alignment but “comparatively lower SongEval scores… rigid vocal placement”</div>
+      </div>
+      <p class="dim">Perfectly usable — but in October 2026 there's no quality reason to pick it over ACE-Step 1.5 / LeVo 2 / HeartMuLa unless you specifically want its LRC-driven alignment.</p>
+      <div class="links">
+        <a href="https://github.com/ASLP-lab/DiffRhythm">DiffRhythm repo</a>
+        <a href="https://github.com/ASLP-lab/DiffRhythm2">DiffRhythm 2 repo</a>
+        <a href="https://huggingface.co/spaces/ASLP-lab/DiffRhythm">HF Space (v1)</a>
+      </div>
+    </article>
+
+    <!-- SongGen -->
+    <article class="card" data-tags="avoid">
+      <div class="top"><h3>SongGen</h3><span class="rank">Research only</span></div>
+      <p class="by">Zihan Liu et al. (Shanghai AI Lab / CUHK et al.) · ICML 2025 · Apache 2.0 · 1.3B parameters</p>
+      <p>Real vocals — lyrics + descriptive text, mixed and dual-track (separate vocal/accompaniment) modes, optional 3-second reference voice.</p>
+      <div class="callout bad"><p><strong>Fatal limitation, in the project's own words:</strong> “our model is currently restricted to generating <strong>English songs with a maximum duration of 30 seconds</strong>” — at 16 kHz, trained on 2k hours. That cannot produce a full children's song. No official interactive HF Space found (demo page with samples only). Exclude for production; of historical/research interest only.</p></div>
+      <div class="links"><a href="https://github.com/LiuZH-19/SongGen">GitHub repo</a></div>
+    </article>
+
+    <!-- MusicGen -->
+    <article class="card" data-tags="avoid">
+      <div class="top"><h3>Meta MusicGen / AudioCraft</h3><span class="rank">Fails the brief twice</span></div>
+      <p class="by">Meta (facebookresearch)</p>
+      <div class="callout bad"><p><strong>It does not sing, and takes no lyrics</strong> — text- and melody-conditioned <em>instrumental</em> music only, 15–30 s per generation (longer only by chaining continuations). And the <strong>weights are CC BY-NC 4.0 — non-commercial only</strong> (code is MIT), which alone disqualifies it for a monetized project. Models: small 300M / medium 1.5B / large 3.3B. The small model is the one candidate where CPU inference is genuinely plausible for short clips (~160 s for a short clip on the 2023 HF demo) — irrelevant, since it can't make the required songs. No Meta successor music model was found in 2026 coverage. Fine for instrumental beds in strictly non-commercial work.</p></div>
+      <div class="links"><a href="https://github.com/facebookresearch/audiocraft">GitHub repo</a></div>
+    </article>
+
+    <!-- Stable Audio -->
+    <article class="card" data-tags="avoid">
+      <div class="top"><h3>Stable Audio — Open 1.0 &amp; 3</h3><span class="rank">SFX, not songs</span></div>
+      <p class="by">Stability AI · Stable Audio 3 family released May 2026</p>
+      <div class="callout bad"><p><strong>No lyrics input at all.</strong> Open 1.0's own model card states “The model is not able to generate realistic vocals” and that it's “better at generating sound effects and field recordings than music” (max 47 s). Stable Audio 3 (Small-Music 459M up to 2 min; Medium 1.4B up to 6 min 20 s; stereo 44.1 kHz; very fast — under 2 s on an H200, a few seconds on a MacBook Pro M4, Small can run on CPU/laptop-class hardware) is explicitly “not designed for voice cloning, speech synthesis, or full songs with vocals.”</p></div>
+      <p class="dim"><strong>Licence:</strong> Stability AI Community License for both generations — commercial use permitted under US$1M annual revenue, enterprise licence above; outputs are yours under that licence. Not an OSI licence, but workable — legitimately useful <em>alongside</em> a song model for instrumental interludes, stingers and SFX for the children's project.</p>
+      <div class="links">
+        <a href="https://github.com/Stability-AI/stable-audio-tools">stable-audio-tools repo</a>
+        <a href="https://huggingface.co/stabilityai/stable-audio-open-1.0">Open 1.0 card</a>
+        <a href="https://huggingface.co/stabilityai/stable-audio-3-small-music">SA3 Small-Music card</a>
+      </div>
+    </article>
+  </div>
+  <p class="note" id="noMatch" hidden>No candidates match that filter.</p>
+</section>
+
+<section id="selfhost">
+  <h2 class="sec">Later: self-host on a rented GPU</h2>
+  <p class="sec-sub">When the browser demos' queues and quotas start to bite, the same models run on a rented card — and the numbers are small.</p>
+  <div class="twocol">
+    <div class="panel">
+      <h3>The practical pick: ACE-Step 1.5 XL on one 24 GB card</h3>
+      <p style="font-size:.92rem">RTX 4090/3090 class; 12–20 GB works with offload/quantization. MIT licence, 10-minute max, 50+ languages, and repaint/LoRA tooling for fixing individual songs. For a children's catalogue — many short songs, lots of retries — speed × licence cleanliness wins.</p>
+      <p class="cost">$0.558 total</p>
+      <p style="font-size:.9rem;margin:0">What one independent session actually cost (dev.to): a rented RTX 5090 at $0.67/hr on Vast.ai, including setup and 25.1 GB of downloads — with ACE-Step tracks costing <strong>under $0.01 each</strong> in GPU time.</p>
+      <ul>
+        <li><strong>Quality alternative — YuE2 on 24 GB:</strong> near-Suno in blind tests, but budget for best-of-N generation (its headline scores use best-of-8) and ~1–6 minutes per song depending on route — and the company-licence question above.</li>
+        <li><strong>Dark horse — LeVo 2 (v2-large, 22–28 GB):</strong> only after reading its custom LICENSE file and confirming commercial rights in writing.</li>
+        <li><strong>Heaviest lift — MiniMax Music 3:</strong> 57 GB download, 24 GB+ or dual-GPU reference setup, for mid-tier quality — justified mainly if you want its structured-caption workflow inside a product and accept the display-attribution duty.</li>
+      </ul>
+    </div>
+    <div class="panel avoid">
+      <h3>Avoid — and why</h3>
+      <ul>
+        <li><strong>SongGen</strong> — hard 30-second, English-only, 16 kHz research limit.</li>
+        <li><strong>Meta MusicGen</strong> — no vocals/lyrics at all, and weights are non-commercial.</li>
+        <li><strong>Stable Audio open models</strong> — no lyrics input; “not able to generate realistic vocals.” (Good for SFX beds only.)</li>
+        <li><strong>YuE v1 self-hosted</strong> — superseded: 80 GB GPU for full songs, ~6 minutes per 30 s of audio on a 4090, lowest quality of the YuE line. Its Apache-2.0 licence is attractive on paper; YuE2's hosted demo is the better way to hear the family.</li>
+        <li><strong>YuE2 for a company product without a licence</strong> — weights are CC BY-NC 4.0; the creator carve-out covers individuals/musicians, not companies.</li>
+        <li><strong>HeartMuLa's HF Space tonight</strong> — paused when checked 2026-10-23. The model itself remains a strong self-host candidate.</li>
+        <li><strong>DiffRhythm 2 as a first choice</strong> — no official Gradio/Colab demo yet, LRC-timestamp workflow, lowest WildSongBench score among current song models.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <h2 class="sec">Open questions — plainly marked</h2>
+  <div class="oq">
+    <p style="margin:0;font-size:.92rem">These items could <strong>not</strong> be verified in the 2026-10-23 research pass. Nothing here is guessed:</p>
+    <ul>
+      <li><strong>LeVo 2 / SongGeneration licence terms</strong> — the repo and HF card defer to an unnamed “LICENSE file”; commercial use of outputs is <strong>unconfirmed</strong>. The single most important open item if LeVo 2 is shortlisted.</li>
+      <li><strong>Per-Space sign-in / queue specifics</strong> for the ACE-Step 1.5, DiffRhythm, SongGeneration-v2-fast and MiniMax Music 3 Spaces. Secondary sources cite ~5 min/day of free ZeroGPU quota (more with PRO), but each Space's exact settings are unconfirmed — all hosted-demo checks are index-level, including HeartMuLa's “paused” status and the YuE2 NOIZ demo's working UI.</li>
+      <li><strong>YuE2's official maximum song length and full language list</strong> — not stated in the repo; the ~3.5–5 min and EN/ZH-primary figures come from official test outputs and comparison tables.</li>
+      <li><strong>HeartMuLa's official VRAM minimum</strong> — not published; the 15–21 GB figures are from a community studio's documentation.</li>
+      <li><strong>MiniMax Music 3's supported lyric languages</strong> — not enumerated on its model card/repo.</li>
+      <li><strong>acemusic.ai's exact free-tier limits</strong> (generations/day, download format) — the repo calls it “100% free,” but no quota details were visible.</li>
+      <li><strong>Quality scores are not from one neutral benchmark</strong> — WildSongBench is run by the YuE team, LeVo 2's expert panel by Tencent, SongEval claims by the ACE-Step team. Smaller independent hands-on evidence (dev.to blind test, YouTube AMD test, z.tools and Airmore reviews) is consistent on the ordering: Suno still leads on songwriting/vocal realism; YuE2 is closest; ACE-Step is fastest and most practical.</li>
+    </ul>
+  </div>
+  <p class="note">Also spotted, not full candidates: SongBloom and “Muse (music)” appear only as rows in YuE2's benchmark table (SongBloom 4.2350) with no verified repo/licence found in this pass. StepFun's StepAudio 3 Music appeared in one September 2026 roundup as a “free, limited-time preview API” — a hosted preview, not open source; not verified further.</p>
+</section>
+
+<section class="sources" id="sources">
+  <h2 class="sec" style="font-size:1.25rem">Sources</h2>
+  <h3>Primary — project repos &amp; model cards (read 2026-10-23)</h3>
+  <ul>
+    <li><a href="https://github.com/ace-step/ACE-Step-1.5">ACE-Step 1.5 — GitHub</a></li>
+    <li><a href="https://huggingface.co/ACE-Step/acestep-v15-xl-sft">ACE-Step 1.5 XL-SFT — HF card</a></li>
+    <li><a href="https://huggingface.co/spaces/ACE-Step/Ace-Step-v1.5">ACE-Step 1.5 — HF Space</a></li>
+    <li><a href="https://github.com/multimodal-art-projection/YuE">YuE / YuE2 — GitHub</a></li>
+    <li><a href="https://github.com/multimodal-art-projection/YuE/tree/YuE-v1">YuE v1 branch — GitHub</a></li>
+    <li><a href="https://yue.noizai.net/">YuE2 — NOIZ demo</a></li>
+    <li><a href="https://github.com/HeartMuLa/heartlib">HeartMuLa — GitHub</a></li>
+    <li><a href="https://huggingface.co/spaces/HeartMuLa/heartmula">HeartMuLa — HF Space (paused at check)</a></li>
+    <li><a href="https://github.com/tencent-ailab/SongGeneration">SongGeneration — GitHub</a></li>
+    <li><a href="https://huggingface.co/tencent/SongGeneration">SongGeneration — HF</a></li>
+    <li><a href="https://github.com/MiniMax-AI/MiniMax-Music3">MiniMax Music 3 — GitHub</a></li>
+    <li><a href="https://huggingface.co/MiniMaxAI/MiniMax-Music3">MiniMax Music 3 — HF</a></li>
+    <li><a href="https://github.com/ASLP-lab/DiffRhythm">DiffRhythm — GitHub</a></li>
+    <li><a href="https://github.com/ASLP-lab/DiffRhythm2">DiffRhythm 2 — GitHub</a></li>
+    <li><a href="https://huggingface.co/ASLP-lab/DiffRhythm-vae">DiffRhythm-VAE — HF card (Stability licence caveat)</a></li>
+    <li><a href="https://github.com/LiuZH-19/SongGen">SongGen — GitHub</a></li>
+    <li><a href="https://github.com/facebookresearch/audiocraft">AudioCraft — GitHub</a></li>
+    <li><a href="https://facebookresearch.github.io/audiocraft/api_docs/audiocraft/models/musicgen.html">MusicGen API docs</a></li>
+    <li><a href="https://huggingface.co/stabilityai/stable-audio-open-1.0">Stable Audio Open 1.0 — HF card</a></li>
+    <li><a href="https://huggingface.co/stabilityai/stable-audio-3-small-music">Stable Audio 3 Small-Music — HF card</a></li>
+  </ul>
+  <h3>Independent / secondary</h3>
+  <ul>
+    <li><a href="https://dev.to/cynxio/suno-vs-ace-step-vs-yue2-a-blind-music-test-and-what-each-track-really-costs-2og2">Blind test + rented-GPU costs — dev.to</a></li>
+    <li><a href="https://www.youtube.com/watch?v=fLkOk2QrQpI">YuE2 vs ACE-Step on AMD — YouTube</a></li>
+    <li><a href="https://airmore.ai/ai-review/yue2-3b-review">YuE2 review — Airmore</a></li>
+    <li><a href="https://neurohive.io/en/state-of-the-art/yue2-open-source-ai-song-generator/">YuE2 blind-listening summary — Neurohive</a></li>
+    <li><a href="https://z.tools/blog/ace-step-v1-5-review">ACE-Step 1.5 review — z.tools</a></li>
+    <li><a href="https://medium.com/@aitoolscan/ace-step-1-5-vs-heartmula-the-state-of-local-ai-music-generation-in-2026-c37cb86351bf">ACE-Step 1.5 vs HeartMuLa — Medium (aitoolscan)</a></li>
+    <li><a href="https://singularitybyte.com/models/minimax-music-3-open-weights.html">MiniMax Music 3 licence analysis — SingularityByte</a></li>
+    <li><a href="https://digitalmatters.me/artificial-intelligence-ai/minimax-music-3/">MiniMax Music 3 — DigitalMatters</a></li>
+    <li><a href="https://kie.ai/blog/minimax-music-3-release">MiniMax Music 3 release — kie.ai</a></li>
+    <li><a href="https://www.marktechpost.com/2026/08/17/minimax-releases-minimax-music3/">MiniMax Music 3 — MarkTechPost</a></li>
+    <li><a href="https://minimusic3.com/">MiniMax Music 3 Space / ZeroGPU FAQ (unofficial front end)</a></li>
+    <li><a href="https://www.marktechpost.com/2026/05/26/stability-ai-releases-stable-audio-3-a-family-of-fast-latent-diffusion-models-for-audio-generation-and-editing/">Stable Audio 3 family — MarkTechPost</a></li>
+    <li><a href="https://undetectr.com/blog/suno-alternatives">Suno alternatives comparison — Undetectr</a></li>
+    <li><a href="https://deepwiki.com/fspecii/HeartMuLa-Studio/5.1-gpu-configuration">HeartMuLa Studio GPU figures — DeepWiki</a></li>
+    <li><a href="https://deepwiki.com/ace-step/ACE-Step/6.3-hardware-requirements-and-benchmarks">ACE-Step v1 CPU guidance — DeepWiki</a></li>
+  </ul>
+</section>
+
+<footer>
+  Researched 23 October 2026 against each project's own GitHub repo or Hugging Face model card; hosted-demo status is index-verified, not live-window-verified (see the caveat at the top). Licence summaries are orientation, not legal advice — for LeVo 2 and YuE2-as-a-company, read the licence itself before shipping.
+</footer>
+
+</div>
+<script>
+(function(){
+  // Copy caption button
+  var btn=document.getElementById('copyBtn');
+  var txt=document.getElementById('promptText');
+  if(btn&&txt){
+    btn.addEventListener('click',function(){
+      var s=txt.textContent.trim();
+      function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy caption';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(s).then(done,function(){fallback();});
+      }else{fallback();}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(txt);
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        try{document.execCommand('copy');done();}catch(e){btn.textContent='Select & copy manually';}
+        sel.removeAllRanges();
+      }
+    });
+  }
+  // Candidate filters
+  var buttons=document.querySelectorAll('.fbtn');
+  var cards=document.querySelectorAll('.card');
+  var noMatch=document.getElementById('noMatch');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-filter');
+      var visible=0;
+      cards.forEach(function(c){
+        var show=(f==='all')||(c.getAttribute('data-tags')||'').split(' ').indexOf(f)>-1;
+        c.classList.toggle('hidden',!show);
+        if(show)visible++;
+      });
+      if(noMatch)noMatch.hidden=visible>0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
