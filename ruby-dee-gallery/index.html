@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Ruby Dee Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14100d;--panel:#1e1813;--ink:#f5ecdd;--muted:#c9b896;--gold:#d4a94e;--line:#3a2f22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55}
+img{display:block;max-width:100%}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:92svh}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,84px)}
+.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:13px;font-weight:700;margin:0 0 14px}
+h1{font-family:"Playfair Display",serif;font-size:clamp(58px,9vw,124px);line-height:.95;margin:0;font-weight:900}
+h1 em{color:var(--gold);font-weight:500}
+.dates{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--muted);margin:18px 0 0}
+.lede{max-width:34em;color:#e8dcc4;margin:22px 0 0;font-size:clamp(17px,2vw,20px)}
+.hero-img{position:relative;min-height:60svh}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 22%),linear-gradient(0deg,rgba(20,16,13,.55),transparent 40%)}
+.hero-cap{position:absolute;z-index:2;left:22px;bottom:18px;font-family:"Playfair Display",serif;font-style:italic;font-size:19px;color:#fff;text-shadow:0 2px 12px #000}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--gold);color:#1c1408;font-weight:700;text-decoration:none}
+.cta a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+main{max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) 40px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+.filters button{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--gold);color:#1c1408;border-color:var(--gold)}
+.grid{columns:3 300px;column-gap:18px}
+figure{margin:0 0 18px;break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figure img{width:100%;height:auto;transition:transform .5s ease}
+figure button:hover img{transform:scale(1.03)}
+figcaption{padding:13px 16px 15px;font-size:16px;color:#e8dcc4}
+figcaption b{display:block;font-family:"Playfair Display",serif;font-size:19px;color:var(--ink)}
+figcaption span{color:var(--muted)}
+.hidden{display:none}
+.tribute{margin:56px 0 10px;padding:clamp(28px,5vw,56px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#241b12,#171209);text-align:center}
+.tribute h2{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,52px);margin:0 0 14px}
+.tribute p{max-width:42em;margin:0 auto;color:#e8dcc4}
+.tribute .sig{margin-top:20px;color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;font-size:21px}
+footer{text-align:center;padding:34px 18px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer b{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,6,4,.96);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lb-cap{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;text-align:center;flex:1}
+.lb button{min-width:52px;min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.lb-close{position:absolute;top:14px;right:14px;z-index:2}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.hero-img{min-height:62svh;order:-1}.hero-img::after{background:linear-gradient(0deg,var(--bg),transparent 30%)}.grid{columns:2 150px;column-gap:12px}figure{margin-bottom:12px}figcaption{font-size:14px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">A Tribute Gallery</p>
+    <h1>Ruby<br><em>Dee</em></h1>
+    <p class="dates">October 27, 1922 — June 11, 2014</p>
+    <p class="lede">Actress, poet, and activist. Beautiful young — that smile, those dimples — and beautiful all the way through a life of grace, courage, and art. Here she is, a whole bunch of her, gathered with love.</p>
+    <div class="cta"><a href="#gallery">Walk the gallery</a><a class="ghost" href="#tribute">The tribute</a></div>
+  </div>
+  <div class="hero-img">
+    <img src="assets/ruby-01.jpg" alt="Young Ruby Dee smiling over her shoulder, dimples showing">
+    <div class="hero-cap">“She was beautiful young.”</div>
+  </div>
+</header>
+<main id="gallery">
+  <div class="filters" role="group" aria-label="Filter photographs">
+    <button data-f="all" aria-pressed="true">All of her</button>
+    <button data-f="young" aria-pressed="false">Young Ruby</button>
+    <button data-f="ossie" aria-pressed="false">With Ossie</button>
+    <button data-f="screen" aria-pressed="false">On screen</button>
+    <button data-f="later" aria-pressed="false">Later years</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <section class="tribute" id="tribute">
+    <h2>Grace, all the way through</h2>
+    <p>Ruby Dee lit up stage and screen for more than seven decades — from her early film work to Ruth Younger in <em>A Raisin in the Sun</em> (1961), and on to honours including the National Medal of Arts and Kennedy Center Honors. Beside her husband Ossie Davis, she stood for civil rights with the same warmth she brought to every role. The beauty in these young photographs never left her; it only deepened.</p>
+    <p class="sig">Rest in power, Ruby Dee. 🌙</p>
+  </section>
+</main>
+<footer>
+  <b>Ask Morpheus Alliance</b><br>
+  We make websites. We make mockups. We make brands.<br>
+  Photographs gathered for tribute; all rights belong to their respective owners.
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <button id="lbPrev" aria-label="Previous photograph">‹</button>
+    <div class="lb-cap" id="lbCap"></div>
+    <button id="lbNext" aria-label="Next photograph">›</button>
+  </div>
+</div>
+<script>
+var PHOTOS=[
+ {n:1,cat:"young",t:"Those dimples",c:"Young Ruby, smiling over her shoulder"},
+ {n:2,cat:"young",t:"The smile",c:"A studio portrait from her early years"},
+ {n:3,cat:"young",t:"Pearls and poise",c:"Resting her chin, looking to the future"},
+ {n:4,cat:"young",t:"Serenity",c:"Eyes closed, pure grace"},
+ {n:5,cat:"young",t:"Studio light",c:"Classic Hollywood portrait sitting"},
+ {n:6,cat:"young",t:"Soft light",c:"Head-and-shoulders portrait"},
+ {n:7,cat:"young",t:"Close up",c:"That face, up close"},
+ {n:8,cat:"young",t:"Full of joy",c:"Hand on hip, laughing at the camera"},
+ {n:9,cat:"ossie",t:"Ruby & Ossie",c:"With her beloved Ossie Davis"},
+ {n:10,cat:"ossie",t:"In colour",c:"Ruby and Ossie, side by side"},
+ {n:11,cat:"ossie",t:"A night out",c:"Dressed up together for a premiere"},
+ {n:12,cat:"screen",t:"On stage",c:"With Sidney Poitier in A Raisin in the Sun"},
+ {n:13,cat:"screen",t:"A Raisin in the Sun",c:"As Ruth Younger, with Sidney Poitier (1961)"},
+ {n:14,cat:"screen",t:"On screen",c:"A moment from her film work"},
+ {n:15,cat:"later",t:"Still smiling",c:"The smile never changed"},
+ {n:16,cat:"later",t:"Elder grace",c:"A portrait from her later years"},
+ {n:17,cat:"later",t:"In blue",c:"Radiant, in her later years"}
+];
+var grid=document.getElementById('grid'),visible=PHOTOS.slice(),idx=0;
+function src(p){return 'assets/ruby-'+(p.n<10?'0':'')+p.n+'.jpg';}
+PHOTOS.forEach(function(p){
+  var f=document.createElement('figure');f.dataset.cat=p.cat;
+  f.innerHTML='<button aria-label="Enlarge: '+p.t+'"><img loading="lazy" src="'+src(p)+'" alt="'+p.c+'"></button><figcaption><b>'+p.t+'</b><span>'+p.c+'</span></figcaption>';
+  f.querySelector('button').addEventListener('click',function(){openLb(p);});
+  grid.appendChild(f);p.el=f;
+});
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var f=b.dataset.f;visible=[];
+    PHOTOS.forEach(function(p){var show=(f==='all'||p.cat===f);p.el.classList.toggle('hidden',!show);if(show)visible.push(p);});
+  });
+});
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+function show(){var p=visible[idx];lbImg.src=src(p);lbImg.alt=p.c;lbCap.textContent=p.t+' — '+(idx+1)+' of '+visible.length;}
+function openLb(p){idx=Math.max(0,visible.indexOf(p));show();lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+function step(d){idx=(idx+d+visible.length)%visible.length;show();}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',function(){step(-1);});
+document.getElementById('lbNext').addEventListener('click',function(){step(1);});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))closeLb();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+var tx=null;
+lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null;},{passive:true});
+</script>
+</body>
+</html>
