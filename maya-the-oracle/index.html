@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Maya the Oracle — AMA</title>
+<meta name="description" content="Maya the Oracle awaits. AMA version of cloner #2: spark, crystal, click and hold.">
+<!-- Cloner #2 FIFO, rebuilt Dec 15 2026 after Master Paul correction.
+     Checked: cloner ZIP shell (black body, loader drop 24x22, 1px bottom bar
+     rgb40/white, share image = faceted black crystal on black; main bundle
+     NOT captured) + reference screens of the real entry: near-black field,
+     dark crystal centre, huge thin lowercase word across the crystal with
+     RGB fringe, corner marks only (drop TL, Discover+circle TR, play BL,
+     waveform BR), tiny CLICK & HOLD bottom centre. Stages: discover ->
+     the drop -> showreel -> About/Work/Contact. Own code/artwork. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#101012;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+/* LOADER — from cloner shell */
+#loader{position:fixed;inset:0;background:#000;z-index:50;display:grid;place-items:center;transition:opacity .7s}
+#loader.gone{opacity:0;pointer-events:none}
+.drop{width:24px;height:22px;fill:#fff;animation:pulse 1s ease-in-out infinite alternate}
+@media(orientation:landscape){.drop{width:30px;height:30px}}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+.barwrap{position:absolute;left:0;bottom:0;width:100%;height:1px}
+.bar-bg{position:absolute;inset:0;background:rgb(40,40,40)}
+.bar-fill{position:absolute;left:0;top:0;height:100%;width:0;background:#fff;z-index:1}
+.sparkwrap{position:relative;width:170px;height:210px}
+.spark{position:absolute;left:50%;top:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(255,220,140,.95),0 0 60px 24px rgba(150,110,255,.55);animation:sparkIn 2.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sparkIn{0%{transform:translateY(-44vh) scale(.4);opacity:0}18%{opacity:1}62%{transform:translateY(66px) scale(1.25);opacity:1}78%{transform:translateY(80px) scale(2.6);opacity:.95}100%{transform:translateY(80px) scale(.2);opacity:0}}
+.loadcrystal{position:absolute;left:50%;bottom:0;width:140px;margin-left:-70px;opacity:0;animation:crystalIn 2.2s ease forwards;filter:drop-shadow(0 0 26px rgba(170,130,255,.55))}
+@keyframes crystalIn{0%,42%{opacity:0;transform:translateY(16px) scale(.92)}72%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:none}}
+.awaits{font-family:Georgia,serif;font-size:clamp(26px,6.5vw,42px);opacity:0;animation:awaitsIn 2.2s ease forwards;text-align:center;padding:0 20px}
+.awaits em{color:#e9d28a}
+@keyframes awaitsIn{0%,58%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+body.still .loadcrystal,body.still .awaits{animation:none;opacity:1;transform:none}
+body.still .spark{animation:none;opacity:1;transform:translateY(72px) scale(1.6)}
+#loader{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.bar-fill{background:linear-gradient(90deg,#8f6bff,#e9d28a)!important}
+/* STAGE */
+#stage{position:fixed;inset:0;background:radial-gradient(90% 90% at 50% 46%,#1a1233 0%,#070510 72%)}
+.corner{position:absolute;z-index:6;font-size:11px;font-weight:300;letter-spacing:.04em;color:#e8e8e8;display:flex;align-items:center;gap:7px}
+.tl{top:18px;left:20px}.tr{top:18px;right:20px}.bl{bottom:18px;left:20px}.br{bottom:18px;right:20px}
+.ring{width:11px;height:11px;border:1px solid #fff;border-radius:50%;display:inline-block}
+#word{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
+#word span{font-weight:100;font-size:clamp(72px,21vw,260px);letter-spacing:-.015em;line-height:1;white-space:nowrap;
+ text-shadow:2px 0 rgba(255,190,80,.5),-2px 0 rgba(140,100,255,.6);transition:opacity .45s,transform .45s}
+#word.swap span{opacity:0;transform:scale(.97)}
+.crystal{position:absolute;left:50%;top:50%;width:min(54vw,430px);transform:translate(-50%,-52%);z-index:3;pointer-events:none;
+ filter:drop-shadow(0 30px 50px rgba(0,0,0,.8));transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+body.holding .crystal{transform:translate(-50%,-52%) scale(1.14) rotate(2deg)}
+#hint{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:6;font-size:8px;letter-spacing:.34em;text-transform:uppercase;color:#8a8a8a;transition:opacity .4s}
+body.holding #hint{opacity:.25}
+#holdbar{position:absolute;left:0;bottom:0;height:1px;background:#fff;width:0;z-index:7}
+/* MENU */
+#menu{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;gap:9vw}
+#menu.open{display:flex}
+#menu a{color:#fff;text-decoration:none;font-weight:100;font-size:clamp(24px,6vw,44px);text-shadow:1px 0 rgba(255,40,60,.5),-1px 0 rgba(40,220,255,.5)}
+@media(max-width:700px){#menu{flex-direction:column;gap:7vh}}
+@media(max-width:700px){#word span{font-size:27vw}.crystal{width:47vw}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}.crystal,#word span{transition:none}}
+</style></head>
+<body>
+<div id="loader" role="status" aria-label="Maya the Oracle awaits">
+<div class="sparkwrap" aria-hidden="true"><div class="spark"></div>
+<svg class="loadcrystal" viewBox="0 0 300 380"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset=".5" stop-color="#241448"/><stop offset="1" stop-color="#05030f"/></linearGradient></defs>
+<path d="M150 6 254 192a108 130 0 1 1-208 0z" fill="url(#lg)"/><path d="M150 6 198 148 254 192z" fill="#f4e3ae" opacity=".92"/>
+<path d="M118 148 150 210 82 260 46 192z" fill="#33215f"/><circle cx="150" cy="148" r="15" fill="#fff"/><circle cx="150" cy="148" r="32" fill="#ffe9b0" opacity=".35"/></svg></div>
+<p class="awaits">Maya the <em>Oracle</em> awaits</p>
+<div class="barwrap"><div class="bar-bg"></div><div class="bar-fill" id="barFill"></div></div></div>
+
+<main id="stage" aria-label="Maya the Oracle. Click and hold.">
+  <span class="corner tl"><svg width="13" height="16" viewBox="0 0 24 28"><path d="M12 0 22 16a10 12 0 1 1-20 0z" fill="#e9d28a"/></svg></span>
+  <span class="corner tr"><span id="trLabel">Maya</span><i class="ring"></i></span>
+  <span class="corner bl">▷<span id="blLabel"></span></span>
+  <span class="corner br" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 10 Q4 0 7 8 T13 4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></span>
+
+  <div id="word"><span id="wordText">maya</span></div>
+
+  <!-- own dark faceted crystal artwork, after the cloner share image -->
+  <svg class="crystal" viewBox="0 0 300 380" role="img" aria-label="Faceted black crystal droplet">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4fd0"/><stop offset=".45" stop-color="#1c1040"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+    <path d="M150 6 254 192a108 130 0 1 1-208 0z" fill="url(#g)"/>
+    <path d="M150 6 198 148 118 148z" fill="#4b348f"/><path d="M198 148 254 192 212 262 150 210z" fill="#241448"/>
+    <path d="M118 148 150 210 82 260 46 192z" fill="#33215f"/><path d="M82 260 150 210 212 262 180 346 102 340z" fill="#120a2c"/>
+    <path d="M150 6 198 148 254 192z" fill="#f4e3ae" opacity=".9"/><path d="M46 192 82 260 60 308z" fill="#cdbcf5" opacity=".85"/>
+    <path d="M212 262 240 302 180 346z" fill="#9f86e8" opacity=".55"/>
+    <path d="M118 148 150 96 198 148 150 210z" fill="#000" opacity=".55"/>
+    <path d="M102 340 150 300 180 346z" fill="#e9d28a" opacity=".75"/><circle cx="150" cy="148" r="14" fill="#fff"/><circle cx="150" cy="148" r="34" fill="#ffe9b0" opacity=".3"/>
+  </svg>
+
+  <nav id="menu" aria-label="Menu"><a href="#" onclick="return false">Who Am I?</a><a href="#" onclick="return false">Where Am I?</a><a href="#" onclick="return false">What Do I Become?</a></nav>
+  <p id="hint">Click &amp; hold</p>
+  <div id="holdbar"></div>
+</main>
+
+<script>
+(function(){
+ var fill=document.getElementById('barFill'),loader=document.getElementById('loader'),start=performance.now();
+ if(/[?&]still/.test(location.search)){document.body.classList.add('still');}
+ if(/[?&]noloader/.test(location.search)){loader.remove();loader=document.createElement('div');}
+ (function tick(n){var p=Math.min(1,(n-start)/2600);fill.style.width=(p*100)+'%';
+   if(p<1)requestAnimationFrame(tick);else{loader.classList.add('gone');setTimeout(function(){loader.remove()},750)}})(start);
+ setTimeout(function(){if(loader.parentNode)loader.classList.add('gone')},5200);
+
+ var stages=['maya','the oracle','awaits'],stage=0;
+ var word=document.getElementById('word'),wordText=document.getElementById('wordText');
+ var menu=document.getElementById('menu'),hint=document.getElementById('hint');
+ var tr=document.getElementById('trLabel'),bl=document.getElementById('blLabel');
+ var bar=document.getElementById('holdbar');
+ if(/[?&]stage=2/.test(location.search)){stage=2;wordText.textContent='awaits';bl.textContent='AMA';}
+ if(location.hash==='#menu'){word.style.display='none';menu.classList.add('open');hint.style.display='none';tr.textContent='';}
+ var t0=null,raf=null;
+ function setWord(t){word.classList.add('swap');setTimeout(function(){wordText.textContent=t;word.classList.remove('swap')},300);}
+ function advance(){
+   if(stage<2){stage++;setWord(stages[stage]);
+     bl.textContent=stage===2?'AMA':'';
+     tr.textContent=stage===0?'Maya':'';
+   }else{word.style.display='none';menu.classList.add('open');hint.style.display='none';tr.textContent='';}
+ }
+ function step(n){var p=Math.min(1,(n-t0)/1100);bar.style.width=(p*100)+'%';
+   if(p<1)raf=requestAnimationFrame(step);else{bar.style.width='0';advance();t0=performance.now();raf=requestAnimationFrame(step);}}
+ function down(e){if(e.target.closest&&e.target.closest('#menu a'))return;
+   document.body.classList.add('holding');t0=performance.now();raf=requestAnimationFrame(step);}
+ function up(){document.body.classList.remove('holding');if(raf)cancelAnimationFrame(raf);bar.style.width='0';}
+ addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+})();
+</script></body></html>
