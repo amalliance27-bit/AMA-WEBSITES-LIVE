@@ -1,118 +1,110 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Resn — Exact-Stage Mockup #2 of 19 (FIFO)</title>
-<meta name="description" content="Exact-stage mockup of the Resn entry: black loader, crystal droplet, click-and-hold door.">
-<!-- Cloner #2 FIFO, Dec 15 2026. Checked original via saveweb2zip ZIP:
-     black body, .loader full-screen, white drop 24x22 (30px landscape),
-     1px bottom progress bar (rgb40 track / white fill), share image =
-     faceted black crystal droplet on pure black. Main JS bundle was NOT
-     captured by cloner (shell only, 97K). Rebuilt in own code/artwork,
-     paraphrased copy; no copied assets/code/long copy. AMA version later. -->
+<meta name="description" content="Exact-stage mockup of the Resn entry: black loader, crystal droplet, discover, click and hold.">
+<!-- Cloner #2 FIFO, rebuilt Dec 15 2026 after Master Paul correction.
+     Checked: cloner ZIP shell (black body, loader drop 24x22, 1px bottom bar
+     rgb40/white, share image = faceted black crystal on black; main bundle
+     NOT captured) + reference screens of the real entry: near-black field,
+     dark crystal centre, huge thin lowercase word across the crystal with
+     RGB fringe, corner marks only (drop TL, Discover+circle TR, play BL,
+     waveform BR), tiny CLICK & HOLD bottom centre. Stages: discover ->
+     the drop -> showreel -> About/Work/Contact. Own code/artwork. -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;overflow-x:hidden}
-a{color:#fff;text-decoration:none}
-.micro{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a9a9a}
-/* LOADER — as in cloner shell */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#101012;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+/* LOADER — from cloner shell */
 #loader{position:fixed;inset:0;background:#000;z-index:50;display:grid;place-items:center;transition:opacity .7s}
 #loader.gone{opacity:0;pointer-events:none}
 .drop{width:24px;height:22px;fill:#fff;animation:pulse 1s ease-in-out infinite alternate}
 @media(orientation:landscape){.drop{width:30px;height:30px}}
-@keyframes pulse{from{opacity:.25;transform:translateY(-3px)}to{opacity:1;transform:translateY(3px)}}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
 .barwrap{position:absolute;left:0;bottom:0;width:100%;height:1px}
 .bar-bg{position:absolute;inset:0;background:rgb(40,40,40)}
 .bar-fill{position:absolute;left:0;top:0;height:100%;width:0;background:#fff;z-index:1}
-/* ENTRY DOOR */
-#door{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 6vw 70px;text-align:center;overflow:hidden}
-header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;z-index:20}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.06em}
-nav a{margin-left:26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
-.crystal{width:min(58vw,340px);filter:drop-shadow(0 30px 60px rgba(255,255,255,.08));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
-h1{font-weight:300;font-size:clamp(38px,9vw,96px);line-height:1.02;letter-spacing:.01em;margin-top:26px;
- text-shadow:2px 0 rgba(255,0,80,.55),-2px 0 rgba(0,220,255,.55)}
-.sub{max-width:560px;color:#c9c9c9;font-weight:300;font-size:17px;line-height:1.6;margin-top:20px}
-#hold{margin-top:38px;width:118px;height:118px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
- background:transparent;color:#fff;font-size:10px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;position:relative;touch-action:none}
-#hold i{position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-#hold b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff calc(var(--p,0)*1%),transparent 0);opacity:.18}
-.coords{position:absolute;left:5vw;right:5vw;bottom:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wave{display:flex;gap:3px;align-items:flex-end;height:18px}
-.wave span{width:2px;background:#888;animation:w 1.1s ease-in-out infinite alternate}
-@keyframes w{from{height:4px}to{height:18px}}
-/* LANDING after door */
-#inside{display:none;padding:16vh 5vw 8vh}
-#inside.open{display:block}
-#inside h2{font-weight:300;font-size:clamp(34px,7vw,72px);line-height:1.08;max-width:900px}
-.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8vh}
-.work{min-height:300px;border:1px solid #262626;padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
-.work h3{font-weight:300;font-size:30px;margin:10px 0}
-.work p{color:#aaa;font-weight:300;line-height:1.55}
-.w1{background:radial-gradient(80% 70% at 70% 20%,#173a2e,#000 70%)}
-.w2{background:radial-gradient(80% 70% at 30% 20%,#3a1717,#000 70%)}
-.w3{background:radial-gradient(80% 70% at 60% 30%,#17263a,#000 70%)}
-.about{padding:12vh 0 4vh;max-width:760px;color:#c9c9c9;font-weight:300;font-size:19px;line-height:1.65}
-footer{border-top:1px solid #222;padding:26px 0 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:700px){nav{display:none}.coords{justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:reduce){.crystal,.drop,.wave span{animation:none}}
+/* STAGE */
+#stage{position:fixed;inset:0;background:radial-gradient(90% 90% at 50% 50%,#151517 0%,#0c0c0e 70%)}
+.corner{position:absolute;z-index:6;font-size:11px;font-weight:300;letter-spacing:.04em;color:#e8e8e8;display:flex;align-items:center;gap:7px}
+.tl{top:18px;left:20px}.tr{top:18px;right:20px}.bl{bottom:18px;left:20px}.br{bottom:18px;right:20px}
+.ring{width:11px;height:11px;border:1px solid #fff;border-radius:50%;display:inline-block}
+#word{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
+#word span{font-weight:100;font-size:clamp(58px,18.5vw,230px);letter-spacing:-.015em;line-height:1;white-space:nowrap;
+ text-shadow:2px 0 rgba(255,40,60,.55),-2px 0 rgba(40,220,255,.55);transition:opacity .45s,transform .45s}
+#word.swap span{opacity:0;transform:scale(.97)}
+.crystal{position:absolute;left:50%;top:50%;width:min(54vw,430px);transform:translate(-50%,-52%);z-index:3;pointer-events:none;
+ filter:drop-shadow(0 30px 50px rgba(0,0,0,.8));transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+body.holding .crystal{transform:translate(-50%,-52%) scale(1.14) rotate(2deg)}
+#hint{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:6;font-size:8px;letter-spacing:.34em;text-transform:uppercase;color:#8a8a8a;transition:opacity .4s}
+body.holding #hint{opacity:.25}
+#holdbar{position:absolute;left:0;bottom:0;height:1px;background:#fff;width:0;z-index:7}
+/* MENU */
+#menu{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;gap:9vw}
+#menu.open{display:flex}
+#menu a{color:#fff;text-decoration:none;font-weight:100;font-size:clamp(24px,6vw,44px);text-shadow:1px 0 rgba(255,40,60,.5),-1px 0 rgba(40,220,255,.5)}
+@media(max-width:700px){#menu{flex-direction:column;gap:7vh}}
+@media(max-width:700px){#word span{font-size:21vw}.crystal{width:47vw}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}.crystal,#word span{transition:none}}
 </style></head>
 <body>
 <div id="loader" role="status" aria-label="Loading"><svg class="drop" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 0C12 0 2 10.5 2 15a10 7 0 0 0 20 0C22 10.5 12 0 12 0z"/></svg>
 <div class="barwrap"><div class="bar-bg"></div><div class="bar-fill" id="barFill"></div></div></div>
 
-<header><a class="logo" href="#"><svg width="18" height="22" viewBox="0 0 24 28"><path d="M12 0 22 16a10 12 0 1 1-20 0z" fill="#fff"/></svg>resn</a>
-<nav><a href="#inside">About</a><a href="#inside">Work</a><a href="#contact">Contact</a></nav><span class="micro">Menu +</span></header>
+<main id="stage" aria-label="Resn entry. Click and hold.">
+  <span class="corner tl"><svg width="13" height="16" viewBox="0 0 24 28"><path d="M12 0 22 16a10 12 0 1 1-20 0z" fill="#fff"/></svg></span>
+  <span class="corner tr"><span id="trLabel">Discover</span><i class="ring"></i></span>
+  <span class="corner bl">▷<span id="blLabel"></span></span>
+  <span class="corner br" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 10 Q4 0 7 8 T13 4" fill="none" stroke="#fff" stroke-width="1.2"/></svg></span>
 
-<main id="door">
-  <!-- own faceted crystal droplet artwork -->
+  <div id="word"><span id="wordText">discover</span></div>
+
+  <!-- own dark faceted crystal artwork, after the cloner share image -->
   <svg class="crystal" viewBox="0 0 300 380" role="img" aria-label="Faceted black crystal droplet">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset=".45" stop-color="#101014"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
-    <path d="M150 8 252 190a108 128 0 1 1-204 0z" fill="url(#g)"/>
-    <path d="M150 8 196 150 120 150z" fill="#2c2c33"/><path d="M196 150 252 190 210 260 150 210z" fill="#17171c"/>
-    <path d="M120 150 150 210 84 258 48 190z" fill="#222229"/><path d="M84 258 150 210 210 260 178 344 104 338z" fill="#0b0b0f"/>
-    <path d="M150 8 196 150 252 190z" fill="#e8e8ee" opacity=".85"/><path d="M48 190 84 258 62 306z" fill="#cfd6e4" opacity=".8"/>
-    <path d="M210 260 238 300 178 344z" fill="#9fb4d8" opacity=".55"/>
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset=".45" stop-color="#0c0c0f"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+    <path d="M150 6 254 192a108 130 0 1 1-208 0z" fill="url(#g)"/>
+    <path d="M150 6 198 148 118 148z" fill="#26262c"/><path d="M198 148 254 192 212 262 150 210z" fill="#121216"/>
+    <path d="M118 148 150 210 82 260 46 192z" fill="#1b1b20"/><path d="M82 260 150 210 212 262 180 346 102 340z" fill="#08080a"/>
+    <path d="M150 6 198 148 254 192z" fill="#e9e9ef" opacity=".9"/><path d="M46 192 82 260 60 308z" fill="#d5dbe8" opacity=".85"/>
+    <path d="M212 262 240 302 180 346z" fill="#aebdd6" opacity=".55"/>
+    <path d="M118 148 150 96 198 148 150 210z" fill="#000" opacity=".55"/>
+    <path d="M102 340 150 300 180 346z" fill="#cfd6e4" opacity=".7"/>
   </svg>
-  <h1>Ideation. Design.<br>Development.</h1>
-  <p class="sub">A creative studio bringing brand, content and digital experiences to life — stories shaped with global brands and emerging innovators.</p>
-  <button id="hold" aria-label="Click and hold to enter"><b></b><i></i>Hold<br>to enter</button>
-  <p class="micro" style="margin-top:16px">Click &amp; hold — the door</p>
-  <div class="coords micro"><span>Wellington 41.29°S 174.78°E</span>
-  <span class="wave" aria-hidden="true"><span></span><span style="animation-delay:.15s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.6s"></span></span>
-  <span>Amsterdam 52.37°N 4.90°E</span></div>
-</main>
 
-<section id="inside">
-  <p class="micro">Work</p>
-  <h2>Surreal, precise, irreverent — interactive stories people can touch.</h2>
-  <div class="works">
-    <article class="work w1"><span class="micro">Google Creative Lab</span><h3>Chekhov is Alive</h3><p>A living archive, reimagined as an interactive stage.</p></article>
-    <article class="work w2"><span class="micro">KFC</span><h3>Hall of Colonels</h3><p>Brand theatre with a wink — and real-time 3D.</p></article>
-    <article class="work w3"><span class="micro">adidas</span><h3>Climachill</h3><p>A product launch you can feel through the screen.</p></article>
-  </div>
-  <div class="about" id="contact"><p class="micro" style="margin-bottom:18px">About · Contact</p>
-  <p>Founded in Wellington in 2004, working half a world apart with Amsterdam — one team, two time zones, stories shaped around the clock.</p></div>
-  <footer class="micro"><span>Resn — exact-stage mockup #2 of 19</span><span>Cloner FIFO · AMA version later</span></footer>
-</section>
+  <nav id="menu" aria-label="Menu"><a href="#" onclick="return false">About</a><a href="#" onclick="return false">Work</a><a href="#" onclick="return false">Contact</a></nav>
+  <p id="hint">Click &amp; hold</p>
+  <div id="holdbar"></div>
+</main>
 
 <script>
 (function(){
  var fill=document.getElementById('barFill'),loader=document.getElementById('loader'),start=performance.now();
- if(/[?&]noloader/.test(location.search)||location.hash==='#inside'){loader.remove();loader=document.createElement('div');}
+ if(/[?&]noloader/.test(location.search)){loader.remove();loader=document.createElement('div');}
  (function tick(n){var p=Math.min(1,(n-start)/1600);fill.style.width=(p*100)+'%';
    if(p<1)requestAnimationFrame(tick);else{loader.classList.add('gone');setTimeout(function(){loader.remove()},750)}})(start);
- setTimeout(function(){if(loader.parentNode){loader.classList.add('gone')}},4000);
- var hold=document.getElementById('hold'),t0=null,raf=null,entered=false;
- function enter(instant){if(entered)return;entered=true;document.getElementById('inside').classList.add('open');
-   document.getElementById('inside').scrollIntoView({behavior:instant?'auto':'smooth'});}
- function step(n){var p=Math.min(1,(n-t0)/900);hold.style.setProperty('--p',p*100);
-   if(p<1)raf=requestAnimationFrame(step);else enter();}
- function down(e){e.preventDefault();t0=performance.now();raf=requestAnimationFrame(step);}
- function up(){if(raf)cancelAnimationFrame(raf);if(!entered)hold.style.setProperty('--p',0);}
- hold.addEventListener('pointerdown',down);addEventListener('pointerup',up);hold.addEventListener('pointerleave',up);
- hold.addEventListener('click',function(){/* tap fallback after hold attempt */});
- if(location.hash==='#inside')enter(true);
+ setTimeout(function(){if(loader.parentNode)loader.classList.add('gone')},4000);
+
+ var stages=['discover','the drop','showreel'],stage=0;
+ var word=document.getElementById('word'),wordText=document.getElementById('wordText');
+ var menu=document.getElementById('menu'),hint=document.getElementById('hint');
+ var tr=document.getElementById('trLabel'),bl=document.getElementById('blLabel');
+ var bar=document.getElementById('holdbar');
+ if(/[?&]stage=2/.test(location.search)){stage=2;wordText.textContent='showreel';bl.textContent='Showreel';}
+ if(location.hash==='#menu'){word.style.display='none';menu.classList.add('open');hint.style.display='none';tr.textContent='';}
+ var t0=null,raf=null;
+ function setWord(t){word.classList.add('swap');setTimeout(function(){wordText.textContent=t;word.classList.remove('swap')},300);}
+ function advance(){
+   if(stage<2){stage++;setWord(stages[stage]);
+     bl.textContent=stage===2?'Showreel':'';
+     tr.textContent=stage===0?'Discover':'';
+   }else{word.style.display='none';menu.classList.add('open');hint.style.display='none';tr.textContent='';}
+ }
+ function step(n){var p=Math.min(1,(n-t0)/1100);bar.style.width=(p*100)+'%';
+   if(p<1)raf=requestAnimationFrame(step);else{bar.style.width='0';advance();t0=performance.now();raf=requestAnimationFrame(step);}}
+ function down(e){if(e.target.closest&&e.target.closest('#menu a'))return;
+   document.body.classList.add('holding');t0=performance.now();raf=requestAnimationFrame(step);}
+ function up(){document.body.classList.remove('holding');if(raf)cancelAnimationFrame(raf);bar.style.width='0';}
+ addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
 })();
 </script></body></html>
