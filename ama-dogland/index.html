@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMA Dogland — We Make Good Worlds</title>
+<meta name="description" content="AMA Dogland. A multidisciplinary creative studio at the intersection of art, design and technology.">
+<!-- AMA Dogland, Dec 15 2026. Splash/intro rebuilt after checking the live
+     reference homepage: full-screen navy splash, big red running dog,
+     staggered WE MAKE / GOOD / word reveal, showreel circle, intro lines,
+     social row at the foot of the splash, then Featured projects.
+     Original SVG dog artwork and paraphrased copy; no copied assets/code. -->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#070d24;color:#f2f0ea;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+  .sans{font-family:Helvetica,Arial,sans-serif}
+  header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;z-index:20}
+  .logo{font-size:24px;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .logo b{color:#e8332a}.logo .ama{color:#f0b93e;letter-spacing:.14em}
+  nav a{color:#f2f0ea;text-decoration:none;margin-left:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  /* ===== SPLASH / INTRO ===== */
+  .splash{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:96px 5vw 92px;
+    background:
+      radial-gradient(46% 34% at 78% 20%,rgba(240,225,180,.28),rgba(240,225,180,0) 70%),
+      radial-gradient(70% 55% at 68% 38%,#22366e 0%,#101c42 46%,#070d24 78%)}
+  .stars{position:absolute;inset:0;opacity:.75;
+    background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 28% 9%,#cfe0ff,transparent),
+    radial-gradient(1.8px 1.8px at 46% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 63% 12%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 84% 30%,#ffe9b0,transparent),radial-gradient(1.2px 1.2px at 92% 14%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 7% 42%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 36% 34%,#fff,transparent)}
+  .moon{position:absolute;top:9%;right:8%;width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%,#fff8dc,#f0d488 62%,#c99b3a);
+    box-shadow:0 0 60px 18px rgba(240,212,136,.35)}
+  .dog{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 18%;
+    animation:dogIn 1.8s cubic-bezier(.16,.9,.24,1) both}
+  @keyframes dogIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+  .splash-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,13,36,.18),rgba(7,13,36,0) 34%,rgba(7,13,36,.55) 68%,rgba(7,13,36,.94))}
+  .mist{position:absolute;left:-10%;right:-10%;top:52%;height:26%;
+    background:radial-gradient(60% 100% at 50% 50%,rgba(140,175,235,.34),rgba(140,175,235,0) 72%)}
+  .splash-copy{position:relative;z-index:3}
+  .splash h1{font-size:clamp(58px,13.5vw,176px);line-height:.94;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+  .splash h1 .line{display:block;overflow:hidden;padding:.04em 0}
+  .splash h1 .word{display:block;animation:wordUp 1.05s cubic-bezier(.16,.9,.24,1) both}
+  .splash h1 .line:nth-child(1) .word{animation-delay:.25s}
+  .splash h1 .line:nth-child(2) .word{animation-delay:.65s;color:#cfe2ff}
+  .splash h1 .line:nth-child(3) .word{animation-delay:1.05s;color:#e8332a}
+  @keyframes wordUp{from{transform:translateY(112%)}to{transform:translateY(0)}}
+  .showreel{margin-top:30px;display:inline-flex;align-items:center;gap:14px;color:#f2f0ea;text-decoration:none;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;animation:fadeIn 1s ease 1.5s both}
+  .showreel i{width:56px;height:56px;border:1px solid rgba(242,240,234,.85);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px}
+  .intro{max-width:620px;margin-top:26px;font-size:19px;line-height:1.55;color:#d5dbf2;animation:fadeIn 1s ease 1.7s both}
+  .intro+.intro{margin-top:12px}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .social{position:absolute;left:5vw;right:5vw;bottom:30px;z-index:3;display:flex;gap:20px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .social a{color:#9aa8d4;text-decoration:none}
+  .scrollcue{position:absolute;right:5vw;bottom:26px;z-index:3;color:#9aa8d4;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  /* ===== SECTIONS ===== */
+  .featured{padding:12vh 5vw 4vh}
+  .featured h2,.about h2{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#9aa8d4;margin-bottom:6vh;font-weight:400}
+  .case{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center;padding:7vh 0;border-top:1px solid #26315c}
+  .case .meta{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9aa8d4}
+  .case h3{font-size:clamp(36px,5.4vw,76px);font-weight:400;line-height:1.02;margin:14px 0 18px}
+  .case p{color:#cfd3e4;font-size:18px;line-height:1.55;max-width:480px}
+  .discover{display:inline-block;margin-top:24px;color:#f2f0ea;text-decoration:none;border-bottom:1px solid #e8332a;padding-bottom:4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .art{min-height:44vh;border-radius:4px}
+  .a1{background:linear-gradient(140deg,#3b1d5e,#e8332a 135%)}.a2{background:linear-gradient(140deg,#0e3a5c,#37b6a8 135%)}
+  .a3{background:linear-gradient(140deg,#112244,#5c7ce3 135%)}.a4{background:linear-gradient(140deg,#2c2c34,#8a93b8 135%)}
+  .a5{background:linear-gradient(140deg,#5e1d3b,#e38a37 135%)}.a6{background:linear-gradient(140deg,#1d2c5c,#c9a227 145%)}
+  .a7{background:linear-gradient(140deg,#241436,#7a3be3 135%)}
+  .about{padding:12vh 5vw}
+  .about .big{font-size:clamp(34px,4.6vw,64px);line-height:1.15;max-width:980px}
+  .about p{color:#cfd3e4;font-size:19px;line-height:1.6;max-width:680px;margin-top:28px}
+  footer{padding:6vh 5vw;border-top:1px solid #26315c;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9aa8d4;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  @media(max-width:760px){
+    nav{display:none}
+    .dog{inset:64px 0 auto 0;height:40%;object-fit:contain;object-position:center top}
+    .splash{padding-bottom:104px}
+    .case{grid-template-columns:1fr}
+    .scrollcue{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.dog,.splash h1 .word,.showreel,.intro{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="ama">AMA</span> dogland<b>.</b></div>
+  <nav class="sans"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<!-- SPLASH: big red running dog over navy, staggered word reveal -->
+<section class="splash" aria-label="AMA Dogland splash">
+  <img class="dog" src="assets/red-running-dog.webp" alt="A vivid red dog running through blue mist under the moon">
+  <div class="splash-shade"></div>
+
+  <div class="splash-copy">
+    <h1 aria-label="We make good worlds">
+      <span class="line"><span class="word">We Make</span></span>
+      <span class="line"><span class="word">Good</span></span>
+      <span class="line"><span class="word">Worlds</span></span>
+    </h1>
+    <a class="showreel sans" href="#work"><i>&#9654;</i> Our Showreel</a>
+    <p class="intro">AMA Dogland is a multidisciplinary creative studio at the intersection of art, design and technology.</p>
+    <p class="intro">Our goal is to deliver amazing experiences that make people talk, and build strategic value for brands, tech, entertainment, arts &amp; culture.</p>
+  </div>
+
+  <div class="social sans">
+    <a href="#">Facebook</a><a href="#">Instagram</a><a href="#">Dribbble</a><a href="#">Twitter</a><a href="#">Newsletter</a>
+  </div>
+  <div class="scrollcue sans">Scroll</div>
+</section>
+
+<section class="featured" id="work">
+  <h2 class="sans">Featured projects</h2>
+  <article class="case"><div><div class="meta sans">2020 – Ongoing · Web</div><h3>Tomorrowland</h3>
+    <p>Building a new kind of immersive experience for the famous music festival.</p><a class="discover sans" href="#">Discover</a></div><div class="art a1"></div></article>
+  <article class="case"><div><div class="meta sans">2018 – Today · Strategy</div><h3>Navy Pier</h3>
+    <p>“Enchanted Waters” — an immersive reflection on Chicago and its lake.</p><a class="discover sans" href="#">Discover</a></div><div class="art a2"></div></article>
+  <article class="case"><div><div class="meta sans">2015 – Today · Strategy</div><h3>MSI Chicago</h3>
+    <p>Rethinking the website of Chicago's Museum of Science and Industry.</p><a class="discover sans" href="#">Discover</a></div><div class="art a3"></div></article>
+  <article class="case"><div><div class="meta sans">2016 · Design</div><h3>This Was Louise's Phone</h3>
+    <p>A heart-moving immersive experience about the reality of cyber-bullying.</p><a class="discover sans" href="#">Discover</a></div><div class="art a4"></div></article>
+  <article class="case"><div><div class="meta sans">2012 – Today · Design</div><h3>KIKK Festival 2018</h3>
+    <p>The yearly festival revamp: the “Species and Beyond” edition.</p><a class="discover sans" href="#">Discover</a></div><div class="art a5"></div></article>
+  <article class="case"><div><div class="meta sans">2017 · Design</div><h3>The Kennedy Center</h3>
+    <p>An immersive website celebrating the memory of John F. Kennedy.</p><a class="discover sans" href="#">Discover</a></div><div class="art a6"></div></article>
+  <article class="case"><div><div class="meta sans">2016 – Ongoing · Design</div><h3>Royal Opera of Wallonia</h3>
+    <p>Imagining a dreamlike universe to promote the upcoming season.</p><a class="discover sans" href="#">Discover</a></div><div class="art a7"></div></article>
+</section>
+
+<section class="about" id="about">
+  <h2 class="sans">About</h2>
+  <div class="big">We're crafting emotional experiences aimed at improving results.</div>
+  <p>AMA Dogland is a design &amp; technology studio working globally, with a strong focus on high-quality, emotional branding, digital products and experiences.</p>
+  <p><a class="discover sans" href="#">Discover our values</a></p>
+</section>
+
+<footer class="sans" id="contact"><span>AMA dogland.</span><span>Cloner #1 of 19 — FIFO</span></footer>
+</body>
+</html>
