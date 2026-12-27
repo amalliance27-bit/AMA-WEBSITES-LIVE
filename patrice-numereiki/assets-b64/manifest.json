@@ -1,0 +1,408 @@
+{
+ "assets/asian-gong.mp3": {
+  "bytes": 92831,
+  "chunks": [
+   "asian-gong.mp3.b64.txt"
+  ],
+  "sha256": "e80d35e8f2d4ba05e69ad283e1a2f565feb3209b1d68c092850f6b83e5ae68e9"
+ },
+ "assets/chime-5-gleam-glow.mp3": {
+  "bytes": 93984,
+  "chunks": [
+   "chime-5-gleam-glow.mp3.b64.txt"
+  ],
+  "sha256": "573cb83885ac0a0386a5bc75b1e097ef713fd587f1a8187e0c2e80e9e22b5f5a"
+ },
+ "assets/chime-entrance.mp3": {
+  "bytes": 101709,
+  "chunks": [
+   "chime-entrance.mp3.b64.txt"
+  ],
+  "sha256": "7eed6ef382593ff2709364d574ef08fd878918af841a6f332dfd563f89ca5f14"
+ },
+ "assets/maggi-global-life-path-1.mp3": {
+  "bytes": 50607,
+  "chunks": [
+   "maggi-global-life-path-1.mp3.b64.txt"
+  ],
+  "sha256": "1d51827214d838ebb21de658b6369bdcbff464f05c63fac468639a679d8738d7"
+ },
+ "assets/maggi-global-life-path-11.mp3": {
+  "bytes": 46767,
+  "chunks": [
+   "maggi-global-life-path-11.mp3.b64.txt"
+  ],
+  "sha256": "798a555a95f89c93a63df9c36a2eda0641a318216aa7f8ea658579997461918a"
+ },
+ "assets/maggi-global-life-path-2.mp3": {
+  "bytes": 44847,
+  "chunks": [
+   "maggi-global-life-path-2.mp3.b64.txt"
+  ],
+  "sha256": "2de80cc6d408c8fedc339691d95aab77f0879683ed03f30a6be47c1999427f2e"
+ },
+ "assets/maggi-global-life-path-22.mp3": {
+  "bytes": 49455,
+  "chunks": [
+   "maggi-global-life-path-22.mp3.b64.txt"
+  ],
+  "sha256": "149a686b001a3a6f5dbcf881d600aeb6e0aa9dafb4d4952c67347623cd5d1851"
+ },
+ "assets/maggi-global-life-path-3.mp3": {
+  "bytes": 48687,
+  "chunks": [
+   "maggi-global-life-path-3.mp3.b64.txt"
+  ],
+  "sha256": "bcd024a14a706d4c42cdcca8269b0a2a81f93e3a6bc10c5e3a910cf5b5f6e728"
+ },
+ "assets/maggi-global-life-path-33.mp3": {
+  "bytes": 50223,
+  "chunks": [
+   "maggi-global-life-path-33.mp3.b64.txt"
+  ],
+  "sha256": "200d0c6d19359c8b78ad1153b363c0ffc38b4b405692e75618c61e275fc04405"
+ },
+ "assets/maggi-global-life-path-4.mp3": {
+  "bytes": 44463,
+  "chunks": [
+   "maggi-global-life-path-4.mp3.b64.txt"
+  ],
+  "sha256": "4c5311c614d14b785f604d27582c09ec483c678ce21869e7f90ca1ac141aeb10"
+ },
+ "assets/maggi-global-life-path-5.mp3": {
+  "bytes": 54063,
+  "chunks": [
+   "maggi-global-life-path-5.mp3.b64.txt"
+  ],
+  "sha256": "fef4890753f86cf34c9070ec18a7b583d6de1c8a99784abc0d26dfc10b7bf1bc"
+ },
+ "assets/maggi-global-life-path-6.mp3": {
+  "bytes": 50607,
+  "chunks": [
+   "maggi-global-life-path-6.mp3.b64.txt"
+  ],
+  "sha256": "11ee175e8c743f93b0f061dfed14788fe8eac2abe609c7422bbd5ca9fc2a1ce6"
+ },
+ "assets/maggi-global-life-path-7.mp3": {
+  "bytes": 46383,
+  "chunks": [
+   "maggi-global-life-path-7.mp3.b64.txt"
+  ],
+  "sha256": "06701289b9cb7de6cdf5628f7bec418e20cb3f7065427089636cd30890c9294b"
+ },
+ "assets/maggi-global-life-path-8.mp3": {
+  "bytes": 50223,
+  "chunks": [
+   "maggi-global-life-path-8.mp3.b64.txt"
+  ],
+  "sha256": "de5df524d01c524cc4b8a73aa0263a4802da5f1f24a498ea0ba89399b136b7b9"
+ },
+ "assets/maggi-global-life-path-9.mp3": {
+  "bytes": 55983,
+  "chunks": [
+   "maggi-global-life-path-9.mp3.b64.txt"
+  ],
+  "sha256": "9a36442873789387e8dac7b7af423d24537a40174c01d23136ddee7a119cfa5e"
+ },
+ "assets/maggi-happy-friday-messenger.mp3": {
+  "bytes": 31023,
+  "chunks": [
+   "maggi-happy-friday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "57d8b4eb753804a833389d9f86f0b0ca0a183c678d671774e8e236686058d9df"
+ },
+ "assets/maggi-happy-monday-messenger.mp3": {
+  "bytes": 32943,
+  "chunks": [
+   "maggi-happy-monday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "6318fd490af27742001040d1a1a7a961b435128bf4c0a24e2d2f6e00fc367f27"
+ },
+ "assets/maggi-happy-saturday-messenger.mp3": {
+  "bytes": 28335,
+  "chunks": [
+   "maggi-happy-saturday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "52afc32c306f769e74f76924b2d8e955ad84dedbfed9e6ccf41e0d016fa01a6f"
+ },
+ "assets/maggi-happy-sunday-messenger.mp3": {
+  "bytes": 28335,
+  "chunks": [
+   "maggi-happy-sunday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "97c4bb72083c5751c4776bd331c2ae4d320ea619e43a37f735be0b0e5e759910"
+ },
+ "assets/maggi-happy-thursday-messenger.mp3": {
+  "bytes": 31407,
+  "chunks": [
+   "maggi-happy-thursday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "e592f08ec7f16547d86c2e83782477aaa5c99d1cf730b4ba71fd74f7821ce4a6"
+ },
+ "assets/maggi-happy-tuesday-messenger.mp3": {
+  "bytes": 34863,
+  "chunks": [
+   "maggi-happy-tuesday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "ab744c5f8bec31b0a54595ec94372d22449243a93c15e482d5ccd886b01f1a94"
+ },
+ "assets/maggi-happy-wednesday-messenger.mp3": {
+  "bytes": 26415,
+  "chunks": [
+   "maggi-happy-wednesday-messenger.mp3.b64.txt"
+  ],
+  "sha256": "a038e1b20e30705e1a4eb2cf179db7e3e2953bab82ee1424904fd7ab4be0f766"
+ },
+ "assets/maggi-questioner-observer-1-ourselves-today.mp3": {
+  "bytes": 83300,
+  "chunks": [
+   "maggi-questioner-observer-1-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "866f25ea4cbd973435450c32312b89d491d5e61e77621fec3ed838113098e622"
+ },
+ "assets/maggi-questioner-observer-11-ourselves-today.mp3": {
+  "bytes": 94052,
+  "chunks": [
+   "maggi-questioner-observer-11-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "8c62376cc8607340df430ea82faa98d65d9b46a227992879aa9a6983880365bd"
+ },
+ "assets/maggi-questioner-observer-2-ourselves-today.mp3": {
+  "bytes": 94052,
+  "chunks": [
+   "maggi-questioner-observer-2-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "8c62376cc8607340df430ea82faa98d65d9b46a227992879aa9a6983880365bd"
+ },
+ "assets/maggi-questioner-observer-3-ourselves-today.mp3": {
+  "bytes": 85220,
+  "chunks": [
+   "maggi-questioner-observer-3-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "5971a4ef252faafab35e3ef918219cd2f772419fa51bf937dae213af9d36ea73"
+ },
+ "assets/maggi-questioner-observer-4-ourselves-today.mp3": {
+  "bytes": 82532,
+  "chunks": [
+   "maggi-questioner-observer-4-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "f3d73f8c2dbb3afc677d072f5aa13a11b5b36b517c5318c2fcdf37394890ac5e"
+ },
+ "assets/maggi-questioner-observer-5-ourselves-today.mp3": {
+  "bytes": 76388,
+  "chunks": [
+   "maggi-questioner-observer-5-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "798a23432abe16f2dd4e34f6db3e29b7ad4d24b47fb6b9ebc972442b5e52b05f"
+ },
+ "assets/maggi-questioner-observer-6-ourselves-today.mp3": {
+  "bytes": 80228,
+  "chunks": [
+   "maggi-questioner-observer-6-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "b944da4cd32da281fb81ff264961a4ee28358763cb9dcc400bc84c19e5f7f0d3"
+ },
+ "assets/maggi-questioner-observer-7-ourselves-today.mp3": {
+  "bytes": 71780,
+  "chunks": [
+   "maggi-questioner-observer-7-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "325d9c8eacdbd61b0a319abfeaa0402915c0b3b584298c44d2d99e4c44d5abcf"
+ },
+ "assets/maggi-questioner-observer-8-ourselves-today.mp3": {
+  "bytes": 84452,
+  "chunks": [
+   "maggi-questioner-observer-8-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "962814346c421809834730e6ea3aaec2e69971b40fdddc32662a9735ded815bc"
+ },
+ "assets/maggi-questioner-observer-9-ourselves-today.mp3": {
+  "bytes": 80612,
+  "chunks": [
+   "maggi-questioner-observer-9-ourselves-today.mp3.b64.txt"
+  ],
+  "sha256": "14e971ac200b23764a5d1898800492180e5236f25984b0957cf72f261822b979"
+ },
+ "assets/maggi-tour-ending.mp3": {
+  "bytes": 168548,
+  "chunks": [
+   "maggi-tour-ending.mp3.b64.txt"
+  ],
+  "sha256": "b3cefbac39d0075cbd7fee7cb8b36eb9c725e2803a17e525f36fd2efa9a5802f"
+ },
+ "assets/pandora-tour-attitude.mp3": {
+  "bytes": 298340,
+  "chunks": [
+   "pandora-tour-attitude.mp3.b64.txt"
+  ],
+  "sha256": "297552009106e050551cce37771177dd4fb3efc3499f0283b463fced4a56a4b6"
+ },
+ "assets/pandora-tour-books.mp3": {
+  "bytes": 274148,
+  "chunks": [
+   "pandora-tour-books.mp3.b64.txt"
+  ],
+  "sha256": "6eca11b47268dcb502da55d4ec653b738c0079da014d1b6c3358585757a4d67b"
+ },
+ "assets/pandora-tour-calendar.mp3": {
+  "bytes": 253028,
+  "chunks": [
+   "pandora-tour-calendar.mp3.b64.txt"
+  ],
+  "sha256": "c5073f50101fd93b0bc46ad5c78e3379143766c69f9862663191fcd9b37576f9"
+ },
+ "assets/pandora-tour-contact.mp3": {
+  "bytes": 245348,
+  "chunks": [
+   "pandora-tour-contact.mp3.b64.txt"
+  ],
+  "sha256": "ed5c0403292a1f5f75f22fe5213ca292662624000fdc29ca4ada45f72cd1ace9"
+ },
+ "assets/pandora-tour-ending.mp3": {
+  "bytes": 218468,
+  "chunks": [
+   "pandora-tour-ending.mp3.b64.txt"
+  ],
+  "sha256": "2860e92afaaccc2f9aad99e3a58a4e94ad9fa4914b8ab518444473074706d6fe"
+ },
+ "assets/pandora-tour-fengshui.mp3": {
+  "bytes": 276452,
+  "chunks": [
+   "pandora-tour-fengshui.mp3.b64.txt"
+  ],
+  "sha256": "5a1d65df00c6d3b4639c20b6e95484bb8687d35b691853c5f8cd74bd467c358f"
+ },
+ "assets/pandora-tour-gems.mp3": {
+  "bytes": 277988,
+  "chunks": [
+   "pandora-tour-gems.mp3.b64.txt"
+  ],
+  "sha256": "f6f818619d65fc199357bb647e20f9fae0d1adeaf9d85ea9e1509ebc1ecc0251"
+ },
+ "assets/pandora-tour-home.mp3": {
+  "bytes": 268819,
+  "chunks": [
+   "pandora-tour-home.mp3.b64.txt"
+  ],
+  "sha256": "c56d36794a98a82a77ed7c18e5b6b23611360f16d5246782f7fcd379f5c29a44"
+ },
+ "assets/pandora-tour-lifepath.mp3": {
+  "bytes": 345572,
+  "chunks": [
+   "pandora-tour-lifepath.mp3.b64.txt"
+  ],
+  "sha256": "7755f532d3d5130a3da3c209e551d5885b0769c339c2fe6716c70779c6cffb7c"
+ },
+ "assets/pandora-tour-neo.mp3": {
+  "bytes": 215143,
+  "chunks": [
+   "pandora-tour-neo.mp3.b64.txt"
+  ],
+  "sha256": "639ca76d2030f1cd36fe3805f1aaa05c41bf004a22d23993ba18d11f4ca73eaf"
+ },
+ "assets/pandora-tour-numerreiki.mp3": {
+  "bytes": 277220,
+  "chunks": [
+   "pandora-tour-numerreiki.mp3.b64.txt"
+  ],
+  "sha256": "5156cf7fde8300026023be142957918a6c166f4ba5831e899cc9bd589bb2336b"
+ },
+ "assets/pandora-tour-personalday.mp3": {
+  "bytes": 249572,
+  "chunks": [
+   "pandora-tour-personalday.mp3.b64.txt"
+  ],
+  "sha256": "5826d5532e004bb2a3d186736ade0198978cacb0158f82b5b693d5bf52f6a21b"
+ },
+ "assets/pandora-tour-personalmonth.mp3": {
+  "bytes": 247652,
+  "chunks": [
+   "pandora-tour-personalmonth.mp3.b64.txt"
+  ],
+  "sha256": "16609b3c016d01acd51d3b8eddb8b8d8bf33a6935ff08d385ff3f4b63b127c89"
+ },
+ "assets/pandora-tour-personalyear.mp3": {
+  "bytes": 246500,
+  "chunks": [
+   "pandora-tour-personalyear.mp3.b64.txt"
+  ],
+  "sha256": "241a7993a791cb68a5fefabbefd7eede9bc74969b5d673e9b7c115926b2f2739"
+ },
+ "assets/pandora-tour-psyche.mp3": {
+  "bytes": 263780,
+  "chunks": [
+   "pandora-tour-psyche.mp3.b64.txt"
+  ],
+  "sha256": "9d545a4d86cf2e94ccc7b8421f1ce419b84414b85c2f7c3ceb9cc16a3269346b"
+ },
+ "assets/pandora-tour-pythagoras.mp3": {
+  "bytes": 357092,
+  "chunks": [
+   "pandora-tour-pythagoras.mp3.b64.txt"
+  ],
+  "sha256": "133c3f0d3b15456715a5ff0293f25094e444708703800770a64ef526e1e69ba2"
+ },
+ "assets/pandora-tour-realms.mp3": {
+  "bytes": 268388,
+  "chunks": [
+   "pandora-tour-realms.mp3.b64.txt"
+  ],
+  "sha256": "c59ff7146fb39821e62950bb8777a6f641105659df55d3b2002097960fb88e6c"
+ },
+ "assets/pandora-tour-reiki.mp3": {
+  "bytes": 300260,
+  "chunks": [
+   "pandora-tour-reiki.mp3.b64.txt"
+  ],
+  "sha256": "e5c00dd132b300eace7376573dee6b50c6fb0aa0357af5734fee9d3d73aef19c"
+ },
+ "assets/pandora-tour-remote.mp3": {
+  "bytes": 270692,
+  "chunks": [
+   "pandora-tour-remote.mp3.b64.txt"
+  ],
+  "sha256": "f9397cb21e692566815b8335b8c6d4d4008f1170bb741939348dded30a719f6e"
+ },
+ "assets/pandora-tour-services.mp3": {
+  "bytes": 336740,
+  "chunks": [
+   "pandora-tour-services.mp3.b64.txt"
+  ],
+  "sha256": "6879cfc6a600111c172daf6f60d130d5bc6effb553de544fe5c6bf219ce7d940"
+ },
+ "assets/pandora-tour-sources.mp3": {
+  "bytes": 265700,
+  "chunks": [
+   "pandora-tour-sources.mp3.b64.txt"
+  ],
+  "sha256": "20a32f28873690aaaae245ae6dacb1a2e53d7121490b0b20647e617d1c400eb3"
+ },
+ "assets/pandora-tour-universal.mp3": {
+  "bytes": 344420,
+  "chunks": [
+   "pandora-tour-universal.mp3.b64.txt"
+  ],
+  "sha256": "80c000cfa771130644c6ff2020f812c475882a95040fe8a4151369426e0e370d"
+ },
+ "assets/pandora-tour-whoami.mp3": {
+  "bytes": 321380,
+  "chunks": [
+   "pandora-tour-whoami.mp3.b64.txt"
+  ],
+  "sha256": "7185f76fedc4334c652d6902c346d920d3bf00c9f2df936854507b04f0df7e17"
+ },
+ "assets/water-drop.mp3": {
+  "bytes": 20106,
+  "chunks": [
+   "water-drop.mp3.b64.txt"
+  ],
+  "sha256": "43c5ac4db2eccae24b048fb597724101eb9381e968da608bef4fab196cd8fd7f"
+ },
+ "assets/welcome-patrice-professional-v2.mp3": {
+  "bytes": 495716,
+  "chunks": [
+   "welcome-patrice-professional-v2.mp3.b64.txt"
+  ],
+  "sha256": "b4d2bbd37bf3cf740112097c2c7dec0d8c09db3b1a3e95af2c496ed2baccafb0"
+ }
+}
