@@ -1,0 +1,715 @@
+{
+ "assets/asian-gong.mp3": {
+  "bytes": 92831,
+  "chunks": [
+   "asian-gong.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e80d35e8f2d4ba05e69ad283e1a2f565feb3209b1d68c092850f6b83e5ae68e9"
+ },
+ "assets/chime-entrance.mp3": {
+  "bytes": 105579,
+  "chunks": [
+   "chime-entrance.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5e9ad8fda8d74d6bc6aabf95a5a90e44d8096993edb56fc0d3b3d89903abb0b1"
+ },
+ "assets/gleam-glow.mp3": {
+  "bytes": 109236,
+  "chunks": [
+   "gleam-glow.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7f06dba7d85c42c0046f7801284a6fa995e934ccf99eec6fbcda1bcd6316d744"
+ },
+ "assets/inline-01.jpg": {
+  "bytes": 148999,
+  "chunks": [
+   "inline-01.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "78ff8ecb771ae3533148b036b3a6442d362dd9e88805cd5f72da9414ce4a6159"
+ },
+ "assets/inline-02.jpg": {
+  "bytes": 207108,
+  "chunks": [
+   "inline-02.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "6826d154ef45c8e438b349cdeeac0bf90ff2993cae727690f8d4de0a07ef669b"
+ },
+ "assets/inline-03.jpg": {
+  "bytes": 38235,
+  "chunks": [
+   "inline-03.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "edc53d1abdf2f847a2d828536b02e26378f83c041a6f992b55ff1fc704f19d27"
+ },
+ "assets/inline-04.jpg": {
+  "bytes": 50676,
+  "chunks": [
+   "inline-04.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "983d0db9dfdcc37a900b75a10323b80fa74ddda319c5ba2d057da2be3da0a895"
+ },
+ "assets/inline-05.jpg": {
+  "bytes": 102521,
+  "chunks": [
+   "inline-05.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "576da7c6460efd5a6b81ee97558ea82ed20a2ff35e053e9032436268625d0d1c"
+ },
+ "assets/inline-06.jpg": {
+  "bytes": 80385,
+  "chunks": [
+   "inline-06.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "f515afd88cb29ba7fb92c2559a8042ad68120600acd121c5524e78c40cf6cc55"
+ },
+ "assets/inline-07.webp": {
+  "bytes": 221176,
+  "chunks": [
+   "inline-07.webp.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "bab7f522a4d6c4ff2243017283cdedf087f37fd941bd9c09d1e6793cbcb20f91"
+ },
+ "assets/inline-08.jpg": {
+  "bytes": 81735,
+  "chunks": [
+   "inline-08.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "da46719f469d166e55a2fe19321df61795503f39c5e17dd2cb8ebbc81da63141"
+ },
+ "assets/inline-09.jpg": {
+  "bytes": 392486,
+  "chunks": [
+   "inline-09.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "7499b7e7f153bd6567f5a8d0f4d08f67adbd139d102777478a3426845e12be14"
+ },
+ "assets/maggi-global-life-path-1.mp3": {
+  "bytes": 63242,
+  "chunks": [
+   "maggi-global-life-path-1.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3314f1945c3440eb10c782852c1f2b72a654ca99088c7b724a6daf003d02500c"
+ },
+ "assets/maggi-global-life-path-11.mp3": {
+  "bytes": 62197,
+  "chunks": [
+   "maggi-global-life-path-11.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9ecec5995bb8afe5666d0b9c504221b059a96d4171c0874eb6f54d10e2588f98"
+ },
+ "assets/maggi-global-life-path-2.mp3": {
+  "bytes": 62197,
+  "chunks": [
+   "maggi-global-life-path-2.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4e1c3d8b73ba338b455224e327064c6bc916a2edf7397b6860b9a27c0e14f371"
+ },
+ "assets/maggi-global-life-path-22.mp3": {
+  "bytes": 64809,
+  "chunks": [
+   "maggi-global-life-path-22.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f2168768e58eb60cb1f5d4a0adefebe76bcfea34026bbd846cf72c20adf6e17b"
+ },
+ "assets/maggi-global-life-path-3.mp3": {
+  "bytes": 61675,
+  "chunks": [
+   "maggi-global-life-path-3.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f61e5088d77cc84571f7e11b312ac49f6adf21e8196e6e8eae994d92f4a87178"
+ },
+ "assets/maggi-global-life-path-33.mp3": {
+  "bytes": 62197,
+  "chunks": [
+   "maggi-global-life-path-33.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6a040f2d5b64110c8389d659096e045053521c175a63106dec7b434babde104b"
+ },
+ "assets/maggi-global-life-path-4.mp3": {
+  "bytes": 69511,
+  "chunks": [
+   "maggi-global-life-path-4.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2542dadd83c10fe3d0463729cb68b8a0e540dfa0c05910b69bcf170ec8cfe684"
+ },
+ "assets/maggi-global-life-path-5.mp3": {
+  "bytes": 56973,
+  "chunks": [
+   "maggi-global-life-path-5.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "15ba4b3cd1e96e7491b6e50efc489a097be588d131db641d7472deae875f3a85"
+ },
+ "assets/maggi-global-life-path-6.mp3": {
+  "bytes": 67422,
+  "chunks": [
+   "maggi-global-life-path-6.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2c117a5e4268fb86608c3396144e9838a1e15b373943e161e7445172750c220a"
+ },
+ "assets/maggi-global-life-path-7.mp3": {
+  "bytes": 58540,
+  "chunks": [
+   "maggi-global-life-path-7.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "17cfe0902308f7d45e16dae65c278ae78cc08dc8a4fe65773699e91cfb1ab004"
+ },
+ "assets/maggi-global-life-path-8.mp3": {
+  "bytes": 57495,
+  "chunks": [
+   "maggi-global-life-path-8.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "702b573a19e3c3ada5bf4ec9d7983d340b0ee1e54f8d132a872b2fc00c76d6e4"
+ },
+ "assets/maggi-global-life-path-9.mp3": {
+  "bytes": 61675,
+  "chunks": [
+   "maggi-global-life-path-9.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5bbfa9c41d8d790a5f4b509fe31b52812fb05b7a5dcc81c2effb0cd4e5768557"
+ },
+ "assets/maggi-happy-friday-seeker.mp3": {
+  "bytes": 28760,
+  "chunks": [
+   "maggi-happy-friday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4374a3bf1512a2a40d82fe4dca4361db9a504133f901da98b5193dedeba84b68"
+ },
+ "assets/maggi-happy-monday-seeker.mp3": {
+  "bytes": 32940,
+  "chunks": [
+   "maggi-happy-monday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5ddb14bea120152dfdfb7a9459687cf1bc9fdc90b7387438b2e5e78e90ac458d"
+ },
+ "assets/maggi-happy-saturday-seeker.mp3": {
+  "bytes": 34507,
+  "chunks": [
+   "maggi-happy-saturday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "22ac6d0e04965722920d94d3e341c14c1019c689dc773aca4d8caaf4e840142e"
+ },
+ "assets/maggi-happy-sunday-seeker.mp3": {
+  "bytes": 29805,
+  "chunks": [
+   "maggi-happy-sunday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1ca5d53f9fcd74873493f1b81a03560dde6cef92e326021b5f06449564fa3cc8"
+ },
+ "assets/maggi-happy-thursday-seeker.mp3": {
+  "bytes": 36075,
+  "chunks": [
+   "maggi-happy-thursday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8af371c8df777944684412b3311ccdf1e74154033a6797152a8b2744dbdb6ad8"
+ },
+ "assets/maggi-happy-tuesday-seeker.mp3": {
+  "bytes": 39732,
+  "chunks": [
+   "maggi-happy-tuesday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fe026279a11c84e9c5e34553d6d21a6354f632a0c0f47e3267fb005a41b5bc24"
+ },
+ "assets/maggi-happy-wednesday-seeker.mp3": {
+  "bytes": 36597,
+  "chunks": [
+   "maggi-happy-wednesday-seeker.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f617b7a011781e80aecd1a338ab85bc6524cc6b08786a3e2c7e3ab14d8b5f86f"
+ },
+ "assets/maggi-observer-mediator-1.mp3": {
+  "bytes": 89364,
+  "chunks": [
+   "maggi-observer-mediator-1.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6e18ef978fd2f26a0d10e1d2a37984f0d948e073f86a378a838e2def8c53da39"
+ },
+ "assets/maggi-observer-mediator-11.mp3": {
+  "bytes": 90932,
+  "chunks": [
+   "maggi-observer-mediator-11.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8685899c035b7be419fdf00c4f5b58a4df96899109b48964ddedff2ed5f908b2"
+ },
+ "assets/maggi-observer-mediator-2.mp3": {
+  "bytes": 98769,
+  "chunks": [
+   "maggi-observer-mediator-2.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "363562879a0644a64d150f7c2fb37782ebeaa89473e4686090d638d80b6f2530"
+ },
+ "assets/maggi-observer-mediator-3.mp3": {
+  "bytes": 80483,
+  "chunks": [
+   "maggi-observer-mediator-3.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "82266bac14f0cf7603600b6c22a2475423a547cb9f9a099717d7308641b4dc4b"
+ },
+ "assets/maggi-observer-mediator-4.mp3": {
+  "bytes": 88320,
+  "chunks": [
+   "maggi-observer-mediator-4.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "14d1e38ba5aaee5ef2dd2805d8388d8ea2f505d03703faa9e8916eb58497a85d"
+ },
+ "assets/maggi-observer-mediator-5.mp3": {
+  "bytes": 78915,
+  "chunks": [
+   "maggi-observer-mediator-5.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "33380ab255178b52e151d351f7658847ae2811709785eeb723e484c32ff3b74b"
+ },
+ "assets/maggi-observer-mediator-6.mp3": {
+  "bytes": 89887,
+  "chunks": [
+   "maggi-observer-mediator-6.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "100e7649a45055f1d88f84581fe3b15c8fa5098108045683788082a0138338a3"
+ },
+ "assets/maggi-observer-mediator-7.mp3": {
+  "bytes": 76303,
+  "chunks": [
+   "maggi-observer-mediator-7.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8b4c9ea4e45dbb747e0e26e2034579f1a297e4cfc3234f6f3c8d1bb52ec8b922"
+ },
+ "assets/maggi-observer-mediator-8.mp3": {
+  "bytes": 78915,
+  "chunks": [
+   "maggi-observer-mediator-8.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "26c54cb9ab93d8f3c6d1689f48f19583455122f7bca79030db5ed1196603c5fd"
+ },
+ "assets/maggi-observer-mediator-9.mp3": {
+  "bytes": 77348,
+  "chunks": [
+   "maggi-observer-mediator-9.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "647a100a39cc6768a1e696cfad26b97e774682276c3af4e6b3f9e88f0ab2f0be"
+ },
+ "assets/maggi-room-attitude.mp3": {
+  "bytes": 279013,
+  "chunks": [
+   "maggi-room-attitude.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "04ab82b8114f99bebaf4d5ae516de1d97ca8d8091fe2f236466eef3f419a455f"
+ },
+ "assets/maggi-room-books.mp3": {
+  "bytes": 180793,
+  "chunks": [
+   "maggi-room-books.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "284f8f65445c518d3fc9451ebb4a6543d8e615075b98629f3bb5cc3e34969dcf"
+ },
+ "assets/maggi-room-calendar.mp3": {
+  "bytes": 272744,
+  "chunks": [
+   "maggi-room-calendar.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "184a82c9a75f81d91d590ccd5e39b3f67fe06256a2cfa71910933509b96c55a6"
+ },
+ "assets/maggi-room-contact.mp3": {
+  "bytes": 235128,
+  "chunks": [
+   "maggi-room-contact.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e43e5338883c216c5a8c459b5d6e47527bca78ee431893f01949fba426d73154"
+ },
+ "assets/maggi-room-fengshui.mp3": {
+  "bytes": 226246,
+  "chunks": [
+   "maggi-room-fengshui.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "d8f415e952b3af21ac4676133247f2e9550583a028382da31b93098f9660a94f"
+ },
+ "assets/maggi-room-gems.mp3": {
+  "bytes": 270132,
+  "chunks": [
+   "maggi-room-gems.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5e4c72157d1850eaf14aabdb0edc15cac48ef3890b4291ffca2fd3b665e2a07e"
+ },
+ "assets/maggi-room-lifepath.mp3": {
+  "bytes": 300956,
+  "chunks": [
+   "maggi-room-lifepath.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7922cb70751723392e777761cba26491b10b425f42df549fd557cb8a7355a776"
+ },
+ "assets/maggi-room-neo.mp3": {
+  "bytes": 246622,
+  "chunks": [
+   "maggi-room-neo.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "93d149db6ed7827d8377341f8d110c7456c8ab6f24edbb1e35f554e6d8079085"
+ },
+ "assets/maggi-room-numerreiki.mp3": {
+  "bytes": 242964,
+  "chunks": [
+   "maggi-room-numerreiki.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9053bd5f24ce2c0982c25bfbd207574799c7f0c047691cc43ae67b1b41246288"
+ },
+ "assets/maggi-room-personalday.mp3": {
+  "bytes": 239307,
+  "chunks": [
+   "maggi-room-personalday.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "142ba067b4b1e3bb35db9cc3e443bf95d808f4a4352cef67d1193b35851552de"
+ },
+ "assets/maggi-room-personalmonth.mp3": {
+  "bytes": 169822,
+  "chunks": [
+   "maggi-room-personalmonth.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "75d21ffb4b2e45584bc03e7b7b96eee65057e1994831e61d3f9e9bcbab0d646c"
+ },
+ "assets/maggi-room-personalyear.mp3": {
+  "bytes": 261773,
+  "chunks": [
+   "maggi-room-personalyear.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "86d51233e4be4f74df6ca13ebcf0eaf35c2e6666a7929fd8044906b33eef65ec"
+ },
+ "assets/maggi-room-psyche.mp3": {
+  "bytes": 248189,
+  "chunks": [
+   "maggi-room-psyche.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "0840c4c360db7d0a34679505d80ca0974e08361b82121da5b4e0632369333fa9"
+ },
+ "assets/maggi-room-pythagoras.mp3": {
+  "bytes": 286328,
+  "chunks": [
+   "maggi-room-pythagoras.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "61a1ec61020a012c14cbfc2dd9459f2af289ebe109986ab34f8feac423e157a2"
+ },
+ "assets/maggi-room-realms.mp3": {
+  "bytes": 222589,
+  "chunks": [
+   "maggi-room-realms.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b4cb9ad367d72f3f58eef043f3df979b6a9dff36c2ffcca01bcd0f1faaf38210"
+ },
+ "assets/maggi-room-reiki.mp3": {
+  "bytes": 325511,
+  "chunks": [
+   "maggi-room-reiki.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "d8439c115f223151c92cb8d8fe00e2ff492f01dc0ecea5fb300c58f6b4fe42e1"
+ },
+ "assets/maggi-room-remote.mp3": {
+  "bytes": 266475,
+  "chunks": [
+   "maggi-room-remote.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1528519788fbf2afd326f9d201d41be1dee9be08bc1466399c5059cb709975ec"
+ },
+ "assets/maggi-room-services.mp3": {
+  "bytes": 283715,
+  "chunks": [
+   "maggi-room-services.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "59f2fe7a1a77265434d6635850df5f7861ff6d16eff4eeca34570f333f72e6ec"
+ },
+ "assets/maggi-room-sources.mp3": {
+  "bytes": 188107,
+  "chunks": [
+   "maggi-room-sources.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "bf21eac40fd55c40d4d141b0ec8d081e9e58a1e4586398df509f32ca0faddaad"
+ },
+ "assets/maggi-room-universal.mp3": {
+  "bytes": 238262,
+  "chunks": [
+   "maggi-room-universal.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "797c0a4c47d5e0b680d557ea1d091ee015eea41f8ea274fd9e58d70b5e427c7e"
+ },
+ "assets/maggi-room-whoami.mp3": {
+  "bytes": 292597,
+  "chunks": [
+   "maggi-room-whoami.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4a5225b3816a11aa85993f7241a00730104c079e511dc935fc8d411f1961af75"
+ },
+ "assets/matrix-sound.mp3": {
+  "bytes": 61171,
+  "chunks": [
+   "matrix-sound.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "dd889c904c04731034566c9a27f745727fde5207faad132c840159c47f2fa56b"
+ },
+ "assets/oud-quiet-iftar.mp3": {
+  "bytes": 1656826,
+  "chunks": [
+   "oud-quiet-iftar.mp3.000.b64.txt",
+   "oud-quiet-iftar.mp3.001.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "648f94e4f179503484afc20e9f6a64627db1445e6bdcddd383c11126e2c81b87"
+ },
+ "assets/pandora-tour-attitude.mp3": {
+  "bytes": 116532,
+  "chunks": [
+   "pandora-tour-attitude.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "584941a8ec0d519601c2b7f385e82ca66feb0ae0ba31faf24854ddf7daca06e1"
+ },
+ "assets/pandora-tour-books.mp3": {
+  "bytes": 98246,
+  "chunks": [
+   "pandora-tour-books.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2cc262a570c09bacfa98ca2b352550f8c590eed766a3032dba018ac9cc857d3b"
+ },
+ "assets/pandora-tour-calendar.mp3": {
+  "bytes": 111830,
+  "chunks": [
+   "pandora-tour-calendar.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b63ab6bfd1f0135dc79a72e450b041491fbd545e6d09cfd3de45650b167fa87d"
+ },
+ "assets/pandora-tour-contact.mp3": {
+  "bytes": 126981,
+  "chunks": [
+   "pandora-tour-contact.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6920bf73c63f234b9952b6ccee8a9113802f003809b0b8c866f68f0ece993f3b"
+ },
+ "assets/pandora-tour-ending.mp3": {
+  "bytes": 185495,
+  "chunks": [
+   "pandora-tour-ending.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b32c2ce38cd65cae718e31652ec21f9a77e23cfd6ccd4cb122429c10c7a73c58"
+ },
+ "assets/pandora-tour-fengshui.mp3": {
+  "bytes": 110262,
+  "chunks": [
+   "pandora-tour-fengshui.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4be62ad13f9444f08446158c94edc0f835aa9082f11784e1c974d348a6726558"
+ },
+ "assets/pandora-tour-gems.mp3": {
+  "bytes": 137430,
+  "chunks": [
+   "pandora-tour-gems.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e858f25950e40549fd2cf6ce2724b382827fc458fbe3eb5d70589fb7f7c9a35c"
+ },
+ "assets/pandora-tour-home.mp3": {
+  "bytes": 263340,
+  "chunks": [
+   "pandora-tour-home.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c014a00e48bfe9e95309f92e8d7d7c6a5f3f475fd10ef4e078eb1f0626c3e5ac"
+ },
+ "assets/pandora-tour-lifepath.mp3": {
+  "bytes": 126981,
+  "chunks": [
+   "pandora-tour-lifepath.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "12f325fbad6c01af370cd55c1790fd9dbfcec2e058a3546092f46632ba8195d2"
+ },
+ "assets/pandora-tour-neo.mp3": {
+  "bytes": 119144,
+  "chunks": [
+   "pandora-tour-neo.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "69ed2a12d0113bc5a24c55860fba1385d3935d39ddd74d0e8cdd339caf9e7db7"
+ },
+ "assets/pandora-tour-numerreiki.mp3": {
+  "bytes": 138475,
+  "chunks": [
+   "pandora-tour-numerreiki.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e2ecf14a76596f0a95a7085b550dd6edbc863c64702d7ba96779206a71914f82"
+ },
+ "assets/pandora-tour-personalday.mp3": {
+  "bytes": 120189,
+  "chunks": [
+   "pandora-tour-personalday.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "744b70daf3b2c897a67b28f27d6bd25b2939a9d8ee2a6c7f1939db6d4e1d3f72"
+ },
+ "assets/pandora-tour-personalmonth.mp3": {
+  "bytes": 95111,
+  "chunks": [
+   "pandora-tour-personalmonth.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9aaba5d12044e3a5c050a3ce97bf85675da0d822c6075f3c5a7e60e8fdc90760"
+ },
+ "assets/pandora-tour-personalyear.mp3": {
+  "bytes": 103993,
+  "chunks": [
+   "pandora-tour-personalyear.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "74b02e81db8d905781c8258ee794f4413b7c912ef85e1cbf713bb85018ce3a85"
+ },
+ "assets/pandora-tour-psyche.mp3": {
+  "bytes": 111307,
+  "chunks": [
+   "pandora-tour-psyche.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2afe9ac15ef4944e95be0f96f120c09e6903a1296d44bedf8bf1b81b22fd09eb"
+ },
+ "assets/pandora-tour-pythagoras.mp3": {
+  "bytes": 210573,
+  "chunks": [
+   "pandora-tour-pythagoras.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5bf4ff8acae6a6b0d432b292b4b2ff472c378bfe3ea8b244b5d48a83f0880f16"
+ },
+ "assets/pandora-tour-realms.mp3": {
+  "bytes": 188630,
+  "chunks": [
+   "pandora-tour-realms.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4a7d573a5412dde5a675019f1e83fa3e6cb522fda7214f22e17e4e109e078aa3"
+ },
+ "assets/pandora-tour-reiki.mp3": {
+  "bytes": 223111,
+  "chunks": [
+   "pandora-tour-reiki.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "766852f27520daa83660540f9d6adc7938e259e622aa149efa769cfd7b77125d"
+ },
+ "assets/pandora-tour-remote.mp3": {
+  "bytes": 161462,
+  "chunks": [
+   "pandora-tour-remote.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a770ba8cc67130904bc8088d7a467d9afba9fd1b90d69b48bad24b52b2bdf90c"
+ },
+ "assets/pandora-tour-services.mp3": {
+  "bytes": 202213,
+  "chunks": [
+   "pandora-tour-services.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "102054b60749028c52ac3ca9e91dca1120eb417b4845515e48999fbadfd8d096"
+ },
+ "assets/pandora-tour-sources.mp3": {
+  "bytes": 138475,
+  "chunks": [
+   "pandora-tour-sources.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "265402a2d76bb68dc28d2478cd6f11ef5f25a305a488ead56ecafd2ceb09413f"
+ },
+ "assets/pandora-tour-universal.mp3": {
+  "bytes": 123324,
+  "chunks": [
+   "pandora-tour-universal.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "d706bb11fc9434e9d4f07ae0b0b4e1448bdd43f135d24c60572e391bf6fb01c2"
+ },
+ "assets/pandora-tour-whoami.mp3": {
+  "bytes": 143177,
+  "chunks": [
+   "pandora-tour-whoami.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9cc995ffe1e4a0a3987f1e6f71c6101086465d93b14a309de1c2e480a3d39958"
+ },
+ "assets/water-drop.mp3": {
+  "bytes": 24600,
+  "chunks": [
+   "water-drop.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a876e5d822fe99f1b79a20b48d0c0126e06b26e1cd9bc26572cc1702e043854e"
+ },
+ "assets/welcome-sabina.mp3": {
+  "bytes": 913789,
+  "chunks": [
+   "welcome-sabina.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c644b4c2f6d0b04e4043aa6a9c90e5579db20fb158a3254698fbf5f553433f79"
+ }
+}
