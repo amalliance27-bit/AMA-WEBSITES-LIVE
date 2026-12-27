@@ -230,6 +230,15 @@
   ],
   "sha256": "b3cefbac39d0075cbd7fee7cb8b36eb9c725e2803a17e525f36fd2efa9a5802f"
  },
+ "assets/oud-quiet-iftar.mp3": {
+  "bytes": 1656826,
+  "chunks": [
+   "oud-quiet-iftar.mp3.b64-0.txt",
+   "oud-quiet-iftar.mp3.b64-1.txt",
+   "oud-quiet-iftar.mp3.b64-2.txt"
+  ],
+  "sha256": "648f94e4f179503484afc20e9f6a64627db1445e6bdcddd383c11126e2c81b87"
+ },
  "assets/pandora-tour-attitude.mp3": {
   "bytes": 298340,
   "chunks": [
