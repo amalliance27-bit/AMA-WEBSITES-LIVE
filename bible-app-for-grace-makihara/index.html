@@ -40,7 +40,7 @@
     }
     return origFetch(input,init);
   };
-  ["assets/chime-5-gleam-glow.mp3","assets/chime-clean.mp3",
+  ["assets/broadway-building-wide.jpg","assets/chime-5-gleam-glow.mp3","assets/chime-clean.mp3",
    "assets/film-last-frame.jpg","assets/hero.webp","assets/gift-wrapped.jpg"]
    .forEach(function(p){window.amaAsset(p).catch(function(){});});
   function isAsset(v){return typeof v==="string"&&v.indexOf("assets/")===0;}
@@ -1173,6 +1173,7 @@ img,video,iframe{max-width:100%}
    start a line. */
 .pagehead h2{word-break:keep-all}
 html[lang="ja"] body{line-break:strict}
+.thumb-main{color:transparent;font-size:0}
 </style>
 </head>
 <body>
@@ -5553,7 +5554,7 @@ html,body{background:linear-gradient(180deg,#f2e7d0,#e8d9b8)}
 <div id="xmasStage" class="on" aria-label="AMA Christmas present for Grace">
 <div id="stage">
   <section class="scene on" id="thumbScene" role="button" tabindex="0" aria-label="Broadway Pentecostal, 2700 East Broadway, Vancouver, BC V5M 1Y8. Press to open your gift">
-    <div class="thumb-pic"><img class="thumb-main" data-ama-src="assets/broadway-building-wide.jpg" alt="Broadway Pentecostal Church building in Vancouver, the whole front wide across the picture, with its cross on the roof and no people"></div>
+    <div class="thumb-pic"><img class="thumb-main" data-ama-src="assets/broadway-building-wide.jpg" alt="" aria-hidden="true"></div>
     <div class="thumb-band" data-nolang="1">
       <div class="thumb-church">Broadway Pentecostal</div>
       <div class="thumb-address">2700 East Broadway, Vancouver, BC V5M 1Y8</div>

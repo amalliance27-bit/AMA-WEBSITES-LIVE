@@ -43,12 +43,12 @@
   "sha256": "314f8ed0b4a4b0552221f559307fcb768b3ce6b07e0d11cd5f37223747f8b4a3"
  },
  "assets/broadway-building-wide.jpg": {
-  "bytes": 386773,
+  "bytes": 71298,
   "chunks": [
    "broadway-building-wide.jpg.b64.txt"
   ],
   "mime": "image/jpeg",
-  "sha256": "3c8b4ee8d46eff735a05dfd81048703a0b5014c63bba48994f68cc362e2ab556"
+  "sha256": "336e633405af2e86964ae81a9aedf2b3b96f0152cb5af6b1456c5f90ed370a7b"
  },
  "assets/broadway-cityreach.jpg": {
   "bytes": 115662,
