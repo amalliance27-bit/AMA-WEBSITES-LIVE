@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" type="image/png" sizes="192x192" href="assets/mojiba-icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/mojiba-icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/mojiba-icon-180.png">
+<meta property="og:title" content="AMA Christmas Present — The Bible"><meta property="og:description" content="Cockpit Country, Trelawny, Jamaica. Touch your gift to open it."><meta property="og:url" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/">
+<meta property="og:image" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/assets/mojiba-link-card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cockpit Country Church, Trelawny, Jamaica."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/assets/mojiba-link-card.jpg"><title>BIBLE App for Mojiba Maccabees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<!-- Only the first screen preloads, so the church picture
+     opens fast on a phone; every later splash picture loads
+     behind it instead of fighting it for the connection. -->
+<link rel="preload" as="image" href="assets/cockpit-church.jpg" fetchpriority="high">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0d0704;color:#f7ead2;font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}button{cursor:pointer}
+/* Every touch answers at once on a phone: no double-tap
+   zoom delay holding a splash press back. */
+.screen,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;transition:transform .9s ease,opacity .6s ease}
+.screen.gone{display:none}
+#scrAma{z-index:60;background:radial-gradient(circle at 50% 35%,#4a2a12,#120803 70%)}
+#scrAma.down{transform:translateY(100%)}
+.ama{font-family:Marcellus,serif;font-size:clamp(72px,20vw,130px);font-weight:800;letter-spacing:.08em;color:#e8b64c;margin:0;line-height:1}
+.alliance{font-family:Marcellus,serif;font-size:clamp(24px,6.5vw,42px);letter-spacing:.12em;color:#fff;margin:16px 0}
+#scrPlace{z-index:55;padding:0;justify-content:flex-end;background:url(assets/cockpit-country.jpg) center/cover}
+.placeShade{width:100%;padding:120px 24px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,rgba(10,5,2,.88) 55%);text-align:center}
+.forName{font-family:Marcellus,serif;letter-spacing:.22em;font-size:clamp(26px,7vw,38px);color:#fff;margin:0 0 6px}
+.gift{font-size:130px;line-height:1.1;background:none;border:0;padding:0}.gift span{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.gift span{animation:none}html{scroll-behavior:auto}.screen{transition:none}}
+.tapLine{font-size:28px;color:#f7ead2;margin:6px 0 0}
+.creditSmall{font-size:20px;color:#d8bd8a;margin:14px 0 0}
+#scrGreet{z-index:54;background:linear-gradient(rgba(10,5,2,.45),rgba(10,5,2,.78)),url(assets/cockpit-country.jpg) center/cover}
+.greetLine{font-family:Marcellus,serif;font-size:clamp(26px,7vw,30px);white-space:nowrap;font-weight:800;color:#fff;margin:0;line-height:1.1;text-shadow:0 4px 24px #000}
+.greetName{font-family:Marcellus,serif;font-size:clamp(26px,7vw,30px);letter-spacing:.24em;color:#e8b64c;margin:22px 0 10px;text-shadow:0 4px 24px #000}
+.goldbtn{background:linear-gradient(180deg,#f0c35c,#b97e1e);color:#1c0f02;border:0;border-radius:999px;padding:18px 44px;font-size:28px;font-weight:700;min-height:64px;box-shadow:0 8px 30px #0008}
+#scrCover{z-index:52;padding:0;justify-content:flex-end;background:#0d0704}
+#scrCover img.coverArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coverText{position:relative;width:100%;padding:110px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,#0d0704 76%);text-align:center}
+h1{font-family:Marcellus,serif;font-size:clamp(60px,17vw,130px);margin:0;color:#fff;letter-spacing:.06em;line-height:.95;text-shadow:0 4px 24px #000}
+.sub{font-size:clamp(26px,6vw,38px);color:#e8b64c;margin:10px 0 4px}
+.footerName{font-family:Marcellus,serif;letter-spacing:.22em;font-size:clamp(26px,6.5vw,38px);color:#fff;margin:8px 0 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px;gap:10px;flex-wrap:wrap}
+.topbar b{font-family:Marcellus,serif;letter-spacing:.15em;font-size:24px;color:#e8b64c}
+.topBtns{display:flex;gap:10px;flex-wrap:wrap}
+.sound{background:none;border:1px solid #a87324;color:#f7ead2;border-radius:999px;padding:10px 18px;font-size:21px;min-height:48px;white-space:nowrap}
+#qaBtn{position:fixed;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;display:none;width:52px;height:52px;border-radius:50%;background:#2c1705;color:#e8b64c;border:2px solid #a87324;font-family:Marcellus,serif;font-size:24px;font-weight:800;place-items:center;box-shadow:0 6px 18px #0009}
+#qaBtn.on{display:grid}
+.goodDay{font-family:Marcellus,serif;font-size:clamp(38px,9vw,56px);color:#fff;margin:18px 0 4px;text-align:center;line-height:1.15;letter-spacing:.06em}
+.goodSub{text-align:center;color:#e8b64c;font-size:28px;margin:0 0 8px}
+.doors{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0}
+@media(min-width:700px){.doors{grid-template-columns:1fr 1fr}}
+.door{border:1px solid #a87324;border-radius:24px;padding:28px 18px;min-height:112px;font-size:clamp(30px,7.5vw,38px);line-height:1.25;font-weight:700;color:#fff;text-align:center;overflow-wrap:break-word}
+.door small{display:block;font-size:20px;font-weight:500;color:#f3ddb2;margin-top:6px}
+.dGold{background:linear-gradient(160deg,#6b3b0e,#2c1705)}.dGreen{background:linear-gradient(160deg,#14532d,#071f12)}.dRed{background:linear-gradient(160deg,#7f1d1d,#2b0707)}.dPlum{background:linear-gradient(160deg,#4a2545,#1d0a1a)}
+.roomPage{display:none}.roomPage.open{display:block}
+.card{background:linear-gradient(180deg,#241407,#180d05);border:1px solid #8a5a1d;border-radius:26px;padding:26px;margin:24px 0;box-shadow:0 14px 40px #0007}
+h2{font-family:Marcellus,serif;font-size:clamp(34px,8vw,52px);margin:0 0 14px;color:#e8b64c;line-height:1.1}
+h3{font-size:30px;margin:22px 0 10px;color:#fff}
+.verse{font-size:clamp(28px,6vw,40px);line-height:1.4;color:#fff}
+.ref{color:#e8b64c;font-size:26px}
+.homeBtn{display:block;background:none;border:0;color:#f7ead2;padding:12px 4px;font-family:Marcellus,Georgia,serif;font-size:26px;min-height:52px;margin:14px 0;text-align:left}
+.rooms{display:grid;gap:16px}@media(min-width:700px){.rooms{grid-template-columns:1fr 1fr}}
+.room{background:#1d1006;border:1px solid #6b4515;border-radius:24px;padding:24px;text-align:left;color:#f7ead2;width:100%}
+.room b{font-size:32px;color:#fff;display:block}.room span{font-size:22px;color:#e9d3a8}
+.qaRow{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:#1d1006;border:1px solid #6b4515;border-radius:24px;padding:20px;color:#f7ead2;margin:0 0 14px}
+.qaDot{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f7ead2,#d9a441 65%,#a97a1f);border:2px solid #fff8ea;color:#3a2405;font-family:Marcellus,serif;font-size:28px;font-weight:800}
+.qaRow b{font-size:30px;color:#fff;display:block}.qaRow>span:last-child>span{font-size:21px;color:#e9d3a8}
+.search{width:100%;padding:18px 20px;border-radius:18px;border:2px solid #a87324;background:#fff8ea;color:#241407;font-size:26px;min-height:64px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.filters button{background:#2c1a08;color:#f7ead2;border:1px solid #a87324;border-radius:999px;padding:12px 20px;font-size:23px;min-height:52px}
+.filters button.on{background:#e8b64c;color:#1c0f02;font-weight:700}
+.books{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.books{grid-template-columns:1fr 1fr}}
+.book{background:#fff8ea;color:#241407;border:0;border-radius:18px;padding:18px 20px;text-align:left;font-size:27px;font-weight:700;min-height:72px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.book span{font-size:20px;color:#8a5a1d;font-weight:500;text-align:right}
+.book.star{background:linear-gradient(160deg,#f0c35c,#c98f2a)}
+.reading{background:#fff8ea;color:#241407;border-radius:26px;padding:28px;margin:24px 0}
+.reading h2{color:#6b3b0e}.reading .big{font-size:30px}
+.quiz button{display:block;width:100%;margin:12px 0;padding:18px;border-radius:18px;border:1px solid #a87324;background:#2c1a08;color:#fff;font-size:26px;text-align:left;min-height:64px}
+.quiz button.right{background:#14532d}.quiz button.wrong{background:#7f1d1d}
+.coins{font-size:30px;color:#e8b64c;font-weight:700}
+.sponsors{text-align:center;color:#c9a86a;font-size:21px;margin-top:40px}
+.roomimg{width:100%;border-radius:20px;display:block;aspect-ratio:4/3;object-fit:cover;margin:14px 0}
+.credit{font-size:20px;color:var(--soft);margin-top:8px}
+video{width:100%;border-radius:20px;background:#000;margin:14px 0}
+.drum{font-size:90px;background:none;border:0;width:100%}
+.outLink{display:block;text-align:center;background:linear-gradient(180deg,#f0c35c,#b97e1e);color:#1c0f02;border-radius:999px;padding:18px 24px;font-size:27px;font-weight:700;text-decoration:none;margin:18px 0;min-height:64px}
+.coverBtn{display:block;width:100%;text-align:left;background:#1d1006;border:1px solid #6b4515;border-radius:20px;padding:18px 22px;color:#fff;font-size:27px;font-weight:700;margin:0 0 12px;min-height:64px}
+
+/* Mojiba: gift, film, words, clean cover */
+#scrGift,#scrFilm{padding:0;background:#0d0704}
+.sceneBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* FOR MOJIBA / Touch your gift: brought higher and shrunk
+   smaller than the other gifts — near the top, clear of
+   the notch, name small in gold, Touch your gift bold
+   under it, gently pulsing. */
+.touchWords{position:absolute;left:0;right:0;top:max(6.5%,calc(20px + env(safe-area-inset-top,0px)));text-align:center;z-index:6;padding:0 5%}
+.touchWords .for{font-family:Marcellus,serif;font-size:clamp(22px,6.4vw,40px);letter-spacing:.2em;margin:0 0 0 .2em;color:#e8b64c;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.touchWords .touch{margin:10px 0 0;font-size:clamp(27px,7.8vw,46px);font-weight:bold;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.9);animation:pulseWords 2.2s ease-in-out infinite}
+@keyframes pulseWords{0%,100%{opacity:.82}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.touchWords .touch{animation:none}}
+#giftSceneBtn{position:absolute;inset:0;z-index:7;background:none;border:0;width:100%;height:100%}
+.filmLayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 7s ease;transform:scale(1.02)}
+.filmLayer.on{opacity:1;transform:scale(1.1)}
+#scrGreet{padding:0;justify-content:flex-start}
+.words{position:relative;z-index:6;width:100%;text-align:center;padding:calc(5.5vh + max(env(safe-area-inset-top,0px),0px)) 22px 26px;background:linear-gradient(rgba(10,5,2,.62),transparent)}
+.amaBottom{margin-top:auto;padding:26px 22px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,rgba(10,5,2,.68))}
+.brought{font-size:clamp(26px,6.5vw,36px);color:#fff;margin:0;text-shadow:0 4px 24px #000}
+.hero{position:relative;border-radius:26px;overflow:hidden;margin:14px 0 6px;border:1px solid #a87324}
+.hero img{width:100%;display:block;aspect-ratio:4/3.4;object-fit:cover;object-position:center 30%}
+.heroShade{position:absolute;inset:0 0 auto 0;padding:26px 18px 90px;background:linear-gradient(180deg,rgba(10,5,2,.55),transparent);text-align:center;pointer-events:none}
+.heroShade .heroTitle{font-family:Marcellus,serif;font-size:clamp(34px,10vw,84px);white-space:nowrap;font-weight:800;letter-spacing:.06em;color:#fff;margin:0;line-height:1;text-shadow:0 4px 24px #000}
+.heroShade .heroSub{font-size:clamp(20px,4.8vw,32px);white-space:nowrap;color:#e8b64c;margin:8px 0 0}
+.daterow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 2px 0}
+.daterow .greet{font-family:Marcellus,serif;font-size:clamp(26px,7vw,30px);font-weight:800;letter-spacing:.05em;color:#fff;line-height:1.1}
+.daterow .datetime{font-size:24px;color:#e8b64c;text-align:right}
+.welcomeHome{text-align:left;font-size:clamp(30px,7.5vw,42px);color:#fff;margin:14px 0 2px}
+.welcomeHome [data-t="welcomeHome"]::first-letter{font-weight:800}
+.daily{background:linear-gradient(180deg,#241407,#180d05);border:1px solid #a87324;border-radius:26px;padding:26px;margin:22px 0;box-shadow:0 14px 40px #0007}
+.daily .label{display:block;font-family:Marcellus,serif;letter-spacing:.1em;font-size:clamp(26px,6.5vw,34px);color:#e8b64c;margin:0 0 12px}
+.voiceNote{font-size:22px;color:#f3ddb2;text-align:center;margin:18px 6px 0}
+.foot{text-align:center;color:#c9a86a;font-size:23px;margin:36px 0 8px;line-height:1.6}
+.foot .amaFoot{font-family:Marcellus,serif;letter-spacing:.2em;font-size:30px;color:#e8b64c;display:block}
+.creditsLine{text-align:center;font-size:34px;color:#fff;margin:6px 0}
+.creditsLine b{color:#e8b64c;font-size:44px}
+.pressLine{text-align:center;font-size:28px;color:#f3ddb2;margin:10px 0}
+#quizNext{display:none;width:100%;background:linear-gradient(180deg,#f0c35c,#b97e1e);color:#1c0f02;border:0;border-radius:999px;padding:18px;font-size:28px;font-weight:700;min-height:64px;margin:16px 0 4px}
+@media(prefers-reduced-motion:reduce){.filmLayer{transition:none;transform:none}}
+/* Outside thumbnail, wide and consistent like every gift:
+   the Cockpit Country Church picture wide across the whole
+   space, edge to edge, matching the title, no snow and no
+   gift in front of it, short cream band below in the same
+   fonts, church title once and the place under it, no
+   repeat. English only outside. Touch it: ripple rings and
+   the Gleam gong, seen and heard, then the gift. */
+#scrThumb{z-index:56;padding:0;justify-content:flex-start;background:#0d0704;color:#fff;cursor:pointer;overflow:hidden;font-family:Marcellus,Georgia,serif;text-align:center}
+#scrThumb .thumb-pic{position:absolute;inset:0;overflow:hidden}
+#scrThumb .thumb-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+#scrThumb .thumb-band{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:30px 22px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,rgba(10,5,2,.55) 42%,rgba(10,5,2,.88) 78%);text-shadow:0 3px 20px #000}
+#scrThumb .thumb-for{font-size:clamp(40px,11vw,68px);font-weight:bold;letter-spacing:.06em;line-height:1.15;text-wrap:balance}
+#scrThumb .thumb-place{font-size:clamp(23px,5.8vw,36px);line-height:1.35;text-wrap:balance}
+#scrThumb .thumb-touch{font-size:clamp(21px,5.2vw,30px);line-height:1.35;color:#f3ddb2;text-wrap:balance}
+#scrThumb .thumb-address{margin-top:6px;font-size:clamp(20px,5vw,28px);line-height:1.4;color:#fff;text-wrap:balance}
+.thumb-ripple{position:absolute;z-index:9;width:16px;height:16px;opacity:0;border-radius:50%;pointer-events:none;border:3px solid rgba(255,233,168,.95);box-shadow:0 0 0 2px rgba(20,101,92,.35),inset 0 0 0 2px rgba(255,233,168,.5);background:radial-gradient(circle,rgba(255,233,168,.28),transparent 70%);transform:translate(-50%,-50%);animation:thumb-ripple 1.4s ease-out forwards}
+@keyframes thumb-ripple{from{width:16px;height:16px;opacity:.95}to{width:min(150vw,900px);height:min(150vw,900px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.thumb-ripple{animation-duration:.01s}}
+
+/* ===== Mojiba front =====
+   Beige/cream front, coloured doors, Marcellus greeting
+   the same size, Welcome home left in black with the W bold,
+   cream thumbnail band. Mojiba's own art, church, language
+   and rooms stay hers. Splash, film, prayer and cover keep
+   their dark golden art. */
+:root{--bg:#f2e7d0;--bg2:#e8d9b8;--card:#fffaf0;--ink:#22302c;--soft:#55645e;--teal:#14655c;--teal2:#0d4a43;--gold:#b8862b;--goldsoft:#e8d5a8;--line:#d8c9a3;--shadow:0 10px 30px rgba(60,45,10,.16)}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink)}
+.wrap{max-width:880px}
+.topbar b{color:var(--gold)}
+.hero{border-color:var(--line)}
+.heroShade .heroTitle{font-size:clamp(58px,14vw,96px);letter-spacing:.14em}
+.heroShade .heroSub{font-size:clamp(24px,6vw,36px);color:#ffe9a8}
+.daterow{flex-direction:column;align-items:center;gap:2px;text-align:center;margin:24px 0 2px}
+.daterow .greet{font-family:Marcellus,Georgia,serif;font-size:clamp(26px,7vw,30px);font-weight:400;letter-spacing:0;color:var(--teal2);text-align:center}
+.daterow .datetime{font-family:Marcellus,Georgia,serif;font-size:20px;color:var(--soft);text-align:center}
+.welcomeHome{text-align:left;color:var(--ink);margin:18px 0 2px;font-size:clamp(21px,4.8vw,25px);line-height:1.6}
+.welcomeHome::first-letter{font-weight:800}
+.daily{background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.daily .label{color:var(--teal2);font-size:clamp(20px,5vw,24px);letter-spacing:.06em}
+.daily .verse{color:var(--ink)}
+.ref{color:var(--gold)}
+.doors{gap:18px}
+.door{border:0;border-radius:24px;padding:30px 26px;min-height:0;font-family:Marcellus,Georgia,serif;font-size:clamp(30px,7.4vw,39px);font-weight:400;background:var(--teal);color:#fff;box-shadow:var(--shadow)}
+.door small{font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:inherit;opacity:.92;margin-top:10px}
+.door.pink{background:#f6c3d4;color:#22302c;border:2px solid #e2a3ba}
+.door.purple{background:#e6d7f5;color:#33244d;border:2px solid #c3a9de}
+.door.skyblue{background:#c2dff0;color:#173a4d;border:2px solid #8fbcd6}
+.door .oneline{font-size:clamp(22px,6vw,34px);white-space:nowrap}
+.card{background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow)}
+h2{color:var(--teal2);font-weight:400;text-align:center}
+h3{color:var(--ink)}
+.verse{color:var(--ink)}
+.homeBtn{color:var(--ink)}
+.room{background:var(--card);border:2px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.room b{color:var(--teal2);font-family:Marcellus,Georgia,serif;font-weight:400}
+.room span{color:var(--soft)}
+.qaRow{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.qaRow b{color:var(--teal2);font-family:Marcellus,Georgia,serif;font-weight:400}
+.qaRow>span:last-child>span{color:var(--soft)}
+.search{border-color:var(--line);background:#fff;color:var(--ink)}
+.filters button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.filters button.on{background:var(--teal);color:#fff}
+.book{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.book span{color:var(--soft)}
+.book.star{background:#f6e7c3;border-color:var(--goldsoft)}
+.reading{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.reading h2{color:var(--teal2)}
+.quiz button{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.quiz button.right{background:#1c7a4d;color:#fff}
+.quiz button.wrong{background:#b3261e;color:#fff}
+.coins{color:var(--gold)}
+.creditsLine{color:var(--ink)}
+.creditsLine b{color:var(--gold)}
+.pressLine{color:var(--soft)}
+.sponsors{color:var(--soft)}
+.voiceNote{color:var(--soft)}
+.foot{color:var(--soft)}
+.foot .amaFoot{color:var(--gold)}
+.coverBtn{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+#qaBtn{background:var(--card);color:var(--gold);border-color:var(--goldsoft)}
+/* Greeting and name the same size, each on its own line.
+   Thanks for being you is spoken once, never written here. */
+.greetLine{font-size:clamp(26px,7vw,30px);letter-spacing:0}
+.greetName{font-size:clamp(26px,7vw,30px);letter-spacing:0;margin:6px 0 12px;color:#fff}
+.brought{font-size:clamp(21px,6vw,36px);color:#e8b64c}
+/* Outside thumbnail: cream band, address at the
+   bottom, English only, wide picture whole space. */
+#scrThumb .thumb-band{background:linear-gradient(180deg,rgba(246,239,227,0),rgba(246,239,227,.88) 42%,rgba(246,239,227,.94) 68%,rgba(246,239,227,.45) 100%);color:var(--ink);text-shadow:none;padding:44px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#scrThumb .thumb-church{color:var(--ink);font-size:clamp(25px,6.6vw,44px);font-weight:bold;letter-spacing:.02em;line-height:1.2;text-wrap:balance}
+#scrThumb .thumb-address{color:var(--ink);font-size:clamp(22px,5.5vw,32px);margin-top:0}
+.wrap{padding-bottom:96px}
+/* Inside only: no Quick Access and no front page behind
+   the outside thumbnail or any splash. */
+body:not(.inside) #app{display:none}
+body:not(.inside) #qaBtn{display:none!important}
+body.previewing #qaBtn{visibility:hidden}
+/* ===== Smooth splash, greeting consistent =====
+   Splashes crossfade clean through, never stick: the next
+   screen fades in while the last fades out over it. Greeting
+   the same size on the splash and the front, clamp 26 to 30,
+   never bigger, same as every other gift site. */
+.screen{transition:opacity .5s ease}
+.screen.fadein{opacity:0}
+.screen.fadeout{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.screen{transition:none}}
+.daterow .greet{font-size:clamp(26px,7vw,30px);text-transform:uppercase;white-space:normal;text-wrap:balance;max-width:100%}
+/* Landing follows Andre exactly: greeting shrunk to
+   clamp(26px,7vw,30px), name at Andre size
+   clamp(32px,8vw,44px), Welcome home under. The splash
+   greeting is the same Andre size, never bigger. */
+.landingName{font-family:Marcellus,Georgia,serif;font-size:clamp(32px,8vw,44px);font-weight:400;line-height:1.22;color:var(--teal2);text-align:center;margin:2px 0 6px}
+.greetLine span{display:block;white-space:normal;text-wrap:balance}
+.greetLine{font-size:clamp(26px,7vw,30px);text-transform:uppercase;line-height:1.18;max-width:100%}
+.greetName{font-size:clamp(26px,7vw,30px)}
+/* Splash never sticks: every screen visibly moves while it
+   speaks, crossfades are shorter, and no screen waits on a
+   second copy of a picture already on it. */
+#scrGreet{background:#0d0704}
+.filmLayer{transition:opacity 1s ease,transform 6s ease;will-change:opacity,transform}
+#scrGreet .sceneBg{animation:splashDrift 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes splashDrift{from{transform:scale(1.03)}to{transform:scale(1.1) translateY(-1.5%)}}
+#scrGreet .words{animation:splashWords 1.1s ease both}
+@keyframes splashWords{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#scrGreet .sceneBg,#scrGreet .words{animation:none}}
+/* ===== Cover splash, same template as every gift site =====
+   The Bible cover picture fills the whole screen, BIBLE and
+   the version stands in the shade at the top, and
+   Today's prayer is heard over this cover — no separate
+   prayer page before it, no veil over it. */
+#scrCover{padding:0;justify-content:flex-start;background:#0d0704;overflow:hidden}
+#scrCover img.coverArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;animation:coverPush 26s ease-in-out infinite alternate}
+@keyframes coverPush{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.2%)}}
+.coverShade{position:absolute;left:0;right:0;top:0;z-index:6;text-align:center;padding:calc(9vh + max(env(safe-area-inset-top,0px),0px)) 22px 110px;background:linear-gradient(180deg,rgba(10,5,2,.72),transparent)}
+.coverShade h1{font-size:clamp(72px,18vw,124px);letter-spacing:.16em;padding-left:.16em;white-space:nowrap;line-height:1.05}
+.coverShade .sub{font-family:Marcellus,Georgia,serif;font-size:clamp(24px,6.4vw,38px);color:#fff;margin:16px 0 0;white-space:nowrap;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+@media(prefers-reduced-motion:reduce){#scrCover img.coverArt{animation:none}}
+
+/* Landing date, time and temperature, Andre placement:
+   greeting on its own line, then date, Eastern clock and
+   Trelawny temperature together on the line under it,
+   centred and wrapping clean at phone width. */
+.daterow .datetime{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-family:Marcellus,Georgia,serif;font-variant-numeric:tabular-nums;text-align:center}
+.daterow .date{font-size:20px;color:var(--teal2);letter-spacing:.02em;white-space:nowrap}
+.daterow .clock,.daterow .temp{font-size:20px;color:var(--soft);letter-spacing:.02em;white-space:nowrap}
+
+#scrGift .sceneBg{filter:brightness(.62) saturate(1.05)}
+/* Envelope opening, Mojiba's own: cream and gold envelope,
+   red seal, letter rises, gift box stands — then film in
+   the holidays, straight to prayer from Jan 2. */
+#scrGift.opening .touchWords{opacity:0}
+.touchWords{transition:opacity .6s ease}
+.envelope-stage{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.envelope{position:relative;width:min(82vw,430px);aspect-ratio:1.55;margin-top:16vh;perspective:900px;filter:drop-shadow(0 24px 44px rgba(0,0,0,.65));animation:envBreathe 3.4s ease-in-out infinite}
+@keyframes envBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.env-back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#f7ead0,#e8d3a8)}
+.env-letter{position:absolute;left:5%;right:5%;top:6%;height:88%;z-index:1;border-radius:10px;background:linear-gradient(180deg,#fffaf0,#f3e6c8);display:flex;align-items:flex-start;justify-content:center;padding-top:12%;text-align:center;color:#7a5a16;font-family:Marcellus,Georgia,serif;font-size:clamp(24px,6.8vw,36px);line-height:1.25;box-shadow:0 6px 22px rgba(90,60,5,.28)}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:14px;background:linear-gradient(115deg,transparent 49.6%,rgba(146,106,32,.35) 50%,transparent 50.6%),linear-gradient(-115deg,transparent 49.6%,rgba(146,106,32,.35) 50%,transparent 50.6%),linear-gradient(180deg,#f3e2bc,#e2c88f)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:54%;z-index:3;transform-origin:50% 0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#e9d29e,#cfa855);filter:drop-shadow(0 4px 8px rgba(90,60,5,.35))}
+.env-seal{position:absolute;left:50%;top:47%;z-index:4;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#ffe9a8;background:radial-gradient(circle at 35% 30%,#b91c1c,#14532d 78%);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,233,168,.55)}
+.giftbox{position:absolute;left:50%;top:50%;z-index:6;width:min(64vw,330px);aspect-ratio:1.05;opacity:0;transform:translate(-50%,-38%) scale(.55);filter:drop-shadow(0 26px 48px rgba(0,0,0,.65))}
+.box-glow{position:absolute;inset:-38%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,130,.75),transparent 66%)}
+.box-body{position:absolute;left:4%;right:4%;bottom:0;height:72%;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#f0cd72,#c99a34 58%,#a97a1f)}
+.box-ribbon{position:absolute;left:50%;top:0;bottom:0;width:17%;transform:translateX(-50%);background:linear-gradient(90deg,#14532d,#b91c1c,#14532d)}
+.box-lid{position:absolute;left:0;right:0;bottom:70%;height:19%;z-index:2;border-radius:12px;transform-origin:12% 100%;background:linear-gradient(180deg,#f6dc94,#d9ae4a);box-shadow:0 10px 24px rgba(90,60,5,.4)}
+.box-bow{position:absolute;left:50%;top:-58%;width:34%;aspect-ratio:1.7;transform:translateX(-50%)}
+.box-bow::before,.box-bow::after{content:"";position:absolute;top:0;width:54%;height:88%;border-radius:85% 12% 85% 12%;background:radial-gradient(circle at 40% 35%,#dc2626,#7f1d1d 75%)}
+.box-bow::before{left:0;transform:rotate(-24deg)}
+.box-bow::after{right:0;transform:rotate(24deg)}
+#scrGift.opening .envelope{animation:envGiveWay .8s ease 1.6s forwards}
+#scrGift.opening .env-seal{animation:sealFade .45s ease forwards}
+#scrGift.opening .env-flap{animation:flapOpen .85s cubic-bezier(.4,.1,.3,1) .15s forwards}
+#scrGift.opening .env-letter{animation:letterRise 1s cubic-bezier(.3,.8,.3,1) .65s forwards}
+#scrGift.opening .giftbox{animation:boxStand 1.1s cubic-bezier(.25,.9,.3,1.15) 1.65s forwards}
+#scrGift.opening .box-lid{animation:lidLift .8s ease 2.35s forwards}
+@keyframes sealFade{to{opacity:0;transform:scale(1.5)}}
+@keyframes flapOpen{to{transform:rotateX(178deg)}}
+@keyframes letterRise{to{transform:translateY(-56%)}}
+@keyframes envGiveWay{to{opacity:0;transform:translateY(7vh) scale(.82)}}
+@keyframes boxStand{to{opacity:1;transform:translate(-50%,-42%) scale(1)}}
+@keyframes lidLift{to{transform:rotate(-17deg) translate(-7%,-38%)}}
+@media(prefers-reduced-motion:reduce){.envelope{animation:none}}
+/* Main greeting, option 1, each line its own: greeting and
+   name, Today is weekday and date, Welcome home under. */
+.daterow .greet{text-transform:none}
+.daterow .date{flex-basis:100%;font-size:clamp(22px,5.8vw,27px);color:var(--teal2)}
+.welcomeHome{text-align:center}
+.holyLine{display:block;font-family:Marcellus,Georgia,serif;font-size:clamp(28px,7vw,40px);line-height:1.25;color:var(--gold);text-align:center;margin:0 0 8px}
+
+/* Luna fixes: no text under 20px, every button at least 56px tall. */
+body{font-size:22px}
+.creditSmall,.daterow .clock,.daterow .temp,.heroShade .heroSub,.daily .label{font-size:20px}
+button{min-height:56px}
+#qaBtn{width:56px;height:56px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.homeBtn,.filters button,.sound{min-height:56px}
+.bigDate{font-family:Marcellus,Georgia,serif;font-size:clamp(34px,9vw,48px);line-height:1.2;color:var(--teal2);text-align:center;margin:10px 0 2px}
+.selfDet{font-family:Marcellus,Georgia,serif;font-size:clamp(30px,8vw,42px);line-height:1.2;color:var(--gold);text-align:center;margin:4px 0 8px;display:none}
+.selfDet.on{display:block}
+.bottomIcons{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;justify-content:space-around;gap:8px;padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(255,250,240,.97);border-top:2px solid var(--line)}
+body.inside .bottomIcons{display:flex}
+.bottomIcons button{flex:1;min-height:56px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--teal2);font-family:Marcellus,Georgia,serif;font-size:22px;display:flex;align-items:center;justify-content:center;gap:8px}
+.bottomIcons .ic{font-size:26px;line-height:1}
+.wrap{padding-bottom:120px}
+.summaryLabel{display:inline-block;font-family:Marcellus,Georgia,serif;font-size:22px;letter-spacing:.08em;color:#fff;background:var(--teal);border-radius:999px;padding:6px 20px;margin:0 0 14px}
+.sudoku{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:100%;max-width:520px;margin:18px auto}
+.sudoku input{width:100%;min-width:0;aspect-ratio:1;text-align:center;font-size:24px;padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.sudoku input.given{background:#f6e7c3;font-weight:700;color:var(--teal2)}
+.sudoku input.bad{background:#f8d7d4}
+.sudoku input.good{background:#d7efdd}
+</style>
+<style>
+/* Jeannie standard landing greeting: three clean lines, nothing repeated, no clock. */
+.daterow{flex-direction:column;align-items:center;text-align:center;gap:4px;margin:22px 0 2px}
+.daterow .greet{display:block;white-space:nowrap;font-size:clamp(24px,6.8vw,34px);line-height:1.2}
+.daterow .datetime{display:block}
+.daterow .date{display:block;white-space:nowrap;font-size:clamp(19px,5.4vw,27px);line-height:1.25}
+.welcomeHome{white-space:nowrap}
+main.wrap{padding-bottom:110px}
+</style>
+</head><body>
+<div class="screen" id="scrThumb" role="button" tabindex="0" aria-label="Cockpit Country Church, Trelawny, Jamaica. Touch to open your gift">
+<div class="thumb-pic"><img data-ama-src="assets/cockpit-church.jpg" alt="Cockpit Country Church, a small white country church in lush Jamaican greenery"></div>
+<div class="thumb-band"><div class="thumb-church">Cockpit Country Church</div><div class="thumb-address">Trelawny, Jamaica</div></div>
+</div>
+<div class="screen gone" id="scrGift" aria-label="AMA present for Mojiba">
+<img class="sceneBg" data-ama-src="assets/gift-wrapped.jpg" data-alt="altGift" alt="A wrapped golden gift with a golden bow, under the stars">
+<div class="touchWords">
+<p class="for" data-t="forMojiba">FOR MOJIBA</p>
+<p class="touch" data-t="tapGift">Touch your gift</p>
+</div>
+<div class="envelope-stage" aria-hidden="true"><div class="envelope"><div class="env-letter"><span>This is your gift</span></div><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">✦</div></div><div class="giftbox"><div class="box-glow"></div><div class="box-lid"><span class="box-bow"></span></div><div class="box-body"><span class="box-ribbon"></span></div></div></div>
+<button id="giftSceneBtn" aria-label="Touch your gift to open it" data-aria="ariaGift"></button>
+
+</div>
+<div class="screen gone" id="scrFilm" aria-hidden="true">
+<img class="filmLayer" id="filmL1" data-ama-src="assets/gift-wrapped.jpg" alt="">
+<img class="filmLayer" id="filmL2" loading="lazy" decoding="async" data-ama-src="assets/cockpit-country.jpg" alt="">
+<img class="filmLayer" id="filmL3" loading="lazy" decoding="async" data-ama-src="assets/film-last-frame.jpg" alt="The golden book standing in the snow, under the stars">
+</div>
+<div class="screen gone" id="scrGreet">
+<img class="sceneBg" loading="lazy" decoding="async" data-ama-src="assets/film-last-frame.jpg" alt="The golden book standing in the snow, under the stars">
+<div class="words">
+<p class="greetLine" id="greetLine">GOOD DAY</p>
+<p class="greetName" id="greetName">Mojiba</p>
+</div>
+<div class="words amaBottom"><p class="brought" data-t="broughtAma">Brought to you by AMA.</p></div>
+</div>
+<div class="screen gone" id="scrCover">
+<img class="coverArt" loading="lazy" decoding="async" data-ama-src="assets/hero.webp" alt="A garden path through roses to an open door, with a stone church and steeple at golden dawn">
+<div class="coverShade">
+<h1 data-t="bible">BIBLE</h1>
+</div>
+</div>
+<button id="qaBtn" aria-label="Quick Access" data-aria="ariaQa">✦</button>
+<main class="wrap" id="app">
+<div class="topbar"><b>AMA</b></div>
+<section id="home">
+<div class="hero">
+<img loading="lazy" decoding="async" data-ama-src="assets/hero.webp" alt="A garden path through roses to an open door, with a stone church and steeple at golden dawn">
+<div class="heroShade"><p class="heroTitle" data-t="bible">BIBLE</p></div>
+</div>
+<p class="daterow"><span class="greet" id="frontGreet">Good day</span><span class="datetime"><span class="date" id="frontDate"></span></span></p>
+<p class="selfDet" id="selfDet">Self Determination</p>
+<p class="welcomeHome"><span data-t="welcomeHome">Welcome home.</span></p>
+<div class="daily" aria-label="Bible Suggestion of Today">
+<span class="label" data-t="suggTitle">Bible Suggestion of Today</span>
+<p class="verse" id="suggVerse"></p><p class="ref" id="suggRef"></p>
+</div>
+<nav class="doors">
+<button class="door" data-room="read"><span data-t="dRead">Read the Bible</span><small data-t="dReadS">Open and read.</small></button>
+<button class="door pink" data-room="hymns"><span data-t="dHymns">Hymns</span><small data-t="dHymnsS">Beloved hymns.</small></button>
+<button class="door purple" data-room="play"><span data-t="dPlay">Play &amp; Learn</span><small data-t="dPlayS">Mental games.</small></button>
+<button class="door" data-room="read" data-scroll="finder"><span data-t="findBook">Read a Book</span><small data-t="readBookSub">Read a book by name.</small></button>
+<button class="door skyblue" data-room="prayers"><span class="oneline" data-t="suggTitle">Bible Suggestion of Today</span></button>
+<button class="door" data-room="videos"><span data-t="dVideos">Spiritual Places</span><small data-t="dVideosS">The Holy Land</small></button>
+<button class="door pink" data-room="cockpit"><span>Church</span><small>Cockpit Country Church</small></button>
+<button class="door skyblue" data-room="prayers" data-scroll="prayerCard"><span>Prayer</span><small>Prayers of the day</small></button>
+</nav>
+<!-- Mojiba's front doors, in order: Read the Bible (the
+     Maccabees and all 81 books), Hymns, Play & Learn, Read
+     a Book, Bible Suggestion of Today, Spiritual Places.
+     Prayers, Celebrations, Cockpit Country and Count Ossie
+     stay inside, in Quick Access and Play & Learn, nothing
+     lost. -->
+<p class="foot"><span class="amaFoot">AMA</span><span data-t="allianceName">Ask Morpheus Alliance</span><br><span data-t="weConnect">We connect.</span></p>
+</section>
+<section class="roomPage" id="room-quickaccess">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="qaTitle">Quick Access</h2>
+<p data-t="qaTouch">Touch a letter, Mojiba — straight there, no scrolling.</p>
+<button class="qaRow" data-room="read"><span class="qaDot">A</span><span><b data-t="dRead">Read the Bible</b><span data-t="dReadS">Open and read.</span></span></button>
+<button class="qaRow" data-room="read" data-scroll="finder"><span class="qaDot">B</span><span><b data-t="findBook">Read a Book</b><span data-t="readBookSub">Read a book by name.</span></span></button>
+<button class="qaRow" data-room="play"><span class="qaDot">C</span><span><b data-t="dPlay">Play &amp; Learn</b><span data-t="dPlayS">Mental games.</span></span></button>
+<button class="qaRow" data-room="hymns"><span class="qaDot">D</span><span><b data-t="dHymns">Hymns</b><span data-t="dHymnsS">Beloved hymns.</span></span></button>
+<button class="qaRow" data-room="prayers"><span class="qaDot">E</span><span><b data-t="suggTitle">Bible Suggestion of Today</b><span data-t="dPrayS">Verse &amp; prayers of the day</span></span></button>
+<button class="qaRow" data-room="videos"><span class="qaDot">F</span><span><b data-t="dVideos">Spiritual Places</b><span data-t="dVideosS">The Holy Land</span></span></button>
+<button class="qaRow" data-room="calendar"><span class="qaDot">G</span><span><b data-t="dCele">Celebrations</b><span data-t="dCeleS">Ethiopia &amp; Jamaica together</span></span></button>
+<button class="qaRow" data-room="cockpit"><span class="qaDot">H</span><span><b data-t="dCock">Cockpit Country</b><span data-t="dCockS">Mojiba&rsquo;s church &amp; hills</span></span></button>
+<button class="qaRow" data-room="ossie"><span class="qaDot">I</span><span><b data-t="dOssie">Count Ossie</b><span data-t="dOssieS">Her father, the master drummer</span></span></button>
+<p class="sponsors"><span data-t="sponsors">Our Sponsors</span><br>Shelby Fine Cuisine &bull; ProPhete Universal &bull; JJB Stylish</p>
+<p class="foot"><span class="amaFoot">AMA</span><span data-t="allianceName">Ask Morpheus Alliance</span></p>
+</div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-read">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="macTitle">The Maccabees Room</h2>
+<p data-t="macText">Three books of Meqabyan, Ethiopia&rsquo;s own Maccabees tradition — distinct from the Greek Maccabees books, and kept in Ethiopia when other lands let them go. Courage, faith, and a people who would not bow.</p>
+<div class="rooms">
+<button class="room" data-book="1 Meqabyan"><b data-bn="1 Meqabyan">1 Meqabyan</b><span data-t="m1">The stand begins</span></button>
+<button class="room" data-book="2 Meqabyan"><b data-bn="2 Meqabyan">2 Meqabyan</b><span data-t="m2">Faith under fire</span></button>
+<button class="room" data-book="3 Meqabyan"><b data-bn="3 Meqabyan">3 Meqabyan</b><span data-t="m3">Deliverance</span></button>
+<button class="room" data-book="Enoch"><b data-bn="Enoch">Enoch</b><span data-t="m4">The book Ethiopia kept whole</span></button>
+<button class="room" data-book="Jubilees"><b data-bn="Jubilees">Jubilees</b><span data-t="m5">The little Genesis</span></button>
+<button class="room" data-book="Psalms"><b data-bn="Psalms">Psalms</b><span data-t="m6">Songs for every season</span></button>
+</div></div>
+<div class="reading" id="reader"><h2 id="readTitle">1 Meqabyan</h2><p class="summaryLabel">Summary</p><p class="big" id="readBody"></p><p id="readNote"></p></div>
+<div class="card" id="finder"><h2 data-t="findBook">Read a Book</h2><p data-t="readBookSub" style="margin:-6px 0 14px;color:#55645e;text-align:center">Read a book by name.</p>
+<input class="search" id="q" type="search" placeholder="Type a book name…" aria-label="Search books" data-aria="ariaSearch">
+<div class="filters" id="filters">
+<button data-f="All" class="on" data-t="fAll">All 81</button><button data-f="Old Testament" data-t="fOT">Old Testament</button>
+<button data-f="New Testament" data-t="fNT">New Testament</button><button data-f="Ethiopian Canon" data-t="fEth">Ethiopian Canon ★</button>
+</div><p id="count"></p><div class="books" id="books"></div></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-prayers">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="vodTitle">Verse of the Day</h2><p class="verse" id="vod"></p><p class="ref" id="vodRef"></p><p id="todayLine"></p></div>
+<div class="card" id="prayerCard"><h2 data-t="podTitle">Prayers of the Day</h2>
+<p data-t="podText" style="text-align:center">The prayer changes four times a day, with Eastern Standard Time, and a new set comes each day. Written and spoken are the same prayer.</p>
+<h3 data-t="prayerNowTitle">Prayer for Now</h3><p class="verse" id="prayerNowText"></p>
+<h3 data-t="datePrayerTitle">Prayer of the Date</h3><p id="datePrayer"></p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-calendar">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="calTitle">Celebration Calendar</h2>
+<p class="verse" id="coverGreeting"></p><p class="footerName" data-t="mojiba">MOJIBA</p>
+<p id="celebration"></p><p id="ethToday" style="color:#b8862b;font-size:28px"></p>
+<h3 data-t="ethCal">🇪🇹 Ethiopian Calendar — 13 Months</h3>
+<p data-t="ethMonths">Meskerem &bull; Tikimt &bull; Hidar &bull; Tahsas &bull; Tir &bull; Yekatit &bull; Megabit &bull; Miyazya &bull; Ginbot &bull; Sene &bull; Hamle &bull; Nehase &bull; Pagumen (5 days, 6 in a leap year)</p>
+<div id="ethList"></div>
+<h3 data-t="jamHol">🇯🇲 Jamaican Holidays</h3><div id="jamList"></div>
+<h3 data-t="famDays">💐 Family Days</h3><div id="famList"></div></div>
+<div class="card"><h2 data-t="coversTitle">Celebration Covers</h2>
+<p data-t="coversText">Preview each celebration splash.</p><div id="coverList"></div></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-cockpit">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>⛪ <span data-t="cockTitle">Cockpit Country Church</span></h2>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/cockpit-church.jpg" data-alt="altChurch" alt="Small white country church in lush Jamaican greenery">
+<p class="credit" data-t="creditChurch">Jamaican country church — photo: Growing Up Jamaican</p>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/cockpit-country.jpg" data-alt="altCockpit" alt="Cockpit Country limestone hills covered in green forest, Jamaica">
+<p class="credit" data-t="creditCockpit">Cockpit Country, Jamaica — photo: Jamaica Forestry Department</p>
+<p data-t="cockText">Mojiba&rsquo;s church stands in Cockpit Country — the limestone hills of Trelawny and St. Elizabeth, where the Maroons held freedom. Nanny Town, the National Heroes, and the old freedom trails live in these hills.</p>
+<a class="outLink" id="unescoLink" href="https://whc.unesco.org/en/tentativelists/6822" target="_blank" rel="noopener" data-t="cockLink">🌍 Cockpit Country Protected Area at UNESCO — open</a>
+<h3 data-t="sundayWord">Sunday Word</h3><p data-t="sundayVerse">“Let every thing that hath breath praise the Lord.” — Psalm 150:6</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-ossie">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>🥁 <span data-t="ossieTitle">Her Father — Count Ossie</span></h2>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/count-ossie-with-drummers.jpg" data-alt="altOssie" alt="Count Ossie with drummers">
+<p data-t="ossieText">Count Ossie — master drummer of Wareika Hill, founder of the Mystic Revelation of Rastafari. His drums, his spirit, his candles. His daughter Mojiba carries the sound forward.</p>
+<p data-t="ossieLine">🎶 Nyabinghi drumming &bull; Wareika Hill &bull; Mystic Revelation</p>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/shrine.webp" data-alt="altShrine" alt="Count Ossie shrine room artwork">
+<p class="credit" data-t="fromSite">From Mojiba&rsquo;s own website</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-play">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card quiz"><h2>🕹️ <span data-t="playTitle">Play &amp; Learn</span></h2>
+<p class="creditsLine"><b id="coins">300</b> <span data-t="credits">credits</span></p>
+<p class="pressLine" data-t="pressAnswer">Press your answer — pick one</p>
+<p id="quizQ" style="font-size:30px;color:#22302c"></p><div id="quizA"></div><p id="quizMsg"></p>
+<button id="quizNext" data-t="nextQuestion">Next Question</button></div>
+<div class="card"><h2 data-t="moreRooms">More Rooms</h2>
+<div class="rooms">
+<button class="room" data-room="jamaica"><b>🇯🇲 <span data-t="xJam">Jamaica</span></b><span data-t="xJamS">Her story</span></button>
+<button class="room" data-room="rastafari"><b>🦁 <span data-t="xRas">Rastafari</span></b><span data-t="xRasS">Haile Selassie &amp; the old church</span></button>
+<button class="room" data-room="ghana"><b>🇬🇭 <span data-t="xGha">Ghana</span></b><span data-t="xGhaS">Welcome, in English</span></button>
+<button class="room" data-room="music"><b>🎶 <span data-t="xMus">Music Room</span></b><span data-t="xMusS">Nyabinghi drum</span></button>
+<button class="room" data-room="hymns"><b><span data-t="dHymns">Hymns</span></b><span data-t="dHymnsS">Beloved hymns.</span></button>
+<button class="room" data-room="videos"><b><span data-t="dVideos">Spiritual Places</span></b><span data-t="dVideosS">The Holy Land</span></button>
+<button class="room" data-room="yoga"><b><span data-t="xYoga">Gentle Exercise &amp; Yoga</span></b><span data-t="xYogaS">Chair yoga and slow stretching</span></button>
+</div>
+</div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-jamaica">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>🇯🇲 <span data-t="jamTitle">Jamaica — Her Story</span></h2>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/ja-green-hills.jpg" data-alt="altHills" alt="Green Jamaican hills">
+<p data-t="jamText">From the Taíno name Xaymaca, “land of wood and water,” through Maroon freedom in Cockpit Country, Emancipation on August 1, and Independence on August 6 — Jamaica&rsquo;s story is a people who would not bow. Marcus Garvey, Nanny of the Maroons, Sam Sharpe and the National Heroes carry that fire.</p>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/ja-river.jpg" data-alt="altRiver" alt="Jamaican river">
+<p class="credit" data-t="fromSite2">Pictures from Mojiba&rsquo;s own website</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-rastafari">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>🦁 <span data-t="rasTitle">Rastafari &amp; Haile Selassie</span></h2>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/mojiba-cover-11-ras-tafari-empress-menen.jpg" data-alt="altRas" alt="Ras Tafari and Empress Menen book cover from Mojiba&rsquo;s website">
+<p data-t="rasText">Rastafari rose in Jamaica looking to Ethiopia and Emperor Haile Selassie I — Ras Tafari. Nyabinghi drumming, reasoning, and repatriation of the spirit: Africa remembered in the hills of Jamaica.</p>
+<h3 data-t="copticTitle">✝️ The Coptic Church</h3>
+<p data-t="copticText">The Ethiopian Orthodox Tewahedo Church — sister to Egypt&rsquo;s Coptic Church — kept the 81-book Bible, Enoch and Jubilees whole in Ge&rsquo;ez when other lands lost them. That is the Bible in Mojiba&rsquo;s hands.</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-ghana">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>🇬🇭 <span data-t="ghaTitle">Ghana</span></h2>
+<img loading="lazy" decoding="async" class="roomimg" data-ama-src="assets/ghana-art.webp" data-alt="altGhana" alt="Ghana artwork from Mojiba&rsquo;s website">
+<p data-t="ghaText">In Ghana, a child receives a name for the day of the week she is born. Mojiba&rsquo;s Ghana name is the name for a girl born on Friday. She loves Ghana, and here her welcome is in English.</p>
+<p data-t="ghanaWords">🇬🇭 Welcome &bull; Thank you &bull; Good morning &bull; Walk well</p>
+<p data-t="weekDays">Monday &bull; Tuesday &bull; Wednesday &bull; Thursday &bull; Friday — Mojiba&rsquo;s day &bull; Saturday &bull; Sunday</p>
+</div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-music">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>🎶 <span data-t="musTitle">Music &amp; Radio Room</span></h2>
+<p data-t="musText">Nyabinghi heartbeat — tap the drum, keep the rhythm.</p>
+<button class="drum" id="drumBtn" aria-label="Tap the drum" data-aria="ariaDrum">🥁</button>
+<p class="coins" style="text-align:center"><span data-t="beats">Beats</span>: <span id="beats">0</span></p>
+<p data-t="musText2">📻 Jamaica radio in spirit: reggae, dub poetry, Nyabinghi drumming, and the word on the drum.</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+
+<section class="roomPage" id="room-hymns">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="dHymns">Hymns</h2>
+<p data-t="hymnsText" style="text-align:center">Beloved hymns. Press a hymn and read it slowly.</p>
+<div class="rooms">
+<button class="room" data-hymn="0"><b>Amazing Grace</b><span data-t="hymn1S">Grace that saved a wretch like me</span></button>
+<button class="room" data-hymn="1"><b>Holy, Holy, Holy</b><span data-t="hymn2S">Lord God Almighty</span></button>
+<button class="room" data-hymn="2"><b>Blessed Assurance</b><span data-t="hymn3S">Jesus is mine</span></button>
+<button class="room" data-hymn="3"><b>What a Friend We Have in Jesus</b><span data-t="hymn4S">All our sins and griefs to bear</span></button>
+</div>
+<p class="verse" id="hymnText" style="margin-top:24px"></p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-videos">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="dVideos">Spiritual Places</h2>
+<p class="holyLine">The Holy Land</p>
+<p data-t="videosText" style="text-align:center">Stories of the Bible. One video at a time — starting another stops the first.</p>
+<h3 data-t="video1T">The Shrine Room</h3>
+<video controls playsinline preload="metadata" data-ama-poster="assets/poster-shrine.jpg" data-ama-src="assets/v-shrine-in.mp4"></video>
+<h3 data-t="video2T">Ghana</h3>
+<video controls playsinline preload="metadata" data-ama-poster="assets/poster-ghana.jpg" data-ama-src="assets/v-ghana-in.mp4"></video>
+</div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-yoga">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2 data-t="xYoga">Gentle Exercise &amp; Yoga</h2>
+<p data-t="yogaText">Sit tall in a chair, feet flat on the floor. Breathe in slowly, breathe out slowly. Roll your shoulders gently, turn your head left, then right. Raise one arm, then the other. Rest whenever you wish — no clock, no hurry.</p>
+<p data-t="yogaText2">Move only as far as feels good. This is gentle exercise for every day, at your own pace.</p></div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+<section class="roomPage" id="room-sudoku">
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+<div class="card"><h2>Sudoku</h2>
+<p style="text-align:center">Fill every row, column and box with 1 to 9.</p>
+<div class="sudoku" id="sudokuGrid" aria-label="Sudoku puzzle"></div>
+<p id="sudokuMsg" style="text-align:center"></p>
+<button class="outLink" id="sudokuCheck" style="border:0;width:100%">Check my Sudoku</button>
+<button class="outLink" id="sudokuClear" style="border:0;width:100%">Start again</button>
+</div>
+<button class="homeBtn" data-home>← <span data-t="home">Home</span></button>
+</section>
+</main>
+<nav class="bottomIcons" aria-label="Home, Sudoku and search">
+<button id="iconHome" aria-label="Home"><span class="ic" aria-hidden="true">⌂</span>Home</button>
+<button id="iconSudoku" aria-label="Sudoku"><span class="ic" aria-hidden="true">▦</span>Sudoku</button>
+<button id="iconSearch" aria-label="Search books"><span class="ic" aria-hidden="true">⌕</span>Search</button>
+</nav>
+<script>
+/* AMA Pages asset loader (27 Dec publish, Mojiba mirror Dec28): assets travel as
+   base64 text under assets-b64/ because the GitHub connector push is
+   UTF-8 only. Resolver fetches chunks, decodes to a Blob, hands out an
+   object URL. Media/image src, fetch, poster and cover background are
+   patched so the site code is untouched; a play() asked before arrival
+   waits, pause()/removeAttribute("src") cancels the wait. */
+(function(){
+  var manifestP=null,cache={};
+  function manifest(){
+    if(!manifestP)manifestP=fetch("assets-b64/manifest.json").then(function(r){
+      if(!r.ok)throw new Error("ama manifest "+r.status);return r.json();});
+    return manifestP;
+  }
+  window.amaAsset=function(path){
+    if(cache[path])return cache[path];
+    cache[path]=manifest().then(function(m){
+      var e=m[path];if(!e)throw new Error("amaAsset missing "+path);
+      return Promise.all(e.chunks.map(function(c){
+        return fetch("assets-b64/"+c).then(function(r){
+          if(!r.ok)throw new Error("ama chunk "+r.status);return r.text();});}))
+      .then(function(parts){return {parts:parts,mime:e.mime||"application/octet-stream"};});
+    }).then(function(o){
+      var bin=atob(o.parts.join("").replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes],{type:o.mime}));
+    });
+    return cache[path];
+  };
+  var origFetch=window.fetch.bind(window);
+  window.fetch=function(input,init){
+    if(typeof input==="string"&&input.indexOf("assets/")===0){
+      return window.amaAsset(input).then(function(u){return origFetch(u,init);});
+    }
+    return origFetch(input,init);
+  };
+  ["assets/chime-5-gleam-glow.mp3","assets/chime-clean.mp3",
+   "assets/film-first-frame.jpg","assets/hero.webp","assets/peniel-church-front.jpg"]
+   .forEach(function(p){window.amaAsset(p).catch(function(){});});
+  function isAsset(v){return typeof v==="string"&&v.indexOf("assets/")===0;}
+  var mdesc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"src");
+  var origPlay=HTMLMediaElement.prototype.play;
+  var origPause=HTMLMediaElement.prototype.pause;
+  var origLoad=HTMLMediaElement.prototype.load;
+  var origRemove=Element.prototype.removeAttribute;
+  function settle(el){if(el.__amaResolve){var r=el.__amaResolve;el.__amaResolve=null;r();}}
+  function attach(el,path){
+    el.__amaPath=path;el.__amaReady=false;el.__amaWantPlay=false;
+    var token=(el.__amaToken||0)+1;el.__amaToken=token;
+    window.amaAsset(path).then(function(url){
+      if(el.__amaToken!==token)return;
+      el.__amaReady=true;mdesc.set.call(el,url);
+      if(el.__amaWantPlay){
+        el.__amaWantPlay=false;
+        var p;try{p=origPlay.call(el);}catch(e){p=null;}
+        if(p&&p.then)p.then(function(){settle(el);},function(){settle(el);});
+        else settle(el);
+      }
+    }).catch(function(){
+      if(el.__amaToken!==token)return;
+      el.__amaWantPlay=false;settle(el);
+    });
+  }
+  Object.defineProperty(HTMLMediaElement.prototype,"src",{
+    get:function(){return mdesc.get.call(this);},
+    set:function(v){
+      if(isAsset(v)){attach(this,v);}
+      else{
+        this.__amaToken=(this.__amaToken||0)+1;
+        this.__amaPath=null;this.__amaReady=true;this.__amaWantPlay=false;
+        mdesc.set.call(this,v);
+      }
+    },configurable:true,enumerable:true});
+  HTMLMediaElement.prototype.play=function(){
+    if(this.__amaPath&&!this.__amaReady){
+      var el=this;el.__amaWantPlay=true;
+      return new Promise(function(resolve){el.__amaResolve=resolve;});
+    }
+    return origPlay.call(this);
+  };
+  HTMLMediaElement.prototype.pause=function(){
+    if(this.__amaPath&&!this.__amaReady&&this.__amaWantPlay){
+      this.__amaWantPlay=false;settle(this);
+    }
+    return origPause.call(this);
+  };
+  HTMLMediaElement.prototype.load=function(){
+    if(this.__amaPath&&!this.__amaReady)return;
+    return origLoad.call(this);
+  };
+  HTMLMediaElement.prototype.removeAttribute=function(name){
+    if(name==="src"){
+      this.__amaToken=(this.__amaToken||0)+1;
+      this.__amaPath=null;this.__amaReady=true;this.__amaWantPlay=false;settle(this);
+    }
+    return origRemove.call(this,name);
+  };
+  var idesc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");
+  Object.defineProperty(HTMLImageElement.prototype,"src",{
+    get:function(){return idesc.get.call(this);},
+    set:function(v){
+      if(isAsset(v)){
+        var el=this,token=(el.__amaToken||0)+1;el.__amaToken=token;
+        window.amaAsset(v).then(function(u){
+          if(el.__amaToken===token)idesc.set.call(el,u);
+        }).catch(function(){});
+      }else{
+        this.__amaToken=(this.__amaToken||0)+1;
+        idesc.set.call(this,v);
+      }
+    },configurable:true,enumerable:true});
+  var OrigAudio=window.Audio;
+  window.Audio=function(src){var a=new OrigAudio();if(src)a.src=src;return a;};
+  window.Audio.prototype=OrigAudio.prototype;
+  document.addEventListener("DOMContentLoaded",function(){
+    document.querySelectorAll("[data-ama-src]").forEach(function(el){
+      el.src=el.getAttribute("data-ama-src");
+    });
+    document.querySelectorAll("[data-ama-poster]").forEach(function(el){
+      window.amaAsset(el.getAttribute("data-ama-poster")).then(function(u){
+        el.poster=u;
+      }).catch(function(){});
+    });
+    document.querySelectorAll(".tree-sway").forEach(function(el){
+      window.amaAsset("assets/hero.webp").then(function(u){
+        el.style.backgroundImage="url("+u+")";
+      }).catch(function(){});
+    });
+  });
+})();
+</script>
+<script>
+var LANG='en';
+/* Mojiba's time is Eastern Standard Time (EST), set here
+   and never taken from the phone — not PDT, not wherever
+   the phone happens to be. America/Jamaica is EST (UTC-5)
+   all year. Every clock, date, greeting, prayer of the
+   time and spoken time on this site reads easternWall. */
+var SITE_TZ='America/Jamaica';
+function easternWall(instant){
+ instant=instant||new Date();
+ try{
+  var parts=new Intl.DateTimeFormat('en-US',{timeZone:SITE_TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(instant);
+  var p={};parts.forEach(function(x){p[x.type]=x.value});
+  return new Date(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second);
+ }catch(e){return new Date(instant.getTime())}
+}
+function siteNow(){return easternWall(new Date())}
+window.__siteTimeZone=SITE_TZ;window.__siteNow=siteNow;
+var STR={
+en:{datePrayerTitle:"Prayer of the Date",thumbFor:"",thumbPlace:"",thumbTouch:"",forMojiba:"FOR MOJIBA",tapGift:"Touch your gift",broughtAma:"Brought to you by AMA.",mojibaName2:"Mojiba",bibleInteractive:"Bible Interactive",welcomeHome:"Welcome home.",suggTitle:"Bible Suggestion of Today",qaTouch:"Touch a letter, Mojiba — straight there, no scrolling.",allianceName:"Ask Morpheus Alliance",weConnect:"We connect.",credits:"credits",pressAnswer:"Press your answer — pick one",nextQuestion:"Next Question",soundOffBtn:"Sound off",soundOnBtn:"Sound on",prayerTitle:"A PRAYER FOR MOJIBA",
+prayerText:"Lord, thank You for Mojiba, daughter of the drum, keeper of the old books. Tune her heart for this day. Let her hands do good work, her feet walk in peace, and the words of this book settle in her spirit like a heartbeat. Amen.",
+openBible:"Open Your Bible",bible:"BIBLE",coverSub:"Ethiopian Bible • 81 Books",soundOn:"Sound On",soundOff:"Sound Off",
+goodDay:"GOOD DAY",home:"Home",qaTitle:"Quick Access",
+dRead:"Read the Bible",dReadS:"Open and read.",dPray:"Prayers",dPrayS:"Verse & prayers of the day",
+dCele:"Celebrations",dCeleS:"Ethiopia & Jamaica together",dCock:"Cockpit Country",dCockS:"Mojiba’s church & hills",
+dOssie:"Count Ossie",dOssieS:"Her father, the master drummer",dPlay:"Play & Learn",dPlayS:"Mental games.",dHymns:"Hymns",dHymnsS:"Beloved hymns.",dVideos:"Spiritual Places",dVideosS:"The Holy Land",xYoga:"Gentle Exercise & Yoga",xYogaS:"Chair yoga and slow stretching",hymnsText:"Beloved hymns. Press a hymn and read it slowly.",hymn1S:"Grace that saved a wretch like me",hymn2S:"Lord God Almighty",hymn3S:"Jesus is mine",hymn4S:"All our sins and griefs to bear",videosText:"Stories of the Bible. One video at a time — starting another stops the first.",video1T:"The Shrine Room",video2T:"Ghana",yogaText:"Sit tall in a chair, feet flat on the floor. Breathe in slowly, breathe out slowly. Roll your shoulders gently, turn your head left, then right. Raise one arm, then the other. Rest whenever you wish — no clock, no hurry.",yogaText2:"Move only as far as feels good. This is gentle exercise for every day, at your own pace.",podText:"The prayer changes four times a day, with Eastern Standard Time, and a new set comes each day. Written and spoken are the same prayer.",prayerNowTitle:"Prayer for Now",
+macTitle:"The Maccabees Room",macText:"Three books of Meqabyan, Ethiopia’s own Maccabees tradition — distinct from the Greek Maccabees books, and kept in Ethiopia when other lands let them go. Courage, faith, and a people who would not bow.",
+m1:"The stand begins",m2:"Faith under fire",m3:"Deliverance",m4:"The book Ethiopia kept whole",m5:"The little Genesis",m6:"Songs for every season",
+findBook:"Read a Book",readBookSub:"Read a book by name.",fAll:"All 81",fOT:"Old Testament",fNT:"New Testament",fEth:"Ethiopian Canon ★",
+vodTitle:"Verse of the Day",podTitle:"Prayers of the Day",morning:"Morning",
+morningP:"Lord, tune my heart like a drum for this day. Let my hands do good work, and my feet walk in peace.",
+midday:"Midday",middayP:"Lord, keep my strength steady at midday, my mind clear, and my heart glad in the work of my hands.",evening:"Evening",eveningP:"Thank You for this day, for family, for music, for the old stories that still carry us. Settle my spirit in peace.",night:"Night",nightP:"Watch over me through the night, Lord. Rest my body, quiet my heart, and raise me renewed with the morning.",
+calTitle:"Celebration Calendar",ethCal:"🇪🇹 Ethiopian Calendar — 13 Months",jamHol:"🇯🇲 Jamaican Holidays",famDays:"💐 Family Days",
+coversTitle:"Celebration Covers",coversText:"Preview each celebration splash.",
+cockTitle:"Cockpit Country Church",cockText:"Mojiba’s church stands in Cockpit Country — the limestone hills of Trelawny and St. Elizabeth, where the Maroons held freedom. Nanny Town, the National Heroes, and the old freedom trails live in these hills.",
+cockLink:"🌍 Cockpit Country Protected Area at UNESCO — open",sundayWord:"Sunday Word",
+ossieTitle:"Her Father — Count Ossie",ossieText:"Count Ossie — master drummer of Wareika Hill, founder of the Mystic Revelation of Rastafari. His drums, his spirit, his candles. His daughter Mojiba carries the sound forward.",
+fromSite:"From Mojiba’s own website",fromSite2:"Pictures from Mojiba’s own website",
+playTitle:"Play & Learn",coins:"coins",moreRooms:"More Rooms",
+xJam:"Jamaica",xJamS:"Her story",xRas:"Rastafari",xRasS:"Haile Selassie & the old church",xGha:"Ghana",xGhaS:"Welcome, in English",
+xMus:"Music Room",xMusS:"Nyabinghi drum",sponsors:"Our Sponsors",sponsors2:"Our Sponsors",
+jamTitle:"Jamaica — Her Story",jamText:"From the Taíno name Xaymaca, “land of wood and water,” through Maroon freedom in Cockpit Country, Emancipation on August 1, and Independence on August 6 — Jamaica’s story is a people who would not bow. Marcus Garvey, Nanny of the Maroons, Sam Sharpe and the National Heroes carry that fire.",
+rasTitle:"Rastafari & Haile Selassie",rasText:"Rastafari rose in Jamaica looking to Ethiopia and Emperor Haile Selassie I — Ras Tafari. Nyabinghi drumming, reasoning, and repatriation of the spirit: Africa remembered in the hills of Jamaica.",
+copticTitle:"✝️ The Coptic Church",copticText:"The Ethiopian Orthodox Tewahedo Church — sister to Egypt’s Coptic Church — kept the 81-book Bible, Enoch and Jubilees whole in Ge’ez when other lands lost them. That is the Bible in Mojiba’s hands.",
+ghaTitle:"Ghana",ghaText:"In Ghana, a child receives a name for the day of the week she is born. Mojiba’s Ghana name is the name for a girl born on Friday. She loves Ghana, and here her welcome is in English.",
+musTitle:"Music & Radio Room",musText:"Nyabinghi heartbeat — tap the drum, keep the rhythm.",beats:"Beats",
+musText2:"📻 Jamaica radio in spirit: reggae, dub poetry, Nyabinghi drumming, and the word on the drum.",
+keptEth:"★ Kept in the Ethiopian canon.",booksShown:" books shown",bookShown:" book shown",searchPh:"Type a book name…",
+todayIs:"Today: ",nextCele:"Next celebration: ",ethToday:"Today in Ethiopia: ",ethWord:"Ethiopian: ",
+correct:"✅ Correct! +10 credits",tryAgain:"Try again.",finished:"🏆 Finished! Well done, Mojiba.",playAgain:"Play again",
+title:"BIBLE App for Mojiba Maccabees",mojiba:"MOJIBA",mojibaAse:"MOJIBA ASE",mojibaName:"Mojiba",
+creditCockpit:"Cockpit Country, Jamaica — photo: Jamaica Forestry Department",
+creditChurch:"Jamaican country church — photo: Growing Up Jamaican",
+ethMonths:"Meskerem • Tikimt • Hidar • Tahsas • Tir • Yekatit • Megabit • Miyazya • Ginbot • Sene • Hamle • Nehase • Pagumen (5 days, 6 in a leap year)",
+sundayVerse:"“Let every thing that hath breath praise the Lord.” — Psalm 150:6",
+ossieLine:"🎶 Nyabinghi drumming • Wareika Hill • Mystic Revelation",
+ghanaWords:"🇬🇭 Welcome • Thank you • Good morning • Walk well",
+weekDays:"Monday • Tuesday • Wednesday • Thursday • Friday — Mojiba’s day • Saturday • Sunday",
+ariaGift:"Touch your gift to open it",ariaQa:"Quick Access",ariaSearch:"Search books",ariaDrum:"Tap the drum",
+altCover:"Painted Ethiopian rock church at sunset with processional crosses and drummers",altGift:"A wrapped golden gift with a golden bow, under the stars",altFilmPlace:"The golden book standing before the Ethiopian rock church and the Cockpit Country hills, AMA shining in gold above",
+altChurch:"Small white country church in lush Jamaican greenery",
+altCockpit:"Cockpit Country limestone hills covered in green forest, Jamaica",
+altOssie:"Count Ossie with drummers",altShrine:"Count Ossie shrine room artwork",
+altHills:"Green Jamaican hills",altRiver:"Jamaican river",
+altRas:"Ras Tafari and Empress Menen book cover from Mojiba’s website",
+altGhana:"Ghana artwork from Mojiba’s website"}};
+function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k]||k}
+var OT=["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Jubilees","Enoch","Ezra","Nehemiah","1 Esdras","2 Esdras","Tobit","Judith","Esther","1 Meqabyan","2 Meqabyan","3 Meqabyan","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Wisdom","Sirach","Isaiah","Jeremiah","Lamentations","Baruch","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"];
+var NT=["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation","Sinodos","Clement","Didascalia"];
+var STAR={"Jubilees":1,"Enoch":1,"1 Esdras":1,"2 Esdras":1,"Tobit":1,"Judith":1,"1 Meqabyan":1,"2 Meqabyan":1,"3 Meqabyan":1,"Wisdom":1,"Sirach":1,"Baruch":1,"Sinodos":1,"Clement":1,"Didascalia":1};
+var INFO={
+"1 Meqabyan":"The Meqabyan books tell of a faithful people who stood firm when rulers demanded they abandon their worship. In the Ethiopian canon these three books are treasured as scripture — courage remembered, generation to generation.",
+"2 Meqabyan":"Faith under fire: martyrs, mothers, and young men who would not surrender their covenant. Their stand still teaches the price — and the power — of holding fast.",
+"3 Meqabyan":"A story of danger turned to deliverance. When destruction seemed certain, prayer rose and the people were spared — a feast of thanksgiving followed.",
+"Enoch":"Preserved whole only in Ethiopia, in Ge'ez. Enoch walks with God and sees the heavens opened — watchers, judgment, and the coming light.",
+"Jubilees":"The 'little Genesis' — creation to Moses retold by jubilees of years, kept in the Ethiopian canon.",
+"Psalms":"“The Lord is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters.”",
+"Genesis":"“In the beginning God created the heaven and the earth.”",
+"Proverbs":"“The fear of the Lord is the beginning of wisdom: and the knowledge of the holy is understanding.”",
+"Isaiah":"“They that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles.”",
+"Matthew":"“Blessed are the pure in heart: for they shall see God.”",
+"John":"“In the beginning was the Word, and the Word was with God, and the Word was God.”",
+"Revelation":"“I am Alpha and Omega, the beginning and the ending, saith the Lord.”"};
+
+
+function bookName(n){return n} /* English only; Ethiopian books inside, in English. */
+
+var verses=[["“The Lord is my shepherd; I shall not want.”","Psalm 23:1"],["“Be strong and of a good courage; be not afraid.”","Joshua 1:9"],["“They that wait upon the Lord shall renew their strength.”","Isaiah 40:31"],["“Blessed are the pure in heart: for they shall see God.”","Matthew 5:8"],["“In the beginning was the Word.”","John 1:1"],["“The fear of the Lord is the beginning of wisdom.”","Proverbs 9:10"],["“Let every thing that hath breath praise the Lord.”","Psalm 150:6"]];
+
+
+var now=siteNow(),day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+var v=verses[day%verses.length];
+function ethDate(d){
+ var y=d.getFullYear(),start=new Date(y,8,11);
+ if((y+1)%4===0)start=new Date(y,8,12);
+ var ey,base;
+ if(d>=start){ey=y-7;base=start}else{ey=y-8;var py=y-1;base=new Date(py,8,(py+1)%4===0?12:11)}
+ var diff=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-base)/864e5);
+ var months=["Meskerem","Tikimt","Hidar","Tahsas","Tir","Yekatit","Megabit","Miyazya","Ginbot","Sene","Hamle","Nehase","Pagumen"];
+ return {day:(diff%30)+1,month:months[Math.floor(diff/30)],monthIdx:Math.floor(diff/30),year:ey};
+}
+function nthWeekday(y,month,weekday,n){var d=new Date(y,month,1);var add=(weekday-d.getDay()+7)%7+(n-1)*7;return new Date(y,month,1+add)}
+function westernEaster(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function orthodoxEaster(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=((d+e+114)%31)+1;var jul=new Date(y,mo-1,da);return new Date(jul.getTime()+13*864e5)}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function celebrations(y){
+ var we=westernEaster(y),oe=orthodoxEaster(y);
+ var enk=new Date(y,8,(y+1)%4===0?12:11);
+ return [
+  {d:new Date(y,0,1),g:"Happy New Year",voice:"voice-greet-newyear",n:"New Year’s Day — Jamaica",eth:"Tahsas 23"},
+  {d:new Date(y,0,7),g:"Happy Genna",voice:"voice-greet-genna",n:"Genna — Ethiopian Christmas",eth:"Tahsas 29"},
+  {d:new Date(y,0,19),g:"Happy Timkat",voice:"voice-greet-timkat",n:"Timkat — Ethiopian Epiphany",eth:"Tir 11"},
+  {d:addDays(we,-46),g:"Ash Wednesday",voice:"voice-greet-goodday",n:"Ash Wednesday — Jamaica"},
+  {d:addDays(we,-2),g:"Good Friday",voice:"voice-greet-goodday",n:"Good Friday — Jamaica"},
+  {d:oe,g:"Happy Fasika",voice:"voice-greet-fasika",n:"Fasika — Ethiopian Easter"},
+  {d:addDays(we,1),g:"Easter Monday",voice:"voice-greet-goodday",n:"Easter Monday — Jamaica"},
+  {d:nthWeekday(y,4,0,2),g:"Happy Mother’s Day",voice:"voice-greet-goodday",n:"Mother’s Day"},
+  {d:new Date(y,4,23),g:"Labour Day",voice:"voice-greet-goodday",n:"Labour Day — Jamaica"},
+  {d:nthWeekday(y,5,0,3),g:"Happy Father’s Day",voice:"voice-greet-goodday",n:"Father’s Day"},
+  {d:new Date(y,7,1),g:"Emancipation Day",voice:"voice-greet-emancipation",n:"Emancipation Day — Jamaica"},
+  {d:new Date(y,7,6),g:"Happy Independence Day",voice:"voice-greet-independence",n:"Independence Day — Jamaica"},
+  {d:enk,g:"Happy Ethiopian New Year",voice:"voice-greet-enkutatash",n:"Enkutatash — Ethiopian New Year",eth:"Meskerem 1"},
+  {d:new Date(y,8,27),g:"Meskel Blessings",voice:"voice-greet-meskel",n:"Meskel — Finding of the True Cross",eth:"Meskerem 17"},
+  {d:nthWeekday(y,9,1,3),g:"National Heroes Day",voice:"voice-greet-goodday",n:"National Heroes Day — Jamaica"},
+  {d:new Date(y,11,24),g:"Good Day",voice:"voice-greet-goodday",n:"Christmas Eve — Jamaica",eth:"Tahsas 15"},
+  {d:new Date(y,11,25),g:"Good Day",voice:"voice-greet-goodday",n:"Christmas Day — Jamaica",eth:"Tahsas 16"},
+  {d:new Date(y,11,26),g:"Boxing Day",voice:"voice-greet-boxing",n:"Boxing Day — Jamaica"},
+  {d:new Date(y,11,26),g:"Happy Kwanzaa",voice:"voice-greet-kwanzaa",n:"Kwanzaa — December 26 to January 1",kwanzaa:true},
+  {d:new Date(y,11,31),g:"Happy New Year’s Eve",voice:"voice-greet-newyearseve",n:"New Year’s Eve — Jamaica"}
+ ].sort(function(a,b){return a.d-b.d});
+}
+/* Kwanzaa, December 26 to January 1: the same consistent
+   splash as every other day, greeting and name the same
+   size, only the greeting says Happy Kwanzaa those seven
+   days — over Boxing Day, New Year's Eve and New Year's
+   Day alike. From January 2 it is gone clean, straight to
+   the Bible cover and prayer as before. */
+function isKwanzaaDay(d){
+ d=d||siteNow();
+ return (d.getMonth()===11&&d.getDate()>=26)||(d.getMonth()===0&&d.getDate()===1);
+}
+window.__isKwanzaaDay=isKwanzaaDay;
+var todayCele=null,lastCele=null,nextCele=null;
+(function(){
+ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var allC=celebrations(now.getFullYear()-1).concat(celebrations(now.getFullYear()),celebrations(now.getFullYear()+1));
+ allC.forEach(function(c){if(c.d<=today)lastCele=c;else if(!nextCele)nextCele=c});
+ if(lastCele&&lastCele.d.getTime()===today.getTime())todayCele=lastCele;
+ if(isKwanzaaDay(now)){
+  var kw={d:new Date(now.getMonth()===0?now.getFullYear()-1:now.getFullYear(),11,26),
+   g:"Happy Kwanzaa",voice:"voice-greet-kwanzaa",
+   n:"Kwanzaa — December 26 to January 1",kwanzaa:true};
+  todayCele=kw;lastCele=kw;
+ }
+})();
+function greetOf(c){if(c)return c.g; var h=siteNow().getHours(); return h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good night'}
+/* Mojiba splash: Kwanzaa Dec 26 to Jan 1 says Happy
+   Kwanzaa, then Self Determination. No Dec 25 splash.
+   That is it — no other word, no dash. */
+function greetLines(){
+ var d=siteNow();
+ if(isKwanzaaDay(d))return ['Happy Kwanzaa','Self Determination'];
+ return [greetOf(todayCele)];
+}
+function paintGreet(){document.getElementById('greetLine').innerHTML=greetLines().map(function(l){return '<span>'+l+'</span>'}).join('')}
+/* Kwanzaa splash stands Dec 26 to Jan 1 only — Happy
+   Kwanzaa / Self Determination, no Dec 25 splash.
+   From Jan 2 the Kwanzaa splash section is gone:
+   just Touch your gift, straight to prayer, prayer done,
+   another nice chime, then the Bible. */
+function isHolidaySplashDay(d){
+ d=d||siteNow();
+ return isKwanzaaDay(d);
+}
+window.__isHolidaySplashDay=isHolidaySplashDay;
+
+
+
+
+
+
+function celeName(c){return c.n}
+function fmtDate(d,withDay){return d.toLocaleDateString('en-US',withDay?{weekday:'long',month:'long',day:'numeric',year:'numeric'}:{month:'long',day:'numeric',year:'numeric'})}
+function fmtDateShort(d){return d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
+function renderCalendar(){
+ document.getElementById('coverGreeting').textContent=greetOf(lastCele);
+ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ document.getElementById('celebration').textContent=todayCele?(T('todayIs')+celeName(todayCele)):(T('nextCele')+celeName(nextCele)+" — "+fmtDate(nextCele.d,true));
+ var et=ethDate(today);
+ document.getElementById('ethToday').textContent=T('ethToday')+et.month+" "+et.day+", "+et.year+"  •  "+fmtDate(today,false);
+ function fmt(c){return fmtDateShort(c.d)+(c.eth?"  •  "+T('ethWord')+c.eth:"")}
+ function list(el,items){document.getElementById(el).innerHTML=items.map(function(c){return '<p style="margin:10px 0"><strong style="color:#0d4a43">'+celeName(c)+'</strong><br>'+fmt(c)+'</p>'}).join("")}
+ var yr=celebrations(now.getFullYear());
+ list('ethList',yr.filter(function(c){return /Ethiopian|Genna|Timkat|Meskel|Fasika|Enkutatash/.test(c.n)}));
+ list('jamList',yr.filter(function(c){return /Jamaica/.test(c.n)}));
+ list('famList',yr.filter(function(c){return /Mother|Father/.test(c.n)}));
+ var covers=yr.filter(function(c){return !(c.d.getMonth()===11&&(c.d.getDate()===24||c.d.getDate()===25))});covers.push({g:"Happy Birthday",voice:"voice-greet-birthday"});
+ document.getElementById('coverList').innerHTML="";
+ covers.forEach(function(c){
+   var b=document.createElement('button');b.className='coverBtn';b.textContent=c.g;
+   b.onclick=function(){previewCover(c)};document.getElementById('coverList').appendChild(b);
+ });
+}
+/* One sound at a time, silenceable. Recorded voice only. */
+var sound=true,ctx=null,currentAudio=null;
+var announceTimer=null,currentView='home',homeSpot=0,thanksSpoken=false;
+function stopAll(){
+ if(announceTimer){clearTimeout(announceTimer);announceTimer=null}
+ if(window.__stopTimeSeq)window.__stopTimeSeq();
+ stopKwanzaaDrums();
+ stopCoverWind();
+ if(currentAudio){try{currentAudio.pause();currentAudio.currentTime=0}catch(e){}currentAudio=null}
+ document.querySelectorAll('video').forEach(function(vd){try{vd.pause()}catch(e){}});
+}
+function playFile(src,onEnd){
+ stopAll();
+ if(!sound){if(onEnd)setTimeout(onEnd,60);return}
+ var a=new Audio(src);currentAudio=a;var done=false,started=false;
+ function fin(){if(done)return;done=true;if(currentAudio===a)currentAudio=null;if(onEnd)onEnd()}
+ a.onended=fin;a.onerror=fin;
+ a.onplaying=function(){started=true};
+ /* A voice that starts then stalls on a slow connection
+    still ends clean: longest the file itself plus six
+    seconds, then the splash moves on. */
+ a.onloadedmetadata=function(){if(isFinite(a.duration)&&a.duration>0)
+  setTimeout(function(){if(currentAudio===a){try{a.pause()}catch(e){}fin()}},(a.duration+6)*1000)};
+ /* Never stick on a slow voice file: if the sound has not
+    even started in three seconds, move clean through to
+    the next page instead of sitting silent. The splash
+    voices are warmed up on load, so this is only a guard. */
+ setTimeout(function(){if(!started&&currentAudio===a){try{a.pause()}catch(e){}fin()}},3000);
+ var p=a.play();if(p&&p.catch)p.catch(fin);
+}
+/* Kwanzaa drums, splash only: a soft Nyabinghi heartbeat
+   under the Happy Kwanzaa greeting, in the same few
+   seconds the spoken greeting takes every other day, then
+   Thanks for being you and the same little chime, clean
+   through to the prayer. No drum anywhere else, nothing
+   looping, nothing sticking — a touch on the splash stops
+   the drums and moves on like any other day. There is no
+   recorded Happy Kwanzaa voice in her voice, and no other
+   voice is put in its place: the greeting is written on
+   the splash, the drums say the rest. */
+var drumNodes=[],drumTimer=null,drumGen=0;
+function stopKwanzaaDrums(){
+ drumGen++;
+ if(drumTimer){clearTimeout(drumTimer);drumTimer=null}
+ drumNodes.forEach(function(n){try{n.stop()}catch(e){}});
+ drumNodes=[];
+}
+function playKwanzaaDrums(onEnd){
+ stopAll();
+ if(!sound){if(onEnd)setTimeout(onEnd,60);return}
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){if(onEnd)setTimeout(onEnd,60);return}
+ try{ctx=ctx||new AC()}catch(e){if(onEnd)setTimeout(onEnd,60);return}
+ if(ctx.state==='suspended'){var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){})}
+ var gen=++drumGen,t0=ctx.currentTime+0.05;
+ var master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination);
+ /* Deep heartbeat, a softer echo, a higher answer — twice
+    through, one deep beat to close. */
+ var beats=[[0,104,46,0.42,0.42],[0.38,96,44,0.24,0.34],[0.76,168,84,0.20,0.26],
+  [1.14,104,46,0.42,0.42],[1.52,96,44,0.24,0.34],[1.90,168,84,0.20,0.26],
+  [2.28,98,42,0.46,0.62]];
+ beats.forEach(function(b){
+  var at=t0+b[0],o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';
+  o.frequency.setValueAtTime(b[1],at);
+  o.frequency.exponentialRampToValueAtTime(b[2],at+0.22);
+  g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(b[3],at+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+b[4]);
+  o.connect(g);g.connect(master);
+  o.start(at);o.stop(at+b[4]+0.05);drumNodes.push(o);
+  /* The skin of the drum: a short, low, soft tap. */
+  var len=Math.floor(ctx.sampleRate*0.07),buf=ctx.createBuffer(1,len,ctx.sampleRate),
+      data=buf.getChannelData(0),i;
+  for(i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
+  var src=ctx.createBufferSource();src.buffer=buf;
+  var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=520;
+  var ng=ctx.createGain();
+  ng.gain.setValueAtTime(b[3]*0.35,at);
+  ng.gain.exponentialRampToValueAtTime(0.0001,at+0.07);
+  src.connect(f);f.connect(ng);ng.connect(master);
+  src.start(at);src.stop(at+0.09);drumNodes.push(src);
+ });
+ window.__kwanzaaDrums={splashOnly:true,beats:beats.length,seconds:2.95};
+ drumTimer=setTimeout(function(){
+  drumTimer=null;drumNodes=[];
+  if(gen===drumGen&&onEnd)onEnd();
+ },2950);
+}
+function playVoice(name,onEnd){
+ /* Kwanzaa: the drums take the greeting's place on the
+    splash — no voice file is fetched for it. */
+ if(name==='voice-greet-kwanzaa'){playKwanzaaDrums(onEnd);return}
+ /* English only. Her name is said once, in Welcome home. */
+ if(name==='voice-greet-newyear'||name==='voice-greet-newyearseve'){playFile('assets/greet-happy-new-year-plain.mp3',onEnd);return}
+ playFile('assets/'+name+'.mp3',onEnd);
+}
+/* The one chime: the same soft Gleam on every new page,
+   all the way through — room, Home, book.
+   No other chime sound anywhere. */
+function playPageChime(){
+ if(!sound)return;
+ /* Gleam Glow opens with ~1.32s of silence; the strike is at
+    1.30s. Start every play there or the chime is inaudible. */
+ var a=new Audio('assets/chime-5-gleam-glow.mp3#t=1.30');a.volume=0.22;
+ try{a.currentTime=1.30}catch(e){}
+ var rec={file:'assets/chime-5-gleam-glow.mp3',volume:0.22,startAt:1.30,playing:false,
+  count:((window.__pageChime&&window.__pageChime.count)||0)+1};
+ window.__pageChime=rec;
+ a.onplaying=function(){rec.playing=true;rec.startedAt=Date.now();rec.currentTime=a.currentTime};
+ a.onended=function(){rec.playing=false};
+ var pr=a.play();if(pr&&pr.catch)pr.catch(function(){rec.playing=false});
+}
+function chimeTone(){
+ if(!sound)return;stopAll();playPageChime();
+}
+/* Chime before the prayer: one clear, audible Gleam Glow,
+   full level, rings out before the prayer voice begins.
+   Never buried under music or ASMR. */
+function playClearChime(){
+ if(!sound)return;
+ var a=new Audio('assets/chime-5-gleam-glow.mp3#t=1.30');a.volume=0.85;
+ try{a.currentTime=1.30}catch(e){}
+ var rec={file:'assets/chime-5-gleam-glow.mp3',volume:0.85,startAt:1.30,beforePrayer:true,playing:false};
+ window.__prePrayerChime=rec;
+ a.onplaying=function(){rec.playing=true;rec.startedAt=Date.now()};
+ a.onended=function(){rec.playing=false};
+ var pr=a.play();if(pr&&pr.catch)pr.catch(function(){rec.playing=false});
+}
+/* Bible cover wind: soft air through the trees, audible
+   while the cover stands, made from filtered noise with
+   slow gusts. It rests when she enters. */
+var windNodes=null,windGain=null,windTimer=null;
+function startCoverWind(){
+ if(!sound||windNodes||flowStage!==4)return;
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ try{ctx=ctx||new AC()}catch(e){return}
+ if(ctx.state==='suspended'){var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){})}
+ var t=ctx.currentTime,rate=ctx.sampleRate,buf=ctx.createBuffer(1,rate*4,rate),
+     data=buf.getChannelData(0),last=0,i;
+ for(i=0;i<data.length;i++){var w=Math.random()*2-1;last=(last+0.04*w)/1.04;data[i]=last*3.2}
+ var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+ var low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=520;low.Q.value=0.4;
+ var leaf=ctx.createBiquadFilter();leaf.type='bandpass';leaf.frequency.value=1700;leaf.Q.value=0.45;
+ var leafGain=ctx.createGain();leafGain.gain.value=0.16;
+ windGain=ctx.createGain();windGain.gain.setValueAtTime(0,t);
+ windGain.gain.linearRampToValueAtTime(0.09,t+2.2);
+ src.connect(low);low.connect(windGain);
+ src.connect(leaf);leaf.connect(leafGain);leafGain.connect(windGain);
+ windGain.connect(ctx.destination);
+ var gust=ctx.createOscillator();gust.frequency.value=0.09;
+ var gustDepth=ctx.createGain();gustDepth.gain.value=0.03;
+ gust.connect(gustDepth);gustDepth.connect(windGain.gain);
+ src.start(t);gust.start(t);
+ windNodes=[src,gust];
+ window.__coverWind={level:0.09,audible:true,startedAt:Date.now()};
+}
+function stopCoverWind(){
+ if(windTimer){clearTimeout(windTimer);windTimer=null}
+ if(!windNodes)return;
+ var nodes=windNodes,gain=windGain;windNodes=null;windGain=null;
+ try{
+  var t=ctx.currentTime;
+  gain.gain.cancelScheduledValues(t);
+  gain.gain.setValueAtTime(gain.gain.value,t);
+  gain.gain.linearRampToValueAtTime(0,t+0.8);
+ }catch(e){}
+ windTimer=setTimeout(function(){
+  windTimer=null;
+  nodes.forEach(function(n){try{n.stop()}catch(e){}});
+ },950);
+ if(window.__coverWind)window.__coverWind.audible=false;
+}
+function frontDateText(d){
+ var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ return 'Today is '+days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+'.';
+}
+/* Main greeting option 1, turning by itself every day and
+   by the time of day in Jamaica: Good morning, Mojiba.
+   Today is Sunday, December 27. Welcome home. No spoken
+   time anywhere. */
+function mainGreeting(d){
+ d=d||siteNow();var h=d.getHours();
+ var word=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good night';
+ return word+', Mojiba.';
+}
+window.__mainGreeting=mainGreeting;window.__frontDateText=frontDateText;
+function tickClock(){
+ var d=siteNow(),h=d.getHours();
+ var el=document.getElementById('frontClock');
+ if(el)el.textContent=(h%12||12)+':'+('0'+d.getMinutes()).slice(-2)+' '+(h<12?'AM':'PM')+' EST';
+ var fd=document.getElementById('frontDate');
+ if(fd)fd.textContent=frontDateText(d);
+ var fg=document.getElementById('frontGreet');
+ if(fg)fg.textContent=mainGreeting(d);
+ var bd=document.getElementById('bigDate');
+ if(bd)bd.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ var sd=document.getElementById('selfDet');
+ if(sd)sd.classList.toggle('on',isKwanzaaDay(d));
+}
+setInterval(tickClock,20000);
+function applyLang(){
+ LANG='en'; /* English only, every page. */
+ document.documentElement.lang='en';
+ document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=T(el.getAttribute('data-t'))});
+ document.title=T('title');
+ document.querySelectorAll('[data-alt]').forEach(function(el){el.alt=T(el.getAttribute('data-alt'))});
+ document.querySelectorAll('[data-aria]').forEach(function(el){el.setAttribute('aria-label',T(el.getAttribute('data-aria')))});
+ document.querySelectorAll('[data-bn]').forEach(function(el){el.textContent=bookName(el.getAttribute('data-bn'))});
+ document.getElementById('q').placeholder=T('searchPh');
+ paintGreet();
+ document.getElementById('frontGreet').textContent=mainGreeting();
+ var _fd=document.getElementById('frontDate');if(_fd)_fd.textContent=frontDateText(siteNow());
+ tickClock();
+ var vv=verses[day%verses.length];
+ document.getElementById('vod').textContent=vv[0];document.getElementById('vodRef').textContent=vv[1];
+ document.getElementById('suggVerse').textContent=vv[0];document.getElementById('suggRef').textContent=vv[1];
+ document.getElementById('todayLine').textContent=fmtDate(now,true);
+ var _dp=["Lord, tune my heart like a drum for this day.","Bless my hands, my feet, and my family today.","Let Your word settle in my spirit like a heartbeat.","Thank You for the old books and the old songs.","Walk with me through the hills, Lord.","Give me peace, strength, and a glad heart.","Rest now, rise renewed, and praise."];
+ var _r=function(n){while(n>9){var s=0;while(n>0){s+=n%10;n=Math.floor(n/10);}n=s;}return n;};
+ var _di=(_r(_r(now.getMonth()+1)+_r(now.getDate())+_r(now.getFullYear()))-1)%7;
+ document.getElementById('datePrayer').textContent=_dp[_di];
+ renderCalendar();renderBooks();renderReader();
+var HYMNS=[
+"Amazing grace! How sweet the sound, that saved a wretch like me! I once was lost, but now am found; was blind, but now I see.",
+"Holy, holy, holy! Lord God Almighty! Early in the morning our song shall rise to Thee.",
+"Blessed assurance, Jesus is mine! O what a foretaste of glory divine!",
+"What a friend we have in Jesus, all our sins and griefs to bear! What a privilege to carry everything to God in prayer!"];
+document.querySelectorAll('[data-hymn]').forEach(function(b){b.onclick=function(){
+ softGleamEnd();
+ document.getElementById('hymnText').textContent=HYMNS[+b.getAttribute('data-hymn')];
+}});ask(false);setPrayerOfTime();
+ if(quizMsgKey)document.getElementById('quizMsg').textContent=T(quizMsgKey);
+}
+/* Flow, the same splash template as every gift site:
+   thumbnail -> golden gift FOR MOJIBA, Touch your gift ->
+   the little chime -> made film (Cockpit hills, Ethiopian
+   church, golden AMA) -> greeting own line, Mojiba below,
+   thanks spoken once, never written / Brought to you by
+   AMA -> the clean BIBLE cover splash, Today's prayer
+   heard over the cover while it stands, then auto-in to
+   the front. English only: no language choice on the
+   cover or anywhere inside. From Jan 2 the
+   holiday splash is gone: thumbnail to Touch your gift,
+   straight to prayer, a nice chime after the prayer,
+   then the Bible cover, standing longer after it is hit. */
+function show(id){document.getElementById(id).classList.remove('gone')}
+function hide(id){document.getElementById(id).classList.add('gone')}
+/* Splashes move smooth: the next screen fades in and the
+   last one fades out over it, then rests. No hard cut, no
+   blank stick between pages. */
+function swapScreen(outId,inId){
+ var out=document.getElementById(outId),inn=document.getElementById(inId);
+ if(inn){inn.classList.remove('gone');inn.classList.remove('fadeout');inn.classList.add('fadein');
+  var unFade=function(){inn.classList.remove('fadein')};
+  requestAnimationFrame(function(){requestAnimationFrame(unFade)});
+  setTimeout(unFade,90);}
+ if(out&&out!==inn){out.classList.add('fadeout');
+  setTimeout(function(){out.classList.add('gone');out.classList.remove('fadeout')},560);}
+}
+function fadeOutScreen(id){
+ var el=document.getElementById(id);if(!el)return;
+ el.classList.add('fadeout');
+ setTimeout(function(){el.classList.add('gone');el.classList.remove('fadeout')},560);
+}
+var flowStage=-1;
+/* Touching the thumbnail: gold ripple rings where the finger
+   lands, seen on the thumbnail itself, and the Gleam gong
+   heard — the same on every gift site. It always opens to
+   Touch your gift; from Jan 2 that gift goes straight to
+   prayer, no holiday/Kwanzaa splash, no jingle bells. */
+function rippleAt(host,x,y){
+ for(var i=0;i<3;i++){
+  var ring=document.createElement('span');ring.className='thumb-ripple';
+  ring.style.left=x+'px';ring.style.top=y+'px';ring.style.animationDelay=(i*0.18)+'s';
+  host.appendChild(ring);
+  (function(el){setTimeout(function(){el.remove()},2100)})(ring);
+ }
+}
+function playGleam(){
+ /* Front tap: a good clean chime only. No snow noise, no
+    ASMR hiss, no bells layered under it — the Gleam alone,
+    seen in the ripple rings and heard on the press. */
+ if(!sound)return;
+ /* Same 1.30s start: skip the file's opening silence so the
+    strike sounds on the press itself. */
+ var a=new Audio('assets/chime-5-gleam-glow.mp3#t=1.30');a.volume=0.38;
+ try{a.currentTime=1.30}catch(e){}
+ var rec={file:'assets/chime-5-gleam-glow.mp3',volume:0.38,startAt:1.30,ripple:true,snowNoise:false,playing:false};
+ window.__thumbGong=rec;
+ a.onplaying=function(){rec.playing=true;rec.startedAt=Date.now();rec.currentTime=a.currentTime};
+ a.onended=function(){rec.playing=false};
+ var pr=a.play();if(pr&&pr.catch)pr.catch(function(){rec.playing=false});
+}
+/* Opening watchdog, armed on the first touch: each splash
+   that runs itself gets a little longer than it ever needs
+   — film 8 seconds, greeting 10, cover and prayer 28 — and
+   if one ever stalls on a slow phone it is moved on clean
+   instead of sticking. A normally progressing opening, the
+   prayer included, is never cut. The gift itself waits for
+   her touch as long as she likes. */
+var watchdogArmed=false,watchStage=-1,watchSince=0;
+function armOpeningWatchdog(){
+ if(watchdogArmed)return;watchdogArmed=true;
+ setInterval(function(){
+  if(flowStage>=5)return;
+  if(flowStage!==watchStage){watchStage=flowStage;watchSince=Date.now();return}
+  var held=Date.now()-watchSince;
+  if(flowStage===1&&held>8000)showWords();
+  else if(flowStage===2&&held>10000){if(greetFinish)greetFinish();else toCover('scrGreet')}
+  else if(flowStage===3&&held>45000)toCover('scrGreet',true);
+  else if(flowStage===4&&held>50000){
+   ['scrThumb','scrGift','scrFilm','scrGreet','scrCover'].forEach(function(id){
+    var el=document.getElementById(id);el.classList.add('gone');el.classList.remove('fadeout')});
+   enterApp();
+  }
+ },1000);
+}
+function pressThumb(e){
+ armOpeningWatchdog();
+ /* A press always opens: if a first touch registered but
+    the screen never moved, touching again moves it — the
+    thumbnail can never sit dead under her finger. */
+ if(flowStage>0)return;flowStage=0;
+ var thumb=document.getElementById('scrThumb'),rect=thumb.getBoundingClientRect();
+ rippleAt(thumb,(e&&e.clientX)?e.clientX-rect.left:rect.width/2,(e&&e.clientY)?e.clientY-rect.top:rect.height/2);
+ playGleam();
+ setTimeout(function(){swapScreen('scrThumb','scrGift')},550);
+ /* If that move ever fails to land, force it within three
+    seconds — the first touch always opens the gift. */
+ setTimeout(function(){
+  if(flowStage!==0)return;
+  swapScreen('scrThumb','scrGift');
+ },3000);
+}
+document.getElementById('scrThumb').addEventListener('click',pressThumb);
+document.getElementById('scrThumb').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pressThumb(e);}});
+var filmTimers=[],envelopeOpened=false;
+document.getElementById('giftSceneBtn').onclick=function(){
+ if(flowStage||envelopeOpened)return;envelopeOpened=true;
+ /* Envelope opening, Mojiba's own: one touch, clear Gleam
+    chime on the touch, seal fades, flap opens, letter
+    rises, gift box stands. Then the film in the holidays;
+    from Jan 2 no film and no holiday/Kwanzaa splash,
+    straight to prayer. Music and ASMR stay very quiet:
+    none is layered under the envelope at all. */
+ document.getElementById('scrGift').classList.add('opening');
+ window.__envelopeOpenedAt=Date.now();
+ playClearChime();
+ var reduced=false;
+ try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ setTimeout(function(){
+  if(!isHolidaySplashDay()){startPrayerThenBible();return}
+  flowStage=1;
+  swapScreen('scrGift','scrFilm');
+  var l1=document.getElementById('filmL1'),l2=document.getElementById('filmL2'),l3=document.getElementById('filmL3');
+  l1.classList.add('on');
+  filmTimers.push(setTimeout(function(){l2.classList.add('on')},1150));
+  filmTimers.push(setTimeout(function(){l3.classList.add('on')},2300));
+  filmTimers.push(setTimeout(showWords,3450));
+ },reduced?350:3100);
+};
+var PRAYERS_TIME={
+en:[["Lord, thank You for Mojiba, daughter of the drum, keeper of the old books. Tune her heart for this day. Let her hands do good work, her feet walk in peace, and the words of this book settle in her spirit like a heartbeat. Amen.",
+"Lord, thank You for a new morning and for Mojiba. Bless her heart, her health, her family, and her joy. Walk with her in every step today. Amen."],
+["Lord, thank You for Mojiba this afternoon. Keep her strength steady, her mind clear, and her heart glad in the work of her hands. Amen.",
+"Lord, in the middle of this day, give Mojiba a quiet heart. Thank You for food, for family, and for Your peace that passes understanding. Amen."],
+["Lord, thank You for Mojiba this evening, for family, for music, for the old stories that still carry us. Settle her spirit in peace. Amen.",
+"Thank You, Lord, for bringing Mojiba through this day. Bless her home and everyone she loves, near and far. Let Your face shine on her this evening. Amen."],
+["Lord, watch over Mojiba through the night. Rest her body, quiet her heart, and raise her renewed with the morning. Amen.",
+"Lord, give Mojiba deep, sweet sleep tonight. We rest in Your love, and we trust You for a bright morning. Amen."]]};
+var PRAYER_FILES=[["voice-prayer","voice-prayer-0b"],["voice-prayer-1a","voice-prayer-1b"],["voice-prayer-2a","voice-prayer-2b"],["voice-prayer-3a","voice-prayer-3b"]];
+/* One prayer for now, asked everywhere: the splash, the
+   Prayers room, and the voice all read this same choice.
+   Four parts of the day, two prayers deep in each, turning
+   by date — written and spoken match. */
+function prayerIndexForNow(d){
+ d=easternWall(d||new Date());var h=d.getHours();
+ var slot=h<5?3:h<12?0:h<18?1:h<22?2:3;
+ var eff=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(h<5?1:0));
+ var days=Math.round(Date.UTC(eff.getFullYear(),eff.getMonth(),eff.getDate())/86400000);
+ return {slot:slot,variant:((days+slot)%2+2)%2};
+}
+window.__prayerIndexForNow=prayerIndexForNow;
+function setPrayerOfTime(){
+ var idx=prayerIndexForNow();
+ var text=PRAYERS_TIME.en[idx.slot][idx.variant];
+ var el=document.querySelector('[data-t="prayerText"]');
+ if(el)el.textContent=text;
+ var nowEl=document.getElementById('prayerNowText');
+ if(nowEl)nowEl.textContent=text;
+ return idx;
+}
+var greetFinish=null;
+function showWords(){
+ if(flowStage!==1)return;flowStage=2;
+ filmTimers.forEach(clearTimeout);filmTimers=[];
+ swapScreen('scrFilm','scrGreet');
+ document.getElementById('greetName').style.display='';
+ document.querySelector('#scrGreet .amaBottom').style.display='';
+ paintGreet();
+ var done=false;
+ function next(){if(done)return;done=true;greetFinish=null;stopAll();toCover('scrGreet')}
+ greetFinish=next;
+ playVoice(todayCele?todayCele.voice:'voice-greet-goodday',function(){
+   /* Thanks for being you: spoken once, never written on
+      the page, and never repeated. Then the same little
+      chime at the end of the greeting, and clean through
+      to the prayer. */
+   function chimeThenNext(){playClearChime();setTimeout(next,1100)}
+   if(thanksSpoken){chimeThenNext();return}
+   thanksSpoken=true;
+   playFile('assets/voice-thanks-for-being-you.mp3',chimeThenNext);
+ });
+ setTimeout(next,7500);
+}
+/* Two chimes, in order, on every gift site: Gleam Glow
+   first — on the press of the cover, every tap, every new
+   page — and Clean Crystal last, once, after the prayer
+   is done and before entering from the Bible cover.
+   It is not tracked as currentAudio, so stopAll cannot
+   cut it off — it rings on over the cover. */
+function playPrayerChime(){
+ if(!sound)return;
+ var a=new Audio('assets/chime-clean.mp3');a.volume=0.75;
+ var rec={file:'assets/chime-clean.mp3',name:'Clean Crystal',volume:0.75,playing:false,afterPrayer:true,beforeEnter:true};
+ window.__prayerEndChime=rec;
+ a.onplaying=function(){rec.playing=true;rec.startedAt=Date.now()};
+ a.onended=function(){rec.playing=false};
+ var pr=a.play();if(pr&&pr.catch)pr.catch(function(){rec.playing=false});
+}
+var prayerPauseTimer=null;
+/* From Jan 2, after Touch your gift: straight to prayer on
+   the quiet golden-book screen, no holiday words at all.
+   Prayer done, then another nice chime — Clean Crystal —
+   and only then the Bible cover, the chime ringing over it
+   as it arrives. The prayer is not repeated over the cover. */
+function startPrayerThenBible(){
+ if(flowStage!==0)return;flowStage=3;
+ swapScreen('scrGift','scrGreet');
+ document.getElementById('greetLine').innerHTML='';
+ document.getElementById('greetName').style.display='none';
+ document.querySelector('#scrGreet .amaBottom').style.display='none';
+ window.__afterHolidaysFlow={touchGiftStraightToPrayer:true,
+  holidaySplashRemoved:true,chimeAfterPrayerBeforeBible:true};
+ var _pi=setPrayerOfTime(),done=false;
+ function next(){
+  if(done||flowStage!==3)return;done=true;
+  if(prayerPauseTimer){clearTimeout(prayerPauseTimer);prayerPauseTimer=null}
+  playPrayerChime();
+  setTimeout(function(){if(flowStage===3)toCover('scrGreet',true)},1800);
+ }
+ /* Thanks for being you: spoken once here too, never
+    written, then straight into Today's prayer. */
+ function todaysPrayer(){
+ /* Clear chime before the prayer, rings out first. */
+ playClearChime();
+ setTimeout(function(){
+  if(done||flowStage!==3)return;
+ playFile('assets/voice-todays-prayer.mp3',function(){
+  if(done||flowStage!==3)return;
+  prayerPauseTimer=setTimeout(function(){
+   prayerPauseTimer=null;
+   if(!done&&flowStage===3)playVoice(PRAYER_FILES[_pi.slot][_pi.variant],next);
+  },450);
+ });
+ },1100);
+ }
+ if(thanksSpoken)todaysPrayer();
+ else{thanksSpoken=true;playFile('assets/voice-thanks-for-being-you.mp3',todaysPrayer)}
+ /* Anti-stick only, past the longest prayer. */
+ setTimeout(next,45000);
+}
+/* Today's prayer, heard over the BIBLE cover — the same
+   placement on every gift site. She says "Today's prayer,"
+   a little pause, then the prayer for this time of day,
+   then one nice chime after it. No separate prayer page,
+   no written prayer over the Bible. */
+function startCoverPrayer(){
+ if(flowStage!==4)return;
+ window.__coverPrayerDoneAt=0;window.__coverPrayerDoneElapsed=null;
+ var _pi=setPrayerOfTime(),done=false;
+ function next(){
+  if(done||flowStage!==4)return;done=true;
+  if(prayerPauseTimer){clearTimeout(prayerPauseTimer);prayerPauseTimer=null}
+  window.__coverPrayerDoneAt=Date.now();window.__coverPrayerDoneElapsed=window.__coverElapsedMs||0;
+  playPrayerChime();
+ }
+ {
+  playFile('assets/voice-todays-prayer.mp3',function(){
+   if(done||flowStage!==4)return;
+   prayerPauseTimer=setTimeout(function(){
+    prayerPauseTimer=null;
+    if(!done&&flowStage===4){playVoice(PRAYER_FILES[_pi.slot][_pi.variant],next);setTimeout(startCoverWind,800)}
+   },450);
+  });
+ }
+ /* Anti-stick only: a prayer that never reports its end
+    still lets the cover move on, past the longest prayer. */
+ setTimeout(next,40000);
+}
+/* Bible cover splash: the cover stands a full twenty
+   seconds at least — a little longer, as asked — slow, so
+   Today's prayer sounds over it through the holidays; the
+   prayer may hold it longer, never cut short. From Jan 2
+   the prayer and its chime come first, then this Bible
+   splash stands its full time. A few seconds after the
+   prayer and its chime it goes in to the front by itself.
+   Touching the Bible still lets the splash linger longer
+   before it goes in. */
+var coverTimer=null;
+function scheduleEnter(){
+ clearTimeout(coverTimer);
+ coverTimer=setTimeout(function(){
+  if(flowStage!==4)return;
+  /* Count the cover's own standing time tick by tick, so
+     the splash moves on smooth whatever the clock does. */
+  window.__coverElapsedMs=(window.__coverElapsedMs||0)+500;
+  var prayed=window.__coverPrayerDoneElapsed;
+  if(window.__coverElapsedMs>=20000&&prayed!=null&&
+     window.__coverElapsedMs-prayed>=3000){enterApp();return}
+  scheduleEnter();
+ },500);
+}
+function toCover(fromId,prayerAlreadyDone){
+ if(flowStage>3)return;flowStage=4;stopAll();
+ swapScreen(fromId||'scrGreet','scrCover');
+ window.__coverStandingAt=Date.now();
+ window.__coverStayMs=20000;
+ window.__coverTapStayMs=2200;
+ window.__coverElapsedMs=0;
+ if(prayerAlreadyDone){
+  /* Jan 2 on: prayer done, chime heard, now the Bible.
+     No second prayer over the cover. */
+  window.__coverPrayerDoneAt=Date.now();window.__coverPrayerDoneElapsed=0;
+  setTimeout(startCoverWind,600);
+ }else{
+  window.__coverPrayerDoneAt=0;window.__coverPrayerDoneElapsed=null;
+  /* Through the holidays the cover stands first, then
+     the prayer follows over it. */
+  setTimeout(startCoverPrayer,900);
+ }
+ scheduleEnter();
+}
+function playSeq(files,done){
+ var i=0;
+ (function step(){
+   if(i>=files.length){if(done)done();return}
+   playFile(files[i++],step);
+ })();
+}
+/* The time, spoken properly: pre-recorded MP3 pieces lined
+   up in the site — "The time is", the hour, the minutes,
+   AM or PM — trimmed tight and played back to back with no
+   gaps, so she sounds awake and clear, never slow or
+   struggling. Nothing is called or generated at press time;
+   the right pieces for Eastern Standard Time are simply played. */
+function timeFiles(now,season){
+ now=easternWall(now||new Date());
+ var h=now.getHours(),m=now.getMinutes(),files=[];
+ var hour12=h%12;if(hour12===0)hour12=12;
+ files.push('assets/time-is.mp3');
+ files.push('assets/time-num-'+hour12+'.mp3');
+ if(m===0)files.push('assets/time-oclock.mp3');
+ else if(m<10){files.push('assets/time-oh.mp3');files.push('assets/time-num-'+m+'.mp3');}
+ else files.push('assets/time-num-'+m+'.mp3');
+ files.push(h<12?'assets/time-am.mp3':'assets/time-pm.mp3');
+ /* No greeting repeated after the time. */
+ return files;
+}
+window.__timeFiles=timeFiles;
+var timeCtx=null,timeSources=[],timeGen=0,timeBufCache={};
+window.__stopTimeSeq=function(){
+ timeGen++;
+ timeSources.forEach(function(src){try{src.stop()}catch(e){}});
+ timeSources=[];
+};
+function playTimeSeq(files,done){
+ if(!sound){if(done)setTimeout(done,60);return}
+ window.__lastTimeSeq=files.slice();
+ var gen=++timeGen;
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){playSeq(files,done);return}
+ if(!timeCtx){try{timeCtx=new AC()}catch(e){playSeq(files,done);return}}
+ if(timeCtx.state==='suspended'){var rp=timeCtx.resume();if(rp&&rp.catch)rp.catch(function(){})}
+ var loads=files.map(function(src){
+  if(timeBufCache[src])return Promise.resolve(timeBufCache[src]);
+  return fetch(src).then(function(r){if(!r.ok)throw new Error(src);return r.arrayBuffer()})
+   .then(function(ab){return timeCtx.decodeAudioData(ab)})
+   .then(function(buf){timeBufCache[src]=buf;return buf});
+ });
+ Promise.all(loads).then(function(bufs){
+  if(gen!==timeGen||!sound){if(done)done();return}
+  var t=timeCtx.currentTime+0.06,total=0;
+  bufs.forEach(function(buf,i){
+   var src=timeCtx.createBufferSource();src.buffer=buf;
+   /* Fast and awake, AM / PM clear — never slow, never PEM. */
+   src.playbackRate.value=1.12;window.__timeRate=1.12;
+   src.connect(timeCtx.destination);
+   /* A breath between pieces, no more: 45ms, a clear beat
+      before A M / P M so the letters stand apart and never
+      blur into the minutes. */
+   var gap=(files[i].indexOf('time-am')>-1||files[i].indexOf('time-pm')>-1)?0.16:0.03;
+   if(i>0)t+=gap;
+   src.start(t);timeSources.push(src);
+   t+=buf.duration/1.12;total=t-timeCtx.currentTime;
+  });
+  setTimeout(function(){if(gen===timeGen){timeSources=[];if(done)done()}},total*1000+120);
+ }).catch(function(){if(gen===timeGen)playSeq(files,done)});
+}
+function softGleamEnd(){
+ if(!sound)return;
+ window.__welcomeGleamEnd={file:'assets/chime-5-gleam-glow.mp3',volume:0.22,startAt:1.30};
+ playPageChime();
+}
+var welcomed=false;
+function enterApp(){
+ if(flowStage>4||welcomed)return;welcomed=true;flowStage=5;clearTimeout(coverTimer);
+ LANG='en';applyLang();stopAll();fadeOutScreen('scrCover');window.scrollTo(0,0);
+ document.body.classList.add('inside');
+ document.getElementById('qaBtn').classList.add('on');
+ /* Welcome once — her name said once here, nowhere again.
+    No spoken time. No greeting repeated after it: Happy
+    Kwanzaa stands Dec 26 to Jan 1 on the splash alone. */
+ window.__spokenTime=false;
+ playVoice('voice-welcome-home',function(){softGleamEnd()});
+}
+document.getElementById('scrCover').addEventListener('click',function(e){
+ if(flowStage!==4)return;
+ var r=this.getBoundingClientRect();
+ rippleAt(this,e.clientX?e.clientX-r.left:r.width/2,e.clientY?e.clientY-r.top:r.height/2);
+ playGleam();
+ /* Prayer first, Clean Crystal after it, then in — a tap
+    never cuts the prayer short. After the Bible is hit the
+    splash lasts a little longer, ripple and chime seen and
+    heard, before it goes in. */
+ if(window.__coverPrayerDoneAt)setTimeout(function(){enterApp()},2200);
+});
+function previewCover(c){
+ document.getElementById('greetLine').innerHTML=c.kwanzaa?'<span>Happy Kwanzaa</span><span>Self Determination</span>':'<span>'+greetOf(c)+'</span>';
+ document.getElementById('greetName').style.display='';
+ document.querySelector('#scrGreet .amaBottom').style.display='';
+ document.body.classList.add('previewing');
+ var greet=document.getElementById('scrGreet');
+ greet.classList.remove('gone');greet.classList.remove('fadeout');greet.classList.add('fadein');
+ var unFadeG=function(){greet.classList.remove('fadein')};
+ requestAnimationFrame(function(){requestAnimationFrame(unFadeG)});
+ setTimeout(unFadeG,90);
+ /* Same little chime on this new page, then her voice. */
+ stopAll();playPageChime();
+ setTimeout(function(){
+   playVoice(c.voice,function(){setTimeout(function(){fadeOutScreen('scrGreet');document.body.classList.remove('previewing')},700)});
+ },650);
+}
+document.getElementById('scrFilm').addEventListener('click',function(){if(flowStage===1){playPageChime();showWords()}});
+document.getElementById('scrGreet').addEventListener('click',function(){
+ if(flowStage===2&&greetFinish){playPageChime();greetFinish()}
+ else if(flowStage>3){playPageChime();stopAll();fadeOutScreen('scrGreet');document.body.classList.remove('previewing')}
+});
+/* Rooms: one recorded announcement each, back Home. Quick Access A-F inside only. */
+var ROOM_VOICE={read:'voice-room-read',prayers:'voice-room-prayers',calendar:'voice-room-calendar',cockpit:'voice-room-cockpit',ossie:'voice-room-ossie',play:'voice-room-play',jamaica:'voice-room-jamaica',rastafari:'voice-room-rastafari',ghana:'voice-room-ghana',music:'voice-room-music',quickaccess:'voice-room-quickaccess',hymns:'voice-room-hymns',yoga:'voice-room-yoga'};
+function jumpTo(y){
+ var de=document.documentElement,old=de.style.scrollBehavior;
+ de.style.scrollBehavior='auto';window.scrollTo(0,y);de.scrollTop=y;de.style.scrollBehavior=old;
+}
+function displayView(name){
+ currentView=name;
+ document.getElementById('home').style.display=name==='home'?'':'none';
+ document.querySelectorAll('.roomPage').forEach(function(r){r.classList.toggle('open',r.id==='room-'+name)});
+}
+function openRoom(name,scrollId,opts){
+ opts=opts||{};
+ /* Entering a room from the front remembers the exact spot
+    she entered from, so Home brings her back to that same
+    spot — never to the top. Room-to-room steps leave
+    the front spot as it was. */
+ if(currentView==='home')homeSpot=window.scrollY;
+ if(announceTimer){clearTimeout(announceTimer);announceTimer=null}
+ displayView(name);
+ jumpTo(0);
+ if(scrollId){var t=document.getElementById(scrollId);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},80);}
+ /* Button chime heard on the press, then the room names
+    itself — one sound at a time, same on every gift site. */
+ if(name==='prayers')setPrayerOfTime();
+ if(sound&&ROOM_VOICE[name]){
+   playPageChime();
+   announceTimer=setTimeout(function(){announceTimer=null;playVoice(ROOM_VOICE[name])},650);
+ }else if(ROOM_VOICE[name])playVoice(ROOM_VOICE[name]);
+}
+function goHome(){
+ stopAll();playPageChime();
+ displayView('home');
+ jumpTo(homeSpot);
+ requestAnimationFrame(function(){jumpTo(homeSpot)});
+}
+document.querySelectorAll('[data-room]').forEach(function(b){b.onclick=function(){openRoom(b.getAttribute('data-room'),b.getAttribute('data-scroll'))}});
+document.querySelectorAll('[data-home]').forEach(function(b){b.onclick=function(){goHome()}});
+document.getElementById('qaBtn').onclick=function(){openRoom('quickaccess')};
+document.querySelectorAll('video').forEach(function(vd){vd.volume=0.25;vd.addEventListener('play',function(){vd.volume=0.25;if(currentAudio){try{currentAudio.pause()}catch(e){}currentAudio=null}document.querySelectorAll('video').forEach(function(o){if(o!==vd)o.pause()})})});
+/* Reader + book finder */
+var currentBook="1 Meqabyan";
+function renderReader(){
+ document.getElementById('readTitle').textContent=bookName(currentBook);
+ document.getElementById('readBody').textContent=(INFO[currentBook])||(("Summary: "+currentBook+" is part of Mojiba's 81-book Ethiopian Bible. This is a short summary, not the full text."));
+ document.getElementById('readNote').textContent=STAR[currentBook]?T('keptEth'):"";
+}
+function openBook(name){
+ currentBook=name;renderReader();
+ document.getElementById('reader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+var allBooks=OT.map(function(n){return{name:n,part:"Old Testament"}}).concat(NT.map(function(n){return{name:n,part:"New Testament"}}));
+var filter="All";
+function renderBooks(){
+ var q=document.getElementById('q').value.toLowerCase(),box=document.getElementById('books');box.innerHTML="";var n=0;
+ allBooks.forEach(function(b){
+  if(filter==="Old Testament"&&b.part!=="Old Testament")return;
+  if(filter==="New Testament"&&b.part!=="New Testament")return;
+  if(filter==="Ethiopian Canon"&&!STAR[b.name])return;
+  if(q&&b.name.toLowerCase().indexOf(q)<0&&"".indexOf(q)<0)return;
+  n++;var btn=document.createElement('button');btn.className='book'+(STAR[b.name]?' star':'');
+  btn.innerHTML=bookName(b.name)+(STAR[b.name]?' ★':'')+'<span>'+(b.part==="Old Testament"?T('fOT'):T('fNT'))+'</span>';
+  btn.onclick=function(){chimeTone();openBook(b.name)};box.appendChild(btn);
+ });
+ document.getElementById('count').textContent=n+(n===1?T('bookShown'):T('booksShown'));
+}
+document.getElementById('q').addEventListener('input',renderBooks);
+document.getElementById('q').addEventListener('click',function(){playPageChime()});
+var _ul=document.getElementById('unescoLink');if(_ul)_ul.addEventListener('click',function(){playPageChime()});
+document.getElementById('filters').addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;playPageChime();filter=e.target.getAttribute('data-f');var bs=this.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i]===e.target);renderBooks()});
+renderReader();
+document.querySelectorAll('[data-book]').forEach(function(b){b.onclick=function(){chimeTone();openBook(b.getAttribute('data-book'))}});
+/* Play & Learn + drum */
+var quiz=[
+["How many books are in the Ethiopian Bible?",["66","81","73"],1],
+["Which book was preserved whole only in Ethiopia?",["Enoch","Ruth","Jonah"],0],
+["The Meqabyan books belong to which tradition?",["The Maccabees tradition","The Psalms","The Gospels"],0],
+["Who was Mojiba's father, the master drummer?",["Count Ossie","King David","Solomon"],0],
+["“The Lord is my shepherd” is in…",["Psalms","Genesis","Acts"],0]];
+
+
+var quizMsgKey=null;
+var qi=0,coins=300;
+function ask(reset){
+ if(reset){qi=0}
+ var nextBtn=document.getElementById('quizNext');nextBtn.style.display='none';
+ if(qi>=quiz.length){quizMsgKey=null;document.getElementById('quizMsg').textContent='';document.getElementById('quizQ').textContent=T('finished');document.getElementById('quizA').innerHTML='';var rb=document.createElement('button');rb.textContent=T('playAgain');rb.onclick=function(){chimeTone();ask(true)};document.getElementById('quizA').appendChild(rb);return}
+ var item=quiz[qi];document.getElementById('quizQ').textContent=item[0];
+ var box=document.getElementById('quizA');box.innerHTML="";
+ item[1].forEach(function(a,i){var b=document.createElement('button');b.textContent=a;b.onclick=function(){
+   if(b.disabled)return;
+   if(i===item[2]){b.className='right';coins+=10;document.getElementById('coins').textContent=coins;quizMsgKey='correct';document.getElementById('quizMsg').textContent=T('correct');chimeTone();
+     var bs=box.querySelectorAll('button');for(var j=0;j<bs.length;j++)bs[j].disabled=true;
+     nextBtn.style.display='block';nextBtn.textContent=T('nextQuestion');
+     nextBtn.onclick=function(){chimeTone();qi++;ask(false)}}
+   else{b.className='wrong';b.disabled=true;quizMsgKey='tryAgain';document.getElementById('quizMsg').textContent=T('tryAgain');playPageChime()}
+ };box.appendChild(b)});
+}
+var beats=0;document.getElementById('drumBtn').onclick=function(){beats++;document.getElementById('beats').textContent=beats;if(!sound)return;stopAll();try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(120,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(45,ctx.currentTime+.25);g.gain.setValueAtTime(.5,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.3);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.32)}catch(e){}};
+
+
+/* Bottom icons: Home, Sudoku, search — inside only. */
+document.getElementById('iconHome').onclick=function(){goHome()};
+document.getElementById('iconSudoku').onclick=function(){openRoom('sudoku')};
+document.getElementById('iconSearch').onclick=function(){openRoom('read','finder');setTimeout(function(){document.getElementById('q').focus()},450)};
+var SUDOKU_PUZZLE='530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+var SUDOKU_SOLUTION='534678912672195348198342567859761423426853791713924856961537284287419635345286179';
+(function(){
+ var grid=document.getElementById('sudokuGrid');
+ for(var i=0;i<81;i++){
+  var inp=document.createElement('input');
+  inp.setAttribute('inputmode','numeric');inp.setAttribute('maxlength','1');
+  inp.setAttribute('aria-label','Sudoku row '+(Math.floor(i/9)+1)+' column '+((i%9)+1));
+  if(SUDOKU_PUZZLE[i]!=='0'){inp.value=SUDOKU_PUZZLE[i];inp.readOnly=true;inp.className='given'}
+  inp.addEventListener('input',function(){this.value=this.value.replace(/[^1-9]/g,'').slice(0,1);this.className=''});
+  grid.appendChild(inp);
+ }
+})();
+document.getElementById('sudokuCheck').onclick=function(){
+ playPageChime();
+ var inputs=document.querySelectorAll('#sudokuGrid input'),right=0,filled=0;
+ inputs.forEach(function(inp,i){
+  if(inp.readOnly)return;
+  if(inp.value){filled++;if(inp.value===SUDOKU_SOLUTION[i]){right++;inp.className='good'}else inp.className='bad'}
+ });
+ var total=81-SUDOKU_PUZZLE.split('').filter(function(c){return c!=='0'}).length;
+ document.getElementById('sudokuMsg').textContent=
+  right===total?'Finished — every number right. Well done, Mojiba.':
+  right+' right, '+(filled-right)+' to fix, '+(total-filled)+' still empty.';
+};
+document.getElementById('sudokuClear').onclick=function(){
+ playPageChime();
+ document.querySelectorAll('#sudokuGrid input').forEach(function(inp){if(!inp.readOnly){inp.value='';inp.className=''}});
+ document.getElementById('sudokuMsg').textContent='';
+};
+
+applyLang();
+/* Warm the splash sounds while she looks at the thumbnail,
+   so no splash ever sits silent waiting on a voice file:
+   the chime, the greeting, thanks, "Today's prayer," the
+   prayer for now, and welcome home. */
+(function(){
+ var _pi=prayerIndexForNow();
+ /* Kwanzaa has no greeting voice file to warm — the drums
+    are made on the splash itself, nothing fetched. */
+ ['assets/chime-5-gleam-glow.mp3','assets/chime-clean.mp3',
+  'assets/greet-happy-new-year-plain.mp3',
+  'assets/'+(todayCele&&!todayCele.kwanzaa&&todayCele.voice!=='voice-greet-newyear'&&todayCele.voice!=='voice-greet-newyearseve'?todayCele.voice:'voice-greet-goodday')+'.mp3',
+  'assets/voice-thanks-for-being-you.mp3',
+  'assets/voice-todays-prayer.mp3',
+  'assets/'+PRAYER_FILES[_pi.slot][_pi.variant]+'.mp3',
+  'assets/voice-welcome-home.mp3'].forEach(function(src,i){
+   /* Only the chime and greeting download whole up front;
+      the rest warm lightly so the opening picture and the
+      first touch are never waiting behind voice files. */
+   var a=new Audio();a.preload=i<3?'auto':'metadata';a.src=src;
+ });
+})();
+</script></body></html>
