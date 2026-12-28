@@ -1,0 +1,1628 @@
+{
+ "assets/chapnum-en-1-af-heart.mp3": {
+  "bytes": 8247,
+  "chunks": [
+   "chapnum-en-1-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4aa522ba825cedee089e9fb9cb4197fda1208bafb3f349dbdab4559d985cf0cc"
+ },
+ "assets/chapnum-en-10-af-heart.mp3": {
+  "bytes": 11199,
+  "chunks": [
+   "chapnum-en-10-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ddbcbface1f56cc85efa5e15948bf367983301cebb6618b43372c13ec754c336"
+ },
+ "assets/chapnum-en-11-af-heart.mp3": {
+  "bytes": 11535,
+  "chunks": [
+   "chapnum-en-11-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8f83630823c5e35703ce9c8835b85f9fee3939c6dd781ff95ef56f0e7a41bded"
+ },
+ "assets/chapnum-en-12-af-heart.mp3": {
+  "bytes": 12615,
+  "chunks": [
+   "chapnum-en-12-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "55783de7cd5400e1e6a23ccf3f7cdbecd23e94207266d08594b5ef48dc2d6579"
+ },
+ "assets/chapnum-en-13-af-heart.mp3": {
+  "bytes": 10575,
+  "chunks": [
+   "chapnum-en-13-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9b4cfbfd322e2898ae56fead380b7d958dc6df0d8307852b549f3c80caf47969"
+ },
+ "assets/chapnum-en-14-af-heart.mp3": {
+  "bytes": 10767,
+  "chunks": [
+   "chapnum-en-14-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a2d113921d89cfbfb6031e650cfa18c443792b7dce90630ae90910fa276962fb"
+ },
+ "assets/chapnum-en-15-af-heart.mp3": {
+  "bytes": 12831,
+  "chunks": [
+   "chapnum-en-15-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7f3fba3d1a0d592fee2339b72a455938ff4b5b2dce1184f8ee02767deefae86b"
+ },
+ "assets/chapnum-en-16-af-heart.mp3": {
+  "bytes": 12591,
+  "chunks": [
+   "chapnum-en-16-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3f91a929f1ff7429e7cd4a809b21cc30249cda3525e22e244dbcf9a5a9713bf7"
+ },
+ "assets/chapnum-en-17-af-heart.mp3": {
+  "bytes": 13935,
+  "chunks": [
+   "chapnum-en-17-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fc8b0e99328cf6293faccc41e8c7a34430ac675745775df5a0f523517ae72f81"
+ },
+ "assets/chapnum-en-18-af-heart.mp3": {
+  "bytes": 10887,
+  "chunks": [
+   "chapnum-en-18-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6ab35f16f345cbad6a55e8f8c90f6c3fbf6a76ba537e7f48bfef2a4cc7a606b6"
+ },
+ "assets/chapnum-en-19-af-heart.mp3": {
+  "bytes": 12231,
+  "chunks": [
+   "chapnum-en-19-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "84a341991030a966941fb756c340ca5b098dc1bb39acf33b63e0096bef437fc1"
+ },
+ "assets/chapnum-en-2-af-heart.mp3": {
+  "bytes": 8319,
+  "chunks": [
+   "chapnum-en-2-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4b3493404d96f83338d782c6d4d0ffbd37665aff3df120d19d8d41688209507a"
+ },
+ "assets/chapnum-en-20-af-heart.mp3": {
+  "bytes": 11343,
+  "chunks": [
+   "chapnum-en-20-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9bd6ae531898e8ec0dab64ca5d47d686dfbde22be7e930c794f6a2df2c60f891"
+ },
+ "assets/chapnum-en-21-af-heart.mp3": {
+  "bytes": 10791,
+  "chunks": [
+   "chapnum-en-21-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a09b65e6d3b1258683c271ba95b7a401d8f5cea68848d8a83002180af6b7c4f7"
+ },
+ "assets/chapnum-en-22-af-heart.mp3": {
+  "bytes": 13095,
+  "chunks": [
+   "chapnum-en-22-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "0fbf3de0c3acbeace1e0b8736952c14660f6424c019d877d7eebcb24883d51cb"
+ },
+ "assets/chapnum-en-23-af-heart.mp3": {
+  "bytes": 11919,
+  "chunks": [
+   "chapnum-en-23-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "30d7f18b4a9671f8c186d84ef739dbc15d6664fef526ec3cf8f3b1de0b6a1581"
+ },
+ "assets/chapnum-en-24-af-heart.mp3": {
+  "bytes": 13167,
+  "chunks": [
+   "chapnum-en-24-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "82756f660be21d682b687cf206369fcda3327912eb29a5f46a2e0b08da9bf300"
+ },
+ "assets/chapnum-en-25-af-heart.mp3": {
+  "bytes": 14727,
+  "chunks": [
+   "chapnum-en-25-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b6ec95a7bbad0036803e364a7f2a6c83d175b5ae80c4a81881d198c79a144e8c"
+ },
+ "assets/chapnum-en-26-af-heart.mp3": {
+  "bytes": 13143,
+  "chunks": [
+   "chapnum-en-26-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5cc4bdb0cb8114c2043162239277f810a29f3067cd8ac590e8827a3a84394711"
+ },
+ "assets/chapnum-en-27-af-heart.mp3": {
+  "bytes": 15183,
+  "chunks": [
+   "chapnum-en-27-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "78fd3c558b4bb7abbbd88d280c185ebd16a12aa07b36ca3887ca7e08894d7022"
+ },
+ "assets/chapnum-en-28-af-heart.mp3": {
+  "bytes": 12399,
+  "chunks": [
+   "chapnum-en-28-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fcbf3a74b4993d1e0ee28386dbd70f531d043a2578bfc23d427fe0370e5f4c5c"
+ },
+ "assets/chapnum-en-29-af-heart.mp3": {
+  "bytes": 14271,
+  "chunks": [
+   "chapnum-en-29-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "52542135a7a09c4f3f9e169ed32a8e43987d8318dd4b154d0cb895b9d6fe7f97"
+ },
+ "assets/chapnum-en-3-af-heart.mp3": {
+  "bytes": 9855,
+  "chunks": [
+   "chapnum-en-3-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6f124d7ee9a923126f4a5dc26b6afc90958a3bb21858c84a53f026b5ae59a19e"
+ },
+ "assets/chapnum-en-30-af-heart.mp3": {
+  "bytes": 11151,
+  "chunks": [
+   "chapnum-en-30-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ce3a3de7d959aa2e2bafdd44d0c949098a7e64d152a99f613ed34e92f4e4242a"
+ },
+ "assets/chapnum-en-31-af-heart.mp3": {
+  "bytes": 14319,
+  "chunks": [
+   "chapnum-en-31-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "15bd1ec24b8346ed82783acf7c202ab7ba82904ecf1c652b2b37a89fbd06e083"
+ },
+ "assets/chapnum-en-32-af-heart.mp3": {
+  "bytes": 12495,
+  "chunks": [
+   "chapnum-en-32-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e9e2b30aa13e7cd559c3d2dd4f365d55d6908e4c86e6f2cc0951edef4eaddb6d"
+ },
+ "assets/chapnum-en-33-af-heart.mp3": {
+  "bytes": 12087,
+  "chunks": [
+   "chapnum-en-33-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8f58780fee21183901581ba01f7e38dae472577d74b4a5ce738c1a5b60c0aaee"
+ },
+ "assets/chapnum-en-34-af-heart.mp3": {
+  "bytes": 12783,
+  "chunks": [
+   "chapnum-en-34-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "71753e52143491a0bdafddee927c2124972f84c46529758c3c018f7db1d6a466"
+ },
+ "assets/chapnum-en-35-af-heart.mp3": {
+  "bytes": 12423,
+  "chunks": [
+   "chapnum-en-35-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1ca7e2fed74c42fa97b67410da74ac4420df9db6f26d79d855d280dcef676bc6"
+ },
+ "assets/chapnum-en-36-af-heart.mp3": {
+  "bytes": 13791,
+  "chunks": [
+   "chapnum-en-36-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3cf5c4019a66a0719ba29ce4c377902e88cece3bee8e87ff034390047e238507"
+ },
+ "assets/chapnum-en-37-af-heart.mp3": {
+  "bytes": 14487,
+  "chunks": [
+   "chapnum-en-37-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3bf19f6f60eb0baece5ef5900d2b006c3cb92c19c68877523749009412d96576"
+ },
+ "assets/chapnum-en-38-af-heart.mp3": {
+  "bytes": 13935,
+  "chunks": [
+   "chapnum-en-38-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "76a6d424768c99c52ce5b3a7d3e7bc167c2fc0cce7b1af7d0cce5d9d7ef40086"
+ },
+ "assets/chapnum-en-39-af-heart.mp3": {
+  "bytes": 13335,
+  "chunks": [
+   "chapnum-en-39-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "954080fb03c74c9a21f98a2c79d873fb756e39105b495a100d64b292622c5308"
+ },
+ "assets/chapnum-en-4-af-heart.mp3": {
+  "bytes": 8007,
+  "chunks": [
+   "chapnum-en-4-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "cd7fa65fb4585f94a0a013e623133a3fc45131b869e99dfdc352225cbe8a7d02"
+ },
+ "assets/chapnum-en-40-af-heart.mp3": {
+  "bytes": 10839,
+  "chunks": [
+   "chapnum-en-40-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3fb509bbdeaf94bdafa0ea1ba070bdaeef87f04f6493675986bffeed61bc7f8d"
+ },
+ "assets/chapnum-en-41-af-heart.mp3": {
+  "bytes": 11007,
+  "chunks": [
+   "chapnum-en-41-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3bdec40c0fc11488a5fb40ba6cb8ed26530a431eda80df456b272a042dac42d9"
+ },
+ "assets/chapnum-en-42-af-heart.mp3": {
+  "bytes": 12879,
+  "chunks": [
+   "chapnum-en-42-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "af9ad5027296151a908a06280331e37c606a35b464747c4aa61404e17d4efd09"
+ },
+ "assets/chapnum-en-43-af-heart.mp3": {
+  "bytes": 11655,
+  "chunks": [
+   "chapnum-en-43-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "cc2b9ecf39aa240dd0f8a16dbc85579898c24339a67ff7907ea95a3c7cb99356"
+ },
+ "assets/chapnum-en-44-af-heart.mp3": {
+  "bytes": 11727,
+  "chunks": [
+   "chapnum-en-44-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "98c93172a4b6a90ecfd3a54cf8ca213cf65903004e856c6f744d20e7581d3c39"
+ },
+ "assets/chapnum-en-45-af-heart.mp3": {
+  "bytes": 12951,
+  "chunks": [
+   "chapnum-en-45-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fc6789d65268a567e400b3cfbda2baebd547d904c5a1361c03eed56651085db2"
+ },
+ "assets/chapnum-en-46-af-heart.mp3": {
+  "bytes": 13263,
+  "chunks": [
+   "chapnum-en-46-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c54bdbefbccdf25da1c7a9bbb4655c663c1853dc97a0a3677f73eaf2165db233"
+ },
+ "assets/chapnum-en-47-af-heart.mp3": {
+  "bytes": 14319,
+  "chunks": [
+   "chapnum-en-47-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9c5dc36de6e0c4e3813b61212f6fce21132c3f29e64e83ed5423c0adf4428c8b"
+ },
+ "assets/chapnum-en-48-af-heart.mp3": {
+  "bytes": 14151,
+  "chunks": [
+   "chapnum-en-48-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7f2fbc1f6f4c87fae4716b129ad13c9966e6c87dcb5dbd7dc6c1158f302e1904"
+ },
+ "assets/chapnum-en-49-af-heart.mp3": {
+  "bytes": 13023,
+  "chunks": [
+   "chapnum-en-49-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1fd76702531a087c6c061a16ed9f52063138170db1fed7cd3d44fc46a2140d80"
+ },
+ "assets/chapnum-en-5-af-heart.mp3": {
+  "bytes": 8439,
+  "chunks": [
+   "chapnum-en-5-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "595c2f9597d1ea0dd149c68dd5a922a18f56d0997d3c2c2ae2dd95b421b2f073"
+ },
+ "assets/chapnum-en-50-af-heart.mp3": {
+  "bytes": 7839,
+  "chunks": [
+   "chapnum-en-50-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "533adf335cede155fff92d70c587a27a1870b8948094ab15a12347c5ee99917c"
+ },
+ "assets/chapnum-en-51-af-heart.mp3": {
+  "bytes": 13407,
+  "chunks": [
+   "chapnum-en-51-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "d47a857eb62098f4d195c7b034f52caf2f2a7083876a6cd6db73a629c929615a"
+ },
+ "assets/chapnum-en-52-af-heart.mp3": {
+  "bytes": 11463,
+  "chunks": [
+   "chapnum-en-52-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "041bdff6871dc07e1604f544ee0e0965af573bbbbd616865ec76d9f7f15d7443"
+ },
+ "assets/chapnum-en-53-af-heart.mp3": {
+  "bytes": 10719,
+  "chunks": [
+   "chapnum-en-53-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2e7826c2ef7df27bf02b1a74156538bf9d83fd1aefc43d4a27bca319b9b1d105"
+ },
+ "assets/chapnum-en-54-af-heart.mp3": {
+  "bytes": 13983,
+  "chunks": [
+   "chapnum-en-54-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "45af2d0ee38db4684d2d617f237ac194ef103c9b18c59bf911399f97fa5a7932"
+ },
+ "assets/chapnum-en-55-af-heart.mp3": {
+  "bytes": 11919,
+  "chunks": [
+   "chapnum-en-55-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ff84c72ea328a7d612e5b69181a0abdb7763c4dc962674386389032960ab4568"
+ },
+ "assets/chapnum-en-56-af-heart.mp3": {
+  "bytes": 15687,
+  "chunks": [
+   "chapnum-en-56-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c5b45125a813e5d04c2b31b084bf3d8854633c9713838bb2dc235535eba04923"
+ },
+ "assets/chapnum-en-57-af-heart.mp3": {
+  "bytes": 12423,
+  "chunks": [
+   "chapnum-en-57-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6b170b816dcb47d42ffa04608eb5b3032a0d836e7e40412a89b07832fa4424b9"
+ },
+ "assets/chapnum-en-58-af-heart.mp3": {
+  "bytes": 13167,
+  "chunks": [
+   "chapnum-en-58-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "099d98bb0fd8e44a89eb787571052f5383fca7897e6ade4d34c54af630fea428"
+ },
+ "assets/chapnum-en-59-af-heart.mp3": {
+  "bytes": 12831,
+  "chunks": [
+   "chapnum-en-59-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b3238bc7e5fac501e120de774d42b1ccc6b5347fca8dcee3cffda26c57054416"
+ },
+ "assets/chapnum-en-6-af-heart.mp3": {
+  "bytes": 12135,
+  "chunks": [
+   "chapnum-en-6-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ef7552b2344efd75ccd6330b3e7d4b779c356fc2db1894fb0ff9b93fa4a187ec"
+ },
+ "assets/chapnum-en-7-af-heart.mp3": {
+  "bytes": 10143,
+  "chunks": [
+   "chapnum-en-7-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b30050b6f1538f848c2b2ab472a685a929490b410e74e81d33e718663f8cab7c"
+ },
+ "assets/chapnum-en-8-af-heart.mp3": {
+  "bytes": 9423,
+  "chunks": [
+   "chapnum-en-8-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "644872c07e0877e847ff90806fa878c249d63cc664a0d9c51fc5951d7137671f"
+ },
+ "assets/chapnum-en-9-af-heart.mp3": {
+  "bytes": 10023,
+  "chunks": [
+   "chapnum-en-9-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8f6f6d98189249082ab8fb971bbe7d0f8b74163425b9c18a07b0fcc310d814dc"
+ },
+ "assets/chime-5-gleam-glow.mp3": {
+  "bytes": 76653,
+  "chunks": [
+   "chime-5-gleam-glow.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c32e4b05afbb9187c4a2874dbb1c2fd058d2db94d5674f6b4598340757ade954"
+ },
+ "assets/chime-christmas-bells.mp3": {
+  "bytes": 11660,
+  "chunks": [
+   "chime-christmas-bells.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e3fee006dfc726ab0ca97ef695b175063d583cb19ca6512216fd8cfdf8ba28fd"
+ },
+ "assets/chime-clean.mp3": {
+  "bytes": 45741,
+  "chunks": [
+   "chime-clean.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fc5d653380324288b719194b40a8103f830a08153dc604279c007cd0f8f33af1"
+ },
+ "assets/cockpit-church.jpg": {
+  "bytes": 159469,
+  "chunks": [
+   "cockpit-church.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "83ee38dc70be911af67709f04b68c76ffca270dcbcbf4510ad0dc947389c3059"
+ },
+ "assets/cockpit-country.jpg": {
+  "bytes": 225236,
+  "chunks": [
+   "cockpit-country.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "044e468eced355557e37c845222c83fd2f0137fba61eb2b88c01e4413025b394"
+ },
+ "assets/count-ossie-with-drummers.jpg": {
+  "bytes": 42700,
+  "chunks": [
+   "count-ossie-with-drummers.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "e1adbdfc40c2c1ff8c6e904b5f04d3a15b19d52af707cabcccbda3d22fdd6b83"
+ },
+ "assets/cover.webp": {
+  "bytes": 1098626,
+  "chunks": [
+   "cover.webp.000.b64.txt",
+   "cover.webp.001.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "41eff18326e755cd9d0ddf8315efe65975d17b8817c8bf053ca2c8625283f8b1"
+ },
+ "assets/film-last-frame.jpg": {
+  "bytes": 231240,
+  "chunks": [
+   "film-last-frame.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "d69b36ac713a4b929b0013617f47d464dcab37fd91a8cea504c57f59bd2e0560"
+ },
+ "assets/film-place-cockpit.webp": {
+  "bytes": 428620,
+  "chunks": [
+   "film-place-cockpit.webp.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "ac6632863a4ad73757e994892c4521be4953d86f5156d6f818ba89eb751a004f"
+ },
+ "assets/ghana-art.webp": {
+  "bytes": 1264852,
+  "chunks": [
+   "ghana-art.webp.000.b64.txt",
+   "ghana-art.webp.001.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "c21865c0faafad59f499047f40521fad0e29a6bb38cb0aa950062f5929376d9d"
+ },
+ "assets/gift-wrapped.jpg": {
+  "bytes": 259137,
+  "chunks": [
+   "gift-wrapped.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "13c64d139a9c30c20193378db163afa076443ec99f8192863aa69f72ab0d37ab"
+ },
+ "assets/greet-happy-new-year-plain.mp3": {
+  "bytes": 33231,
+  "chunks": [
+   "greet-happy-new-year-plain.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "aa6653a3a41551a6f439f4a4f22b858c7a50825e664e0e3e6d4796f2dc0e69c7"
+ },
+ "assets/greet-merry-christmas-en-af-heart.mp3": {
+  "bytes": 32301,
+  "chunks": [
+   "greet-merry-christmas-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8ddcf713846976ee2298ec3fc136d48f581dd15e1e00191539c01994407bba9e"
+ },
+ "assets/greet-merry-christmas-plain.mp3": {
+  "bytes": 31791,
+  "chunks": [
+   "greet-merry-christmas-plain.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ee31f72b04ae9eea767242f08ab7d374981c6d01e78391e5cd47dd1f910e62e9"
+ },
+ "assets/greet-time-am-en-af-heart.mp3": {
+  "bytes": 19629,
+  "chunks": [
+   "greet-time-am-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4d5575280820a7376a5b9b78eea4cbb06d63dbe3ab15d0dd17e59ebfeb4e9eb4"
+ },
+ "assets/greet-time-is-en-af-heart.mp3": {
+  "bytes": 21549,
+  "chunks": [
+   "greet-time-is-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2315ac066275204ce1020d1b9d53e7436779b57a568d781319da9d4d62d42581"
+ },
+ "assets/greet-time-oclock-en-af-heart.mp3": {
+  "bytes": 20013,
+  "chunks": [
+   "greet-time-oclock-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4db7609edad73120d1f84461d59f60f8e1380efece613a11eae7c90600a6b8a4"
+ },
+ "assets/greet-time-oh-en-af-heart.mp3": {
+  "bytes": 16941,
+  "chunks": [
+   "greet-time-oh-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9b958972042d2f5245207899130957d049e0847f789f807d28d503e3c3742f5f"
+ },
+ "assets/greet-time-pm-en-af-heart.mp3": {
+  "bytes": 21549,
+  "chunks": [
+   "greet-time-pm-en-af-heart.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b820094346057260b3dca6d5376c7d484ad9e3ad11d1b1407b7c7eb2aed74f12"
+ },
+ "assets/hero.webp": {
+  "bytes": 169258,
+  "chunks": [
+   "hero.webp.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "60976cfef2485d7b6b473d24e1fcd0037e46ce09ceb06040aee6c0c32f87d09d"
+ },
+ "assets/ja-green-hills.jpg": {
+  "bytes": 143619,
+  "chunks": [
+   "ja-green-hills.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "fa41f55c16ec3a9e237e0db3bb9f29ba90a21d2c459452d0ca5d49835b2ef327"
+ },
+ "assets/ja-river.jpg": {
+  "bytes": 181178,
+  "chunks": [
+   "ja-river.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "3eebbf26d8126e9121d700128a7a0a0c31dc72b05aaa21fcf0df14f00223bf6b"
+ },
+ "assets/jingle-bells-single-shake.mp3": {
+  "bytes": 46018,
+  "chunks": [
+   "jingle-bells-single-shake.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "0fc1b253a8157592a9f1f9ecb4b9f1e45ab3ce43d2bab65d37a679e79476fda6"
+ },
+ "assets/media-generation-vertical-portrait-painted-illustration-r-1798158449.json": {
+  "bytes": 402,
+  "chunks": [
+   "media-generation-vertical-portrait-painted-illustration-r-1798158449.json.b64.txt"
+  ],
+  "mime": "application/json",
+  "sha256": "60f09a8846ddd6304b920dd440e46909aa7b253aca4b697ecabf6c24bdb17814"
+ },
+ "assets/mojiba-cover-07-legendary-count-ossie.jpg": {
+  "bytes": 203401,
+  "chunks": [
+   "mojiba-cover-07-legendary-count-ossie.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "f5d0239abbed7a07c1c0cb6079ae4e0e4d705a26a7ed50814abf8365ca38f47e"
+ },
+ "assets/mojiba-cover-11-ras-tafari-empress-menen.jpg": {
+  "bytes": 77124,
+  "chunks": [
+   "mojiba-cover-11-ras-tafari-empress-menen.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "9ccf8db9594ec8cff8d044be79cc65419d3d94e364971ed64e37763d416fa5ee"
+ },
+ "assets/mojiba-icon-180.png": {
+  "bytes": 63913,
+  "chunks": [
+   "mojiba-icon-180.png.b64.txt"
+  ],
+  "mime": "image/png",
+  "sha256": "81f4e39d621bca5f905594b9cb55c0b064283b19832d0bbb0c3baff5caee918f"
+ },
+ "assets/mojiba-icon-192.png": {
+  "bytes": 72328,
+  "chunks": [
+   "mojiba-icon-192.png.b64.txt"
+  ],
+  "mime": "image/png",
+  "sha256": "f322cb7fe15c3f1df1a5acd0f8ec229189e4c4181f2d592bf2e97b7a0ac58055"
+ },
+ "assets/mojiba-icon-512.png": {
+  "bytes": 480840,
+  "chunks": [
+   "mojiba-icon-512.png.b64.txt"
+  ],
+  "mime": "image/png",
+  "sha256": "b52cc1a58d3a0dd035ab8effad8c781fbd6b2590874e89337af22cb5c720aad1"
+ },
+ "assets/mojiba-link-card.jpg": {
+  "bytes": 263603,
+  "chunks": [
+   "mojiba-link-card.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "e06166c297386ce792f9b648d5fe07c19c73ec400b2350305e3bbad375ea7b22"
+ },
+ "assets/mojiba-portrait-aboutme.jpg": {
+  "bytes": 78452,
+  "chunks": [
+   "mojiba-portrait-aboutme.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "cd11abf48181546a8b44234761f1951d03dd725618f3d49f44b07f6147f58574"
+ },
+ "assets/mojiba-whatsapp-card.jpg": {
+  "bytes": 270973,
+  "chunks": [
+   "mojiba-whatsapp-card.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "854d1edf0be910447f2e663f5591b2d6ab9afa065245586b9d77784d04a19df4"
+ },
+ "assets/poet-stage.webp": {
+  "bytes": 499868,
+  "chunks": [
+   "poet-stage.webp.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "7873bae8749698bb159ce064dec14797687d86a568afb1009905961eb1c2a21d"
+ },
+ "assets/poster-ghana.jpg": {
+  "bytes": 81516,
+  "chunks": [
+   "poster-ghana.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "d7caa94c421d7023ec559294951422ed88be1df0835e5061f986a0c89e45e228"
+ },
+ "assets/poster-shrine.jpg": {
+  "bytes": 50338,
+  "chunks": [
+   "poster-shrine.jpg.b64.txt"
+  ],
+  "mime": "image/jpeg",
+  "sha256": "6fc39163d7f453a36eb9fff07433a6072e3318816a7be36005aa3120a021f18a"
+ },
+ "assets/shrine.webp": {
+  "bytes": 673596,
+  "chunks": [
+   "shrine.webp.b64.txt"
+  ],
+  "mime": "image/webp",
+  "sha256": "2a2effaac2855abddfd091508b80ac6e316e7cb125ce1afe372b96957cd60efc"
+ },
+ "assets/time-am.mp3": {
+  "bytes": 10863,
+  "chunks": [
+   "time-am.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "bc27687f339c51b3479d711427ae1dcd8c97f1023d34c85626a61f60798807ce"
+ },
+ "assets/time-is.mp3": {
+  "bytes": 16911,
+  "chunks": [
+   "time-is.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "fd9e75fae6b8a01dd4997dde4613dbfcbb618a8e2e75771cd772b9cffef28a2a"
+ },
+ "assets/time-merry-christmas.mp3": {
+  "bytes": 12015,
+  "chunks": [
+   "time-merry-christmas.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f2ba34238e852f7c69f3ca3126e089e72fb5407830b28f976c7f1e2c9245bee1"
+ },
+ "assets/time-num-1.mp3": {
+  "bytes": 7983,
+  "chunks": [
+   "time-num-1.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "ad438e99984095f65437a5aefe5f89f00b78ec3f3762bb6c9a1141274de294aa"
+ },
+ "assets/time-num-10.mp3": {
+  "bytes": 6543,
+  "chunks": [
+   "time-num-10.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "675bdbd3b5fe838507b0c97ecec89153fb12a004b5db34c44ec8728ff34d51a8"
+ },
+ "assets/time-num-11.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-11.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6d64d68ddfffd1c6968f5a4cd8882e35a258be98a0277c98143a71c857536039"
+ },
+ "assets/time-num-12.mp3": {
+  "bytes": 7119,
+  "chunks": [
+   "time-num-12.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "cafd3d713776ed87263a1dcaf48733127678fb51e5e3496b3615c42a5d49a1c7"
+ },
+ "assets/time-num-13.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-13.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4dd5f0cf201b1bc62ec067b5e828e22340898165551e131732e9408915d30f44"
+ },
+ "assets/time-num-14.mp3": {
+  "bytes": 7983,
+  "chunks": [
+   "time-num-14.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4d70fe8a742b8cbf34fcf62ad601f7ab337c9728dce4bd33338a9bbe336520f4"
+ },
+ "assets/time-num-15.mp3": {
+  "bytes": 7407,
+  "chunks": [
+   "time-num-15.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c4ff43a7769a98b9b7ea7fa069bbd6d6a9762e04d6ee9f2ad8fa94f38e95ad4d"
+ },
+ "assets/time-num-16.mp3": {
+  "bytes": 12015,
+  "chunks": [
+   "time-num-16.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f3a4350695f390d575565dd401cf3c8c7db9f442b412c857ff98b0ef35a964a7"
+ },
+ "assets/time-num-17.mp3": {
+  "bytes": 9999,
+  "chunks": [
+   "time-num-17.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "f8defd50cef8d0d761fdf77528c94bdc7314727db0945525ab28392c10ad0689"
+ },
+ "assets/time-num-18.mp3": {
+  "bytes": 7407,
+  "chunks": [
+   "time-num-18.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7a633e27dd0de0d01b52d46d364b8c1162308b8fe88cd22f808ddc5e1668060c"
+ },
+ "assets/time-num-19.mp3": {
+  "bytes": 11439,
+  "chunks": [
+   "time-num-19.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9eda8660601815c5b12146cd605fb4a79469ee7d887b4d3d77a07e6b5a661ea2"
+ },
+ "assets/time-num-2.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-2.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "cb95d4f6207ce1800418363075a9053dfe9c30bf2122f10a715f1f91b667e041"
+ },
+ "assets/time-num-20.mp3": {
+  "bytes": 7695,
+  "chunks": [
+   "time-num-20.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7be440353031e1861f99560259d7ff3106a9dbb20900d2b9b0c95b6be6bd85b6"
+ },
+ "assets/time-num-21.mp3": {
+  "bytes": 13455,
+  "chunks": [
+   "time-num-21.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "715b795bc38b82498413e5fe153baf68b836a602bdf1623637861c51ab1503ba"
+ },
+ "assets/time-num-22.mp3": {
+  "bytes": 9711,
+  "chunks": [
+   "time-num-22.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8836abc9abb8716916d66aa709623ef3da59e0e7f9aef0ded15c85b81c661365"
+ },
+ "assets/time-num-23.mp3": {
+  "bytes": 14607,
+  "chunks": [
+   "time-num-23.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "eabde11b5f2716767b61cb0de86b2526a7d45465fc352aa30b84078a1efa4ccd"
+ },
+ "assets/time-num-24.mp3": {
+  "bytes": 12591,
+  "chunks": [
+   "time-num-24.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7d04f5c052f54181be9c0a3d5ac6331214e1a4e10fca0639509ea273c90e4c1e"
+ },
+ "assets/time-num-25.mp3": {
+  "bytes": 9711,
+  "chunks": [
+   "time-num-25.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6e067ff560dea97ed75e48ada7c932ae282db8afef7351a86e17e7bcff9299d4"
+ },
+ "assets/time-num-26.mp3": {
+  "bytes": 13455,
+  "chunks": [
+   "time-num-26.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3edf883a8fcbe7094c2d19a1abb02f797dd787b986e646dd07a648d781ef95b9"
+ },
+ "assets/time-num-27.mp3": {
+  "bytes": 13743,
+  "chunks": [
+   "time-num-27.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "77bfde07d5ea5267bfb973380647d90d7cee15d4b6ded3d631d9e069bc2222a9"
+ },
+ "assets/time-num-28.mp3": {
+  "bytes": 10863,
+  "chunks": [
+   "time-num-28.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6770662c829d1bf66084bba2370923ea60212f0c74f197f66b47cf69d545b95e"
+ },
+ "assets/time-num-29.mp3": {
+  "bytes": 14607,
+  "chunks": [
+   "time-num-29.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c5f1671cbb5970acb424248b61fda4b18f6501f08c47eb854eefa3420435c351"
+ },
+ "assets/time-num-3.mp3": {
+  "bytes": 5679,
+  "chunks": [
+   "time-num-3.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "4d8471ceb380ed78666614677a3f68f5fb4280c1f59407b9f9c010eca2873c46"
+ },
+ "assets/time-num-30.mp3": {
+  "bytes": 6255,
+  "chunks": [
+   "time-num-30.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a3bd5470f2b8a9f0858a399381a662a909b20616a043a24fec86095e50ac8deb"
+ },
+ "assets/time-num-31.mp3": {
+  "bytes": 9423,
+  "chunks": [
+   "time-num-31.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a359a1570abba9329b0eec78835043d18027ef86a1ca96cd7e5b61b15f032251"
+ },
+ "assets/time-num-32.mp3": {
+  "bytes": 9711,
+  "chunks": [
+   "time-num-32.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "085a272536367f42fe18dd8c0154d2aa018df84a390242c8cff0960424e41f04"
+ },
+ "assets/time-num-33.mp3": {
+  "bytes": 8847,
+  "chunks": [
+   "time-num-33.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "56ce144be920885a0ad28d0ebc614a636c43a301a76bdd4ac8ffaab652dc0d46"
+ },
+ "assets/time-num-34.mp3": {
+  "bytes": 8847,
+  "chunks": [
+   "time-num-34.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5655dbe32a729c4662100d426552e8c741614ebf2e1ff3fd9f7620e96bb3bdf5"
+ },
+ "assets/time-num-35.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-35.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "514b7af4c1e1015291c29df1090333180fb4d14af2375ba26a8c2404b4f00d60"
+ },
+ "assets/time-num-36.mp3": {
+  "bytes": 9135,
+  "chunks": [
+   "time-num-36.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7143d484c4c723849dd368848e10cb4112cffe4f29346d878a7dba03315ba9c1"
+ },
+ "assets/time-num-37.mp3": {
+  "bytes": 12879,
+  "chunks": [
+   "time-num-37.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "b41f74a08751a1553204f6234894525773f8defd3c3a8542385b07c523006149"
+ },
+ "assets/time-num-38.mp3": {
+  "bytes": 9999,
+  "chunks": [
+   "time-num-38.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "bb74f261f6d4aa893b6711e7fc600970f99ec48c43d2acbb34820108e11280a4"
+ },
+ "assets/time-num-39.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-39.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "2983d3867d8ab2bbebb1604b1310da99b46d1232260c94a3c72f751f7c403be7"
+ },
+ "assets/time-num-4.mp3": {
+  "bytes": 6543,
+  "chunks": [
+   "time-num-4.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e3264d2d45e60135d4edd26eeae933d71822e549cc8e8f02982038aac840fa27"
+ },
+ "assets/time-num-40.mp3": {
+  "bytes": 6255,
+  "chunks": [
+   "time-num-40.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "68e0188e6013f00c104ed25330e4be39f74f25e6756cf531d0bea1ab83430e98"
+ },
+ "assets/time-num-41.mp3": {
+  "bytes": 8271,
+  "chunks": [
+   "time-num-41.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5e3749cab01d02a3722f07b1e8ab6ac170550e7068662fcae485e00342067bee"
+ },
+ "assets/time-num-42.mp3": {
+  "bytes": 14031,
+  "chunks": [
+   "time-num-42.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9992449ecbc1983c70df13b23aebb0a6858ea348f7d9a56485a1bec0908ca80a"
+ },
+ "assets/time-num-43.mp3": {
+  "bytes": 8559,
+  "chunks": [
+   "time-num-43.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1b88bc347df8fc6f25ad96f598d2eb96f155f3ad56caaa7e238f4eab420ccf5b"
+ },
+ "assets/time-num-44.mp3": {
+  "bytes": 7983,
+  "chunks": [
+   "time-num-44.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "32dafb76b50b78df5c96cfd34ccd2e6956a795bdb2f16bc85ab9582bb140f1c5"
+ },
+ "assets/time-num-45.mp3": {
+  "bytes": 8271,
+  "chunks": [
+   "time-num-45.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "78eae0af8e88369289d37fb740bbeb2eba0ec4848ccaf0cecca2f0dc243ec9b7"
+ },
+ "assets/time-num-46.mp3": {
+  "bytes": 12303,
+  "chunks": [
+   "time-num-46.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a3aabc945ecdb91321d1232ba7bd53a34f842d65b66b2e53ea1d9968766a1895"
+ },
+ "assets/time-num-47.mp3": {
+  "bytes": 12879,
+  "chunks": [
+   "time-num-47.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "873879b615d3d79f3e581d729ffe90aa5d10c79a1bb9cb3a24670b548cea08f0"
+ },
+ "assets/time-num-48.mp3": {
+  "bytes": 11727,
+  "chunks": [
+   "time-num-48.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "d41c53a45b1b08afca228c91f3039202ca49eae47fea7fe56378621f04d839cb"
+ },
+ "assets/time-num-49.mp3": {
+  "bytes": 9711,
+  "chunks": [
+   "time-num-49.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "bb3734ad740599e7c9129e822d077b2512d263272685230af10133453070f169"
+ },
+ "assets/time-num-5.mp3": {
+  "bytes": 9423,
+  "chunks": [
+   "time-num-5.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "dea1a5486d08052598d8fa757031e199eaf6195ca6c6f0024fa3a763b8c74e6d"
+ },
+ "assets/time-num-50.mp3": {
+  "bytes": 5967,
+  "chunks": [
+   "time-num-50.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "78382cc06ba1c0db2d24121f25b9491bbe54507de1387a0f30130582d17040ef"
+ },
+ "assets/time-num-51.mp3": {
+  "bytes": 9999,
+  "chunks": [
+   "time-num-51.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "638139f77a284a911aed0d8cb32c68ce272806e30bc20785e42ec35e1eeb97d6"
+ },
+ "assets/time-num-52.mp3": {
+  "bytes": 10575,
+  "chunks": [
+   "time-num-52.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "da516e9d920cbc7da7f18630cef69024aa8d5fc9e4559b456ae815ad93a6962e"
+ },
+ "assets/time-num-53.mp3": {
+  "bytes": 10575,
+  "chunks": [
+   "time-num-53.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6d13838b19dfe5dd340ad1feee1347f4b14fe405a65cf002aaae5788f8c22ab6"
+ },
+ "assets/time-num-54.mp3": {
+  "bytes": 8847,
+  "chunks": [
+   "time-num-54.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8a9890f847a62b04b140d6b10bb52e4599e3f6c2af29be6ec0bbf2111f79fcbc"
+ },
+ "assets/time-num-55.mp3": {
+  "bytes": 10575,
+  "chunks": [
+   "time-num-55.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3a68f9f899da22e73dce8ebdfe9efe0dece944bb387e1c2d5cedc97590688be9"
+ },
+ "assets/time-num-56.mp3": {
+  "bytes": 10287,
+  "chunks": [
+   "time-num-56.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "9ff1847ad6d42b6683134ac05f6382a8a7137f0ed20da24611a26f5ecc6b81a4"
+ },
+ "assets/time-num-57.mp3": {
+  "bytes": 10287,
+  "chunks": [
+   "time-num-57.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "07c2195b5296c797b55e7f72dafd934ba166a44c992fbbc37898f75eae84d2a1"
+ },
+ "assets/time-num-58.mp3": {
+  "bytes": 9423,
+  "chunks": [
+   "time-num-58.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "cfbcce0a5761c2aedd31dfc5c5239c576a0b8e51bbe43739f17e1b8008f74227"
+ },
+ "assets/time-num-59.mp3": {
+  "bytes": 16335,
+  "chunks": [
+   "time-num-59.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "38f9b8c748bffa301a07e8a5994ea7d0fa5db6ba3060122234278010ed188495"
+ },
+ "assets/time-num-6.mp3": {
+  "bytes": 8847,
+  "chunks": [
+   "time-num-6.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a7dbb223d722f9b0e1548898458d23bbbf5986d516cc239572e64978dc22ebef"
+ },
+ "assets/time-num-7.mp3": {
+  "bytes": 9423,
+  "chunks": [
+   "time-num-7.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "738ea28669f567cc144958914f65151c50b1115d16f3d07ec7db73e3ac22cecd"
+ },
+ "assets/time-num-8.mp3": {
+  "bytes": 5391,
+  "chunks": [
+   "time-num-8.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6b24cec14cffe4d439d40eee17d64abed3f8a286e40a47f74babddf7d6cd5c3e"
+ },
+ "assets/time-num-9.mp3": {
+  "bytes": 10287,
+  "chunks": [
+   "time-num-9.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "36d70839cd796e2eefdc995ce5b7aba9a4c6edbb76ed78c9521fc44cd766f671"
+ },
+ "assets/time-oclock.mp3": {
+  "bytes": 7119,
+  "chunks": [
+   "time-oclock.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "351925dc7fff62d7aa9a2afa5de7eddf50b8979ea6980a411471a81c9a7498d9"
+ },
+ "assets/time-oh.mp3": {
+  "bytes": 6543,
+  "chunks": [
+   "time-oh.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "c35561e2ef9bc9b63f55e340d17b91fcbfdec2dde31610cbad9836e5354afa6e"
+ },
+ "assets/time-pm.mp3": {
+  "bytes": 13167,
+  "chunks": [
+   "time-pm.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "0753eeba0396823d11dace796f73702e04d5ae654f6c915ea5f614c937e4641c"
+ },
+ "assets/union-chime.wav": {
+  "bytes": 132378,
+  "chunks": [
+   "union-chime.wav.b64.txt"
+  ],
+  "mime": "audio/wav",
+  "sha256": "81ed0821dc204d93804573ee4733c97f063eb2e4c2cca399b76731c537a80fcb"
+ },
+ "assets/v-ghana-in.mp4": {
+  "bytes": 740181,
+  "chunks": [
+   "v-ghana-in.mp4.b64.txt"
+  ],
+  "mime": "video/mp4",
+  "sha256": "2277c78fd22ead1b01d4df5bcf18a96e04b48d6abfd26e127562d16a9f64286c"
+ },
+ "assets/v-shrine-in.mp4": {
+  "bytes": 362575,
+  "chunks": [
+   "v-shrine-in.mp4.b64.txt"
+  ],
+  "mime": "video/mp4",
+  "sha256": "8a8571cfaa12374ef3ddad13c59c61cb46acf95761190f4eec4c8c802eba9335"
+ },
+ "assets/voice-greet-birthday.mp3": {
+  "bytes": 69860,
+  "chunks": [
+   "voice-greet-birthday.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3d178fe54b14bcf53a319ac21714174aed3bd1edaf91c5a4c8c107aae7b0847f"
+ },
+ "assets/voice-greet-boxing.mp3": {
+  "bytes": 63332,
+  "chunks": [
+   "voice-greet-boxing.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7ce2d77c59b88fd23374bca617e8b1a7af37796a653ee4b918a79091e6959def"
+ },
+ "assets/voice-greet-christmas.mp3": {
+  "bytes": 66020,
+  "chunks": [
+   "voice-greet-christmas.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "dc126f2ccad8e870598825e7daceae51abca17ed6c6d78456b76855fce8b9778"
+ },
+ "assets/voice-greet-christmaseve.mp3": {
+  "bytes": 72548,
+  "chunks": [
+   "voice-greet-christmaseve.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7bf4a24158f912bdb3b997f290fb6aa974a1f7bc7f8dd33200562d35a73283a4"
+ },
+ "assets/voice-greet-emancipation.mp3": {
+  "bytes": 76772,
+  "chunks": [
+   "voice-greet-emancipation.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6abff3c3034feb04cfb2fd4293688d01302a4c27f934f0ac9f6ec8366e222b24"
+ },
+ "assets/voice-greet-enkutatash.mp3": {
+  "bytes": 92900,
+  "chunks": [
+   "voice-greet-enkutatash.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "38c267d2cbac845ea55a9207aaff1ce77cbb2ef8fed1fca627eb3e67f6daf898"
+ },
+ "assets/voice-greet-fasika.mp3": {
+  "bytes": 72932,
+  "chunks": [
+   "voice-greet-fasika.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "efaf9ec9e148b32df672e67f03732069bf8ecc2be6f09f6d0069ebb9fa14e390"
+ },
+ "assets/voice-greet-genna.mp3": {
+  "bytes": 73700,
+  "chunks": [
+   "voice-greet-genna.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "27a8a14a44f191592c28472dd38d5011e77b13ad6d19ce1daa2900df39708569"
+ },
+ "assets/voice-greet-goodday.mp3": {
+  "bytes": 65252,
+  "chunks": [
+   "voice-greet-goodday.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "341ba411c1d167f0bd88c0d5f5df1dc5b5856dbaf3ae3e381f33fdf868494a16"
+ },
+ "assets/voice-greet-independence.mp3": {
+  "bytes": 67940,
+  "chunks": [
+   "voice-greet-independence.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1baf3598f80fe6757a25d0fcc1a41c9d3d06405cba7df4006a81278ac1070a93"
+ },
+ "assets/voice-greet-meskel.mp3": {
+  "bytes": 69860,
+  "chunks": [
+   "voice-greet-meskel.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "af3724f4b4a4296950536f913c48ac1b8db96f885c7cd8eb3f32b11bfd7a9497"
+ },
+ "assets/voice-greet-newyear.mp3": {
+  "bytes": 72548,
+  "chunks": [
+   "voice-greet-newyear.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6c3f8eb894a5bbc7ea69351426b51ad95b582b8ab999408b294358ab8cd78a68"
+ },
+ "assets/voice-greet-newyearseve.mp3": {
+  "bytes": 72932,
+  "chunks": [
+   "voice-greet-newyearseve.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "afaca7013e91217d96c33a844138e07398759a560d00c355ed4adea90fc6ec5d"
+ },
+ "assets/voice-greet-timkat.mp3": {
+  "bytes": 74468,
+  "chunks": [
+   "voice-greet-timkat.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "20d86225a30b98e280dcd891053c92bab1a4c6cadc13e23391f2c05f69da2f51"
+ },
+ "assets/voice-prayer-0b.mp3": {
+  "bytes": 205028,
+  "chunks": [
+   "voice-prayer-0b.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1f6c4c78c7e39857e12499ad29ff646244089b190e3eb4d441078b33101bcbb7"
+ },
+ "assets/voice-prayer-1a.mp3": {
+  "bytes": 181220,
+  "chunks": [
+   "voice-prayer-1a.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3efefd717c112e3d596cf6f37b3e36574d920ab7fb66e2794c39cda1c70f3b54"
+ },
+ "assets/voice-prayer-1b.mp3": {
+  "bytes": 203492,
+  "chunks": [
+   "voice-prayer-1b.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6d0233d3aee026440f7d6c755705e277fa8fc7a2ca05be57c7418cc43305e037"
+ },
+ "assets/voice-prayer-2a.mp3": {
+  "bytes": 185444,
+  "chunks": [
+   "voice-prayer-2a.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "8f153279db6ba06e598ccaa3f2d2ae86224ecb4013438eed9c051d7184b3c260"
+ },
+ "assets/voice-prayer-2b.mp3": {
+  "bytes": 204260,
+  "chunks": [
+   "voice-prayer-2b.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "69281be121acbc663152bfdba0155436df377eb59f8a3dbff3c91efc109a58f6"
+ },
+ "assets/voice-prayer-3a.mp3": {
+  "bytes": 170084,
+  "chunks": [
+   "voice-prayer-3a.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "5c831b3b601d7a476d475ea5bf49e4c93b801034287a211fad20a9e627983ee0"
+ },
+ "assets/voice-prayer-3b.mp3": {
+  "bytes": 158948,
+  "chunks": [
+   "voice-prayer-3b.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6ce516e8821e8b85fe94f9a3f47be433a6d43004fb27aa4c70cdd07fdfd6ed7e"
+ },
+ "assets/voice-prayer.mp3": {
+  "bytes": 289508,
+  "chunks": [
+   "voice-prayer.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "204c24685d1f448d93358719b17d322eaee3945f7f074c1ceceb8ea87a2b3817"
+ },
+ "assets/voice-room-calendar.mp3": {
+  "bytes": 79460,
+  "chunks": [
+   "voice-room-calendar.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "7962b197cda6fb7736c8d8874cee4f91096141f02153ece439f578408fe98f90"
+ },
+ "assets/voice-room-cockpit.mp3": {
+  "bytes": 69092,
+  "chunks": [
+   "voice-room-cockpit.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "3c00e4bf8de50f57d5f939e4119dbc3c9cefc0043a396d27684b55aa96c7a299"
+ },
+ "assets/voice-room-gallery.mp3": {
+  "bytes": 64100,
+  "chunks": [
+   "voice-room-gallery.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a416ae1d37c7addd4004a4f52a89e39b07c0eba36569ed7de2fd513f7204b852"
+ },
+ "assets/voice-room-ghana.mp3": {
+  "bytes": 66788,
+  "chunks": [
+   "voice-room-ghana.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "90b4d786fb0e0c712b50e9183d9d535042cda3eb82a88d1e1d90da168594bf11"
+ },
+ "assets/voice-room-hymns.mp3": {
+  "bytes": 64484,
+  "chunks": [
+   "voice-room-hymns.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "504dcc6600ab6d67962e0a22202de98cbf797f21c7049219b78b12f3d7039f12"
+ },
+ "assets/voice-room-jamaica.mp3": {
+  "bytes": 61412,
+  "chunks": [
+   "voice-room-jamaica.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "6d122a4214ea3e96900bcc2f4e7cea1921b830ad77c55ded67a1a5acc873e0ec"
+ },
+ "assets/voice-room-music.mp3": {
+  "bytes": 55652,
+  "chunks": [
+   "voice-room-music.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "401026a9aeb577ea0de6e1de1e1db6ee3ea58c9d8f960b377f9450207c34c769"
+ },
+ "assets/voice-room-ossie.mp3": {
+  "bytes": 71012,
+  "chunks": [
+   "voice-room-ossie.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "26bfd2563a27afb2ebc0a96e7a43afc6dba0cc27bc09505790b3a23afb46d9b8"
+ },
+ "assets/voice-room-play.mp3": {
+  "bytes": 65252,
+  "chunks": [
+   "voice-room-play.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "62c66f70fbfbe7d233cde4c39433d60ad3de2f1cad45797310d6b70415855631"
+ },
+ "assets/voice-room-prayers.mp3": {
+  "bytes": 65252,
+  "chunks": [
+   "voice-room-prayers.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "83303c0c80b34110c56486b7e52da35d7f571414add2bf773f5f722b0fd12dd5"
+ },
+ "assets/voice-room-quickaccess.mp3": {
+  "bytes": 58340,
+  "chunks": [
+   "voice-room-quickaccess.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "05b3fcd61a3e36a4b2bab0b449b8dab720436aa007476aeca4c0b21525ad4b0f"
+ },
+ "assets/voice-room-rastafari.mp3": {
+  "bytes": 72932,
+  "chunks": [
+   "voice-room-rastafari.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "e7bd496a90cb069c00f1fb9181c94b84d620b427e4f9e8ffbc551739c1e6d52c"
+ },
+ "assets/voice-room-read.mp3": {
+  "bytes": 87140,
+  "chunks": [
+   "voice-room-read.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "892a526032cd747b636f1d96b6c66791b0ee0334613263721c1a01aca8228a89"
+ },
+ "assets/voice-room-videos.mp3": {
+  "bytes": 67172,
+  "chunks": [
+   "voice-room-videos.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "072f452305114b18dc60abb22e52c0affee3820e0de78e12b0d8ca9b85a32fca"
+ },
+ "assets/voice-room-yoga.mp3": {
+  "bytes": 60260,
+  "chunks": [
+   "voice-room-yoga.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "1df9ac8dbe41e6b2207788b12b026d14857d916eefeaff94e24ffe4f2dcb15ab"
+ },
+ "assets/voice-thanks-for-being-you.mp3": {
+  "bytes": 42212,
+  "chunks": [
+   "voice-thanks-for-being-you.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "0e1c30ffa0ab499b25e26212ba4501906023fc31fc05ee252cebf11ba7fac4f5"
+ },
+ "assets/voice-todays-prayer.mp3": {
+  "bytes": 42980,
+  "chunks": [
+   "voice-todays-prayer.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "63895bca6c3b8b2afcbd138b93e24127f93c38198dc2ec5989528c49f2348a93"
+ },
+ "assets/voice-welcome-home.mp3": {
+  "bytes": 61412,
+  "chunks": [
+   "voice-welcome-home.mp3.b64.txt"
+  ],
+  "mime": "audio/mpeg",
+  "sha256": "a5a0814ea32c0ed9fd5dc0b9a1500c19921bd5d49b51a9410bc2bce7cd797eb9"
+ }
+}
