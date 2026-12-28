@@ -4354,7 +4354,7 @@ $("stagePrayer").addEventListener("keydown",function(e){
               if(thanksTimer){clearTimeout(thanksTimer);thanksTimer=null;}
               try{
                 cv.pause();
-                cv.data-ama-src="assets/voice-brought-by-ama-"+
+                cv.src="assets/voice-brought-by-ama-"+
                   ((window.__lang==="ht")?"ht":"en")+".mp3";
                 cv.volume=1; cv.muted=false;
                 cv.onended=finish; cv.onerror=finish;
