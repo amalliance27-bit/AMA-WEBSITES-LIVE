@@ -1362,11 +1362,9 @@ a{overflow-wrap:anywhere}
     animation:moonGlow 5s ease-in-out infinite alternate}
   @keyframes moonGlow{from{box-shadow:0 0 6px 1px rgba(255,255,255,.24)}
     to{box-shadow:0 0 10px 2px rgba(255,255,255,.36)}}
-  /* Wide crops show no sky at all — the building fills the
-     frame — so there the moon rests rather than sit cut
-     into the brick. On the phone it stands topmost in
-     clear sky, above the roofline. */
-  @media (min-aspect-ratio:3/4){#thumbScene .cover-moon{display:none}}
+  /* The moon stands high and white on the cover at every
+     width, phone and desktop alike — never hidden, never
+     yellow. */
   .sceneGlow{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.55;
     background:radial-gradient(ellipse 62% 42% at 50% 68%,var(--cele-glow),transparent 76%);
     animation:glowBreathe 3.6s ease-in-out infinite}
@@ -1643,7 +1641,7 @@ section[id^="view-peniel"] .door .big{white-space:nowrap;font-size:clamp(20px,5.
     </div>
   </section>
   <section class="scene" id="filmScene" aria-hidden="true">
-    <video id="film" data-ama-src="assets/film.mp4" data-ama-poster="assets/film-first-frame.jpg" playsinline preload="auto"></video>
+    <video id="film" data-ama-src="assets/film.mp4" data-ama-poster="assets/film-first-frame.jpg" playsinline preload="metadata"></video>
   </section>
   <section class="scene" id="wordsScene" aria-hidden="true">
     <img class="bg" data-ama-src="assets/film-last-frame.jpg" alt="The gold book standing in the snow, AMA shining in gold above">
@@ -1665,6 +1663,7 @@ section[id^="view-peniel"] .door .big{white-space:nowrap;font-size:clamp(20px,5.
      extra. Touch it: ripple, Gleam gong, then the gift stands. -->
   <section class="scene on" id="thumbScene" role="button" tabindex="0" data-nolang="1" aria-label="Peniel Church, 2741 Albemarle Rd, Brooklyn. Touch to open your gift">
     <div class="thumb-pic"><img data-ama-src="assets/peniel-church-front.jpg" alt="Peniel Church, 2741 Albemarle Rd Brooklyn — the red-brick church building with its white cross and Eglise Peniel sign"></div>
+    <span class="cover-moon" aria-hidden="true"></span>
     <div class="thumb-band">
       <div class="thumb-place">Peniel Haitian Church</div>
       <div class="thumb-address">2741 Albemarle Rd, Brooklyn</div>
@@ -4147,7 +4146,9 @@ $("stagePrayer").addEventListener("keydown",function(e){
   }
   giftScene.addEventListener("pointerdown", envelopeTouchChime);
   stage.addEventListener("pointerdown", unlockAudio, true);
-  try{ film.load(); }catch(e){}
+  /* No heavy film loading at page load, and nothing stands
+     over the cover holding the first press back: the film
+     loads only when the gift is touched, below. */
 
   function openGift(){
     if(opened) return; opened = true;
@@ -4193,9 +4194,23 @@ $("stagePrayer").addEventListener("keydown",function(e){
       if(stageSoundOn) rampFilmVolume(0.1, 700); /* gift-stage music very quiet, never loud */
     }, reduced ? 350 : 3100);
   }
+  /* The first press itself opens — pointerdown, not only
+     the click after it — so no overlay or loading step can
+     swallow the touch and leave the gift stuck shut. The
+     opened guard keeps the following click from doubling. */
+  giftScene.addEventListener("pointerdown", openGift);
   giftScene.addEventListener("click", openGift);
   giftScene.addEventListener("keydown", function(e){
     if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openGift(); }
+  });
+  /* Never stuck mid-opening: a press on the film settles it
+     on its end frame, and a press on the greeting words
+     opens the book at once, voices rested by openBook. */
+  filmScene.addEventListener("pointerdown", function(){
+    if(opened && !wordsShown && !bookOpened) settleToEndFrame();
+  });
+  wordsScene.addEventListener("pointerdown", function(){
+    if(wordsShown && !bookOpened) openBook();
   });
   /* Press the church picture and the gift stands, like
      Andre and Shelby — gift, film, words, prayer, then the
@@ -4216,6 +4231,7 @@ $("stagePrayer").addEventListener("keydown",function(e){
       try{ giftScene.focus({preventScroll:true}); }catch(e){}
     },650);
   }
+  thumbScene.addEventListener("pointerdown", pressThumb);
   thumbScene.addEventListener("click", pressThumb);
   thumbScene.addEventListener("keydown", function(e){
     if(e.key==="Enter" || e.key===" "){ e.preventDefault(); pressThumb(); }
@@ -4268,6 +4284,11 @@ $("stagePrayer").addEventListener("keydown",function(e){
   }
   function settleBook(){
     if(wordsShown) return; wordsShown = true;
+    /* Absolute backstop: whatever the voices do, the book
+       opens by itself — the greeting can never stick. */
+    setTimeout(function(){
+      if(wordsShown && !bookOpened) openBook();
+    }, 30000);
     /* Freeze the exact end frame before the words: the film
        pauses on its final frame first, then the words scene —
        that same frame as a still, same position, scale 1 —
