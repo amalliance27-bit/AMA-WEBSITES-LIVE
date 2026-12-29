@@ -20,7 +20,9 @@
   }
   window.amaAsset=function(path){
     if(cache[path])return cache[path];
-    cache[path]=manifest().then(function(m){
+    var frag="";var hi=path.indexOf("#");
+    if(hi>=0){frag=path.slice(hi);path=path.slice(0,hi);}
+    cache[path+frag]=manifest().then(function(m){
       var e=m[path];if(!e)throw new Error("amaAsset missing "+path);
       return Promise.all(e.chunks.map(function(c){
         return fetch("assets-b64/"+c).then(function(r){
@@ -29,9 +31,9 @@
     }).then(function(o){
       var bin=atob(o.parts.join("").replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
       for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([bytes],{type:o.mime}));
+      return URL.createObjectURL(new Blob([bytes],{type:o.mime}))+frag;
     });
-    return cache[path];
+    return cache[path+frag];
   };
   var origFetch=window.fetch.bind(window);
   window.fetch=function(input,init){
@@ -93,6 +95,11 @@
   HTMLMediaElement.prototype.load=function(){
     if(this.__amaPath&&!this.__amaReady)return;
     return origLoad.call(this);
+  };
+  var origSetAttr=Element.prototype.setAttribute;
+  Element.prototype.setAttribute=function(name,value){
+    if(name==="src"&&(this instanceof HTMLMediaElement||this instanceof HTMLImageElement)&&isAsset(value)){this.src=value;return;}
+    return origSetAttr.call(this,name,value);
   };
   HTMLMediaElement.prototype.removeAttribute=function(name){
     if(name==="src"){
@@ -1602,7 +1609,7 @@ img,video,iframe{max-width:100%}
     <div class="sceneGlow" id="bookGlow" aria-hidden="true"></div>
     <div class="words">
       <p class="w0" id="celeMotif" aria-hidden="true">❄</p>
-      <p class="w1 cele-xmas" id="celeGreeting"><span class="greet-line">Merry Christmas</span><span class="greet-line">and Happy New Year,</span><span class="greet-line">Andre</span></p>
+      <p class="w1 cele-xmas" id="celeGreeting"><span class="greet-line">Season's Greetings,</span><span class="greet-line">Happy New Year,</span><span class="greet-line">Andre</span></p>
       <!-- The thanks is spoken only, never written here. -->
     </div>
     <div class="words amaBottom">
@@ -3502,6 +3509,7 @@ window.__playPrayerDoneChime=playPrayerDoneChime;
    only there, then in by itself. Same as Jeannie. */
 var prayerShown=false, prayerDone=false, prayerTimers=[];
 function finishOpening(){
+  if(typeof coverPrayerActive!=="undefined"&&coverPrayerActive) return;
   if(prayerDone) return; prayerDone=true;
   for(var i=0;i<prayerTimers.length;i++) clearTimeout(prayerTimers[i]);
   prayerTimers=[];
@@ -3543,69 +3551,33 @@ window.addEventListener("resize",function(){
   if(prayerShown&&!prayerDone) fitPrayerOnePage();
 });
 window.__showAndrePrayer=function(stageSoundOn){
-  if(prayerShown) return; prayerShown=true;
-  var i=(typeof prayerIndexForNow==="function")?prayerIndexForNow():0;
-  var pr=(typeof PRAYERS!=="undefined"&&PRAYERS[i])?PRAYERS[i]:null;
-  if(!pr){ finishOpening(); return; }
-  var lang=(window.__lang==="fr")?"fr":"en";
-  $("openingPrayerTitle").textContent="Today's prayer";
-  $("openingPrayerVerse").textContent="\u201C"+pr.verse+"\u201D";
-  $("openingPrayerRef").textContent="\u2014 "+pr.ref;
-  $("openingPrayerWords").textContent=pr.prayer;
-  $("openingPrayerHint").textContent="";
-  $("stagePrayer").setAttribute("aria-label","Today's prayer — press to continue");
-  /* The prayer page stands seen: the lock rests so it is
-     never hidden behind the stage. */
+  if(prayerShown) return; prayerShown=true; prayerDone=true;
+  /* Master Paul, 28 Dec: the prayer is heard over the
+     BIBLE cover itself — no prayer text up, no separate
+     prayer page. The clean cover stands, English /
+     Francais chosen only there while the prayer sounds;
+     picking Francais restarts the prayer in French, and
+     the cover goes in by itself after the prayer and
+     the fifteen-second language pause. */
+  ["openingPrayerTitle","openingPrayerVerse","openingPrayerRef",
+   "openingPrayerWords","openingPrayerHint"].forEach(function(id){
+    var el=$(id); if(el) el.textContent="";});
+  var opening=$("opening");
+  opening.classList.add("gone");
+  document.body.classList.remove("opening");
   document.documentElement.classList.remove("xmas-lock");
   document.body.classList.remove("xmas-lock");
-  var opening=$("opening");
-  opening.style.display="";
-  fitPrayerOnePage();
-  try{$("stagePrayer").focus({preventScroll:true});}catch(e){}
+  setTimeout(function(){opening.style.display="none";},750);
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  var lang=(window.__lang==="fr")?"fr":"en";
   if(stageSoundOn&&soundAllowed()){
-    var ai=(pr.audio!=null)?pr.audio:i;
-    var pp=$("preBiblePrayerPlayer");
-    if(!pp){ prayerTimers.push(setTimeout(finishOpening,9000)); return; }
-    var beginPrayer=function(){
-      if(prayerDone) return;
-      pp.src="assets/pray-"+lang+"-"+ai+"-"+(lang==="fr"?"ff-siwis":"af-heart")+".mp3";
-      pp.volume=1; pp.muted=false;
-      try{pp.currentTime=0;}catch(e){}
-      pp.onended=function(){ pp.onended=null; pp.onerror=null;
-        if(prayerDone) return;
-        /* Prayer done: the Clean Crystal chime, then on to
-           the Bible cover — the wait outlasts the chime. */
-        playPrayerDoneChime();
-        prayerTimers.push(setTimeout(finishOpening,2400));
-      };
-      pp.onerror=function(){ pp.onended=null; pp.onerror=null;
-        prayerTimers.push(setTimeout(finishOpening,1200)); };
-      var pr2=pp.play();
-      if(pr2&&pr2.catch) pr2.catch(function(){
-        prayerTimers.push(setTimeout(finishOpening,1200)); });
-    };
-    var startPrayerVoice=function(){
-    if(prayerDone) return;
-    /* Say "Today's prayer," a little pause, then the prayer. */
-    pp.src="assets/voice-todays-prayer-"+lang+".mp3";
-    pp.volume=1; pp.muted=false;
-    try{pp.currentTime=0;}catch(e){}
-    pp.onended=function(){ pp.onended=null; pp.onerror=null;
-      prayerTimers.push(setTimeout(beginPrayer,650)); };
-    pp.onerror=function(){ pp.onended=null; pp.onerror=null; beginPrayer(); };
-    var pr0=pp.play();
-    if(pr0&&pr0.catch) pr0.catch(function(){ beginPrayer(); });
-    };
-    /* One clear chime before the prayer, full and plain
-       over the very quiet gift music, ending before her
-       voice begins. */
-    window.__prayerChimeAt=Date.now(); window.__prayerChimeVolume=0.9;
-    if(typeof playGleam==="function") playGleam(0.9,1300,startPrayerVoice);
-    else startPrayerVoice();
-    prayerTimers.push(setTimeout(finishOpening,45000));
+    if(window.__coverStanding) window.__coverStanding(true);
+    playCoverPrayer(lang);
   }else{
-    prayerTimers.push(setTimeout(finishOpening,9000));
+    if(window.__coverStanding) window.__coverStanding(false);
+    if(typeof scheduleCoverAuto==="function") scheduleCoverAuto(15000);
   }
+  try{$("splash").focus({preventScroll:true});}catch(e){}
 };
 $("stagePrayer").addEventListener("click",function(){ if(prayerShown) finishOpening(); });
 $("stagePrayer").addEventListener("keydown",function(e){
@@ -4318,6 +4290,7 @@ function coverPrayerFinished(token,failed){
      failed prayer must never leave the cover stuck waiting
      for an end that will never come. Only an early call
      while the prayer is still sounding is turned away. */
+  if(pp&&!pp.paused&&!pp.ended) return; /* sounding: its 'ended' decides */
   if(pp&&!pp.ended&&!failed) return;
   var prayerDone=!!(pp&&pp.ended&&!failed);
   if(pp){ pp.onended=null; pp.onerror=null; }
@@ -4363,7 +4336,8 @@ function playCoverPrayer(lang,keepSame){
     pp.onended=function(){ pp.onended=null; pp.onerror=null;
       if(token!==coverPrayerToken) return;
       setTimeout(prayNow,650); };
-    pp.onerror=function(){ pp.onended=null; pp.onerror=null; prayNow(); };
+    pp.onerror=function(){ if(!pp.paused&&!pp.ended)return;
+      pp.onended=null; pp.onerror=null; prayNow(); };
     var pr0=pp.play();
     if(pr0&&pr0.catch)pr0.catch(function(){ prayNow(); });
   }catch(e){ coverPrayerFinished(token); }
@@ -4407,7 +4381,9 @@ function scheduleCoverAuto(delayMs){
     if(untilMin>wait) wait=untilMin;
   }
   coverAutoTimer=setTimeout(function(){
-    coverAutoTimer=null; enterFromCover();
+    coverAutoTimer=null;
+    if(coverPrayerActive){ scheduleCoverAuto(1000); return; }
+    enterFromCover();
   },wait);
 }
 window.__coverPrayerStarted=function(){
@@ -4419,10 +4395,15 @@ window.__coverPrayerStarted=function(){
      "Today's prayer" before it runs near thirty-six
      seconds in French — so it never cuts a prayer short. */
   if(coverPrayerCapTimer)clearTimeout(coverPrayerCapTimer);
-  coverPrayerCapTimer=setTimeout(function(){
-    coverPrayerCapTimer=null; coverPrayerActive=false;
-    if(coverIsStanding) scheduleCoverAuto(1200);
-  },45000);
+  (function prayerCap(ms){
+    coverPrayerCapTimer=setTimeout(function(){
+      coverPrayerCapTimer=null;
+      var pp=$("preBiblePrayerPlayer");
+      if(pp&&!pp.paused&&!pp.ended){ prayerCap(5000); return; }
+      coverPrayerActive=false;
+      if(coverIsStanding) scheduleCoverAuto(1200);
+    },ms);
+  })(45000);
 };
 window.__coverPrayerEnded=function(prayerDone){
   coverPrayerActive=false; coverPrayerPending=false;
@@ -4474,6 +4455,7 @@ window.__coverLanguageChosen=function(lang){
   if(!coverPrayerActive){ coverStandingAt=Date.now(); scheduleCoverAuto(15000); }
 };
 function enterFromCover(clientX,clientY){
+  if(coverPrayerActive) return; /* prayer finishes whole; auto-in follows 'ended' */
   var splash=$("splash");
   if(!splash||splash.classList.contains("gone")||
      splash.classList.contains("entering"))return;
@@ -4518,6 +4500,7 @@ function enterFromCover(clientX,clientY){
   },700);
 }
 $("splash").addEventListener("click",function(e){
+  if(coverPrayerActive) return; /* prayer finishes whole first */
   /* If the phone was still waking sound at the touch and
      the pulse has not rung yet, this same touch's click —
      the strongest gesture — rings it now, on the cover,
@@ -4664,7 +4647,7 @@ function startHomeScroll(){
   homeScrollWait=setTimeout(function(){
     homeScrollWait=null;
     rollHome();
-  },15000);
+  },6000);
 }
 ["touchstart","wheel","pointerdown"].forEach(function(ev){
   document.addEventListener(ev,function(){
@@ -4947,8 +4930,8 @@ function renderHoliday(){
      is touched, so it speaks whole and on time. */
   var cvp=$("celeVoicePlayer");
   if(cvp&&window.__celeVoiceFile&&
-     cvp.getAttribute("src")!==window.__celeVoiceFile){
-    cvp.setAttribute("src",window.__celeVoiceFile);
+     cvp.__amaPath!==window.__celeVoiceFile){
+    cvp.src=window.__celeVoiceFile;
     try{ cvp.load(); }catch(e){}
   }
   var hg=$("holidayGreeting"), ht=$("holidayTitle");
@@ -4964,8 +4947,7 @@ function renderHoliday(){
     ct.innerHTML="";
     var longest=0;
     var celeLines=window.__christmasSeason
-      ? [(shown==="Merry Christmas Eve"?"Merry Christmas Eve":"Merry Christmas"),
-         "and Happy New Year,","Andre"]
+      ? ["Season's Greetings,","Happy New Year,","Andre"]
       : [shown];
     celeLines.forEach(function(line){
       var span=document.createElement("span");
@@ -5463,7 +5445,8 @@ function playRecordedPrayer(i,btn){
          Resting it early never reaches this end, so no chime. */
       pp.onended=function(){ pp.onended=null; pp.onerror=null; stopPrayerVoice();
         playPrayerDoneChime(); };
-      pp.onerror=function(){ pp.onended=null; pp.onerror=null; stopPrayerVoice(); };
+      pp.onerror=function(){ if(!pp.paused&&!pp.ended)return;
+        pp.onended=null; pp.onerror=null; stopPrayerVoice(); };
       var pr=pp.play();
       if(pr&&pr.catch)pr.catch(function(){ pp.onended=null; stopPrayerVoice(); });
     }
@@ -5474,7 +5457,8 @@ function playRecordedPrayer(i,btn){
     pp.onended=function(){ pp.onended=null; pp.onerror=null;
       if(seq!==prayerIntroSeq) return;
       prayerIntroTimer=setTimeout(function(){ prayerIntroTimer=null; prayNow(); },650); };
-    pp.onerror=function(){ pp.onended=null; pp.onerror=null; prayNow(); };
+    pp.onerror=function(){ if(!pp.paused&&!pp.ended)return;
+      pp.onended=null; pp.onerror=null; prayNow(); };
     var pr0=pp.play();
     if(pr0&&pr0.catch)pr0.catch(function(){ if(seq===prayerIntroSeq)prayNow(); });
   }catch(e){ stopPrayerVoice(); }
@@ -6765,7 +6749,7 @@ html:not(.xmas-lock) body:not(.entered):not(.opening):has(#splash:not(.gone):not
   opacity:1;visibility:visible;pointer-events:auto}
 body:has(#splash.entering) #langbar,
 body:has(#splash.gone) #langbar,
-body.entered #langbar{opacity:0;visibility:hidden;pointer-events:none}
+body.entered #langbar{opacity:0;visibility:hidden;pointer-events:none;display:none!important}
 #langbar button{flex:1 1 0;min-width:0;border:0;border-radius:999px;padding:14px 10px;
   font-family:Marcellus,Georgia,serif;
   font-size:clamp(20px,6vw,26px);min-height:58px;background:transparent;color:#fffaf0;

@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light"><link rel="icon" type="image/png" sizes="192x192" href="assets/mojiba-icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/mojiba-icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/mojiba-icon-180.png">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
 <meta property="og:title" content="AMA Christmas Present — The Bible"><meta property="og:description" content="Cockpit Country, Trelawny, Jamaica. Touch your gift to open it."><meta property="og:url" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/">
 <meta property="og:image" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/assets/mojiba-link-card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cockpit Country Church, Trelawny, Jamaica."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://amalliance27-bit.github.io/AMA-WEBSITES-LIVE/bible-app-for-mojiba-maccabees/assets/mojiba-link-card.jpg"><title>BIBLE App for Mojiba Maccabees</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <!-- Only the first screen preloads, so the church picture
      opens fast on a phone; every later splash picture loads
      behind it instead of fighting it for the connection. -->
-<link rel="preload" as="image" href="assets/cockpit-church.jpg" fetchpriority="high">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0d0704;color:#f7ead2;font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}button{cursor:pointer}
@@ -20,7 +19,7 @@ button,input{font:inherit}button{cursor:pointer}
 #scrAma.down{transform:translateY(100%)}
 .ama{font-family:Marcellus,serif;font-size:clamp(72px,20vw,130px);font-weight:800;letter-spacing:.08em;color:#e8b64c;margin:0;line-height:1}
 .alliance{font-family:Marcellus,serif;font-size:clamp(24px,6.5vw,42px);letter-spacing:.12em;color:#fff;margin:16px 0}
-#scrPlace{z-index:55;padding:0;justify-content:flex-end;background:url(assets/cockpit-country.jpg) center/cover}
+#scrPlace{z-index:55;padding:0;justify-content:flex-end;background:var(--cockpitBg,none) center/cover}
 .placeShade{width:100%;padding:120px 24px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,rgba(10,5,2,.88) 55%);text-align:center}
 .forName{font-family:Marcellus,serif;letter-spacing:.22em;font-size:clamp(26px,7vw,38px);color:#fff;margin:0 0 6px}
 .gift{font-size:130px;line-height:1.1;background:none;border:0;padding:0}.gift span{display:inline-block;animation:bob 2s ease-in-out infinite}
@@ -28,7 +27,7 @@ button,input{font:inherit}button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.gift span{animation:none}html{scroll-behavior:auto}.screen{transition:none}}
 .tapLine{font-size:28px;color:#f7ead2;margin:6px 0 0}
 .creditSmall{font-size:20px;color:#d8bd8a;margin:14px 0 0}
-#scrGreet{z-index:54;background:linear-gradient(rgba(10,5,2,.45),rgba(10,5,2,.78)),url(assets/cockpit-country.jpg) center/cover}
+#scrGreet{z-index:54;background:linear-gradient(rgba(10,5,2,.45),rgba(10,5,2,.78)),var(--cockpitBg,none) center/cover}
 .greetLine{font-family:Marcellus,serif;font-size:clamp(26px,7vw,30px);white-space:nowrap;font-weight:800;color:#fff;margin:0;line-height:1.1;text-shadow:0 4px 24px #000}
 .greetName{font-family:Marcellus,serif;font-size:clamp(26px,7vw,30px);letter-spacing:.24em;color:#e8b64c;margin:22px 0 10px;text-shadow:0 4px 24px #000}
 .goldbtn{background:linear-gradient(180deg,#f0c35c,#b97e1e);color:#1c0f02;border:0;border-radius:999px;padding:18px 44px;font-size:28px;font-weight:700;min-height:64px;box-shadow:0 8px 30px #0008}
@@ -188,7 +187,7 @@ h3{color:var(--ink)}
 .filters button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .filters button.on{background:var(--teal);color:#fff}
 .book{background:var(--card);border:2px solid var(--line);color:var(--ink)}
-.book span{color:var(--soft)}
+.book span{color:var(--soft)} .books>*{min-width:0}.book{box-sizing:border-box;width:100%;min-width:0}.book span{min-width:0}
 .book.star{background:#f6e7c3;border-color:var(--goldsoft)}
 .reading{background:var(--card);border:2px solid var(--line);color:var(--ink)}
 .reading h2{color:var(--teal2)}
@@ -393,7 +392,7 @@ main.wrap{padding-bottom:110px}
 <p class="verse" id="suggVerse"></p><p class="ref" id="suggRef"></p>
 </div>
 <nav class="doors">
-<button class="door" data-room="read"><span data-t="dRead">Read the Bible</span><small data-t="dReadS">Open and read.</small></button>
+<button class="door" data-room="read" data-scroll="finder"><span data-t="dRead">Read the Bible</span><small data-t="dReadS">Open and read.</small></button>
 <button class="door pink" data-room="hymns"><span data-t="dHymns">Hymns</span><small data-t="dHymnsS">Beloved hymns.</small></button>
 <button class="door purple" data-room="play"><span data-t="dPlay">Play &amp; Learn</span><small data-t="dPlayS">Mental games.</small></button>
 <button class="door" data-room="read" data-scroll="finder"><span data-t="findBook">Read a Book</span><small data-t="readBookSub">Read a book by name.</small></button>
@@ -617,7 +616,9 @@ main.wrap{padding-bottom:110px}
   }
   window.amaAsset=function(path){
     if(cache[path])return cache[path];
-    cache[path]=manifest().then(function(m){
+    var frag="";var hi=path.indexOf("#");
+    if(hi>=0){frag=path.slice(hi);path=path.slice(0,hi);}
+    cache[path+frag]=manifest().then(function(m){
       var e=m[path];if(!e)throw new Error("amaAsset missing "+path);
       return Promise.all(e.chunks.map(function(c){
         return fetch("assets-b64/"+c).then(function(r){
@@ -626,9 +627,9 @@ main.wrap{padding-bottom:110px}
     }).then(function(o){
       var bin=atob(o.parts.join("").replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
       for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([bytes],{type:o.mime}));
+      return URL.createObjectURL(new Blob([bytes],{type:o.mime}))+frag;
     });
-    return cache[path];
+    return cache[path+frag];
   };
   var origFetch=window.fetch.bind(window);
   window.fetch=function(input,init){
@@ -638,7 +639,7 @@ main.wrap{padding-bottom:110px}
     return origFetch(input,init);
   };
   ["assets/chime-5-gleam-glow.mp3","assets/chime-clean.mp3",
-   "assets/film-first-frame.jpg","assets/hero.webp","assets/peniel-church-front.jpg"]
+   "assets/hero.webp","assets/gift-wrapped.jpg","assets/cockpit-church.jpg","assets/cockpit-country.jpg"]
    .forEach(function(p){window.amaAsset(p).catch(function(){});});
   function isAsset(v){return typeof v==="string"&&v.indexOf("assets/")===0;}
   var mdesc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"src");
@@ -691,6 +692,11 @@ main.wrap{padding-bottom:110px}
     if(this.__amaPath&&!this.__amaReady)return;
     return origLoad.call(this);
   };
+  var origSetAttr=Element.prototype.setAttribute;
+  Element.prototype.setAttribute=function(name,value){
+    if(name==="src"&&(this instanceof HTMLMediaElement||this instanceof HTMLImageElement)&&isAsset(value)){this.src=value;return;}
+    return origSetAttr.call(this,name,value);
+  };
   HTMLMediaElement.prototype.removeAttribute=function(name){
     if(name==="src"){
       this.__amaToken=(this.__amaToken||0)+1;
@@ -724,6 +730,9 @@ main.wrap{padding-bottom:110px}
         el.poster=u;
       }).catch(function(){});
     });
+    window.amaAsset("assets/cockpit-country.jpg").then(function(u){
+      document.documentElement.style.setProperty("--cockpitBg","url("+u+")");
+    }).catch(function(){});
     document.querySelectorAll(".tree-sway").forEach(function(el){
       window.amaAsset("assets/hero.webp").then(function(u){
         el.style.backgroundImage="url("+u+")";
@@ -949,21 +958,28 @@ function stopAll(){
 function playFile(src,onEnd){
  stopAll();
  if(!sound){if(onEnd)setTimeout(onEnd,60);return}
- var a=new Audio(src);currentAudio=a;var done=false,started=false;
+ var a=new Audio(src);currentAudio=a;var done=false,started=false,waitedMs=0;
  function fin(){if(done)return;done=true;if(currentAudio===a)currentAudio=null;if(onEnd)onEnd()}
- a.onended=fin;a.onerror=fin;
+ /* 28 Dec prayer-finish: wait for the true ended. The old
+    guards paused+finished a voice not started in 3s (the
+    base64 asset fetch on a slow phone can take longer, so
+    the prayer was rested before it sounded) and again at
+    duration+6s from metadata (a buffering stall cut it).
+    Now ended/error/play-rejection/rested only, with a
+    generous anti-stick: still sounding/loading is
+    re-checked every 5s for up to 180s (longest prayer
+    file is 16.76s). */
+ function antiStick(){
+  if(done||currentAudio!==a)return;
+  if(a.ended){fin();return} /* an error while still sounding never cuts; paused below is the true-failure let-go */
+  if((!a.paused||!started)&&waitedMs<180000){
+   waitedMs+=5000;setTimeout(antiStick,5000);return}
+  fin();
+ }
+ a.onended=fin;a.onerror=function(){if(!a.paused&&!a.ended)return;fin()};
  a.onplaying=function(){started=true};
- /* A voice that starts then stalls on a slow connection
-    still ends clean: longest the file itself plus six
-    seconds, then the splash moves on. */
- a.onloadedmetadata=function(){if(isFinite(a.duration)&&a.duration>0)
-  setTimeout(function(){if(currentAudio===a){try{a.pause()}catch(e){}fin()}},(a.duration+6)*1000)};
- /* Never stick on a slow voice file: if the sound has not
-    even started in three seconds, move clean through to
-    the next page instead of sitting silent. The splash
-    voices are warmed up on load, so this is only a guard. */
- setTimeout(function(){if(!started&&currentAudio===a){try{a.pause()}catch(e){}fin()}},3000);
- var p=a.play();if(p&&p.catch)p.catch(fin);
+ setTimeout(antiStick,5000);
+ var p=a.play();if(p&&p.catch)p.catch(function(){if(a.paused||a.ended)fin()});
 }
 /* Kwanzaa drums, splash only: a soft Nyabinghi heartbeat
    under the Happy Kwanzaa greeting, in the same few
@@ -1247,8 +1263,15 @@ function armOpeningWatchdog(){
   var held=Date.now()-watchSince;
   if(flowStage===1&&held>8000)showWords();
   else if(flowStage===2&&held>10000){if(greetFinish)greetFinish();else toCover('scrGreet')}
-  else if(flowStage===3&&held>45000)toCover('scrGreet',true);
-  else if(flowStage===4&&held>50000){
+  /* 28 Dec prayer-finish: the watchdog never moves on over
+     a sounding/loading prayer (enterApp/toCover stopAll
+     would pause it); playFile's own 180s anti-stick is the
+     only let-go if a file truly never ends/errors. */
+  else if(flowStage===3&&held>45000&&
+   !(currentAudio&&!currentAudio.ended&&!currentAudio.paused))
+   toCover('scrGreet',true);
+  else if(flowStage===4&&held>50000&&
+   !(currentAudio&&!currentAudio.ended&&!currentAudio.paused)){
    ['scrThumb','scrGift','scrFilm','scrGreet','scrCover'].forEach(function(id){
     var el=document.getElementById(id);el.classList.add('gone');el.classList.remove('fadeout')});
    enterApp();
@@ -1382,9 +1405,17 @@ function startPrayerThenBible(){
  document.querySelector('#scrGreet .amaBottom').style.display='none';
  window.__afterHolidaysFlow={touchGiftStraightToPrayer:true,
   holidaySplashRemoved:true,chimeAfterPrayerBeforeBible:true};
- var _pi=setPrayerOfTime(),done=false;
+ var _pi=setPrayerOfTime(),done=false,prayerHeard=false,nextWaited=0;
  function next(){
-  if(done||flowStage!==3)return;done=true;
+  if(done||flowStage!==3)return;
+  /* 28 Dec prayer-finish: the 45s timer below is only a
+     first check. Until the prayer itself has ended/errored
+     this re-checks every second for up to 180s more --
+     next() would chime and toCover/stopAll would pause a
+     prayer still sounding or still loading. */
+  if(!prayerHeard&&nextWaited<180000){
+   nextWaited+=1000;setTimeout(next,1000);return}
+  done=true;
   if(prayerPauseTimer){clearTimeout(prayerPauseTimer);prayerPauseTimer=null}
   playPrayerChime();
   setTimeout(function(){if(flowStage===3)toCover('scrGreet',true)},1800);
@@ -1400,7 +1431,8 @@ function startPrayerThenBible(){
   if(done||flowStage!==3)return;
   prayerPauseTimer=setTimeout(function(){
    prayerPauseTimer=null;
-   if(!done&&flowStage===3)playVoice(PRAYER_FILES[_pi.slot][_pi.variant],next);
+   if(!done&&flowStage===3)playVoice(PRAYER_FILES[_pi.slot][_pi.variant],
+     function(){prayerHeard=true;next()});
   },450);
  });
  },1100);
@@ -1418,9 +1450,18 @@ function startPrayerThenBible(){
 function startCoverPrayer(){
  if(flowStage!==4)return;
  window.__coverPrayerDoneAt=0;window.__coverPrayerDoneElapsed=null;
- var _pi=setPrayerOfTime(),done=false;
+ var _pi=setPrayerOfTime(),done=false,prayerHeard=false,nextWaited=0;
  function next(){
-  if(done||flowStage!==4)return;done=true;
+  if(done||flowStage!==4)return;
+  /* 28 Dec prayer-finish: the 40s timer below is only a
+     first check. Until the prayer itself has ended/errored
+     this re-checks every second for up to 180s more --
+     marking it done early would let scheduleEnter/
+     enterApp/stopAll pause a prayer still sounding or
+     still loading. */
+  if(!prayerHeard&&nextWaited<180000){
+   nextWaited+=1000;setTimeout(next,1000);return}
+  done=true;
   if(prayerPauseTimer){clearTimeout(prayerPauseTimer);prayerPauseTimer=null}
   window.__coverPrayerDoneAt=Date.now();window.__coverPrayerDoneElapsed=window.__coverElapsedMs||0;
   playPrayerChime();
@@ -1430,7 +1471,8 @@ function startCoverPrayer(){
    if(done||flowStage!==4)return;
    prayerPauseTimer=setTimeout(function(){
     prayerPauseTimer=null;
-    if(!done&&flowStage===4){playVoice(PRAYER_FILES[_pi.slot][_pi.variant],next);setTimeout(startCoverWind,800)}
+    if(!done&&flowStage===4){playVoice(PRAYER_FILES[_pi.slot][_pi.variant],
+     function(){prayerHeard=true;next()});setTimeout(startCoverWind,800)}
    },450);
   });
  }
@@ -1556,7 +1598,7 @@ var welcomed=false;
 function enterApp(){
  if(flowStage>4||welcomed)return;welcomed=true;flowStage=5;clearTimeout(coverTimer);
  LANG='en';applyLang();stopAll();fadeOutScreen('scrCover');window.scrollTo(0,0);
- document.body.classList.add('inside');
+ document.body.classList.add('inside');startHomeScroll();
  document.getElementById('qaBtn').classList.add('on');
  /* Welcome once — her name said once here, nowhere again.
     No spoken time. No greeting repeated after it: Happy
@@ -1604,6 +1646,7 @@ function jumpTo(y){
 }
 function displayView(name){
  currentView=name;
+  if(name==='home')startHomeScroll();else stopHomeScroll();
  document.getElementById('home').style.display=name==='home'?'':'none';
  document.querySelectorAll('.roomPage').forEach(function(r){r.classList.toggle('open',r.id==='room-'+name)});
 }
@@ -1617,7 +1660,7 @@ function openRoom(name,scrollId,opts){
  if(announceTimer){clearTimeout(announceTimer);announceTimer=null}
  displayView(name);
  jumpTo(0);
- if(scrollId){var t=document.getElementById(scrollId);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},80);}
+ if(scrollId){var t=document.getElementById(scrollId);if(t){var land=function(){var y=t.getBoundingClientRect().top+window.scrollY-12;jumpTo(Math.max(0,y))};setTimeout(land,80);setTimeout(land,420);}}
  /* Button chime heard on the press, then the room names
     itself — one sound at a time, same on every gift site. */
  if(name==='prayers')setPrayerOfTime();
@@ -1626,6 +1669,43 @@ function openRoom(name,scrollId,opts){
    announceTimer=setTimeout(function(){announceTimer=null;playVoice(ROOM_VOICE[name])},650);
  }else if(ROOM_VOICE[name])playVoice(ROOM_VOICE[name]);
 }
+/* Front teleprompter, Jeannie standard: six seconds after
+   landing on the front, the page rolls upward smooth and
+   continuous at fifteen pixels a second, back to the top
+   at the bottom and rolling again. A touch rests it;
+   left alone four seconds it rolls again. Rooms rest. */
+var homeScrollFrame=null,homeScrollWait=null,homeScrollRest=null,homeScrollLast=null,homeScrollPos=null;
+function stopHomeScroll(){if(homeScrollFrame)cancelAnimationFrame(homeScrollFrame);homeScrollFrame=null;
+ if(homeScrollWait)clearTimeout(homeScrollWait);homeScrollWait=null;
+ if(homeScrollRest)clearTimeout(homeScrollRest);homeScrollRest=null;homeScrollPos=null;homeScrollLast=null;}
+function rollHome(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(homeScrollFrame)return;homeScrollPos=window.scrollY;homeScrollLast=null;
+ function step(ts){homeScrollFrame=null;
+  if(currentView!=='home'||!document.body.classList.contains('inside')){homeScrollPos=null;return;}
+  if(homeScrollLast===null)homeScrollLast=ts;
+  var dt=Math.min(ts-homeScrollLast,100);homeScrollLast=ts;
+  var max=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight)-window.innerHeight;
+  if(Math.abs(window.scrollY-homeScrollPos)>2)homeScrollPos=window.scrollY;
+  homeScrollPos+=dt*0.015;
+  if(max>0&&homeScrollPos>=max){homeScrollPos=0;jumpTo(0);}
+  else jumpTo(homeScrollPos);
+  homeScrollFrame=requestAnimationFrame(step);}
+ homeScrollFrame=requestAnimationFrame(step);}
+function startHomeScroll(){
+ if(homeScrollFrame||homeScrollWait)return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ homeScrollWait=setTimeout(function(){homeScrollWait=null;
+  if(currentView==='home'&&document.body.classList.contains('inside'))rollHome();},6000);}
+['touchstart','wheel','pointerdown'].forEach(function(ev){
+ document.addEventListener(ev,function(){
+  if(currentView!=='home'||!document.body.classList.contains('inside'))return;
+  if(homeScrollWait){clearTimeout(homeScrollWait);homeScrollWait=null;}
+  if(homeScrollFrame)cancelAnimationFrame(homeScrollFrame);homeScrollFrame=null;homeScrollPos=null;
+  if(homeScrollRest)clearTimeout(homeScrollRest);
+  homeScrollRest=setTimeout(function(){homeScrollRest=null;
+   if(currentView==='home')rollHome();},4000);
+ },{passive:true});});
 function goHome(){
  stopAll();playPageChime();
  displayView('home');

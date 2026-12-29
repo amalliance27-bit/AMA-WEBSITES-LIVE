@@ -1501,7 +1501,7 @@ section[id^="view-church"] .histcard .year{font-size:20px}
     <div class="sceneGlow" id="bookGlow" aria-hidden="true"></div>
     <div class="words">
       <p class="w0" aria-hidden="true">&#10052;</p>
-      <p class="w1"><span class="greet-line" id="celeLine">Merry Christmas</span><span class="greet-line" id="celeLine2">Happy New Year</span></p>
+      <p class="w1"><span class="greet-line" id="celeLine">Season's Greetings,</span><span class="greet-line" id="celeLine2">Happy New Year,</span></p>
       <p class="w2" id="celeName">Merlene</p>
       <!-- Thanks spoken only, never written here. -->
     </div>
@@ -2626,7 +2626,7 @@ function stopSpeak(){
   speakingKey=null; chapterQueue=null;
   if(chapterTimer){clearTimeout(chapterTimer);chapterTimer=null;}
   stopWelcome();
-  try{ var a=$("announcePlayer"); if(a){a.onended=null; a.ontimeupdate=null; if(!a.paused)a.pause();} }catch(e){}
+  try{ var a=$("announcePlayer"); if(a){a.onended=null; a.onerror=null; a.ontimeupdate=null; if(!a.paused)a.pause();} }catch(e){}
   var els=document.querySelectorAll(".versecard.speaking");
   for(var i=0;i<els.length;i++) els[i].classList.remove("speaking");
   var rd=document.querySelectorAll(".reading");
@@ -2645,8 +2645,10 @@ function speakRecorded(file,key,onDone,onNaturalEnd){
   /* onNaturalEnd runs only when the recording plays all
      the way through — never when she rests it, never on
      an error, never with the sound off. */
-  a.onended=function(){ a.onended=null; if(speakingKey===key)speakingKey=null;
+  a.onended=function(){ a.onended=null; a.onerror=null; if(speakingKey===key)speakingKey=null;
     if(onDone)onDone(); if(onNaturalEnd)onNaturalEnd(); };
+  a.onerror=function(){ if(!a.paused&&!a.ended)return; a.onended=null; a.onerror=null;
+    if(speakingKey===key)speakingKey=null; if(onDone)onDone(); };
   var pr=a.play();
   if(pr&&pr.catch)pr.catch(function(){ a.onended=null; if(speakingKey===key)speakingKey=null; if(onDone)onDone(); });
 }
@@ -3142,7 +3144,7 @@ function speakCelebration(){
     var line=$("celeLine");
     var greeting=line?line.textContent.trim():"Merry Christmas";
     var slug=greeting.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    var christmasSlug=(slug==="merry-christmas"||slug==="merry-christmas-eve"||slug==="christmas-season");
+    var christmasSlug=(slug==="merry-christmas"||slug==="merry-christmas-eve"||slug==="christmas-season"||slug==="season-s-greetings"); /* greeting text changed 28 Dec; recorded voice asset unchanged, flagged */
     speakRecorded("assets/voice-cele-"+slug+"-merlene"+(christmasSlug?"-greeting":"")+".mp3","celebration",advance);
     openingLater(advance,12000);
     return;
@@ -3197,14 +3199,14 @@ function finishCelebration(){
 function restoreGreetingLines(){
   var w=$("wordsScene"); if(w) w.classList.remove("previewing");
   var a=$("celeLine"), b=$("celeLine2"), n=$("celeName");
-  if(a) a.textContent="Merry Christmas";
-  if(b){ b.textContent="Happy New Year"; b.style.display=""; }
+  if(a) a.textContent="Season's Greetings,";
+  if(b){ b.textContent="Happy New Year,"; b.style.display=""; }
   if(n) n.style.display="";
 }
 /* Prayer over the Bible cover, no prayer text: the clean
    BIBLE cover stands, the prayer is spoken over it, Clean
-   Crystal chime, then in by itself. Pressing the cover
-   goes in at once. English only, no language bar anywhere;
+   Crystal chime, then in by itself. The prayer finishes
+   whole before going in. English only, no language bar;
    language pick, where a site has one, is cover only. */
 var prayerPageShown=false, prayerPageDone=false, coverPauseTimer=null;
 function showPrayerPage(){
@@ -3225,7 +3227,13 @@ function showPrayerPage(){
   }
 }
 function finishPrayerPage(){
-  if(prayerPageDone) return; prayerPageDone=true;
+  if(prayerPageDone) return;
+  var _pa=$("announcePlayer");
+  if(speakingKey==="prayer"||prayerIntroPending||
+     (_pa&&!_pa.paused&&!_pa.ended&&window.__prayerOverCover)){
+    openingLater(finishPrayerPage,5000); return; /* prayer finishes whole */
+  }
+  prayerPageDone=true;
   openingClearTimers();
   if(document.body.classList.contains("cover-on")&&
      !document.body.classList.contains("entered"))
@@ -3295,6 +3303,7 @@ function enterFromCover(clientX,clientY,afterPrayerChime){
   var splash=$("splash");
   if(splash.classList.contains("gone")||splash.classList.contains("entering"))return;
   if(!document.body.classList.contains("cover-on"))return;
+  if(prayerPageShown&&!prayerPageDone&&soundOn) return; /* prayer finishes whole */
   openingClearTimers();
   document.body.classList.remove("cover-on");
   splash.classList.add("entering");
