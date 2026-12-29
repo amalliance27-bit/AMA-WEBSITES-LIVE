@@ -176,7 +176,7 @@ window.easternNow=function(){
 </script>
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" href="data:,">
 <!-- DEPLOY (exact mechanism, no domain guessed): replace every
      __DEPLOY_URL__ below with the live site address ending in a
      slash, e.g. https://example.com/ — og:url becomes that
@@ -187,13 +187,11 @@ window.easternNow=function(){
      home-screen install at deploy, copy assets/sw.js to the
      site root as sw.js (or serve Service-Worker-Allowed: /);
      the manifest stays at assets/manifest.webmanifest. -->
-<link rel="manifest" href="assets/manifest.webmanifest">
 <meta name="theme-color" content="#0d4a43">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="For Donna">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <title>BIBLE — Mt. Zion Progressive Missionary Baptist Church</title>
 <meta name="description" content="Mt. Zion Progressive Missionary Baptist Church, 955 20th Street South, St. Petersburg, FL 33712. The Bible. Touch your gift to open it.">
 <meta property="og:type" content="website">
@@ -1660,7 +1658,7 @@ body.entered main{padding-bottom:170px}
     <div class="sceneGlow" id="bookGlow" aria-hidden="true"></div>
     <div class="words">
       <p class="w0" id="celeMotif" aria-hidden="true">❄</p>
-      <p class="w1 cele-xmas" id="celeGreeting"><span class="greet-line" id="celeLine">Merry Christmas</span><span class="greet-line" id="celeLine2">and Happy New Year,</span><span class="greet-line" id="celeLine3">Donna Parkes</span></p>
+      <p class="w1 cele-xmas" id="celeGreeting"><span class="greet-line" id="celeLine">Season's Greetings,</span><span class="greet-line" id="celeLine2">Happy New Year,</span><span class="greet-line" id="celeLine3">Donna Parkes</span></p>
       <!-- The thanks is spoken only, never written here. -->
     </div>
     <div class="words amaBottom">
@@ -2633,7 +2631,7 @@ function stopSpeak(){
   speakingKey=null; chapterQueue=null;
   if(chapterTimer){clearTimeout(chapterTimer);chapterTimer=null;}
   stopWelcome();
-  try{ var a=$("announcePlayer"); if(a){a.onended=null; if(!a.paused)a.pause();} }catch(e){}
+  try{ var a=$("announcePlayer"); if(a){a.onended=null; a.onerror=null; if(!a.paused)a.pause();} }catch(e){}
   var els=document.querySelectorAll(".versecard.speaking");
   for(var i=0;i<els.length;i++) els[i].classList.remove("speaking");
   var rd=document.querySelectorAll(".reading");
@@ -2649,7 +2647,8 @@ function speakRecorded(file,key,onDone){
   var a=$("announcePlayer"); if(!a){ if(onDone)onDone(); return; }
   speakingKey=key;
   a.volume=1; a.src=file;
-  a.onended=function(){ a.onended=null; if(speakingKey===key)speakingKey=null; if(onDone)onDone(); };
+  a.onended=function(){ a.onended=null; a.onerror=null; if(speakingKey===key)speakingKey=null; if(onDone)onDone(); };
+  a.onerror=function(){ if(!a.paused&&!a.ended)return; a.onended=null; a.onerror=null; if(speakingKey===key)speakingKey=null; if(onDone)onDone(); };
   var pr=a.play();
   if(pr&&pr.catch)pr.catch(function(){ a.onended=null; if(speakingKey===key)speakingKey=null; if(onDone)onDone(); });
 }
@@ -3015,6 +3014,7 @@ function playWelcome(){
     if(coverEnterTimer) clearTimeout(coverEnterTimer);
     coverEnterTimer=setTimeout(function(){
       coverEnterTimer=null;
+      if(coverPrayerStarted&&!coverPrayerDone){ enterFromCover(1000); return; }
       var splash=$("splash");
       if(splash && !splash.classList.contains("gone") &&
          !splash.classList.contains("entering") &&
@@ -3037,6 +3037,8 @@ function playWelcome(){
   function playCoverPrayer(){
     if(coverPrayerStarted||coverPrayerDone) return;
     coverPrayerStarted=true;
+    window.__donnaCoverPrayerActive=true;
+    window.__donnaEntranceQuiet=true;
     if(!stageSoundOn || !soundOn){ finishCoverPrayer(false); return; }
     /* Wind rests, then one clear Gleam Glow chime before
        the prayer — chime first, prayer after, never
@@ -3077,7 +3079,7 @@ function playWelcome(){
             try{ a.currentTime=0; }catch(e3){}
             a.volume=1; a.muted=false;
             a.onended=function(){ finishCoverPrayer(true); };
-            a.onerror=function(){ finishCoverPrayer(false); };
+            a.onerror=function(){ if(!a.paused&&!a.ended)return; finishCoverPrayer(false); };
             var played=a.play();
             if(played && played.catch) played.catch(function(){
               finishCoverPrayer(false);
@@ -3085,14 +3087,23 @@ function playWelcome(){
             /* Anti-stick only, past the longest prayer whole:
                a prayer that never reports its end still lets
                the cover go in, never stuck. */
-            setTimeout(function(){ finishCoverPrayer(false); },45000);
+            (function prayerCap(ms){ setTimeout(function(){
+              if(coverPrayerDone) return;
+              if(a&&!a.paused&&!a.ended){ prayerCap(5000); return; }
+              finishCoverPrayer(false);
+            },ms); })(45000);
           }catch(e){ finishCoverPrayer(false); }
         },450);
       }
-      a.onended=beginPrayer; a.onerror=beginPrayer;
+      a.onended=beginPrayer;
+      a.onerror=function(){ if(!a.paused&&!a.ended)return; beginPrayer(); };
       var ipr=a.play();
-      if(ipr && ipr.catch) ipr.catch(function(){ finishCoverPrayer(false); });
-      setTimeout(beginPrayer,4000);
+      if(ipr && ipr.catch) ipr.catch(function(){ if(!a.paused&&!a.ended)return; finishCoverPrayer(false); });
+      (function introCap(ms){ setTimeout(function(){
+        if(introDone||coverPrayerDone) return;
+        if(a&&!a.paused&&!a.ended){ introCap(1000); return; }
+        beginPrayer();
+      },ms); })(4000);
     }catch(e){ finishCoverPrayer(false); }
   }
   function revealCover(){
@@ -3115,8 +3126,12 @@ function playWelcome(){
       var splash=$("splash");
       if(splash){ try{ splash.focus({preventScroll:true}); }catch(e){} }
     }, 1650);
-    /* Watchdog: the cover never sticks. */
-    setTimeout(function(){ enterFromCover(0); }, 65000);
+    /* Watchdog: the cover never sticks, and never cuts
+       the prayer — it waits while the prayer is unfinished. */
+    (function coverWatchdog(ms){ setTimeout(function(){
+      if(coverPrayerStarted&&!coverPrayerDone){ coverWatchdog(5000); return; }
+      enterFromCover(0);
+    },ms); })(65000);
   }
   /* Sound turned off from Donna's own button mid-opening:
      the greeting and the prayer rest, and the flow moves
@@ -3732,19 +3747,16 @@ function playWelcome(){
 
 })();
 
-/* ---- clean cover: auto-in after the prayer (a press still
-   works sooner), AMA stands, then the front ---- */
+/* ---- clean cover: auto-in after the prayer finishes
+   whole, AMA stands, then the front ---- */
 var _cl=$("coverLang"); if(_cl)_cl.addEventListener("click",function(e){ e.stopPropagation(); window.__lang="en"; _cl.textContent="English \u2713"; });
   $("splash").addEventListener("click",function(e){
   var splash=$("splash");
   if(splash.classList.contains("gone")||splash.classList.contains("entering"))return;
   if(document.body.classList.contains("xmas-lock"))return;
-  if(window.__donnaCoverPrayerActive){
-    window.__donnaCoverPrayerActive=false;
-    window.__donnaEntranceQuiet=false;
-    var pp=$("announcePlayer");
-    if(pp){ pp.onended=null; pp.onerror=null; try{pp.pause();}catch(e2){} }
-  }
+  /* The prayer finishes whole: a cover press while it
+     sounds waits — auto-in follows its 'ended'. */
+  if(window.__donnaCoverPrayerActive) return;
   splash.classList.add("entering");
   stopCoverWind(1.4);
   var r=document.createElement("span"); r.className="ripple";
@@ -4129,8 +4141,8 @@ function setCeleLines(title){
      "Merry Christmas and Happy New Year, Donna" — each part
      on its own line, Donna on hers, never Good Morning or
      any time of day. From January 2 this splash is gone. */
-  line.textContent="Merry Christmas";
-  if(line2){ line2.textContent="and Happy New Year,"; line2.style.display=""; }
+  line.textContent="Season's Greetings,";
+  if(line2){ line2.textContent="Happy New Year,"; line2.style.display=""; }
   if(line3){ line3.textContent="Donna Parkes"; line3.style.display=""; }
   fitCeleLine();
 }
