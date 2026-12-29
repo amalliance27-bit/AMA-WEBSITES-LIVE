@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light"><style id="ama-epic-early">html{background:radial-gradient(circle at 50% 38%,#fff3c4 0,#f7c948 26%,#b45309 58%,#451a03 100%);min-height:100%}body{background:transparent!important}
+#amaEpic{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 38%,#fff3c4 0,#f7c948 26%,#b45309 58%,#451a03 100%);color:#fffbeb;font-family:Georgia,serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;overflow:hidden}
+#amaEpic svg{width:min(94vw,430px);height:auto;max-height:46vh;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));animation:amaPulse 3.2s ease-in-out infinite}
+#amaEpic .epic-kicker{font-size:clamp(22px,6vw,30px);letter-spacing:.28em;color:#7c2d12;font-weight:700}
+#amaEpic h1{font-size:clamp(42px,12vw,68px);line-height:1.02;margin:10px 0 4px;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+#amaEpic .epic-name{font-size:clamp(34px,10vw,54px);color:#451a03;font-weight:700}
+#amaEpic .epic-touch{margin-top:16px;font-size:clamp(24px,7vw,34px);background:rgba(0,0,0,.38);border:2px solid #fde68a;border-radius:999px;padding:12px 30px;animation:amaPulse 1.8s ease-in-out infinite}
+@keyframes amaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#amaEpic.opened{z-index:1;pointer-events:none}#amaEpic.opened .epic-words{opacity:0;transition:opacity .7s}#amaEpic.opened svg{opacity:.55;transform:scale(1.25);transition:all 1.4s}
+</style>
 <script>
 /* AMA Pages asset loader (27 Dec publish, Jeannie v77): assets travel as
    base64 text under assets-b64/ because the GitHub connector push is
@@ -1649,8 +1658,15 @@ section[id^="view-peniel"] .door .big{white-space:nowrap;font-size:clamp(20px,5.
 #langbar button{background:#fffdf7!important;color:#2b2620!important;border:1px solid #c9b48a!important}
 #langbar button.on{background:#2b2620!important;color:#f6f0e4!important}
 </style>
-</head>
-<body class="opening xmas-lock">
+<style id="ama-epic-late">body.xmas-lock>#amaEpic:not(#zz):not(.zz):not(.zy),body>#amaEpic{display:flex!important;visibility:visible!important;opacity:1!important}
+#xmasStage,#giftScene,#wordsScene,#filmScene,#thumbScene,#opening,#splash{background:transparent!important}
+.envelope{display:none!important}
+.giftbox{transform:scale(1.7)!important}
+#giftScene .touchWords,#wordsScene .words,#celeGreeting .greet-line{color:#fffbeb!important;text-shadow:0 3px 18px rgba(0,0,0,.75)!important}
+#splash .shade h1,#opening .prayer-title,#opening .prayer-verse,#thumbScene .thumb-place{color:#fffbeb!important;text-shadow:0 3px 18px rgba(0,0,0,.8)!important}
+</style></head>
+<body class="opening xmas-lock"><div id="amaEpic" role="button" aria-label="Touch to open your gift"><div class="epic-words"><div class="epic-kicker">EPIC GIFT</div><h1>Season's Greetings,<br>Happy New Year</h1><div class="epic-name">Jeannie</div></div><svg viewBox="0 0 390 340" aria-hidden="true"><g class="rays" fill="#fff7cc" opacity=".85"><polygon points="195,190 365,190 363,217"/><polygon points="195,190 315,310 295,328"/><polygon points="195,190 195,360 168,358"/><polygon points="195,190 75,310 57,290"/><polygon points="195,190 25,190 27,163"/><polygon points="195,190 75,70 95,52"/><polygon points="195,190 195,20 222,22"/><polygon points="195,190 315,69 333,90"/></g><circle cx="195" cy="190" r="86" fill="#fffbeb" opacity=".92"/><rect x="115" y="190" width="160" height="118" rx="10" fill="#7c2d12"/><rect x="102" y="162" width="186" height="42" rx="10" fill="#991b1b"/><rect x="182" y="162" width="26" height="146" fill="#facc15"/><circle cx="168" cy="150" r="26" fill="none" stroke="#facc15" stroke-width="14"/><circle cx="222" cy="150" r="26" fill="none" stroke="#facc15" stroke-width="14"/></svg><div class="epic-words epic-touch">Touch to open</div></div>
+<script>(function(){var e=document.getElementById('amaEpic');e.addEventListener('click',function(){e.classList.add('opened');var t=document.querySelector('#thumbScene.on,#giftScene.on,#thumbScene,#giftScene');if(t)t.click();});var iv=setInterval(function(){if(document.body.classList.contains('entered')){e.remove();clearInterval(iv);}},600);})();</script>
 <!-- Andre exact, Jeannie English going in: Peniel church
      picture in front whole, name and address at the bottom
      in English. Press it: gift, film, words, prayer, then
@@ -7720,13 +7736,13 @@ function start(){if(started)return;started=true;try{
  var len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
  for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;}
  src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
- var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=420;
+ var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=300;
  gain=ctx.createGain();gain.gain.value=0;
  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.09;lg.gain.value=0.012;
  lfo.connect(lg);lg.connect(gain.gain);
  src.connect(f);f.connect(gain);gain.connect(ctx.destination);src.start();lfo.start();
  gain.gain.linearRampToValueAtTime(0.035,ctx.currentTime+2.5);
- window.__asmrLog='asmr:start:soft-water';
+ window.__asmrLog='asmr:start:warm-gift-hum';
  setTimeout(stop,14000);
 }catch(e){window.__asmrLog='asmr:failed';}}
 function stop(){if(!ctx||!gain)return;try{gain.gain.cancelScheduledValues(ctx.currentTime);
